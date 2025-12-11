@@ -34,4 +34,6 @@ const struct RegionMapLocation gRegionMapEntries[] = {
 ## endfor
 };
 
+const size_t gRegionMapEntriesCount = ARRAY_COUNT(gRegionMapEntries);
+
 #endif // GUARD_DATA_REGION_MAP_REGION_MAP_ENTRIES_H

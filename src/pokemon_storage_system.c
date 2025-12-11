@@ -32,6 +32,7 @@
 #include "sound.h"
 #include "string_util.h"
 #include "strings.h"
+#include "test_runner.h"
 #include "text.h"
 #include "text_window.h"
 #include "trig.h"
@@ -7170,6 +7171,7 @@ static u8 InBoxInput_Normal(void)
     {
         cursorArea = sCursorArea;
         cursorPosition = sCursorPosition;
+        TestRunner_MenuInputHasFocus(MENU_INPUT_STORAGE_BOX, cursorPosition, StorageGetCurrentBox(), 0);
         sStorage->cursorVerticalWrap = 0;
         sStorage->cursorHorizontalWrap = 0;
         sStorage->cursorFlipTimer = 0;
@@ -7469,6 +7471,7 @@ static u8 HandleInput_InParty(void)
     {
         cursorArea = sCursorArea;
         cursorPosition = sCursorPosition;
+        TestRunner_MenuInputHasFocus(MENU_INPUT_STORAGE_PARTY, cursorPosition, 0, 0);
         sStorage->cursorHorizontalWrap = 0;
         sStorage->cursorVerticalWrap = 0;
         sStorage->cursorFlipTimer = 0;
@@ -7591,6 +7594,7 @@ static u8 HandleInput_OnBox(void)
 
     do
     {
+        TestRunner_MenuInputHasFocus(MENU_INPUT_STORAGE_BOX, IN_BOX_COUNT + IN_BOX_COLUMNS, StorageGetCurrentBox(), 0);
         sStorage->cursorHorizontalWrap = 0;
         sStorage->cursorVerticalWrap = 0;
         sStorage->cursorFlipTimer = 0;
@@ -7664,6 +7668,7 @@ static u8 HandleInput_OnButtons(void)
     {
         cursorArea = sCursorArea;
         cursorPosition = sCursorPosition;
+        TestRunner_MenuInputHasFocus(MENU_INPUT_STORAGE_BOX, IN_BOX_COUNT + sCursorPosition, StorageGetCurrentBox(), 0);
         sStorage->cursorHorizontalWrap = 0;
         sStorage->cursorVerticalWrap = 0;
         sStorage->cursorFlipTimer = 0;
@@ -8174,6 +8179,8 @@ static bool8 IsMenuLoading(void)
 
 static s16 HandleMenuInput(void)
 {
+    TestRunner_MenuInputHasFocus(MENU_INPUT_MENU, Menu_GetCursorPos(), 0, sStorage->menuWindowId);
+
     s32 input = MENU_NOTHING_CHOSEN;
 
     do

@@ -23,6 +23,7 @@
 #include "strings.h"
 #include "script.h"
 #include "task.h"
+#include "test_runner.h"
 #include "text_window.h"
 #include "window.h"
 #include "constants/songs.h"
@@ -718,6 +719,8 @@ u8 Menu_GetCursorPos(void)
 
 s8 Menu_ProcessInput(void)
 {
+    TestRunner_MenuInputHasFocus(MENU_INPUT_MENU, sMenu.cursorPos, 0, sMenu.windowId);
+
     if (JOY_NEW(A_BUTTON))
     {
         if (!sMenu.APressMuted)
@@ -746,6 +749,8 @@ s8 Menu_ProcessInput(void)
 
 s8 Menu_ProcessInputNoWrap(void)
 {
+    TestRunner_MenuInputHasFocus(MENU_INPUT_MENU, sMenu.cursorPos, 0, sMenu.windowId);
+
     u8 oldPos = sMenu.cursorPos;
 
     if (JOY_NEW(A_BUTTON))
@@ -776,6 +781,8 @@ s8 Menu_ProcessInputNoWrap(void)
 
 s8 ProcessMenuInput_other(void)
 {
+    TestRunner_MenuInputHasFocus(MENU_INPUT_MENU, sMenu.cursorPos, 0, sMenu.windowId);
+
     if (JOY_NEW(A_BUTTON))
     {
         if (!sMenu.APressMuted)
@@ -804,6 +811,8 @@ s8 ProcessMenuInput_other(void)
 
 s8 Menu_ProcessInputNoWrapAround_other(void)
 {
+    TestRunner_MenuInputHasFocus(MENU_INPUT_MENU, sMenu.cursorPos, 0, sMenu.windowId);
+
     u8 oldPos = sMenu.cursorPos;
 
     if (JOY_NEW(A_BUTTON))
@@ -956,6 +965,7 @@ void EraseYesNoWindow(void)
 {
     ClearStdWindowAndFrameToTransparent(sYesNoWindowId, TRUE);
     RemoveWindow(sYesNoWindowId);
+    sYesNoWindowId = WINDOW_NONE;
 }
 
 static void PrintMenuActionGridText(u8 windowId, u8 fontId, u8 left, u8 top, u8 width, u8 height, u8 columns, u8 rows, const struct MenuAction *menuActions)
@@ -1172,6 +1182,8 @@ static s8 UNUSED Menu_ProcessGridInput_NoSoundLimit(void)
 
 s8 Menu_ProcessGridInput(void)
 {
+    TestRunner_MenuInputHasFocus(MENU_INPUT_GRIDMENU, sMenu.cursorPos, 0, sMenu.windowId);
+
     u8 oldPos = sMenu.cursorPos;
 
     if (JOY_NEW(A_BUTTON))
@@ -1974,3 +1986,15 @@ static void Task_SmoothBlendLayers(u8 taskId)
 #undef tEvBDelta
 #undef tEvWhich
 #undef tEvStepCount
+
+#if TESTING
+u32 GetMenuMaxCursorPos(void)
+{
+    return sMenu.maxCursorPos;
+}
+
+u32 GetGridMenuColumns(void)
+{
+    return sMenu.columns;
+}
+#endif

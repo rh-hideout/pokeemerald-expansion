@@ -239,6 +239,8 @@ static enum Item GetNextBall(enum Item ballId)
 
 static void HandleInputChooseAction(enum BattlerId battler)
 {
+    TestRunner_MenuInputHasFocus(MENU_INPUT_BATTLE_ACTION, gActionSelectionCursor[battler], 0, 0);
+
     enum Item itemId = gBattleResources->bufferA[battler][2] | (gBattleResources->bufferA[battler][3] << 8);
 
     DoBounceEffect(battler, BOUNCE_HEALTHBOX, 7, 1);
@@ -715,6 +717,8 @@ void HandleInputChooseMove(enum BattlerId battler)
 {
     u32 canSelectTarget = 0;
     struct ChooseMoveStruct *moveInfo = (struct ChooseMoveStruct *)(&gBattleResources->bufferA[battler][4]);
+
+    TestRunner_MenuInputHasFocus(MENU_INPUT_BATTLE_MOVE, gMoveSelectionCursor[battler], 0, (uintptr_t)moveInfo);
 
     if (JOY_HELD(DPAD_ANY) && gSaveBlock2Ptr->optionsButtonMode == OPTIONS_BUTTON_MODE_L_EQUALS_A)
         gPlayerDpadHoldFrames++;
@@ -1664,6 +1668,8 @@ static void CompleteWhenChoseItem(enum BattlerId battler)
 
 static void PlayerHandleYesNoInput(enum BattlerId battler)
 {
+    TestRunner_MenuInputHasFocus(MENU_INPUT_BATTLE_YES_NO, gMultiUsePlayerCursor, 0, 0);
+
     if (JOY_NEW(DPAD_UP) && gMultiUsePlayerCursor != 0)
     {
         PlaySE(SE_SELECT);

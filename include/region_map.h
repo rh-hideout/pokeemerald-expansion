@@ -144,4 +144,8 @@ void SetFlyDestination(struct RegionMap* regionMap);
 extern const struct RegionMapLocation gRegionMapEntries[];
 extern const struct RegionMapInfo gRegionMapInfos[];
 
+#if TESTING
+extern const size_t gRegionMapEntriesCount;
+#endif
+
 #endif //GUARD_REGION_MAP_H

@@ -32,6 +32,7 @@ struct TestRunner
     void (*battleStatus1)(enum BattlerId battlerId, u32 status1);
     void (*battleCatchChance)(u32 catchChance);
     void (*battleEffectivenessSound)(enum BattlerId battlerId, u32 soundId);
+    u32 (*readKeys)(u32 prevKeys);
 };
 
 struct Test

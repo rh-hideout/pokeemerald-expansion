@@ -28,6 +28,7 @@
 #include "walda_phrase.h"
 #include "main.h"
 #include "decompress.h"
+#include "test_runner.h"
 #include "constants/event_objects.h"
 #include "constants/rgb.h"
 
@@ -43,9 +44,6 @@ enum {
     INPUT_SELECT,
     INPUT_START,
 };
-
-#define KBROW_COUNT 4
-#define KBCOL_COUNT 8
 
 enum {
     GFXTAG_BACK_BUTTON,
@@ -282,7 +280,7 @@ static const struct WindowTemplate sWindowTemplates[WIN_COUNT + 1] =
 
 // This handles what characters get inserted when a key is pressed
 // The keys shown on the keyboard are handled separately by sNamingScreenKeyboardText
-static const u8 sKeyboardChars[KBPAGE_COUNT][KBROW_COUNT][KBCOL_COUNT] = {
+static const KeyboardChars sKeyboardChars[KBPAGE_COUNT] = {
     [KEYBOARD_LETTERS_LOWER] = {
         __("abcdef ."),
         __("ghijkl ,"),
@@ -1663,6 +1661,7 @@ static void HandleDpadMovement(struct Task *task)
     s16 prevCursorX;
 
     GetCursorPos(&cursorX, &cursorY);
+    TestRunner_MenuInputHasFocus(MENU_INPUT_KEYBOARD, (cursorY << 16) | cursorX, CurrentPageToKeyboardId(), (uintptr_t)sKeyboardChars[CurrentPageToKeyboardId()]);
     input = INPUT_NONE;
     if (JOY_REPEAT(DPAD_UP))
         input = INPUT_DPAD_UP;

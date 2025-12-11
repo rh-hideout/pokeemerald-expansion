@@ -4,6 +4,11 @@
 #include "main.h"
 #include "constants/species.h"
 
+#define KBROW_COUNT 4
+#define KBCOL_COUNT 8
+
+typedef u8 KeyboardChars[KBROW_COUNT][KBCOL_COUNT];
+
 enum {
     NAMING_SCREEN_PLAYER,
     NAMING_SCREEN_BOX,

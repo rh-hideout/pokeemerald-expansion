@@ -24,6 +24,7 @@
 #include "decompress.h"
 #include "constants/region_map_sections.h"
 #include "heal_location.h"
+#include "test_runner.h"
 #include "constants/field_specials.h"
 #include "constants/heal_locations.h"
 #include "constants/rgb.h"
@@ -845,9 +846,9 @@ u8 DoRegionMapInputCallback(void)
 
 static u8 ProcessRegionMapInput_Full(void)
 {
-    u8 input;
+    TestRunner_MenuInputHasFocus(MENU_INPUT_REGION_MAP, ((sRegionMap->cursorPosY - MAPCURSOR_Y_MIN) << 16) | (sRegionMap->cursorPosX - MAPCURSOR_X_MIN), 0, 0);
 
-    input = MAP_INPUT_NONE;
+    u8 input = MAP_INPUT_NONE;
     sRegionMap->cursorDeltaX = 0;
     sRegionMap->cursorDeltaY = 0;
     if (JOY_HELD(DPAD_UP) && sRegionMap->cursorPosY > MAPCURSOR_Y_MIN)
@@ -928,9 +929,10 @@ static u8 MoveRegionMapCursor_Full(void)
 
 static u8 ProcessRegionMapInput_Zoomed(void)
 {
-    u8 input;
+    // TODO: Is this right?
+    TestRunner_MenuInputHasFocus(MENU_INPUT_REGION_MAP, ((sRegionMap->zoomedCursorPosY - MAPCURSOR_Y_MIN) << 16) | (sRegionMap->zoomedCursorPosX - MAPCURSOR_X_MIN), 0, 0);
 
-    input = MAP_INPUT_NONE;
+    u8 input = MAP_INPUT_NONE;
     sRegionMap->zoomedCursorDeltaX = 0;
     sRegionMap->zoomedCursorDeltaY = 0;
     if (JOY_HELD(DPAD_UP) && sRegionMap->scrollY > -0x34)

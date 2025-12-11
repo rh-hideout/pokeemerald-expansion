@@ -5,6 +5,7 @@
 #include "load_save.h"
 #include "main.h"
 #include "malloc.h"
+#include "new_game.h"
 #include "random.h"
 #include "task.h"
 #include "union_room_chat.h"
@@ -216,7 +217,7 @@ void TestRunner_CheckLeaks(void)
 static void ClearSaveBlocks(void)
 {
     ClearSav1();
-    ClearSav2();
+    Sav2_ClearSetDefault();
     ClearSav3();
     // Game strings use EOS, so a zeroed player name is not terminated.
     gSaveBlock2Ptr->playerName[0] = EOS;
@@ -730,7 +731,7 @@ const struct TestRunner gAssumptionsRunner =
  *
  * WARNING: This could potentially be flaky because other global state
  * will not be cleaned up, we may decide to Exit on a timeout instead. */
-static NAKED void JumpToAgbMainLoop(void)
+static __attribute__((noreturn)) NAKED void JumpToAgbMainLoop(void)
 {
     asm(".arm\n\
          .word 0xe3104778\n\
@@ -1276,4 +1277,16 @@ void TestRunner_Battle_RecordEffectivenessSound(enum BattlerId battlerId, u32 so
 {
     if (gTestRunnerState.test->runner->battleEffectivenessSound)
         gTestRunnerState.test->runner->battleEffectivenessSound(battlerId, soundId);
+}
+
+u32 TestRunner_ReadKeys(u32 prevKeys)
+{
+    // HINT: 'STATE_REPORT_RESULT' means "the test is running".
+    if (gTestRunnerState.state != STATE_REPORT_RESULT)
+        return 0;
+
+    if (gTestRunnerState.test->runner->readKeys)
+        return gTestRunnerState.test->runner->readKeys(prevKeys);
+    else
+        return 0;
 }

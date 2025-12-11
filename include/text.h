@@ -240,4 +240,15 @@ bool32 IsPlayerTextSpeedInstant(void);
 u8 CreateTextCursorSprite(u8 sheetId, u16 x, u16 y, u8 priority, u8 subpriority);
 void DestroyTextCursorSprite(u8 spriteId);
 
+#if TESTING
+enum TextPrinterState
+{
+    TEXT_PRINTER_INACTIVE,
+    TEXT_PRINTER_ACTIVE,
+    TEXT_PRINTER_AWAIT_PRESS,
+};
+
+enum TextPrinterState TextPrinterState(void);
+#endif
+
 #endif // GUARD_TEXT_H
