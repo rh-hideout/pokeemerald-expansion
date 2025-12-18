@@ -28,7 +28,6 @@ void TestRunner_Battle_CheckSwitch(enum BattlerId battlerId, enum PartySlot part
 void TestRunner_Battle_CheckAiMoveScores(enum BattlerId battlerId);
 void TestRunner_Battle_AISetScore(const char *file, u32 line, enum BattlerId battlerId, enum MoveSlot moveIndex, s32 score);
 void TestRunner_Battle_AIAdjustScore(const char *file, u32 line, enum BattlerId battlerId, enum MoveSlot moveIndex, enum BattlerId targetId, s32 score);
-void TestRunner_CheckMemory(void);
 
 void TestRunner_Battle_CheckBattleRecordActionType(enum BattlerId battlerId, u32 recordIndex, u32 actionType);
 
