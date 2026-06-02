@@ -257,9 +257,35 @@ static inline struct Benchmark BenchmarkStop(void)
 
 #define EXPECT_FAIL for (u32 _expect_fail = (Test_ExpectFail(-1), 1); _expect_fail; Test_ExpectFail(__LINE__), _expect_fail = 0)
 
-#define PARAMETRIZE if (gFunctionTestRunnerState->parameters++ == gFunctionTestRunnerState->runParameter)
+UNUSED static const bool32 (*Parametrize_AutoLabel)(void) = NULL;
 
-#define PARAMETRIZE_LABEL(f, ...) if (gFunctionTestRunnerState->parameters++ == gFunctionTestRunnerState->runParameter && (Test_MgbaPrintf(":N%s: (%d/%d) " f, gTestRunnerState.test->name, gFunctionTestRunnerState->runParameter + 1, gFunctionTestRunnerState->parameters, __VA_ARGS__), 1))
+// NOTE: The unnecessary cast to 'uintptr_t' silences '-Waddress'.
+// NOTE: The contortions are required to run 'Parametrize_AutoLabel'
+// _after_ the 'PARAMETRIZE's block is executed, so it sees the assigned
+// values. See https://www.chiark.greenend.org.uk/~sgtatham/mp/
+#define PARAMETRIZE \
+    if (1) \
+        if (gFunctionTestRunnerState->parameters++ == gFunctionTestRunnerState->runParameter) \
+            goto CAT(PARAMETRIZE, __LINE__); \
+    else \
+        while (1) \
+            if (1) \
+            { \
+                if ((uintptr_t)Parametrize_AutoLabel) \
+                    Parametrize_AutoLabel(); \
+                break; \
+            } \
+            else \
+                CAT(PARAMETRIZE, __LINE__):
+
+#define PARAMETRIZE_LABEL(fmt, ...) if (gFunctionTestRunnerState->parameters++ == gFunctionTestRunnerState->runParameter && (Test_MgbaPrintf(":N%s: (%d/%d) " fmt, gTestRunnerState.test->name, gFunctionTestRunnerState->runParameter + 1, gFunctionTestRunnerState->parameters __VA_OPT__(, __VA_ARGS__)), 1))
+
+#define PARAMETRIZE_AUTOLABEL(fmt, ...) \
+    bool32 Parametrize_AutoLabel(void) \
+    { \
+        Test_MgbaPrintf(":N%s: (%d/%d) " fmt, gTestRunnerState.test->name, gFunctionTestRunnerState->runParameter + 1, gFunctionTestRunnerState->parameters __VA_OPT__(, __VA_ARGS__)); \
+        return TRUE; \
+    }
 
 #define SET_RNG(tag, value) SetupRiggedRng(__LINE__, tag, value)
 
@@ -268,5 +294,9 @@ static inline struct Benchmark BenchmarkStop(void)
         Test_ExpectedResult(TEST_RESULT_TODO); \
         Test_ExitWithResult(TEST_RESULT_TODO, __LINE__, "%s:%d: EXPECT_TO_DO", gTestRunnerState.test->filename, __LINE__); \
     } while (0)
+
+// 'PARAMETRIZE' relies on a dangling else, but afaict there's no
+// reasonable place to but this '_Pragma' in 'PARAMETERIZE'.
+#pragma GCC diagnostic ignored "-Wdangling-else"
 
 #endif
