@@ -200,6 +200,14 @@ s32 Test_MgbaPrintf(const char *fmt, ...);
             Test_ExitWithResult(TEST_RESULT_FAIL, __LINE__, "%s:%d: EXPECT_GE(%d, %d) failed", gTestRunnerState.test->filename, __LINE__, _a, _b); \
     } while (0)
 
+#define EXPECT_STR_EQ(a, b) \
+    do \
+    { \
+        const u8 *_a = MAYBE_COMPOUND_STRING(a), *_b = MAYBE_COMPOUND_STRING(b); \
+        if (StringCompare(_a, _b) != 0) \
+            Test_ExitWithResult(TEST_RESULT_FAIL, __LINE__, "%s:%d: EXPECT_EQ_STR(\"%S\", \"%S\") failed", gTestRunnerState.test->filename, __LINE__, _a, _b); \
+    } while (0)
+
 struct Benchmark { s32 ticks; };
 
 static inline void BenchmarkStart(void)
