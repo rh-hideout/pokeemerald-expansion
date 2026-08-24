@@ -356,6 +356,48 @@ static u8 ChooseWildMonLevel(const struct WildPokemon *wildPokemon, u8 wildMonIn
             min = wildPokemon[wildMonIndex].maxLevel;
             max = wildPokemon[wildMonIndex].minLevel;
         }
+
+        // If dynamic wild levels option is enabled, clamp min/max to be within ±3 of
+        // the average level of the player's party (falls back to default range if it would be invalid).
+        if (gSaveBlock2Ptr->optionsDynamicWildLevels)
+        {
+            u16 total = 0;
+            u8 cnt = 0;
+            u8 i;
+
+            for (i = 0; i < PARTY_SIZE; i++)
+            {
+                if (!GetMonData(&gPlayerParty[i], MON_DATA_SANITY_IS_EGG))
+                {
+                    total += GetMonData(&gPlayerParty[i], MON_DATA_LEVEL);
+                    cnt++;
+                }
+            }
+
+            u8 avgLevel = 0;
+            if (cnt != 0)
+                avgLevel = total / cnt;
+            else
+                avgLevel = GetMonData(&gPlayerParty[0], MON_DATA_LEVEL);
+
+            // Set wild levels to avg ±3 regardless of the wild table's original range.
+            // Clamp to valid Pokémon level range 1..100.
+            s16 dynMin = (s16)avgLevel - 3;
+            s16 dynMax = (s16)avgLevel + 3;
+
+            if (dynMin < 1)
+                dynMin = 1;
+            if (dynMax > 100)
+                dynMax = 100;
+
+            // Ensure we cast back to u8 safely
+            if (dynMin <= dynMax)
+            {
+                min = (u8)dynMin;
+                max = (u8)dynMax;
+            }
+        }
+
         range = max - min + 1;
         rand = Random() % range;
 

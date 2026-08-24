@@ -20,11 +20,12 @@
 #define tTextSpeed data[1]
 #define tBattleSceneOff data[2]
 #define tDoubleWild data[3]
-#define tBattleStyle data[4]
-#define tSound data[5]
-#define tButtonMode data[6]
-#define tWindowFrameType data[7]
-#define tScrollOffset data[8]
+#define tDynamicWild data[4]
+#define tBattleStyle data[5]
+#define tSound data[6]
+#define tButtonMode data[7]
+#define tWindowFrameType data[8]
+#define tScrollOffset data[9]
 
 #define OPTION_VISIBLE_COUNT 7
 
@@ -33,6 +34,7 @@ enum
     MENUITEM_TEXTSPEED,
     MENUITEM_BATTLESCENE,
     MENUITEM_DOUBLEWILD,
+    MENUITEM_DYNAMICLEVEL,
     MENUITEM_BATTLESTYLE,
     MENUITEM_SOUND,
     MENUITEM_BUTTONMODE,
@@ -50,6 +52,7 @@ enum
 #define YPOS_TEXTSPEED    (MENUITEM_TEXTSPEED * 16)
 #define YPOS_BATTLESCENE  (MENUITEM_BATTLESCENE * 16)
 #define YPOS_DOUBLEWILD   (MENUITEM_DOUBLEWILD * 16)
+#define YPOS_DYNAMICLEVEL (MENUITEM_DYNAMICLEVEL * 16)
 #define YPOS_BATTLESTYLE  (MENUITEM_BATTLESTYLE * 16)
 #define YPOS_SOUND        (MENUITEM_SOUND * 16)
 #define YPOS_BUTTONMODE   (MENUITEM_BUTTONMODE * 16)
@@ -66,6 +69,8 @@ static u8 BattleScene_ProcessInput(u8 selection);
 static void BattleScene_DrawChoices(u8 selection, u8 relIndex);
 static u8 DoubleWild_ProcessInput(u8 selection);
 static void DoubleWild_DrawChoices(u8 selection, u8 relIndex);
+static u8 DynamicWild_ProcessInput(u8 selection);
+static void DynamicWild_DrawChoices(u8 selection, u8 relIndex);
 static u8 BattleStyle_ProcessInput(u8 selection);
 static void BattleStyle_DrawChoices(u8 selection, u8 relIndex);
 static u8 Sound_ProcessInput(u8 selection);
@@ -88,6 +93,8 @@ static const u8 gText_BattleSceneOn[]      = _("{COLOR GREEN}{SHADOW LIGHT_GREEN
 static const u8 gText_BattleSceneOff[]     = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}OFF");
 static const u8 gText_WildDoublesOn[]      = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}ON");
 static const u8 gText_WildDoublesOff[]     = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}OFF");
+static const u8 gText_DynamicWildOn[]      = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}ON");
+static const u8 gText_DynamicWildOff[]     = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}OFF");
 static const u8 gText_BattleStyleShift[]   = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}SHIFT");
 static const u8 gText_BattleStyleSet[]     = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}SET");
 static const u8 gText_SoundMono[]          = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}MONO");
@@ -106,7 +113,8 @@ static const u8 *const sOptionMenuItemsNames[MENUITEM_COUNT] =
 {
     [MENUITEM_TEXTSPEED]   = COMPOUND_STRING("TEXT SPEED"),
     [MENUITEM_BATTLESCENE] = COMPOUND_STRING("BATTLE SCENE"),
-    [MENUITEM_DOUBLEWILD] = COMPOUND_STRING("WILD DOUBLES"),
+    [MENUITEM_DOUBLEWILD]  = COMPOUND_STRING("WILD DOUBLES"),
+    [MENUITEM_DYNAMICLEVEL]= COMPOUND_STRING("DYNAMIC WILD LEVELS"),
     [MENUITEM_BATTLESTYLE] = COMPOUND_STRING("BATTLE STYLE"),
     [MENUITEM_SOUND]       = COMPOUND_STRING("SOUND"),
     [MENUITEM_BUTTONMODE]  = COMPOUND_STRING("BUTTON MODE"),
@@ -257,6 +265,7 @@ void CB2_InitOptionMenu(void)
         gTasks[taskId].tTextSpeed = gSaveBlock2Ptr->optionsTextSpeed;
         gTasks[taskId].tBattleSceneOff = gSaveBlock2Ptr->optionsBattleSceneOff;
         gTasks[taskId].tDoubleWild = gSaveBlock2Ptr->optionsForceDoubleWildBattles ? 0 : 1;
+        gTasks[taskId].tDynamicWild = gSaveBlock2Ptr->optionsDynamicWildLevels ? 0 : 1;
         gTasks[taskId].tBattleStyle = gSaveBlock2Ptr->optionsBattleStyle;
         gTasks[taskId].tSound = gSaveBlock2Ptr->optionsSound;
         gTasks[taskId].tButtonMode = gSaveBlock2Ptr->optionsButtonMode;
@@ -380,6 +389,19 @@ static void Task_OptionMenuProcessInput(u8 taskId)
                 }
             }
             break;
+        case MENUITEM_DYNAMICLEVEL:
+            previousOption = gTasks[taskId].tDynamicWild;
+            gTasks[taskId].tDynamicWild = DynamicWild_ProcessInput(gTasks[taskId].tDynamicWild);
+
+            if (previousOption != gTasks[taskId].tDynamicWild)
+            {
+                if (menuIndex >= gTasks[taskId].tScrollOffset && menuIndex < gTasks[taskId].tScrollOffset + OPTION_VISIBLE_COUNT)
+                {
+                    relIndex = menuIndex - gTasks[taskId].tScrollOffset;
+                    DynamicWild_DrawChoices(gTasks[taskId].tDynamicWild, relIndex);
+                }
+            }
+            break;
         case MENUITEM_BATTLESTYLE:
             previousOption = gTasks[taskId].tBattleStyle;
             gTasks[taskId].tBattleStyle = BattleStyle_ProcessInput(gTasks[taskId].tBattleStyle);
@@ -449,6 +471,7 @@ static void Task_OptionMenuSave(u8 taskId)
     gSaveBlock2Ptr->optionsTextSpeed = gTasks[taskId].tTextSpeed;
     gSaveBlock2Ptr->optionsBattleSceneOff = gTasks[taskId].tBattleSceneOff;
     gSaveBlock2Ptr->optionsForceDoubleWildBattles = gTasks[taskId].tDoubleWild ? FALSE : TRUE;
+    gSaveBlock2Ptr->optionsDynamicWildLevels = gTasks[taskId].tDynamicWild ? FALSE : TRUE;
     gSaveBlock2Ptr->optionsBattleStyle = gTasks[taskId].tBattleStyle;
     gSaveBlock2Ptr->optionsSound = gTasks[taskId].tSound;
     gSaveBlock2Ptr->optionsButtonMode = gTasks[taskId].tButtonMode;
@@ -592,6 +615,30 @@ static void DoubleWild_DrawChoices(u8 selection, u8 relIndex)
 
     DrawOptionMenuChoice(gText_WildDoublesOn, 104, y, styles[0]);
     DrawOptionMenuChoice(gText_WildDoublesOff, GetStringRightAlignXOffset(FONT_NORMAL, gText_WildDoublesOff, 198), y, styles[1]);
+}
+
+static u8 DynamicWild_ProcessInput(u8 selection)
+{
+    if (JOY_NEW(DPAD_LEFT | DPAD_RIGHT))
+    {
+        selection ^= 1;
+        sArrowPressed = TRUE;
+    }
+
+    return selection;
+}
+
+static void DynamicWild_DrawChoices(u8 selection, u8 relIndex)
+{
+    u8 styles[2];
+    u8 y = relIndex * 16;
+
+    styles[0] = 0;
+    styles[1] = 0;
+    styles[selection] = 1;
+
+    DrawOptionMenuChoice(gText_DynamicWildOn, 104, y, styles[0]);
+    DrawOptionMenuChoice(gText_DynamicWildOff, GetStringRightAlignXOffset(FONT_NORMAL, gText_DynamicWildOff, 198), y, styles[1]);
 }
 
 static u8 BattleStyle_ProcessInput(u8 selection)
@@ -780,6 +827,9 @@ static void DrawOptionMenuTexts(u8 taskId)
             break;
         case MENUITEM_DOUBLEWILD:
             DoubleWild_DrawChoices(gTasks[taskId].tDoubleWild, j);
+            break;
+        case MENUITEM_DYNAMICLEVEL:
+            DynamicWild_DrawChoices(gTasks[taskId].tDynamicWild, j);
             break;
         case MENUITEM_BATTLESTYLE:
             BattleStyle_DrawChoices(gTasks[taskId].tBattleStyle, j);
