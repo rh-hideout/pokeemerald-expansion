@@ -590,6 +590,7 @@ struct SaveBlock2
              u16 optionsAutoBattle:1; // whether battles are controlled by AI automatically
              u16 optionsForceDoubleWildBattles:1; // whether wild encounters can become double battles
              u16 optionsDynamicWildLevels:1; // whether wild levels match trainer party average within ±3
+             u16 optionsDynamicTrainerLevels:1; // whether trainer levels match player party average within ±3
              u16 regionMapZoom:1; // whether the map is zoomed in
              //u16 padding1:2;
              //u16 padding2;

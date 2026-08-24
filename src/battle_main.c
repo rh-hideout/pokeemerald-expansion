@@ -1939,7 +1939,65 @@ u8 CreateNPCTrainerPartyFromTrainer(struct Pokemon *party, const struct Trainer 
                 otIdType = OT_ID_PRESET;
                 fixedOtId = HIHALF(personalityValue) ^ LOHALF(personalityValue);
             }
-            CreateMon(&party[i], partyData[monIndex].species, partyData[monIndex].lvl, 0, TRUE, personalityValue, otIdType, fixedOtId);
+            {
+                u8 lvlToUse;
+                if (gSaveBlock2Ptr->optionsDynamicTrainerLevels)
+                {
+                    s32 sum = 0;
+                    s32 cnt = 0;
+                    s32 j;
+                    for (j = 0; j < PARTY_SIZE; ++j)
+                    {
+                        u16 species = GetMonData(&gPlayerParty[j], MON_DATA_SPECIES);
+                        if (species != SPECIES_NONE)
+                        {
+                            sum += GetMonData(&gPlayerParty[j], MON_DATA_LEVEL);
+                            ++cnt;
+                        }
+                    }
+                    if (cnt > 0)
+                    {
+                        s32 avg = (sum + cnt / 2) / cnt;
+                        s32 min = avg - 3;
+                        if (min < 1) min = 1;
+                        s32 max = avg + 3;
+                        if (max > 100) max = 100;
+                        u32 range = (u32)(max - min + 1);
+                        lvlToUse = (u8)(min + (Random() % range));
+                    }
+                    else
+                    {
+                        lvlToUse = partyData[monIndex].lvl;
+                    }
+                }
+                else
+                {
+                    lvlToUse = partyData[monIndex].lvl;
+                }
+
+                u16 originalSpecies = partyData[monIndex].species;
+                CreateMon(&party[i], originalSpecies, lvlToUse, 0, TRUE, personalityValue, otIdType, fixedOtId);
+
+                // If dynamic trainer levels are enabled, check for evolutions at this level
+                if (gSaveBlock2Ptr->optionsDynamicTrainerLevels)
+                {
+                    bool32 canStopEvo = FALSE;
+                    u32 targetSpecies = GetEvolutionTargetSpecies(&party[i], EVO_MODE_NORMAL, ITEM_NONE, NULL, &canStopEvo, CHECK_EVO);
+                    if (targetSpecies != SPECIES_NONE)
+                    {
+                        // Update the Pokémon's species to its evolved form without running evolution scenes
+                        SetMonData(&party[i], MON_DATA_SPECIES, &targetSpecies);
+
+                        // If the nickname equals the original species name (i.e. not player-nicknamed), update it
+                        u8 nickname[POKEMON_NAME_LENGTH + 1];
+                        GetMonData(&party[i], MON_DATA_NICKNAME, nickname);
+                        if (StringCompare(nickname, GetSpeciesName(originalSpecies)) == 0)
+                        {
+                            SetMonData(&party[i], MON_DATA_NICKNAME, GetSpeciesName(targetSpecies));
+                        }
+                    }
+                }
+            }
             SetMonData(&party[i], MON_DATA_HELD_ITEM, &partyData[monIndex].heldItem);
 
             CustomTrainerPartyAssignMoves(&party[i], &partyData[monIndex]);
