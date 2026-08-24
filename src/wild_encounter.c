@@ -527,9 +527,35 @@ u8 PickWildMonNature(void)
     return Random() % NUM_NATURES;
 }
 
+static u16 GetEvolvedSpeciesByLevel(u16 species, u8 level)
+{
+    struct Pokemon mon;
+    bool32 canStopEvo = FALSE;
+    u32 targetSpecies;
+
+    // Create a temporary mon to use evolution checks. Iterate so multi-stage level evolutions are handled.
+    CreateMon(&mon, species, level, 0, FALSE, 0, OT_ID_PRESET, 0);
+    while (TRUE)
+    {
+        targetSpecies = GetEvolutionTargetSpecies(&mon, EVO_MODE_NORMAL, ITEM_NONE, NULL, &canStopEvo, CHECK_EVO);
+        if (targetSpecies == SPECIES_NONE)
+            break;
+
+        species = (u16)targetSpecies;
+        CreateMon(&mon, species, level, 0, FALSE, 0, OT_ID_PRESET, 0);
+    }
+
+    return species;
+}
+
 void CreateWildMon(u16 species, u8 level)
 {
     bool32 checkCuteCharm = TRUE;
+
+    // If dynamic wild levels is enabled, update the species to any level-based evolutions
+    // appropriate for the generated level before creating the wild mon.
+    if (gSaveBlock2Ptr->optionsDynamicWildLevels)
+        species = GetEvolvedSpeciesByLevel(species, level);
 
     ZeroEnemyPartyMons();
 
