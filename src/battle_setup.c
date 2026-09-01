@@ -578,10 +578,45 @@ static void DowngradeBadPoison(void)
     }
 }
 
+static void ApplyBattleWeatherToOverworld(void)
+{
+    u32 battleWeather = gBattleWeather & (B_WEATHER_RAIN | B_WEATHER_SUN | B_WEATHER_HAIL | B_WEATHER_SNOW | B_WEATHER_FOG | B_WEATHER_SANDSTORM);
+
+    if (battleWeather == B_WEATHER_NONE)
+        return;
+
+    if (battleWeather & B_WEATHER_RAIN)
+    {
+        SetSavedWeather(WEATHER_RAIN);
+        SetCurrentAndNextWeather(GetSavedWeather());
+    }
+    else if (battleWeather & B_WEATHER_SUN)
+    {
+        SetSavedWeather(WEATHER_DROUGHT);
+        SetCurrentAndNextWeather(GetSavedWeather());
+    }
+    else if (battleWeather & (B_WEATHER_HAIL | B_WEATHER_SNOW))
+    {
+        SetSavedWeather(WEATHER_SNOW);
+        SetCurrentAndNextWeather(GetSavedWeather());
+    }
+    else if (battleWeather & B_WEATHER_FOG)
+    {
+        SetSavedWeather(WEATHER_FOG);
+        SetCurrentAndNextWeather(GetSavedWeather());
+    }
+    else if (battleWeather & B_WEATHER_SANDSTORM)
+    {
+        SetSavedWeather(WEATHER_SANDSTORM);
+        SetCurrentAndNextWeather(GetSavedWeather());
+    }
+}
+
 static void CB2_EndWildBattle(void)
 {
     CpuFill16(0, (void *)(BG_PLTT), BG_PLTT_SIZE);
     ResetOamRange(0, 128);
+    ApplyBattleWeatherToOverworld();
 
     if (IsNPCFollowerWildBattle())
     {
@@ -608,6 +643,7 @@ static void CB2_EndScriptedWildBattle(void)
 {
     CpuFill16(0, (void *)(BG_PLTT), BG_PLTT_SIZE);
     ResetOamRange(0, 128);
+    ApplyBattleWeatherToOverworld();
 
     if (IsPlayerDefeated(gBattleOutcome) == TRUE)
     {
@@ -909,6 +945,7 @@ static void CB2_EndFirstBattle(void)
 {
     Overworld_ClearSavedMusic();
     DowngradeBadPoison();
+    ApplyBattleWeatherToOverworld();
     SetMainCallback2(CB2_ReturnToFieldContinueScriptPlayMapMusic);
 }
 
@@ -1304,6 +1341,7 @@ static void HandleBattleVariantEndParty(void)
 static void CB2_EndTrainerBattle(void)
 {
     HandleBattleVariantEndParty();
+    ApplyBattleWeatherToOverworld();
 
     gIsDebugBattle = FALSE;
     if (FollowerNPCIsBattlePartner())
@@ -1345,6 +1383,8 @@ static void CB2_EndTrainerBattle(void)
 
 static void CB2_EndRematchBattle(void)
 {
+    ApplyBattleWeatherToOverworld();
+
     if (TRAINER_BATTLE_PARAM.opponentA == TRAINER_SECRET_BASE)
     {
         DowngradeBadPoison();
