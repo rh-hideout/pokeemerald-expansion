@@ -1975,6 +1975,16 @@ u8 CreateNPCTrainerPartyFromTrainer(struct Pokemon *party, const struct Trainer 
                     lvlToUse = partyData[monIndex].lvl;
                 }
 
+                if (B_VAR_DIFFICULTY)
+                {
+                    s32 levelModifier = GetDifficultyBadgeLevelModifier();
+                    lvlToUse += levelModifier;
+                    if (lvlToUse < 1)
+                        lvlToUse = 1;
+                    if (lvlToUse > 100)
+                        lvlToUse = 100;
+                }
+
                 u16 originalSpecies = partyData[monIndex].species;
                 CreateMon(&party[i], originalSpecies, lvlToUse, 0, TRUE, personalityValue, otIdType, fixedOtId);
 

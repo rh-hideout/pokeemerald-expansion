@@ -1,6 +1,7 @@
 #include "global.h"
 #include "option_menu.h"
 #include "bg.h"
+#include "difficulty.h"
 #include "gpu_regs.h"
 #include "international_string_util.h"
 #include "main.h"
@@ -26,6 +27,7 @@
 #define tSound data[6]
 #define tButtonMode data[7]
 #define tWindowFrameType data[8]
+#define tDifficulty data[11]
 #define tScrollOffset data[9]
 
 #define OPTION_VISIBLE_COUNT 7
@@ -41,6 +43,7 @@ enum
     MENUITEM_SOUND,
     MENUITEM_BUTTONMODE,
     MENUITEM_FRAMETYPE,
+    MENUITEM_DIFFICULTY,
     MENUITEM_CANCEL,
     MENUITEM_COUNT,
 };
@@ -60,6 +63,7 @@ enum
 #define YPOS_SOUND        (MENUITEM_SOUND * 16)
 #define YPOS_BUTTONMODE   (MENUITEM_BUTTONMODE * 16)
 #define YPOS_FRAMETYPE    (MENUITEM_FRAMETYPE * 16)
+#define YPOS_DIFFICULTY   (MENUITEM_DIFFICULTY * 16)
 
 static void Task_OptionMenuFadeIn(u8 taskId);
 static void Task_OptionMenuProcessInput(u8 taskId);
@@ -84,6 +88,10 @@ static u8 FrameType_ProcessInput(u8 selection);
 static void FrameType_DrawChoices(u8 selection, u8 relIndex);
 static u8 ButtonMode_ProcessInput(u8 selection);
 static void ButtonMode_DrawChoices(u8 selection, u8 relIndex);
+static u8 Difficulty_ProcessInput(u8 selection);
+static void Difficulty_DrawChoices(u8 selection, u8 relIndex);
+static enum DifficultyLevel DifficultyMenuValueToLevel(u8 selection);
+static u8 DifficultyMenuValueFromLevel(enum DifficultyLevel difficulty);
 static void DrawHeaderText(void);
 static void DrawOptionMenuTexts(u8 taskId);
 static void DrawBgWindowFrames(void);
@@ -111,6 +119,9 @@ static const u8 gText_FrameTypeNumber[]    = _("{COLOR GREEN}{SHADOW LIGHT_GREEN
 static const u8 gText_ButtonTypeNormal[]   = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}NORMAL");
 static const u8 gText_ButtonTypeLR[]       = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}LR");
 static const u8 gText_ButtonTypeLEqualsA[] = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}L=A");
+static const u8 gText_DifficultyNormal[]   = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}NORMAL");
+static const u8 gText_DifficultyHard[]     = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}HARD");
+static const u8 gText_DifficultyEasy[]     = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}EASY");
 
 static const u16 sOptionMenuText_Pal[] = INCBIN_U16("graphics/interface/option_menu_text.gbapal");
 // note: this is only used in the Japanese release
@@ -127,6 +138,7 @@ static const u8 *const sOptionMenuItemsNames[MENUITEM_COUNT] =
     [MENUITEM_SOUND]       = COMPOUND_STRING("SOUND"),
     [MENUITEM_BUTTONMODE]  = COMPOUND_STRING("BUTTON MODE"),
     [MENUITEM_FRAMETYPE]   = COMPOUND_STRING("FRAME"),
+    [MENUITEM_DIFFICULTY]  = COMPOUND_STRING("DIFFICULTY"),
     [MENUITEM_CANCEL]      = COMPOUND_STRING("CANCEL"),
 };
 
@@ -279,6 +291,7 @@ void CB2_InitOptionMenu(void)
         gTasks[taskId].tSound = gSaveBlock2Ptr->optionsSound;
         gTasks[taskId].tButtonMode = gSaveBlock2Ptr->optionsButtonMode;
         gTasks[taskId].tWindowFrameType = gSaveBlock2Ptr->optionsWindowFrameType;
+        gTasks[taskId].tDifficulty = DifficultyMenuValueFromLevel(GetCurrentDifficultyLevel());
         gTasks[taskId].tScrollOffset = 0;
 
         DrawOptionMenuTexts(taskId);
@@ -476,6 +489,20 @@ static void Task_OptionMenuProcessInput(u8 taskId)
                 }
             }
             break;
+        case MENUITEM_DIFFICULTY:
+            previousOption = gTasks[taskId].tDifficulty;
+            gTasks[taskId].tDifficulty = Difficulty_ProcessInput(gTasks[taskId].tDifficulty);
+
+            if (previousOption != gTasks[taskId].tDifficulty)
+            {
+                SetCurrentDifficultyLevel(DifficultyMenuValueToLevel(gTasks[taskId].tDifficulty));
+                if (menuIndex >= gTasks[taskId].tScrollOffset && menuIndex < gTasks[taskId].tScrollOffset + OPTION_VISIBLE_COUNT)
+                {
+                    relIndex = menuIndex - gTasks[taskId].tScrollOffset;
+                    Difficulty_DrawChoices(gTasks[taskId].tDifficulty, relIndex);
+                }
+            }
+            break;
         default:
             return;
         }
@@ -499,6 +526,7 @@ static void Task_OptionMenuSave(u8 taskId)
     gSaveBlock2Ptr->optionsSound = gTasks[taskId].tSound;
     gSaveBlock2Ptr->optionsButtonMode = gTasks[taskId].tButtonMode;
     gSaveBlock2Ptr->optionsWindowFrameType = gTasks[taskId].tWindowFrameType;
+    SetCurrentDifficultyLevel(DifficultyMenuValueToLevel(gTasks[taskId].tDifficulty));
 
     BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
     gTasks[taskId].func = Task_OptionMenuFadeOut;
@@ -843,6 +871,81 @@ static void ButtonMode_DrawChoices(u8 selection, u8 relIndex)
     DrawOptionMenuChoice(gText_ButtonTypeLEqualsA, GetStringRightAlignXOffset(FONT_NORMAL, gText_ButtonTypeLEqualsA, 198), y, styles[2]);
 }
 
+static enum DifficultyLevel DifficultyMenuValueToLevel(u8 selection)
+{
+    switch (selection)
+    {
+    case 0:
+        return DIFFICULTY_NORMAL;
+    case 1:
+        return DIFFICULTY_HARD;
+    case 2:
+    default:
+        return DIFFICULTY_EASY;
+    }
+}
+
+static u8 DifficultyMenuValueFromLevel(enum DifficultyLevel difficulty)
+{
+    switch (difficulty)
+    {
+    case DIFFICULTY_EASY:
+        return 2;
+    case DIFFICULTY_HARD:
+        return 1;
+    case DIFFICULTY_NORMAL:
+    default:
+        return 0;
+    }
+}
+
+static u8 Difficulty_ProcessInput(u8 selection)
+{
+    if (JOY_NEW(DPAD_RIGHT))
+    {
+        if (selection < 2)
+            selection++;
+        else
+            selection = 0;
+
+        sArrowPressed = TRUE;
+    }
+    if (JOY_NEW(DPAD_LEFT))
+    {
+        if (selection != 0)
+            selection--;
+        else
+            selection = 2;
+
+        sArrowPressed = TRUE;
+    }
+    return selection;
+}
+
+static void Difficulty_DrawChoices(u8 selection, u8 relIndex)
+{
+    s32 widthNormal, widthHard, widthEasy, xHard;
+    u8 styles[3];
+    u8 y = relIndex * 16;
+
+    styles[0] = 0;
+    styles[1] = 0;
+    styles[2] = 0;
+    styles[selection] = 1;
+
+    DrawOptionMenuChoice(gText_DifficultyNormal, 104, y, styles[0]);
+
+    widthNormal = GetStringWidth(FONT_NORMAL, gText_DifficultyNormal, 0);
+    widthHard = GetStringWidth(FONT_NORMAL, gText_DifficultyHard, 0);
+    widthEasy = GetStringWidth(FONT_NORMAL, gText_DifficultyEasy, 0);
+
+    widthHard -= 94;
+    xHard = (widthNormal - widthHard - widthEasy) / 2 + 104;
+    DrawOptionMenuChoice(gText_DifficultyHard, xHard, y, styles[1]);
+
+    DrawOptionMenuChoice(gText_DifficultyEasy, GetStringRightAlignXOffset(FONT_NORMAL, gText_DifficultyEasy, 198), y, styles[2]);
+}
+
 static void DrawHeaderText(void)
 {
     FillWindowPixelBuffer(WIN_HEADER, PIXEL_FILL(1));
@@ -892,6 +995,9 @@ static void DrawOptionMenuTexts(u8 taskId)
             break;
         case MENUITEM_FRAMETYPE:
             FrameType_DrawChoices(gTasks[taskId].tWindowFrameType, j);
+            break;
+        case MENUITEM_DIFFICULTY:
+            Difficulty_DrawChoices(gTasks[taskId].tDifficulty, j);
             break;
         default:
             break;

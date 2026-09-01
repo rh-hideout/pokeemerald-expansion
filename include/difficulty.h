@@ -6,6 +6,8 @@
 
 enum DifficultyLevel GetCurrentDifficultyLevel(void);
 void SetCurrentDifficultyLevel(enum DifficultyLevel);
+s32 GetDifficultyBadgeLevelModifier(void);
+u32 GetDifficultyAdjustedMoney(u32 money);
 
 enum DifficultyLevel GetBattlePartnerDifficultyLevel(u16);
 enum DifficultyLevel GetTrainerDifficultyLevel(u16);
