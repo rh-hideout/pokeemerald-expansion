@@ -120,6 +120,35 @@ WILD_BATTLE_TEST("Large exp gains are supported", s32 exp) // #1455
     }
 }
 
+WILD_BATTLE_TEST("Exp Share option controls party-wide experience")
+{
+    bool32 expShare;
+
+    PARAMETRIZE { expShare = TRUE; }
+    PARAMETRIZE { expShare = FALSE; }
+
+    GIVEN {
+        gSaveBlock2Ptr->optionsExpShare = expShare;
+        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_WYNAUT) { Level(40); }
+        OPPONENT(SPECIES_CATERPIE) { Level(10); HP(1); }
+    } WHEN {
+        TURN { MOVE(player, MOVE_SCRATCH); }
+    } SCENE {
+        MESSAGE("Wobbuffet used Scratch!");
+        MESSAGE("The wild Caterpie fainted!");
+        if (expShare)
+            MESSAGE("The rest of your team gained Exp. Points thanks to the Exp. Share!");
+        else
+            NOT MESSAGE("The rest of your team gained EXP. Points thanks to the Exp. Share!");
+    } THEN {
+        if (expShare)
+            EXPECT_GT(GetMonData(&gPlayerParty[1], MON_DATA_EXP), gExperienceTables[gSpeciesInfo[SPECIES_WYNAUT].growthRate][40]);
+        else
+            EXPECT_EQ(GetMonData(&gPlayerParty[1], MON_DATA_EXP), gExperienceTables[gSpeciesInfo[SPECIES_WYNAUT].growthRate][40]);
+    }
+}
+
 #if I_EXP_SHARE_ITEM < GEN_6
 
 WILD_BATTLE_TEST("Exp Share(held) gives Experience to mons which did not participate in battle")

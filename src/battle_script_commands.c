@@ -4516,8 +4516,6 @@ static void Cmd_jumpbasedontype(void)
     }
 }
 
-FEATURE_FLAG_ASSERT(I_EXP_SHARE_FLAG, YouNeedToSetTheExpShareFlagToAnUnusedFlag);
-
 static bool32 BattleTypeAllowsExp(void)
 {
     if (RECORDED_WILD_BATTLE)
@@ -4550,6 +4548,16 @@ static u32 GetMonHoldEffect(struct Pokemon *mon)
         holdEffect = GetItemHoldEffect(item);
 
     return holdEffect;
+}
+
+static bool32 IsExpShareActive(enum HoldEffect holdEffect)
+{
+#if I_EXP_SHARE_ITEM >= GEN_6
+    (void)holdEffect;
+    return IsGen6ExpShareEnabled();
+#else
+    return holdEffect == HOLD_EFFECT_EXP_SHARE;
+#endif
 }
 
 static void Cmd_getexp(void)
@@ -4596,7 +4604,7 @@ static void Cmd_getexp(void)
                     viaSentIn++;
 
                 holdEffect = GetMonHoldEffect(&gPlayerParty[i]);
-                if (holdEffect == HOLD_EFFECT_EXP_SHARE || IsGen6ExpShareEnabled())
+                if (IsExpShareActive(holdEffect))
                 {
                     expShareBits |= 1u << i;
                     viaExpShare++;
@@ -4665,7 +4673,7 @@ static void Cmd_getexp(void)
             bool32 wasSentOut = (gBattleStruct->expSentInMons & (1u << *expMonId)) != 0;
             holdEffect = GetMonHoldEffect(&gPlayerParty[*expMonId]);
 
-            if ((holdEffect != HOLD_EFFECT_EXP_SHARE && !wasSentOut && !IsGen6ExpShareEnabled())
+            if ((!IsExpShareActive(holdEffect) && !wasSentOut)
              || GetMonData(&gPlayerParty[*expMonId], MON_DATA_SPECIES_OR_EGG) == SPECIES_EGG)
             {
                 gBattleScripting.getexpState = 5;
@@ -4700,7 +4708,7 @@ static void Cmd_getexp(void)
                     else
                         gBattleStruct->battlerExpReward = 0;
 
-                    if ((holdEffect == HOLD_EFFECT_EXP_SHARE || IsGen6ExpShareEnabled())
+                    if (IsExpShareActive(holdEffect)
                         && (B_SPLIT_EXP < GEN_6 || gBattleStruct->battlerExpReward == 0)) // only give exp share bonus in later gens if the mon wasn't sent out
                     {
                         gBattleStruct->battlerExpReward += GetSoftLevelCapExpValue(gPlayerParty[*expMonId].level, gBattleStruct->expShareExpValue);;

@@ -103,6 +103,7 @@ static void SetDefaultOptions(void)
     gSaveBlock2Ptr->optionsForceDoubleWildBattles = FALSE;
     gSaveBlock2Ptr->optionsDynamicWildLevels = FALSE;
     gSaveBlock2Ptr->optionsDynamicTrainerLevels = FALSE;
+    gSaveBlock2Ptr->optionsExpShare = TRUE;
     gSaveBlock2Ptr->regionMapZoom = FALSE;
 }
 
