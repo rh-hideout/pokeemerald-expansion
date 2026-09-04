@@ -1524,6 +1524,9 @@ static void DoCB1_Overworld(u16 newKeys, u16 heldKeys)
 {
     struct FieldInput inputStruct;
 
+    if (gSaveBlock2Ptr->optionsAutoRun)
+        heldKeys |= B_BUTTON;
+
     UpdatePlayerAvatarTransitionState();
     FieldClearPlayerInput(&inputStruct);
     FieldGetPlayerInput(&inputStruct, newKeys, heldKeys);

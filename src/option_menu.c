@@ -20,6 +20,7 @@
 #define tMenuSelection data[0]
 #define tTextSpeed data[1]
 #define tBattleSceneOff data[2]
+#define tAutoRun data[13]
 #define tDoubleWild data[3]
 #define tDynamicWild data[4]
 #define tDynamicTrainer data[10]
@@ -37,6 +38,7 @@ enum
 {
     MENUITEM_TEXTSPEED,
     MENUITEM_BATTLESCENE,
+    MENUITEM_AUTORUN,
     MENUITEM_EXPSHARE,
     MENUITEM_DOUBLEWILD,
     MENUITEM_DYNAMICLEVEL,
@@ -77,6 +79,8 @@ static u8 TextSpeed_ProcessInput(u8 selection);
 static void TextSpeed_DrawChoices(u8 selection, u8 relIndex);
 static u8 BattleScene_ProcessInput(u8 selection);
 static void BattleScene_DrawChoices(u8 selection, u8 relIndex);
+static u8 AutoRun_ProcessInput(u8 selection);
+static void AutoRun_DrawChoices(u8 selection, u8 relIndex);
 static u8 ExpShare_ProcessInput(u8 selection);
 static void ExpShare_DrawChoices(u8 selection, u8 relIndex);
 static u8 DoubleWild_ProcessInput(u8 selection);
@@ -109,6 +113,8 @@ static const u8 gText_TextSpeedMid[]       = _("{COLOR GREEN}{SHADOW LIGHT_GREEN
 static const u8 gText_TextSpeedFast[]      = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}FAST");
 static const u8 gText_BattleSceneOn[]      = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}ON");
 static const u8 gText_BattleSceneOff[]     = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}OFF");
+static const u8 gText_AutoRunOn[]          = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}ON");
+static const u8 gText_AutoRunOff[]         = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}OFF");
 static const u8 gText_ExpShareGen6[]       = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}GEN 6");
 static const u8 gText_ExpShareGen3[]       = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}GEN 3");
 static const u8 gText_WildDoublesOn[]      = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}ON");
@@ -138,6 +144,7 @@ static const u8 *const sOptionMenuItemsNames[MENUITEM_COUNT] =
 {
     [MENUITEM_TEXTSPEED]   = COMPOUND_STRING("TEXT SPEED"),
     [MENUITEM_BATTLESCENE] = COMPOUND_STRING("BATTLE SCENE"),
+    [MENUITEM_AUTORUN]     = COMPOUND_STRING("AUTO RUN"),
     [MENUITEM_EXPSHARE]    = COMPOUND_STRING("EXP. SHARE"),
     [MENUITEM_DOUBLEWILD]  = COMPOUND_STRING("WILD DOUBLES"),
     [MENUITEM_DYNAMICLEVEL]= COMPOUND_STRING("DYNAMIC WILD LEVELS"),
@@ -292,6 +299,7 @@ void CB2_InitOptionMenu(void)
         gTasks[taskId].tMenuSelection = 0;
         gTasks[taskId].tTextSpeed = gSaveBlock2Ptr->optionsTextSpeed;
         gTasks[taskId].tBattleSceneOff = gSaveBlock2Ptr->optionsBattleSceneOff;
+        gTasks[taskId].tAutoRun = gSaveBlock2Ptr->optionsAutoRun ? 0 : 1;
         gTasks[taskId].tExpShare = gSaveBlock2Ptr->optionsExpShare ? 0 : 1;
         gTasks[taskId].tDoubleWild = gSaveBlock2Ptr->optionsForceDoubleWildBattles ? 0 : 1;
         gTasks[taskId].tDynamicWild = gSaveBlock2Ptr->optionsDynamicWildLevels ? 0 : 1;
@@ -404,6 +412,19 @@ static void Task_OptionMenuProcessInput(u8 taskId)
                 {
                     relIndex = menuIndex - gTasks[taskId].tScrollOffset;
                     BattleScene_DrawChoices(gTasks[taskId].tBattleSceneOff, relIndex);
+                }
+            }
+            break;
+        case MENUITEM_AUTORUN:
+            previousOption = gTasks[taskId].tAutoRun;
+            gTasks[taskId].tAutoRun = AutoRun_ProcessInput(gTasks[taskId].tAutoRun);
+
+            if (previousOption != gTasks[taskId].tAutoRun)
+            {
+                if (menuIndex >= gTasks[taskId].tScrollOffset && menuIndex < gTasks[taskId].tScrollOffset + OPTION_VISIBLE_COUNT)
+                {
+                    relIndex = menuIndex - gTasks[taskId].tScrollOffset;
+                    AutoRun_DrawChoices(gTasks[taskId].tAutoRun, relIndex);
                 }
             }
             break;
@@ -541,6 +562,7 @@ static void Task_OptionMenuSave(u8 taskId)
 {
     gSaveBlock2Ptr->optionsTextSpeed = gTasks[taskId].tTextSpeed;
     gSaveBlock2Ptr->optionsBattleSceneOff = gTasks[taskId].tBattleSceneOff;
+    gSaveBlock2Ptr->optionsAutoRun = gTasks[taskId].tAutoRun ? FALSE : TRUE;
     gSaveBlock2Ptr->optionsExpShare = gTasks[taskId].tExpShare ? FALSE : TRUE;
     gSaveBlock2Ptr->optionsForceDoubleWildBattles = gTasks[taskId].tDoubleWild ? FALSE : TRUE;
     gSaveBlock2Ptr->optionsDynamicWildLevels = gTasks[taskId].tDynamicWild ? FALSE : TRUE;
@@ -665,6 +687,30 @@ static void BattleScene_DrawChoices(u8 selection, u8 relIndex)
 
     DrawOptionMenuChoice(gText_BattleSceneOn, 104, y, styles[0]);
     DrawOptionMenuChoice(gText_BattleSceneOff, GetStringRightAlignXOffset(FONT_NORMAL, gText_BattleSceneOff, 198), y, styles[1]);
+}
+
+static u8 AutoRun_ProcessInput(u8 selection)
+{
+    if (JOY_NEW(DPAD_LEFT | DPAD_RIGHT))
+    {
+        selection ^= 1;
+        sArrowPressed = TRUE;
+    }
+
+    return selection;
+}
+
+static void AutoRun_DrawChoices(u8 selection, u8 relIndex)
+{
+    u8 styles[2];
+    u8 y = relIndex * 16;
+
+    styles[0] = 0;
+    styles[1] = 0;
+    styles[selection] = 1;
+
+    DrawOptionMenuChoice(gText_AutoRunOn, 104, y, styles[0]);
+    DrawOptionMenuChoice(gText_AutoRunOff, GetStringRightAlignXOffset(FONT_NORMAL, gText_AutoRunOff, 198), y, styles[1]);
 }
 
 static u8 ExpShare_ProcessInput(u8 selection)
@@ -1021,6 +1067,9 @@ static void DrawOptionMenuTexts(u8 taskId)
             break;
         case MENUITEM_BATTLESCENE:
             BattleScene_DrawChoices(gTasks[taskId].tBattleSceneOff, j);
+            break;
+        case MENUITEM_AUTORUN:
+            AutoRun_DrawChoices(gTasks[taskId].tAutoRun, j);
             break;
         case MENUITEM_EXPSHARE:
             ExpShare_DrawChoices(gTasks[taskId].tExpShare, j);

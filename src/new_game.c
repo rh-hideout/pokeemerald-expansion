@@ -100,6 +100,7 @@ static void SetDefaultOptions(void)
     gSaveBlock2Ptr->optionsSound = OPTIONS_SOUND_MONO;
     gSaveBlock2Ptr->optionsBattleStyle = OPTIONS_BATTLE_STYLE_SHIFT;
     gSaveBlock2Ptr->optionsBattleSceneOff = FALSE;
+    gSaveBlock2Ptr->optionsAutoRun = FALSE;
     gSaveBlock2Ptr->optionsForceDoubleWildBattles = FALSE;
     gSaveBlock2Ptr->optionsDynamicWildLevels = FALSE;
     gSaveBlock2Ptr->optionsDynamicTrainerLevels = FALSE;

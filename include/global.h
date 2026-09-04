@@ -592,11 +592,11 @@ struct SaveBlock2
              u16 optionsDynamicWildLevels:1; // whether wild levels match trainer party average within ±3
              u16 optionsDynamicTrainerLevels:1; // whether trainer levels match player party average within ±3
              u16 regionMapZoom:1; // whether the map is zoomed in
-             //u16 padding1:2;
              //u16 padding2;
     /*0x18*/ struct Pokedex pokedex;
     /*0x90*/ u8 optionsExpShare; // whether all party Pokémon gain experience
-             u8 filler_91[0x7];
+    /*0x91*/ u8 optionsAutoRun; // whether the player runs without holding B
+             u8 filler_92[0x6];
     /*0x98*/ struct Time localTimeOffset;
     /*0xA0*/ struct Time lastBerryTreeUpdate;
     /*0xA8*/ u32 gcnLinkFlags; // Read by Pokémon Colosseum/XD
