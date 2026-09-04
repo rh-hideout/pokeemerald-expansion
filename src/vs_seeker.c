@@ -463,7 +463,7 @@ static u8 GetVsSeekerResponseInArea(void)
             continue;
         }
 
-        rematchTrainerIdx = GetRematchTrainerIdFromTable(gRematchTable, trainerIdx);
+        rematchTrainerIdx = GetRematchTrainerIdVSSeeker(trainerIdx);
         if (rematchTrainerIdx == 0)
         {
             StartTrainerObjectMovementScript(&sVsSeeker->trainerInfo[vsSeekerIdx], sMovementScript_TrainerNoRematch);
@@ -570,10 +570,14 @@ static u32 GetGameProgressFlags()
 
 u16 GetRematchTrainerIdVSSeeker(u16 trainerId)
 {
-    u32 tableId = FirstBattleTrainerIdToRematchTableId(gRematchTable, trainerId);
+    s32 tableId = FirstBattleTrainerIdToRematchTableId(gRematchTable, trainerId);
     u32 rematchTrainerIdx = GetGameProgressFlags();
 
     if (!I_VS_SEEKER_CHARGING) return 0;
+    if (tableId == -1 || tableId >= REMATCH_SPECIAL_TRAINER_START)
+        return 0;
+    if (rematchTrainerIdx == 0)
+        return 0;
 
     while (!HasTrainerBeenFought(gRematchTable[tableId].trainerIds[rematchTrainerIdx-1]))
     {
