@@ -160,6 +160,7 @@ static void EndDexNavSearchSetupScript(const u8 *script, u8 taskId);
 // HIDDEN MONS
 static void DexNavDrawHiddenIcons(void);
 static void DrawHiddenSearchWindow(u8 width);
+static bool8 IsDexNavSpeciesSeen(u16 species);
 
 //// Const Data
 // gui image data
@@ -1040,7 +1041,7 @@ static void Task_RevealHiddenMon(u8 taskId)
     }
 
 
-    if (!GetSetPokedexFlag(SpeciesToNationalPokedexNum(species), FLAG_GET_SEEN))
+    if (!IsDexNavSpeciesSeen(species))
     {
         u8 index;
 
@@ -1168,7 +1169,7 @@ static void DexNavUpdateSearchWindow(u8 proximity, u8 searchLevel)
 {
     bool8 hideName = FALSE;
 
-    if (sDexNavSearchDataPtr->hiddenSearch && !GetSetPokedexFlag(SpeciesToNationalPokedexNum(sDexNavSearchDataPtr->species), FLAG_GET_SEEN))
+    if (sDexNavSearchDataPtr->hiddenSearch && !IsDexNavSpeciesSeen(sDexNavSearchDataPtr->species))
         hideName = TRUE;    //if a detector mode hidden search and player hasn't seen the mon, hide info
 
     FillWindowPixelBuffer(sDexNavSearchDataPtr->windowId, PIXEL_FILL(1));   //clear window
@@ -1941,6 +1942,33 @@ static bool8 SpeciesInArray(u16 species, u8 section)
     return FALSE;
 }
 
+static bool8 IsDexNavSpeciesSeen(u16 species)
+{
+    u16 seenSpecies;
+    u16 preEvolution;
+
+    if (GetSetPokedexFlag(SpeciesToNationalPokedexNum(species), FLAG_GET_SEEN))
+        return TRUE;
+
+    if (!gSaveBlock2Ptr->optionsDynamicWildLevels)
+        return FALSE;
+
+    for (seenSpecies = SPECIES_NONE + 1; seenSpecies <= NUM_SPECIES; seenSpecies++)
+    {
+        if (!GetSetPokedexFlag(SpeciesToNationalPokedexNum(seenSpecies), FLAG_GET_SEEN))
+            continue;
+
+        preEvolution = seenSpecies;
+        while ((preEvolution = GetSpeciesPreEvolution(preEvolution)) != SPECIES_NONE)
+        {
+            if (preEvolution == species)
+                return TRUE;
+        }
+    }
+
+    return FALSE;
+}
+
 // get unique wild encounters on current map
 static void DexNavLoadEncounterData(void)
 {
@@ -2002,7 +2030,7 @@ static void TryDrawIconInSlot(u16 species, s16 x, s16 y)
 {
     if (species == SPECIES_NONE || species > NUM_SPECIES)
         CreateNoDataIcon(x, y);   //'X' in slot
-    else if (!GetSetPokedexFlag(SpeciesToNationalPokedexNum(species), FLAG_GET_SEEN))
+    else if (!IsDexNavSpeciesSeen(species))
         CreateMonIcon(SPECIES_NONE, SpriteCB_MonIcon, x, y, 0, 0xFFFFFFFF); //question mark
     else
         CreateMonIcon(species, SpriteCB_MonIcon, x, y, 0, 0xFFFFFFFF);
@@ -2070,7 +2098,7 @@ static u16 DexNavGetSpecies(void)
         return SPECIES_NONE;
     }
 
-    if (!GetSetPokedexFlag(SpeciesToNationalPokedexNum(species), FLAG_GET_SEEN))
+    if (!IsDexNavSpeciesSeen(species))
         return SPECIES_NONE;
 
     return species;
@@ -2131,7 +2159,7 @@ static void PrintCurrentSpeciesInfo(void)
     enum NationalDexOrder dexNum = SpeciesToNationalPokedexNum(species);
     enum Type type1, type2;
 
-    if (!GetSetPokedexFlag(dexNum, FLAG_GET_SEEN))
+    if (!IsDexNavSpeciesSeen(species))
         species = SPECIES_NONE;
 
     // clear windows
