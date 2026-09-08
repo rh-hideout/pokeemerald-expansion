@@ -32,16 +32,16 @@
 
 #define SECTOR_ID_SAVEBLOCK2          0
 #define SECTOR_ID_SAVEBLOCK1_START    1
-#define SECTOR_ID_SAVEBLOCK1_END      4
-#define SECTOR_ID_PKMN_STORAGE_START  5
-#define SECTOR_ID_PKMN_STORAGE_END   13
-#define NUM_SECTORS_PER_SLOT         14
-// Save Slot 1: 0-13;  Save Slot 2: 14-27
-#define SECTOR_ID_HOF_1              28
-#define SECTOR_ID_HOF_2              29
-#define SECTOR_ID_TRAINER_HILL       30
-#define SECTOR_ID_RECORDED_BATTLE    31
-#define SECTORS_COUNT                32
+#define SECTOR_ID_SAVEBLOCK1_END      5
+#define SECTOR_ID_PKMN_STORAGE_START  6
+#define SECTOR_ID_PKMN_STORAGE_END   14
+#define NUM_SECTORS_PER_SLOT         15
+// Save Slot 1: 0-14;  Save Slot 2: 15-29
+#define SECTOR_ID_HOF_1              30
+#define SECTOR_ID_HOF_2              31
+#define SECTOR_ID_TRAINER_HILL       32
+#define SECTOR_ID_RECORDED_BATTLE    33
+#define SECTORS_COUNT                34
 
 #define NUM_HOF_SECTORS 2
 

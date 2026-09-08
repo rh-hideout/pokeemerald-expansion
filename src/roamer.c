@@ -146,13 +146,115 @@ bool8 TryAddRoamer(u16 species, u8 level)
     return FALSE;
 }
 
-// gSpecialVar_0x8004 here corresponds to the options in the multichoice MULTI_TV_LATI (0 for 'Red', 1 for 'Blue')
+// gSpecialVar_0x8004 here corresponds to the options in the multichoice MULTI_TV_LATI (0 for 'Red', 1 for 'Blue').
+// The selected Lati and the other postgame roamers are initialized together.
 void InitRoamer(void)
 {
     if (gSpecialVar_0x8004 == 0) // Red
         TryAddRoamer(SPECIES_LATIAS, 40);
     else
         TryAddRoamer(SPECIES_LATIOS, 40);
+
+    TryAddRoamer(SPECIES_MEWTWO, 40);
+    TryAddRoamer(SPECIES_MEW, 40);
+    TryAddRoamer(SPECIES_ARTICUNO, 40);
+    TryAddRoamer(SPECIES_ZAPDOS, 40);
+    TryAddRoamer(SPECIES_MOLTRES, 40);
+    TryAddRoamer(SPECIES_RAIKOU, 40);
+    TryAddRoamer(SPECIES_ENTEI, 40);
+    TryAddRoamer(SPECIES_SUICUNE, 40);
+    TryAddRoamer(SPECIES_UXIE, 40);
+    TryAddRoamer(SPECIES_MESPRIT, 40);
+    TryAddRoamer(SPECIES_AZELF, 40);
+    TryAddRoamer(SPECIES_DIALGA, 40);
+    TryAddRoamer(SPECIES_PALKIA, 40);
+    TryAddRoamer(SPECIES_HEATRAN, 40);
+    TryAddRoamer(SPECIES_REGIGIGAS, 40);
+    TryAddRoamer(SPECIES_GIRATINA, 40);
+    TryAddRoamer(SPECIES_CRESSELIA, 40);
+    TryAddRoamer(SPECIES_PHIONE, 40);
+    TryAddRoamer(SPECIES_MANAPHY, 40);
+    TryAddRoamer(SPECIES_SHAYMIN, 40);
+    TryAddRoamer(SPECIES_DARKRAI, 40);
+    TryAddRoamer(SPECIES_ARCEUS, 40);
+    TryAddRoamer(SPECIES_VICTINI, 40);
+    TryAddRoamer(SPECIES_COBALION, 40);
+    TryAddRoamer(SPECIES_TERRAKION, 40);
+    TryAddRoamer(SPECIES_VIRIZION, 40);
+    TryAddRoamer(SPECIES_TORNADUS, 40);
+    TryAddRoamer(SPECIES_THUNDURUS, 40);
+    TryAddRoamer(SPECIES_RESHIRAM, 40);
+    TryAddRoamer(SPECIES_ZEKROM, 40);
+    TryAddRoamer(SPECIES_LANDORUS, 40);
+    TryAddRoamer(SPECIES_KYUREM, 40);
+    TryAddRoamer(SPECIES_KELDEO, 40);
+    TryAddRoamer(SPECIES_MELOETTA, 40);
+    TryAddRoamer(SPECIES_GENESECT, 40);
+    TryAddRoamer(SPECIES_XERNEAS, 40);
+    TryAddRoamer(SPECIES_YVELTAL, 40);
+    TryAddRoamer(SPECIES_ZYGARDE, 40);
+    TryAddRoamer(SPECIES_DIANCIE, 40);
+    TryAddRoamer(SPECIES_HOOPA, 40);
+    TryAddRoamer(SPECIES_VOLCANION, 40);
+    TryAddRoamer(SPECIES_TAPU_KOKO, 40);
+    TryAddRoamer(SPECIES_TAPU_LELE, 40);
+    TryAddRoamer(SPECIES_TAPU_BULU, 40);
+    TryAddRoamer(SPECIES_TAPU_FINI, 40);
+    TryAddRoamer(SPECIES_COSMOG, 40);
+    TryAddRoamer(SPECIES_NIHILEGO, 40);
+    TryAddRoamer(SPECIES_BUZZWOLE, 40);
+    TryAddRoamer(SPECIES_PHEROMOSA, 40);
+    TryAddRoamer(SPECIES_XURKITREE, 40);
+    TryAddRoamer(SPECIES_CELESTEELA, 40);
+    TryAddRoamer(SPECIES_KARTANA, 40);
+    TryAddRoamer(SPECIES_GUZZLORD, 40);
+    TryAddRoamer(SPECIES_NECROZMA, 40);
+    TryAddRoamer(SPECIES_MAGEARNA, 40);
+    TryAddRoamer(SPECIES_MARSHADOW, 40);
+    TryAddRoamer(SPECIES_POIPOLE, 40);
+    TryAddRoamer(SPECIES_STAKATAKA, 40);
+    TryAddRoamer(SPECIES_BLACEPHALON, 40);
+    TryAddRoamer(SPECIES_ZERAORA, 40);
+    TryAddRoamer(SPECIES_MELTAN, 40);
+    TryAddRoamer(SPECIES_ZACIAN, 40);
+    TryAddRoamer(SPECIES_ZAMAZENTA, 40);
+    TryAddRoamer(SPECIES_ETERNATUS, 40);
+    TryAddRoamer(SPECIES_KUBFU, 40);
+    TryAddRoamer(SPECIES_ZARUDE, 40);
+    TryAddRoamer(SPECIES_REGIELEKI, 40);
+    TryAddRoamer(SPECIES_REGIDRAGO, 40);
+    TryAddRoamer(SPECIES_GLASTRIER, 40);
+    TryAddRoamer(SPECIES_SPECTRIER, 40);
+    TryAddRoamer(SPECIES_CALYREX, 40);
+    TryAddRoamer(SPECIES_ENAMORUS, 40);
+    TryAddRoamer(SPECIES_GREAT_TUSK, 40);
+    TryAddRoamer(SPECIES_SCREAM_TAIL, 40);
+    TryAddRoamer(SPECIES_BRUTE_BONNET, 40);
+    TryAddRoamer(SPECIES_FLUTTER_MANE, 40);
+    TryAddRoamer(SPECIES_SLITHER_WING, 40);
+    TryAddRoamer(SPECIES_SANDY_SHOCKS, 40);
+    TryAddRoamer(SPECIES_IRON_TREADS, 40);
+    TryAddRoamer(SPECIES_IRON_BUNDLE, 40);
+    TryAddRoamer(SPECIES_IRON_HANDS, 40);
+    TryAddRoamer(SPECIES_IRON_JUGULIS, 40);
+    TryAddRoamer(SPECIES_IRON_MOTH, 40);
+    TryAddRoamer(SPECIES_IRON_THORNS, 40);
+    TryAddRoamer(SPECIES_WO_CHIEN, 40);
+    TryAddRoamer(SPECIES_CHIEN_PAO, 40);
+    TryAddRoamer(SPECIES_TING_LU, 40);
+    TryAddRoamer(SPECIES_CHI_YU, 40);
+    TryAddRoamer(SPECIES_ROARING_MOON, 40);
+    TryAddRoamer(SPECIES_IRON_VALIANT, 40);
+    TryAddRoamer(SPECIES_KORAIDON, 40);
+    TryAddRoamer(SPECIES_MIRAIDON, 40);
+    TryAddRoamer(SPECIES_WALKING_WAKE, 40);
+    TryAddRoamer(SPECIES_IRON_LEAVES, 40);
+    TryAddRoamer(SPECIES_GOUGING_FIRE, 40);
+    TryAddRoamer(SPECIES_RAGING_BOLT, 40);
+    TryAddRoamer(SPECIES_IRON_BOULDER, 40);
+    TryAddRoamer(SPECIES_IRON_CROWN, 40);
+    TryAddRoamer(SPECIES_TERAPAGOS, 40);
+    TryAddRoamer(SPECIES_PECHARUNT, 40);
 }
 
 void UpdateLocationHistoryForRoamer(void)
