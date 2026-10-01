@@ -3230,6 +3230,7 @@ u8 FldEff_UseSurf(void)
 {
     u8 taskId = CreateTask(Task_SurfFieldEffect, 0xff);
     gTasks[taskId].tMonId = gFieldEffectArguments[0];
+    SetSurfBlobMon(gFieldEffectArguments[0]);
     Overworld_ClearSavedMusic();
     Overworld_ChangeMusicTo(MUS_SURF);
     return FALSE;
@@ -3509,6 +3510,7 @@ static void FlyOutFieldEffect_JumpOnBird(struct Task *task)
         if (task->tAvatarFlags & PLAYER_AVATAR_FLAG_SURFING)
         {
             DestroySprite(&gSprites[objectEvent->fieldEffectSpriteId]);
+            SetSurfBlobMon(PARTY_SIZE);
         }
         task->tState++;
         task->tTimer = 0;

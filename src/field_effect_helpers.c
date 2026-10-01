@@ -3,11 +3,14 @@
 #include "field_camera.h"
 #include "field_effect.h"
 #include "field_effect_helpers.h"
+#include "field_player_avatar.h"
 #include "field_weather.h"
 #include "fieldmap.h"
 #include "gpu_regs.h"
 #include "metatile_behavior.h"
 #include "palette.h"
+#include "party_menu.h"
+#include "pokemon.h"
 #include "sound.h"
 #include "sprite.h"
 #include "trig.h"
@@ -38,9 +41,12 @@ static void UpdateAshFieldEffect_End(struct Sprite *);
 static void SynchronizeSurfAnim(struct ObjectEvent *, struct Sprite *);
 static void SynchronizeSurfPosition(struct ObjectEvent *, struct Sprite *);
 static void UpdateBobbingEffect(struct ObjectEvent *, struct Sprite *, struct Sprite *);
+static void UpdateSurfMonMountSprite(struct Sprite *);
 static void SpriteCB_UnderwaterSurfBlob(struct Sprite *);
 static u32 ShowDisguiseFieldEffect(u8, u8, u8);
 u32 FldEff_Shadow(void);
+
+static EWRAM_DATA u8 sSurfBlobMonId = 0;
 
 // Data used by all the field effects that share UpdateJumpImpactEffect
 #define sJumpElevation  data[0]
@@ -1189,6 +1195,87 @@ static void UpdateAshFieldEffect_End(struct Sprite *sprite)
 #define sIntervalIdx  data[5]
 #define sPrevX        data[6]
 #define sPrevY        data[7]
+#define sSurfMountBlobId data[0]
+
+void SetSurfBlobMon(u8 monId)
+{
+    u8 i;
+    u16 species;
+
+    sSurfBlobMonId = 0;
+    if (monId >= PARTY_SIZE)
+        return;
+
+    species = GetMonData(&gPlayerParty[monId], MON_DATA_SPECIES);
+    if (species != SPECIES_NONE
+     && !GetMonData(&gPlayerParty[monId], MON_DATA_IS_EGG)
+     && (MonKnowsMove(&gPlayerParty[monId], MOVE_SURF)
+      || CanLearnTeachableMove(species, MOVE_SURF)))
+    {
+        sSurfBlobMonId = monId + 1;
+        return;
+    }
+
+    for (i = 0; i < PARTY_SIZE; i++)
+    {
+        species = GetMonData(&gPlayerParty[i], MON_DATA_SPECIES);
+        if (species == SPECIES_NONE)
+            break;
+        if (!GetMonData(&gPlayerParty[i], MON_DATA_IS_EGG)
+         && (MonKnowsMove(&gPlayerParty[i], MOVE_SURF)
+          || CanLearnTeachableMove(species, MOVE_SURF)))
+        {
+            sSurfBlobMonId = i + 1;
+            return;
+        }
+    }
+}
+
+u16 GetSurfBlobMonGraphicsId(void)
+{
+    struct Pokemon *mon;
+    u16 graphicsId;
+
+    if (sSurfBlobMonId == 0)
+        return 0;
+
+    mon = &gPlayerParty[sSurfBlobMonId - 1];
+    graphicsId = GetMonData(mon, MON_DATA_SPECIES) | OBJ_EVENT_MON;
+    if (GetMonData(mon, MON_DATA_IS_SHINY))
+        graphicsId |= OBJ_EVENT_MON_SHINY;
+    if (GetMonGender(mon) == MON_FEMALE)
+        graphicsId |= OBJ_EVENT_MON_FEMALE;
+    return graphicsId;
+}
+
+static void UpdateSurfMonMountSprite(struct Sprite *sprite)
+{
+    struct Sprite *blob = &gSprites[sprite->sSurfMountBlobId];
+    struct ObjectEvent *playerObj;
+    struct Sprite *playerSprite;
+
+    if (!blob->inUse)
+    {
+        u16 sheetTileStart = sprite->sheetTileStart;
+        u8 paletteNum = sprite->oam.paletteNum;
+
+        DestroySprite(sprite);
+        if (sheetTileStart != 0)
+            FieldEffectFreeTilesIfUnused(sheetTileStart);
+        FieldEffectFreePaletteIfUnused(paletteNum);
+        return;
+    }
+
+    playerObj = &gObjectEvents[blob->sPlayerObjId];
+    playerSprite = &gSprites[playerObj->spriteId];
+    sprite->x = blob->x + blob->centerToCornerVecX - sprite->centerToCornerVecX;
+    sprite->y = blob->y + blob->centerToCornerVecY - sprite->centerToCornerVecY;
+    sprite->y2 = playerSprite->y2;
+    sprite->oam.priority = playerSprite->oam.priority;
+    sprite->subpriority = playerSprite->subpriority + 1;
+    UpdateObjectEventSpriteInvisibility(sprite, playerSprite->invisible);
+    StartSpriteAnimIfDifferent(sprite, GetFaceDirectionAnimNum(playerObj->facingDirection));
+}
 
 u32 FldEff_SurfBlob(void)
 {
@@ -1206,6 +1293,33 @@ u32 FldEff_SurfBlob(void)
         sprite->sVelocity = -1;
         sprite->sPrevX = -1;
         sprite->sPrevY = -1;
+        if (gFieldEffectArguments[2] == gPlayerAvatar.objectEventId)
+        {
+            u16 graphicsId = GetSurfBlobMonGraphicsId();
+
+            if (graphicsId != 0)
+            {
+                const struct ObjectEventGraphicsInfo *graphicsInfo = GetObjectEventGraphicsInfo(graphicsId);
+                if (graphicsInfo != NULL)
+                {
+                    u8 mountSpriteId = CreateObjectGraphicsSprite(graphicsId, UpdateSurfMonMountSprite, 0, 0, 0);
+
+                    if (mountSpriteId != MAX_SPRITES)
+                    {
+                        struct Sprite *mountSprite = &gSprites[mountSpriteId];
+
+                        mountSprite->centerToCornerVecX = -(graphicsInfo->width >> 1);
+                        mountSprite->centerToCornerVecY = -(graphicsInfo->height >> 1);
+                        mountSprite->coordOffsetEnabled = TRUE;
+                        mountSprite->sSurfMountBlobId = spriteId;
+                        if (graphicsInfo->subspriteTables != NULL)
+                            mountSprite->subspriteMode = SUBSPRITES_IGNORE_PRIORITY;
+                        UpdateSurfMonMountSprite(mountSprite);
+                        sprite->invisible = TRUE;
+                    }
+                }
+            }
+        }
     }
     FieldEffectActiveListRemove(FLDEFF_SURF_BLOB);
     return spriteId;
@@ -1337,6 +1451,7 @@ static void UpdateBobbingEffect(struct ObjectEvent *playerObj, struct Sprite *pl
 #undef sIntervalIdx
 #undef sPrevX
 #undef sPrevY
+#undef sSurfMountBlobId
 
 #define sSpriteId data[0]
 #define sBobY     data[1]
