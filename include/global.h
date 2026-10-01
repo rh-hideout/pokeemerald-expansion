@@ -596,7 +596,8 @@ struct SaveBlock2
     /*0x18*/ struct Pokedex pokedex;
     /*0x90*/ u8 optionsExpShare; // whether all party Pokémon gain experience
     /*0x91*/ u8 optionsAutoRun; // whether the player runs without holding B
-             u8 filler_92[0x6];
+    /*0x92*/ u8 optionsFollowerPokemon; // whether the first eligible party Pokémon follows the player
+             u8 filler_93[0x5];
     /*0x98*/ struct Time localTimeOffset;
     /*0xA0*/ struct Time lastBerryTreeUpdate;
     /*0xA8*/ u32 gcnLinkFlags; // Read by Pokémon Colosseum/XD

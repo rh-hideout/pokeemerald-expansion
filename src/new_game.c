@@ -105,6 +105,7 @@ static void SetDefaultOptions(void)
     gSaveBlock2Ptr->optionsDynamicWildLevels = FALSE;
     gSaveBlock2Ptr->optionsDynamicTrainerLevels = FALSE;
     gSaveBlock2Ptr->optionsExpShare = TRUE;
+    gSaveBlock2Ptr->optionsFollowerPokemon = FALSE;
     gSaveBlock2Ptr->regionMapZoom = FALSE;
 }
 
