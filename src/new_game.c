@@ -159,6 +159,8 @@ void ResetMenuAndMonGlobals(void)
 
 void NewGameInitData(void)
 {
+    bool8 nuzlockeSelected = FlagGet(FLAG_NUZLOCKE);
+
     if (gSaveFileStatus == SAVE_STATUS_EMPTY || gSaveFileStatus == SAVE_STATUS_CORRUPT)
         RtcReset();
 
@@ -223,6 +225,11 @@ void NewGameInitData(void)
     if (DN_FLAG_DEXNAV_GET != 0)
         FlagSet(DN_FLAG_DEXNAV_GET);
     ClearFollowerNPCData();
+
+    if (nuzlockeSelected)
+        FlagSet(FLAG_NUZLOCKE);
+    else
+        FlagClear(FLAG_NUZLOCKE);
 }
 
 static void ResetMiniGamesRecords(void)

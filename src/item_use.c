@@ -22,6 +22,7 @@
 #include "fldeff.h"
 #include "follower_npc.h"
 #include "item.h"
+#include "nuzlocke.h"
 #include "item_menu.h"
 #include "item_use.h"
 #include "mail.h"
@@ -1147,6 +1148,8 @@ static u32 GetBallThrowableState(void)
     else if (B_SEMI_INVULNERABLE_CATCH >= GEN_4 &&  IsSemiInvulnerable(GetCatchingBattler(), CHECK_ALL))
         return BALL_THROW_UNABLE_SEMI_INVULNERABLE;
     else if (FlagGet(B_FLAG_NO_CATCHING) || !IsAllowedToUseBag())
+        return BALL_THROW_UNABLE_DISABLED_FLAG;
+    else if (IsNuzlockeActive() && !IsNuzlockeCatchable())
         return BALL_THROW_UNABLE_DISABLED_FLAG;
 
     return BALL_THROW_ABLE;

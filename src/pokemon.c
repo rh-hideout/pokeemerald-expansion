@@ -34,6 +34,7 @@
 #include "pokedex.h"
 #include "pokeblock.h"
 #include "pokemon.h"
+#include "nuzlocke.h"
 #include "pokemon_animation.h"
 #include "pokemon_icon.h"
 #include "pokemon_summary_screen.h"
@@ -2703,6 +2704,9 @@ u32 GetBoxMonData3(struct BoxPokemon *boxMon, s32 field, u8 *data)
                 }.combinedValue;
             }
             break;
+        case MON_DATA_DEAD:
+            retVal = boxMon->isDead;
+            break;
         default:
             break;
         }
@@ -2804,7 +2808,22 @@ u32 GetBoxMonData2(struct BoxPokemon *boxMon, s32 field)
 
 void SetMonData(struct Pokemon *mon, s32 field, const void *dataArg)
 {
-    const u8 *data = dataArg;
+    u16 zeroHp = 0;
+    u16 fullHpLoss;
+    const u8 *data;
+
+    if (IsNuzlockeActive() && GetMonData(mon, MON_DATA_DEAD))
+    {
+        if (field == MON_DATA_HP)
+            dataArg = &zeroHp;
+        else if (field == MON_DATA_HP_LOST)
+        {
+            fullHpLoss = mon->maxHP;
+            dataArg = &fullHpLoss;
+        }
+    }
+
+    data = dataArg;
 
     switch (field)
     {
@@ -2858,6 +2877,9 @@ void SetMonData(struct Pokemon *mon, s32 field, const void *dataArg)
         SetBoxMonData(&mon->box, field, data);
         break;
     }
+
+    if (field == MON_DATA_HP || field == MON_DATA_HP_LOST)
+        NuzlockeHandleFaint(mon);
 }
 
 void SetBoxMonData(struct BoxPokemon *boxMon, s32 field, const void *dataArg)
@@ -3129,6 +3151,9 @@ void SetBoxMonData(struct BoxPokemon *boxMon, s32 field, const void *dataArg)
             substruct1->evolutionTracker2 = evoTracker.tracker2;
             break;
         }
+        case MON_DATA_DEAD:
+            SET8(boxMon->isDead);
+            break;
         default:
             break;
         }

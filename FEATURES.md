@@ -9,6 +9,7 @@
   - [Interface improvements](#interface-improvements)
   - [Engine improvements](#engine-improvements)
   - [Overworld improvements](#overworld-improvements)
+  - [Nuzlocke Challenge](#nuzlocke-challenge)
   - [Developer tools](#developer-tools)
 
 ## Configuration files
@@ -83,6 +84,12 @@ A lot of features listed below can be turned off as desired. Check which ones in
 - ***BW Map Pop-ups*** ([feature branch](https://github.com/ravepossum/pokeemerald/tree/bsbob_map_popups) by @BSBob)
 - ***XY Berry Mechanics:*** Mutations, moisture, weeds, pests.
 - ***Obtained Item descriptions*** (feature branch by @ghoulslash).
+
+## Nuzlocke Challenge
+- ***Optional new-game mode:*** Choose Nuzlocke Challenge after selecting your gender.
+- ***Permadeath:*** Fainted Pokémon cannot be healed or revived while the challenge is active.
+- ***First-encounter rule:*** Only one eligible Pokémon can be caught in each area. Previously caught species do not use the area's encounter, providing the dupes clause.
+- ***Catchability icon:*** The supplied icon appears in battle when the current wild Pokémon is eligible to catch.
 
 ## Developer tools
 - ***Integrated Testing:*** Pinpoint if your custom mechanics have broken something else in the game or not.

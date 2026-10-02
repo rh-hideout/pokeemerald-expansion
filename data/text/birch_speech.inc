@@ -35,6 +35,12 @@ gText_Birch_BoyOrGirl::
 	.string "Are you a boy?\n"
 	.string "Or are you a girl?$"
 
+gText_Birch_Nuzlocke::
+	.string "NUZLOCKE CHALLENGE?\n"
+	.string "Fainted POKéMON are lost.\n"
+	.string "One catch per area; you can\n"
+	.string "skip duplicate species?$"
+
 gText_Birch_WhatsYourName::
 	.string "All right.\n"
 	.string "What's your name?$"
