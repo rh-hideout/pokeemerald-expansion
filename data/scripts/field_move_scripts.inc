@@ -21,8 +21,16 @@ EventScript_CutTreeDown:: @ fallthrough
 	applymovement VAR_LAST_TALKED, Movement_CutTreeDown
 	waitmovement 0
 	removeobject VAR_LAST_TALKED
+	random 5
+	call_if_eq VAR_RESULT, 0, EventScript_CutTreeBerryReward
 	releaseall
 	end
+
+EventScript_CutTreeBerryReward::
+	random LAST_BERRY_INDEX - FIRST_BERRY_INDEX + 1
+	addvar VAR_RESULT, FIRST_BERRY_INDEX
+	giveitem VAR_RESULT
+	return
 
 @ Use cut from party menu
 EventScript_UseCut::
