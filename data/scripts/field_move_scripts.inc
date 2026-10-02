@@ -517,6 +517,15 @@ EventScript_UseRockClimb::
 	goto EventScript_EndRockClimb
 	end
 
+EventScript_RoamerNearby::
+	lockall
+	msgbox EventScript_RoamerNearby_Text, MSGBOX_DEFAULT
+	releaseall
+	end
+
+EventScript_RoamerNearby_Text:
+	.string "A powerful presence is nearby…$"
+
 EventScript_CantRockClimb::
 	msgbox Text_CantRockClimb, MSGBOX_DEFAULT
 

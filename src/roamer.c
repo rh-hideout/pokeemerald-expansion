@@ -356,6 +356,18 @@ void CreateRoamerMonInstance(u32 roamerIndex)
     SetMonData(mon, MON_DATA_IS_SHINY, &ROAMER(roamerIndex)->shiny);
 }
 
+bool8 IsRoamerOnCurrentMap(void)
+{
+    u32 i;
+
+    for (i = 0; i < ROAMER_COUNT; i++)
+    {
+        if (IsRoamerAt(i, gSaveBlock1Ptr->location.mapGroup, gSaveBlock1Ptr->location.mapNum))
+            return TRUE;
+    }
+    return FALSE;
+}
+
 bool8 TryStartRoamerEncounter(void)
 {
     u32 i;
