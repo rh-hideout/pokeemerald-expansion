@@ -6,6 +6,11 @@
 #include "test/overworld_script.h"
 #include "test/test.h"
 
+TEST("Item pocket holds 120 unique items")
+{
+    EXPECT_EQ(gBagPockets[POCKET_ITEMS].capacity, 120);
+}
+
 TEST("TMs and HMs are sorted correctly in the bag")
 {
     struct BagPocket *pocket = &gBagPockets[POCKET_TM_HM];
