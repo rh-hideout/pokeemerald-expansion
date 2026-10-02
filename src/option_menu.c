@@ -32,6 +32,7 @@
 #define tScrollOffset data[9]
 #define tExpShare data[12]
 #define tFollower data[14]
+#define tTypeEffectiveness data[15]
 
 #define OPTION_VISIBLE_COUNT 7
 
@@ -46,6 +47,7 @@ enum
     MENUITEM_DYNAMICLEVEL,
     MENUITEM_DYNAMICTRAINER,
     MENUITEM_BATTLESTYLE,
+    MENUITEM_TYPEEFFECTIVENESS,
     MENUITEM_SOUND,
     MENUITEM_BUTTONMODE,
     MENUITEM_FRAMETYPE,
@@ -95,6 +97,8 @@ static u8 DynamicTrainer_ProcessInput(u8 selection);
 static void DynamicTrainer_DrawChoices(u8 selection, u8 relIndex);
 static u8 BattleStyle_ProcessInput(u8 selection);
 static void BattleStyle_DrawChoices(u8 selection, u8 relIndex);
+static u8 TypeEffectiveness_ProcessInput(u8 selection);
+static void TypeEffectiveness_DrawChoices(u8 selection, u8 relIndex);
 static u8 Sound_ProcessInput(u8 selection);
 static void Sound_DrawChoices(u8 selection, u8 relIndex);
 static u8 FrameType_ProcessInput(u8 selection);
@@ -129,6 +133,8 @@ static const u8 gText_DynamicTrainerOn[]   = _("{COLOR GREEN}{SHADOW LIGHT_GREEN
 static const u8 gText_DynamicTrainerOff[]  = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}OFF");
 static const u8 gText_BattleStyleShift[]   = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}SHIFT");
 static const u8 gText_BattleStyleSet[]     = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}SET");
+static const u8 gText_TypeEffectivenessOn[]  = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}ON");
+static const u8 gText_TypeEffectivenessOff[] = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}OFF");
 static const u8 gText_SoundMono[]          = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}MONO");
 static const u8 gText_SoundStereo[]        = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}STEREO");
 static const u8 gText_FrameType[]          = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}TYPE");
@@ -155,6 +161,7 @@ static const u8 *const sOptionMenuItemsNames[MENUITEM_COUNT] =
     [MENUITEM_DYNAMICLEVEL]= COMPOUND_STRING("DYNAMIC WILD LEVELS"),
     [MENUITEM_DYNAMICTRAINER]= COMPOUND_STRING("DYNAMIC TRAINER LEVELS"),
     [MENUITEM_BATTLESTYLE] = COMPOUND_STRING("BATTLE STYLE"),
+    [MENUITEM_TYPEEFFECTIVENESS] = COMPOUND_STRING("TYPE EFFECT"),
     [MENUITEM_SOUND]       = COMPOUND_STRING("SOUND"),
     [MENUITEM_BUTTONMODE]  = COMPOUND_STRING("BUTTON MODE"),
     [MENUITEM_FRAMETYPE]   = COMPOUND_STRING("FRAME"),
@@ -311,6 +318,7 @@ void CB2_InitOptionMenu(void)
         gTasks[taskId].tDynamicWild = gSaveBlock2Ptr->optionsDynamicWildLevels ? 0 : 1;
         gTasks[taskId].tDynamicTrainer = gSaveBlock2Ptr->optionsDynamicTrainerLevels ? 0 : 1;
         gTasks[taskId].tBattleStyle = gSaveBlock2Ptr->optionsBattleStyle;
+        gTasks[taskId].tTypeEffectiveness = gSaveBlock2Ptr->optionsHideEffectiveness ? 1 : 0;
         gTasks[taskId].tSound = gSaveBlock2Ptr->optionsSound;
         gTasks[taskId].tButtonMode = gSaveBlock2Ptr->optionsButtonMode;
         gTasks[taskId].tWindowFrameType = gSaveBlock2Ptr->optionsWindowFrameType;
@@ -512,6 +520,19 @@ static void Task_OptionMenuProcessInput(u8 taskId)
                 }
             }
             break;
+        case MENUITEM_TYPEEFFECTIVENESS:
+            previousOption = gTasks[taskId].tTypeEffectiveness;
+            gTasks[taskId].tTypeEffectiveness = TypeEffectiveness_ProcessInput(gTasks[taskId].tTypeEffectiveness);
+
+            if (previousOption != gTasks[taskId].tTypeEffectiveness)
+            {
+                if (menuIndex >= gTasks[taskId].tScrollOffset && menuIndex < gTasks[taskId].tScrollOffset + OPTION_VISIBLE_COUNT)
+                {
+                    relIndex = menuIndex - gTasks[taskId].tScrollOffset;
+                    TypeEffectiveness_DrawChoices(gTasks[taskId].tTypeEffectiveness, relIndex);
+                }
+            }
+            break;
         case MENUITEM_SOUND:
             previousOption = gTasks[taskId].tSound;
             gTasks[taskId].tSound = Sound_ProcessInput(gTasks[taskId].tSound);
@@ -588,6 +609,7 @@ static void Task_OptionMenuSave(u8 taskId)
     gSaveBlock2Ptr->optionsDynamicWildLevels = gTasks[taskId].tDynamicWild ? FALSE : TRUE;
     gSaveBlock2Ptr->optionsDynamicTrainerLevels = gTasks[taskId].tDynamicTrainer ? FALSE : TRUE;
     gSaveBlock2Ptr->optionsBattleStyle = gTasks[taskId].tBattleStyle;
+    gSaveBlock2Ptr->optionsHideEffectiveness = gTasks[taskId].tTypeEffectiveness ? TRUE : FALSE;
     gSaveBlock2Ptr->optionsSound = gTasks[taskId].tSound;
     gSaveBlock2Ptr->optionsButtonMode = gTasks[taskId].tButtonMode;
     gSaveBlock2Ptr->optionsWindowFrameType = gTasks[taskId].tWindowFrameType;
@@ -877,6 +899,30 @@ static void BattleStyle_DrawChoices(u8 selection, u8 relIndex)
     DrawOptionMenuChoice(gText_BattleStyleSet, GetStringRightAlignXOffset(FONT_NORMAL, gText_BattleStyleSet, 198), y, styles[1]);
 }
 
+static u8 TypeEffectiveness_ProcessInput(u8 selection)
+{
+    if (JOY_NEW(DPAD_LEFT | DPAD_RIGHT))
+    {
+        selection ^= 1;
+        sArrowPressed = TRUE;
+    }
+
+    return selection;
+}
+
+static void TypeEffectiveness_DrawChoices(u8 selection, u8 relIndex)
+{
+    u8 styles[2];
+    u8 y = relIndex * 16;
+
+    styles[0] = 0;
+    styles[1] = 0;
+    styles[selection] = 1;
+
+    DrawOptionMenuChoice(gText_TypeEffectivenessOn, 104, y, styles[0]);
+    DrawOptionMenuChoice(gText_TypeEffectivenessOff, GetStringRightAlignXOffset(FONT_NORMAL, gText_TypeEffectivenessOff, 198), y, styles[1]);
+}
+
 static u8 Sound_ProcessInput(u8 selection)
 {
     if (JOY_NEW(DPAD_LEFT | DPAD_RIGHT))
@@ -1132,6 +1178,9 @@ static void DrawOptionMenuTexts(u8 taskId)
             break;
         case MENUITEM_BATTLESTYLE:
             BattleStyle_DrawChoices(gTasks[taskId].tBattleStyle, j);
+            break;
+        case MENUITEM_TYPEEFFECTIVENESS:
+            TypeEffectiveness_DrawChoices(gTasks[taskId].tTypeEffectiveness, j);
             break;
         case MENUITEM_SOUND:
             Sound_DrawChoices(gTasks[taskId].tSound, j);
