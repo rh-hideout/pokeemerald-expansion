@@ -80,6 +80,7 @@ static void PlayerBufferRunCommand(u32 battler);
 static void MoveSelectionDisplayPpNumber(u32 battler);
 static void MoveSelectionDisplayPpString(u32 battler);
 static void MoveSelectionDisplayMoveType(u32 battler);
+static void MoveSelectionDisplaySplitIcon(u32 battler);
 static void MoveSelectionDisplayMoveNames(u32 battler);
 static void TryMoveSelectionDisplayMoveDescription(u32 battler);
 static void MoveSelectionDisplayMoveDescription(u32 battler);
@@ -96,6 +97,9 @@ static void ReloadMoveNames(u32 battler);
 static u32 CheckTypeEffectiveness(u32 battlerAtk, u32 battlerDef);
 static u32 CheckTargetTypeEffectiveness(u32 battler);
 static void MoveSelectionDisplayMoveTypeForTarget(u32 battler, u32 targetBattler);
+
+static const u16 sSplitIcons_Pal[] = INCBIN_U16("graphics/battle_interface/split_icons_battle.gbapal");
+static const u8 sSplitIcons_Gfx[] = INCBIN_U8("graphics/battle_interface/split_icons_battle.4bpp");
 
 static void (*const sPlayerBufferCommands[CONTROLLER_CMDS_COUNT])(u32 battler) =
 {
@@ -1725,6 +1729,19 @@ static void MoveSelectionDisplayMoveTypeForTarget(u32 battler, u32 targetBattler
         }
     }
     BattlePutTextOnWindow(gDisplayedStringBattle, windowId);
+    MoveSelectionDisplaySplitIcon(battler);
+}
+
+static void MoveSelectionDisplaySplitIcon(u32 battler)
+{
+    struct ChooseMoveStruct *moveInfo = (struct ChooseMoveStruct *)(&gBattleResources->bufferA[battler][4]);
+    u32 move = moveInfo->moves[gMoveSelectionCursor[battler]];
+    u32 category = GetMoveCategory(move);
+
+    LoadPalette(sSplitIcons_Pal, 10 * 0x10, 0x20);
+    BlitBitmapToWindow(B_WIN_PSS_ICON, sSplitIcons_Gfx + 0x80 * category, 0, 0, 16, 16);
+    PutWindowTilemap(B_WIN_PSS_ICON);
+    CopyWindowToVram(B_WIN_PSS_ICON, 3);
 }
 
 static void TryMoveSelectionDisplayMoveDescription(u32 battler)
