@@ -5720,6 +5720,8 @@ u32 GetRelearnerLevelUpMoves(struct Pokemon *mon, u16 *moves)
     u32 numMoves = 0;
     u32 species = GetMonData(mon, MON_DATA_SPECIES, 0);
     u32 level = (P_ENABLE_ALL_LEVEL_UP_MOVES ? MAX_LEVEL : GetMonData(mon, MON_DATA_LEVEL, 0));
+    u32 preEvolutionLevel = (P_ENABLE_ALL_LEVEL_UP_MOVES ? MAX_LEVEL
+                           : (level > MAX_LEVEL_DIFF_PRE_EV ? level - MAX_LEVEL_DIFF_PRE_EV : 1));
 
     for (u32 i = 0; i < MAX_MON_MOVES; i++)
         learnedMoves[i] = GetMonData(mon, MON_DATA_MOVE1 + i, 0);
@@ -5754,6 +5756,7 @@ u32 GetRelearnerLevelUpMoves(struct Pokemon *mon, u16 *moves)
         }
 
         species = (P_PRE_EVO_MOVES ? GetSpeciesPreEvolution(species) : SPECIES_NONE);
+        level = preEvolutionLevel;
     } while (species != SPECIES_NONE);
 
     if (P_SORT_MOVES)
@@ -5946,6 +5949,8 @@ bool32 HasRelearnerLevelUpMoves(struct Pokemon *mon)
         learnedMoves[i] = GetMonData(mon, MON_DATA_MOVE1 + i, 0);
 
     u32 level = (P_ENABLE_ALL_LEVEL_UP_MOVES ? MAX_LEVEL : GetMonData(mon, MON_DATA_LEVEL, 0));
+    u32 preEvolutionLevel = (P_ENABLE_ALL_LEVEL_UP_MOVES ? MAX_LEVEL
+                           : (level > MAX_LEVEL_DIFF_PRE_EV ? level - MAX_LEVEL_DIFF_PRE_EV : 1));
 
     do
     {
@@ -5961,6 +5966,7 @@ bool32 HasRelearnerLevelUpMoves(struct Pokemon *mon)
         }
 
         species = (P_PRE_EVO_MOVES ? GetSpeciesPreEvolution(species) : SPECIES_NONE);
+        level = preEvolutionLevel;
 
     } while (species != SPECIES_NONE);
 
