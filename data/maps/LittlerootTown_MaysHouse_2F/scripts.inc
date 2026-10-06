@@ -283,7 +283,21 @@ LittlerootTown_MaysHouse_2F_EventScript_PC::
 	lockall
 	checkplayergender
 	goto_if_eq VAR_RESULT, MALE, LittlerootTown_MaysHouse_2F_EventScript_CheckRivalsPC
-	goto_if_eq VAR_RESULT, FEMALE, LittlerootTown_MaysHouse_2F_EventScript_CheckPlayersPC
+	goto_if_eq VAR_RESULT, FEMALE, LittlerootTown_MaysHouse_2F_EventScript_ChoosePlayerOutfit
+	end
+
+LittlerootTown_MaysHouse_2F_EventScript_ChoosePlayerOutfit::
+	multichoice 0, 0, MULTI_PLAYER_OUTFIT_FEMALE, FALSE
+	goto_if_eq VAR_RESULT, MULTI_B_PRESSED, LittlerootTown_MaysHouse_2F_EventScript_CancelOutfit
+	goto_if_eq VAR_RESULT, PLAYER_OUTFIT_FEMALE_USE_PC, LittlerootTown_MaysHouse_2F_EventScript_CheckPlayersPC
+	copyvar VAR_PLAYER_OUTFIT, VAR_RESULT
+	special UpdatePlayerAvatarOutfit
+	msgbox LittlerootTown_MaysHouse_2F_Text_PlayerOutfitChanged, MSGBOX_DEFAULT
+	releaseall
+	end
+
+LittlerootTown_MaysHouse_2F_EventScript_CancelOutfit::
+	releaseall
 	end
 
 LittlerootTown_MaysHouse_2F_EventScript_CheckRivalsPC::
@@ -307,6 +321,9 @@ LittlerootTown_MaysHouse_2F_EventScript_TurnOffPlayerPC::
 	special DoPCTurnOffEffect
 	releaseall
 	end
+
+LittlerootTown_MaysHouse_2F_Text_PlayerOutfitChanged:
+	.string "You changed into a different outfit.$"
 
 RivalsHouse_2F_Text_MayWhoAreYou:
 	.string "Huh?\n"

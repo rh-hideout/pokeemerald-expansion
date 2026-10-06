@@ -250,6 +250,29 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_UnusedMauvi
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_UnusedMauvilleOldMan2;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_ApricornTree;
 
+#define DECLARE_PLAYER_GRAPHICS_INFOS(name) \
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_##name##Normal; \
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_##name##MachBike; \
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_##name##AcroBike; \
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_##name##Surfing; \
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_##name##FieldMove; \
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_##name##Underwater; \
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_##name##Fishing; \
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_##name##Watering; \
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_##name##Decorating;
+
+DECLARE_PLAYER_GRAPHICS_INFOS(Dawn)
+DECLARE_PLAYER_GRAPHICS_INFOS(DawnPlatinum)
+DECLARE_PLAYER_GRAPHICS_INFOS(Ethan)
+DECLARE_PLAYER_GRAPHICS_INFOS(Kris)
+DECLARE_PLAYER_GRAPHICS_INFOS(Lucas)
+DECLARE_PLAYER_GRAPHICS_INFOS(LucasPlatinum)
+DECLARE_PLAYER_GRAPHICS_INFOS(Lyra)
+DECLARE_PLAYER_GRAPHICS_INFOS(Red)
+DECLARE_PLAYER_GRAPHICS_INFOS(Leaf)
+
+#undef DECLARE_PLAYER_GRAPHICS_INFOS
+
 const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM_OBJ_EVENT_GFX] = {
     [OBJ_EVENT_GFX_BRENDAN_NORMAL] =           &gObjectEventGraphicsInfo_BrendanNormal,
     [OBJ_EVENT_GFX_BRENDAN_MACH_BIKE] =        &gObjectEventGraphicsInfo_BrendanMachBike,
@@ -494,6 +517,26 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_OW_MON] =                   &gObjectEventGraphicsInfo_Follower,
     [OBJ_EVENT_GFX_LIGHT_SPRITE] =             &gObjectEventGraphicsInfo_BallLight,
     [OBJ_EVENT_GFX_APRICORN_TREE] =            &gObjectEventGraphicsInfo_ApricornTree,
+#define PLAYER_GRAPHICS_POINTERS(constName, objectName) \
+    [OBJ_EVENT_GFX_##constName##_NORMAL] = &gObjectEventGraphicsInfo_##objectName##Normal, \
+    [OBJ_EVENT_GFX_##constName##_MACH_BIKE] = &gObjectEventGraphicsInfo_##objectName##MachBike, \
+    [OBJ_EVENT_GFX_##constName##_ACRO_BIKE] = &gObjectEventGraphicsInfo_##objectName##AcroBike, \
+    [OBJ_EVENT_GFX_##constName##_SURFING] = &gObjectEventGraphicsInfo_##objectName##Surfing, \
+    [OBJ_EVENT_GFX_##constName##_FIELD_MOVE] = &gObjectEventGraphicsInfo_##objectName##FieldMove, \
+    [OBJ_EVENT_GFX_##constName##_UNDERWATER] = &gObjectEventGraphicsInfo_##objectName##Underwater, \
+    [OBJ_EVENT_GFX_##constName##_FISHING] = &gObjectEventGraphicsInfo_##objectName##Fishing, \
+    [OBJ_EVENT_GFX_##constName##_WATERING] = &gObjectEventGraphicsInfo_##objectName##Watering, \
+    [OBJ_EVENT_GFX_##constName##_DECORATING] = &gObjectEventGraphicsInfo_##objectName##Decorating,
+    PLAYER_GRAPHICS_POINTERS(DAWN, Dawn)
+    PLAYER_GRAPHICS_POINTERS(DAWN_PLATINUM, DawnPlatinum)
+    PLAYER_GRAPHICS_POINTERS(ETHAN, Ethan)
+    PLAYER_GRAPHICS_POINTERS(KRIS, Kris)
+    PLAYER_GRAPHICS_POINTERS(LUCAS, Lucas)
+    PLAYER_GRAPHICS_POINTERS(LUCAS_PLATINUM, LucasPlatinum)
+    PLAYER_GRAPHICS_POINTERS(LYRA, Lyra)
+    PLAYER_GRAPHICS_POINTERS(RED, Red)
+    PLAYER_GRAPHICS_POINTERS(LEAF, Leaf)
+#undef PLAYER_GRAPHICS_POINTERS
 };
 
 const struct ObjectEventGraphicsInfo *const gMauvilleOldManGraphicsInfoPointers[] = {

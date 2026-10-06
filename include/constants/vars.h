@@ -149,7 +149,7 @@
 #define VAR_ROUTE133_STATE                               0x4080 // Unused Var
 #define VAR_ROUTE134_STATE                               0x4081 // Unused Var
 #define VAR_LITTLEROOT_HOUSES_STATE_MAY                  0x4082
-#define VAR_UNUSED_0x4083                                0x4083 // Unused Var
+#define VAR_PLAYER_OUTFIT                                0x4083 // Player overworld outfit selection
 #define VAR_BIRCH_LAB_STATE                              0x4084
 #define VAR_PETALBURG_GYM_STATE                          0x4085 // 0-1: Wally tutorial, 2-6: 0-4 badges, 7: Defeated Norman, 8: Rematch Norman
 #define VAR_CONTEST_HALL_STATE                           0x4086
@@ -277,6 +277,20 @@
 
 #define VARS_END                                         0x40FF
 #define VARS_COUNT                                       (VARS_END - VARS_START + 1)
+
+#define PLAYER_OUTFIT_EMERALD                            0
+#define PLAYER_OUTFIT_RS                                 1
+#define PLAYER_OUTFIT_ETHAN                              2
+#define PLAYER_OUTFIT_LUCAS                              3
+#define PLAYER_OUTFIT_LUCAS_PLATINUM                     4
+#define PLAYER_OUTFIT_RED                                5
+#define PLAYER_OUTFIT_DAWN                               2
+#define PLAYER_OUTFIT_DAWN_PLATINUM                      3
+#define PLAYER_OUTFIT_KRIS                               4
+#define PLAYER_OUTFIT_LEAF                               5
+#define PLAYER_OUTFIT_LYRA                               6
+#define PLAYER_OUTFIT_MALE_USE_PC                        6
+#define PLAYER_OUTFIT_FEMALE_USE_PC                      7
 
 #define SPECIAL_VARS_START            0x8000
 // special vars

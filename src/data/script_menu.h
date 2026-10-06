@@ -471,6 +471,29 @@ static const struct MenuAction MultichoiceList_YesNoInfo[] =
     {gText_Info2},
 };
 
+static const struct MenuAction MultichoiceList_PlayerOutfitMale[] =
+{
+    {COMPOUND_STRING("EMERALD")},
+    {COMPOUND_STRING("SAPPHIRE")},
+    {COMPOUND_STRING("ETHAN")},
+    {COMPOUND_STRING("LUCAS")},
+    {COMPOUND_STRING("LUCAS PLATINUM")},
+    {COMPOUND_STRING("RED")},
+    {COMPOUND_STRING("USE PC")},
+};
+
+static const struct MenuAction MultichoiceList_PlayerOutfitFemale[] =
+{
+    {COMPOUND_STRING("EMERALD")},
+    {COMPOUND_STRING("RUBY")},
+    {COMPOUND_STRING("DAWN")},
+    {COMPOUND_STRING("DAWN PLATINUM")},
+    {COMPOUND_STRING("KRIS")},
+    {COMPOUND_STRING("LEAF")},
+    {COMPOUND_STRING("LYRA")},
+    {COMPOUND_STRING("USE PC")},
+};
+
 static const struct MenuAction MultichoiceList_BattleMode[] =
 {
     {COMPOUND_STRING("SINGLE BATTLE")},
@@ -906,6 +929,8 @@ static const struct MultichoiceListStruct sMultichoiceLists[] =
     [MULTI_FALLARBOR_TENT_RULES]       = MULTICHOICE(MultichoiceList_FallarborTentRules),
     [MULTI_TAG_MATCH_TYPE]             = MULTICHOICE(MultichoiceList_TagMatchType),
     [MULTI_BERRY_PLOT]                 = MULTICHOICE(MultichoiceList_BerryPlot),
+    [MULTI_PLAYER_OUTFIT_MALE]         = MULTICHOICE(MultichoiceList_PlayerOutfitMale),
+    [MULTI_PLAYER_OUTFIT_FEMALE]       = MULTICHOICE(MultichoiceList_PlayerOutfitFemale),
 };
 
 const u8 *const gStdStrings[] =

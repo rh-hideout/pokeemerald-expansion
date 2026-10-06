@@ -4709,3 +4709,47 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_ApricornTree = {
     .images = sPicTable_ApricornTree,
     .affineAnims = gDummySpriteAffineAnimTable,
 };
+
+#define DEFINE_PLAYER_GRAPHICS_INFO(name, mode, palTag, reflectionTag, objSize, objWidth, objHeight, palSlot, isInanimate, trackType, oamPtr, subspriteTable, animTable) \
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_##name##mode = { \
+    .tileTag = TAG_NONE, \
+    .paletteTag = palTag, \
+    .reflectionPaletteTag = reflectionTag, \
+    .size = objSize, \
+    .width = objWidth, \
+    .height = objHeight, \
+    .paletteSlot = palSlot, \
+    .shadowSize = SHADOW_SIZE_M, \
+    .inanimate = isInanimate, \
+    .compressed = FALSE, \
+    .tracks = trackType, \
+    .oam = oamPtr, \
+    .subspriteTables = subspriteTable, \
+    .anims = animTable, \
+    .images = sPicTable_##name##mode, \
+    .affineAnims = gDummySpriteAffineAnimTable, \
+};
+
+#define DEFINE_PLAYER_GRAPHICS_INFOS(name, playerPaletteTag) \
+DEFINE_PLAYER_GRAPHICS_INFO(name, Normal, playerPaletteTag, OBJ_EVENT_PAL_TAG_BRIDGE_REFLECTION, 512, 16, 32, PALSLOT_PLAYER, FALSE, TRACKS_FOOT, &gObjectEventBaseOam_16x32, sOamTables_16x32, sAnimTable_BrendanMayNormal) \
+DEFINE_PLAYER_GRAPHICS_INFO(name, MachBike, playerPaletteTag, OBJ_EVENT_PAL_TAG_BRIDGE_REFLECTION, 512, 32, 32, PALSLOT_PLAYER, FALSE, TRACKS_BIKE_TIRE, &gObjectEventBaseOam_32x32, sOamTables_32x32, sAnimTable_Standard) \
+DEFINE_PLAYER_GRAPHICS_INFO(name, AcroBike, playerPaletteTag, OBJ_EVENT_PAL_TAG_BRIDGE_REFLECTION, 512, 32, 32, PALSLOT_PLAYER, FALSE, TRACKS_BIKE_TIRE, &gObjectEventBaseOam_32x32, sOamTables_32x32, sAnimTable_AcroBike) \
+DEFINE_PLAYER_GRAPHICS_INFO(name, Surfing, playerPaletteTag, OBJ_EVENT_PAL_TAG_NONE, 512, 32, 32, PALSLOT_PLAYER, FALSE, TRACKS_FOOT, &gObjectEventBaseOam_32x32, sOamTables_32x32, sAnimTable_Surfing) \
+DEFINE_PLAYER_GRAPHICS_INFO(name, FieldMove, playerPaletteTag, OBJ_EVENT_PAL_TAG_BRIDGE_REFLECTION, 512, 32, 32, PALSLOT_PLAYER, FALSE, TRACKS_FOOT, &gObjectEventBaseOam_32x32, sOamTables_32x32, sAnimTable_FieldMove) \
+DEFINE_PLAYER_GRAPHICS_INFO(name, Underwater, OBJ_EVENT_PAL_TAG_PLAYER_UNDERWATER, OBJ_EVENT_PAL_TAG_NONE, 512, 32, 32, PALSLOT_NPC_SPECIAL, FALSE, TRACKS_FOOT, &gObjectEventBaseOam_32x32, sOamTables_32x32, sAnimTable_Standard) \
+DEFINE_PLAYER_GRAPHICS_INFO(name, Fishing, playerPaletteTag, OBJ_EVENT_PAL_TAG_BRIDGE_REFLECTION, 512, 32, 32, PALSLOT_PLAYER, FALSE, TRACKS_FOOT, &gObjectEventBaseOam_32x32, sOamTables_32x32, sAnimTable_Fishing) \
+DEFINE_PLAYER_GRAPHICS_INFO(name, Watering, playerPaletteTag, OBJ_EVENT_PAL_TAG_BRIDGE_REFLECTION, 512, 32, 32, PALSLOT_PLAYER, FALSE, TRACKS_FOOT, &gObjectEventBaseOam_32x32, sOamTables_32x32, sAnimTable_Standard) \
+DEFINE_PLAYER_GRAPHICS_INFO(name, Decorating, playerPaletteTag, OBJ_EVENT_PAL_TAG_BRIDGE_REFLECTION, 256, 16, 32, PALSLOT_NPC_SPECIAL, TRUE, TRACKS_FOOT, &gObjectEventBaseOam_16x32, sOamTables_16x32, sAnimTable_Inanimate)
+
+DEFINE_PLAYER_GRAPHICS_INFOS(Dawn, OBJ_EVENT_PAL_TAG_DAWN)
+DEFINE_PLAYER_GRAPHICS_INFOS(DawnPlatinum, OBJ_EVENT_PAL_TAG_DAWN_PLATINUM)
+DEFINE_PLAYER_GRAPHICS_INFOS(Ethan, OBJ_EVENT_PAL_TAG_ETHAN)
+DEFINE_PLAYER_GRAPHICS_INFOS(Kris, OBJ_EVENT_PAL_TAG_KRIS)
+DEFINE_PLAYER_GRAPHICS_INFOS(Lucas, OBJ_EVENT_PAL_TAG_LUCAS)
+DEFINE_PLAYER_GRAPHICS_INFOS(LucasPlatinum, OBJ_EVENT_PAL_TAG_LUCAS_PLATINUM)
+DEFINE_PLAYER_GRAPHICS_INFOS(Lyra, OBJ_EVENT_PAL_TAG_LYRA)
+DEFINE_PLAYER_GRAPHICS_INFOS(Red, OBJ_EVENT_PAL_TAG_RED)
+DEFINE_PLAYER_GRAPHICS_INFOS(Leaf, OBJ_EVENT_PAL_TAG_LEAF)
+
+#undef DEFINE_PLAYER_GRAPHICS_INFOS
+#undef DEFINE_PLAYER_GRAPHICS_INFO

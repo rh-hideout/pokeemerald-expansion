@@ -297,6 +297,34 @@ static const u8 sPlayerAvatarGfxToStateFlag[GENDER_COUNT][5][2] =
     }
 };
 
+static const u16 sPlayerAvatarOutfitGfxIds[][GENDER_COUNT][PLAYER_AVATAR_STATE_WATERING + 1] =
+{
+    [PLAYER_OUTFIT_ETHAN] =
+    {
+        [MALE] = {OBJ_EVENT_GFX_ETHAN_NORMAL, OBJ_EVENT_GFX_ETHAN_MACH_BIKE, OBJ_EVENT_GFX_ETHAN_ACRO_BIKE, OBJ_EVENT_GFX_ETHAN_SURFING, OBJ_EVENT_GFX_ETHAN_UNDERWATER, OBJ_EVENT_GFX_ETHAN_FIELD_MOVE, OBJ_EVENT_GFX_ETHAN_FISHING, OBJ_EVENT_GFX_ETHAN_WATERING},
+        [FEMALE] = {OBJ_EVENT_GFX_DAWN_NORMAL, OBJ_EVENT_GFX_DAWN_MACH_BIKE, OBJ_EVENT_GFX_DAWN_ACRO_BIKE, OBJ_EVENT_GFX_DAWN_SURFING, OBJ_EVENT_GFX_DAWN_UNDERWATER, OBJ_EVENT_GFX_DAWN_FIELD_MOVE, OBJ_EVENT_GFX_DAWN_FISHING, OBJ_EVENT_GFX_DAWN_WATERING},
+    },
+    [PLAYER_OUTFIT_LUCAS] =
+    {
+        [MALE] = {OBJ_EVENT_GFX_LUCAS_NORMAL, OBJ_EVENT_GFX_LUCAS_MACH_BIKE, OBJ_EVENT_GFX_LUCAS_ACRO_BIKE, OBJ_EVENT_GFX_LUCAS_SURFING, OBJ_EVENT_GFX_LUCAS_UNDERWATER, OBJ_EVENT_GFX_LUCAS_FIELD_MOVE, OBJ_EVENT_GFX_LUCAS_FISHING, OBJ_EVENT_GFX_LUCAS_WATERING},
+        [FEMALE] = {OBJ_EVENT_GFX_DAWN_PLATINUM_NORMAL, OBJ_EVENT_GFX_DAWN_PLATINUM_MACH_BIKE, OBJ_EVENT_GFX_DAWN_PLATINUM_ACRO_BIKE, OBJ_EVENT_GFX_DAWN_PLATINUM_SURFING, OBJ_EVENT_GFX_DAWN_PLATINUM_UNDERWATER, OBJ_EVENT_GFX_DAWN_PLATINUM_FIELD_MOVE, OBJ_EVENT_GFX_DAWN_PLATINUM_FISHING, OBJ_EVENT_GFX_DAWN_PLATINUM_WATERING},
+    },
+    [PLAYER_OUTFIT_LUCAS_PLATINUM] =
+    {
+        [MALE] = {OBJ_EVENT_GFX_LUCAS_PLATINUM_NORMAL, OBJ_EVENT_GFX_LUCAS_PLATINUM_MACH_BIKE, OBJ_EVENT_GFX_LUCAS_PLATINUM_ACRO_BIKE, OBJ_EVENT_GFX_LUCAS_PLATINUM_SURFING, OBJ_EVENT_GFX_LUCAS_PLATINUM_UNDERWATER, OBJ_EVENT_GFX_LUCAS_PLATINUM_FIELD_MOVE, OBJ_EVENT_GFX_LUCAS_PLATINUM_FISHING, OBJ_EVENT_GFX_LUCAS_PLATINUM_WATERING},
+        [FEMALE] = {OBJ_EVENT_GFX_KRIS_NORMAL, OBJ_EVENT_GFX_KRIS_MACH_BIKE, OBJ_EVENT_GFX_KRIS_ACRO_BIKE, OBJ_EVENT_GFX_KRIS_SURFING, OBJ_EVENT_GFX_KRIS_UNDERWATER, OBJ_EVENT_GFX_KRIS_FIELD_MOVE, OBJ_EVENT_GFX_KRIS_FISHING, OBJ_EVENT_GFX_KRIS_WATERING},
+    },
+    [PLAYER_OUTFIT_RED] =
+    {
+        [MALE] = {OBJ_EVENT_GFX_RED_NORMAL, OBJ_EVENT_GFX_RED_MACH_BIKE, OBJ_EVENT_GFX_RED_ACRO_BIKE, OBJ_EVENT_GFX_RED_SURFING, OBJ_EVENT_GFX_RED_UNDERWATER, OBJ_EVENT_GFX_RED_FIELD_MOVE, OBJ_EVENT_GFX_RED_FISHING, OBJ_EVENT_GFX_RED_WATERING},
+        [FEMALE] = {OBJ_EVENT_GFX_LEAF_NORMAL, OBJ_EVENT_GFX_LEAF_MACH_BIKE, OBJ_EVENT_GFX_LEAF_ACRO_BIKE, OBJ_EVENT_GFX_LEAF_SURFING, OBJ_EVENT_GFX_LEAF_UNDERWATER, OBJ_EVENT_GFX_LEAF_FIELD_MOVE, OBJ_EVENT_GFX_LEAF_FISHING, OBJ_EVENT_GFX_LEAF_WATERING},
+    },
+    [PLAYER_OUTFIT_LYRA] =
+    {
+        [FEMALE] = {OBJ_EVENT_GFX_LYRA_NORMAL, OBJ_EVENT_GFX_LYRA_MACH_BIKE, OBJ_EVENT_GFX_LYRA_ACRO_BIKE, OBJ_EVENT_GFX_LYRA_SURFING, OBJ_EVENT_GFX_LYRA_UNDERWATER, OBJ_EVENT_GFX_LYRA_FIELD_MOVE, OBJ_EVENT_GFX_LYRA_FISHING, OBJ_EVENT_GFX_LYRA_WATERING},
+    },
+};
+
 static bool8 (*const sArrowWarpMetatileBehaviorChecks2[])(u8) =  //Duplicate of sArrowWarpMetatileBehaviorChecks
 {
     [DIR_SOUTH - 1] = MetatileBehavior_IsSouthArrowWarp,
@@ -1484,6 +1512,25 @@ u16 GetRivalAvatarGraphicsIdByStateIdAndGender(u8 state, u8 gender)
 
 u16 GetPlayerAvatarGraphicsIdByStateIdAndGender(u8 state, u8 gender)
 {
+    u16 outfit = VarGet(VAR_PLAYER_OUTFIT);
+
+    if (state == PLAYER_AVATAR_STATE_VSSEEKER)
+        state = PLAYER_AVATAR_STATE_FIELD_MOVE;
+    if (state > PLAYER_AVATAR_STATE_WATERING)
+        state = PLAYER_AVATAR_STATE_NORMAL;
+
+    if (outfit == PLAYER_OUTFIT_RS)
+    {
+        if (state == PLAYER_AVATAR_STATE_NORMAL)
+            return GetRSAvatarGraphicsIdByGender(gender);
+    }
+    else if (outfit >= PLAYER_OUTFIT_ETHAN
+          && outfit <= PLAYER_OUTFIT_LYRA
+          && sPlayerAvatarOutfitGfxIds[outfit][gender][state] != 0)
+    {
+        return sPlayerAvatarOutfitGfxIds[outfit][gender][state];
+    }
+
     return sPlayerAvatarGfxIds[state][gender];
 }
 
@@ -1514,6 +1561,47 @@ u8 GetPlayerAvatarGenderByGraphicsId(u16 gfxId)
     case OBJ_EVENT_GFX_MAY_UNDERWATER:
     case OBJ_EVENT_GFX_MAY_FISHING:
     case OBJ_EVENT_GFX_MAY_WATERING:
+    case OBJ_EVENT_GFX_LINK_RS_MAY:
+    case OBJ_EVENT_GFX_DAWN_NORMAL:
+    case OBJ_EVENT_GFX_DAWN_MACH_BIKE:
+    case OBJ_EVENT_GFX_DAWN_ACRO_BIKE:
+    case OBJ_EVENT_GFX_DAWN_SURFING:
+    case OBJ_EVENT_GFX_DAWN_FIELD_MOVE:
+    case OBJ_EVENT_GFX_DAWN_UNDERWATER:
+    case OBJ_EVENT_GFX_DAWN_FISHING:
+    case OBJ_EVENT_GFX_DAWN_WATERING:
+    case OBJ_EVENT_GFX_DAWN_PLATINUM_NORMAL:
+    case OBJ_EVENT_GFX_DAWN_PLATINUM_MACH_BIKE:
+    case OBJ_EVENT_GFX_DAWN_PLATINUM_ACRO_BIKE:
+    case OBJ_EVENT_GFX_DAWN_PLATINUM_SURFING:
+    case OBJ_EVENT_GFX_DAWN_PLATINUM_FIELD_MOVE:
+    case OBJ_EVENT_GFX_DAWN_PLATINUM_UNDERWATER:
+    case OBJ_EVENT_GFX_DAWN_PLATINUM_FISHING:
+    case OBJ_EVENT_GFX_DAWN_PLATINUM_WATERING:
+    case OBJ_EVENT_GFX_KRIS_NORMAL:
+    case OBJ_EVENT_GFX_KRIS_MACH_BIKE:
+    case OBJ_EVENT_GFX_KRIS_ACRO_BIKE:
+    case OBJ_EVENT_GFX_KRIS_SURFING:
+    case OBJ_EVENT_GFX_KRIS_FIELD_MOVE:
+    case OBJ_EVENT_GFX_KRIS_UNDERWATER:
+    case OBJ_EVENT_GFX_KRIS_FISHING:
+    case OBJ_EVENT_GFX_KRIS_WATERING:
+    case OBJ_EVENT_GFX_LEAF_NORMAL:
+    case OBJ_EVENT_GFX_LEAF_MACH_BIKE:
+    case OBJ_EVENT_GFX_LEAF_ACRO_BIKE:
+    case OBJ_EVENT_GFX_LEAF_SURFING:
+    case OBJ_EVENT_GFX_LEAF_FIELD_MOVE:
+    case OBJ_EVENT_GFX_LEAF_UNDERWATER:
+    case OBJ_EVENT_GFX_LEAF_FISHING:
+    case OBJ_EVENT_GFX_LEAF_WATERING:
+    case OBJ_EVENT_GFX_LYRA_NORMAL:
+    case OBJ_EVENT_GFX_LYRA_MACH_BIKE:
+    case OBJ_EVENT_GFX_LYRA_ACRO_BIKE:
+    case OBJ_EVENT_GFX_LYRA_SURFING:
+    case OBJ_EVENT_GFX_LYRA_FIELD_MOVE:
+    case OBJ_EVENT_GFX_LYRA_UNDERWATER:
+    case OBJ_EVENT_GFX_LYRA_FISHING:
+    case OBJ_EVENT_GFX_LYRA_WATERING:
         return FEMALE;
     default:
         return MALE;
@@ -1582,7 +1670,7 @@ static u8 GetPlayerAvatarStateTransitionByGraphicsId(u16 graphicsId, u8 gender)
 
     for (i = 0; i < ARRAY_COUNT(sPlayerAvatarGfxToStateFlag[0]); i++)
     {
-        if (sPlayerAvatarGfxToStateFlag[gender][i][0] == graphicsId)
+        if (GetPlayerAvatarGraphicsIdByStateIdAndGender(i, gender) == graphicsId)
             return sPlayerAvatarGfxToStateFlag[gender][i][1];
     }
     return PLAYER_AVATAR_FLAG_ON_FOOT;
@@ -1596,9 +1684,41 @@ u16 GetPlayerAvatarGraphicsIdByCurrentState(void)
     for (i = 0; i < ARRAY_COUNT(sPlayerAvatarGfxToStateFlag[0]); i++)
     {
         if (sPlayerAvatarGfxToStateFlag[gPlayerAvatar.gender][i][1] & flags)
-            return sPlayerAvatarGfxToStateFlag[gPlayerAvatar.gender][i][0];
+            return GetPlayerAvatarGraphicsIdByStateIdAndGender(i, gPlayerAvatar.gender);
     }
     return 0;
+}
+
+void UpdatePlayerAvatarOutfit(void)
+{
+    static const u16 playerOutfitPaletteTags[] =
+    {
+        OBJ_EVENT_PAL_TAG_DAWN,
+        OBJ_EVENT_PAL_TAG_DAWN_PLATINUM,
+        OBJ_EVENT_PAL_TAG_ETHAN,
+        OBJ_EVENT_PAL_TAG_KRIS,
+        OBJ_EVENT_PAL_TAG_LUCAS,
+        OBJ_EVENT_PAL_TAG_LUCAS_PLATINUM,
+        OBJ_EVENT_PAL_TAG_LYRA,
+        OBJ_EVENT_PAL_TAG_RED,
+        OBJ_EVENT_PAL_TAG_LEAF,
+    };
+    struct ObjectEvent *playerObject = &gObjectEvents[gPlayerAvatar.objectEventId];
+    u16 oldPaletteTag = GetObjectEventGraphicsInfo(playerObject->graphicsId)->paletteTag;
+    u16 graphicsId = GetPlayerAvatarGraphicsIdByCurrentState();
+    u16 newPaletteTag = GetObjectEventGraphicsInfo(graphicsId)->paletteTag;
+    u8 i;
+
+    LoadPlayerObjectEventPalette(gPlayerAvatar.gender);
+    ObjectEventSetGraphicsId(playerObject, graphicsId);
+    ObjectEventTurn(playerObject, playerObject->facingDirection);
+
+    for (i = 0; i < ARRAY_COUNT(playerOutfitPaletteTags); i++)
+    {
+        if (playerOutfitPaletteTags[i] != newPaletteTag
+         && (playerOutfitPaletteTags[i] == oldPaletteTag || oldPaletteTag == OBJ_EVENT_PAL_TAG_PLAYER_UNDERWATER))
+            FreeSpritePaletteByTag(playerOutfitPaletteTags[i]);
+    }
 }
 
 void SetPlayerAvatarExtraStateTransition(u16 graphicsId, u8 transitionFlag)

@@ -453,6 +453,74 @@ static const struct SpriteFrameImage sPicTable_MayFieldMove[] = {
     overworld_ascending_frames(gObjectEventPic_MayFieldMove, 4, 4),
 };
 
+#define DEFINE_PLAYER_PIC_TABLES(name) \
+static const struct SpriteFrameImage sPicTable_##name##Normal[] = { \
+    overworld_ascending_frames(gObjectEventPic_##name##NormalRunning, 2, 4), \
+}; \
+static const struct SpriteFrameImage sPicTable_##name##MachBike[] = { \
+    overworld_ascending_frames(gObjectEventPic_##name##MachBike, 4, 4), \
+}; \
+static const struct SpriteFrameImage sPicTable_##name##AcroBike[] = { \
+    overworld_ascending_frames(gObjectEventPic_##name##AcroBike, 4, 4), \
+}; \
+static const struct SpriteFrameImage sPicTable_##name##Surfing[] = { \
+    overworld_frame(gObjectEventPic_##name##Surfing, 4, 4, 0), \
+    overworld_frame(gObjectEventPic_##name##Surfing, 4, 4, 2), \
+    overworld_frame(gObjectEventPic_##name##Surfing, 4, 4, 4), \
+    overworld_frame(gObjectEventPic_##name##Surfing, 4, 4, 0), \
+    overworld_frame(gObjectEventPic_##name##Surfing, 4, 4, 0), \
+    overworld_frame(gObjectEventPic_##name##Surfing, 4, 4, 2), \
+    overworld_frame(gObjectEventPic_##name##Surfing, 4, 4, 2), \
+    overworld_frame(gObjectEventPic_##name##Surfing, 4, 4, 4), \
+    overworld_frame(gObjectEventPic_##name##Surfing, 4, 4, 4), \
+    overworld_frame(gObjectEventPic_##name##Surfing, 4, 4, 1), \
+    overworld_frame(gObjectEventPic_##name##Surfing, 4, 4, 3), \
+    overworld_frame(gObjectEventPic_##name##Surfing, 4, 4, 5), \
+}; \
+static const struct SpriteFrameImage sPicTable_##name##Underwater[] = { \
+    overworld_frame(gObjectEventPic_##name##Underwater, 4, 4, 0), \
+    overworld_frame(gObjectEventPic_##name##Underwater, 4, 4, 1), \
+    overworld_frame(gObjectEventPic_##name##Underwater, 4, 4, 2), \
+    overworld_frame(gObjectEventPic_##name##Underwater, 4, 4, 0), \
+    overworld_frame(gObjectEventPic_##name##Underwater, 4, 4, 0), \
+    overworld_frame(gObjectEventPic_##name##Underwater, 4, 4, 1), \
+    overworld_frame(gObjectEventPic_##name##Underwater, 4, 4, 1), \
+    overworld_frame(gObjectEventPic_##name##Underwater, 4, 4, 2), \
+    overworld_frame(gObjectEventPic_##name##Underwater, 4, 4, 2), \
+}; \
+static const struct SpriteFrameImage sPicTable_##name##FieldMove[] = { \
+    overworld_ascending_frames(gObjectEventPic_##name##FieldMove, 4, 4), \
+}; \
+static const struct SpriteFrameImage sPicTable_##name##Fishing[] = { \
+    overworld_ascending_frames(gObjectEventPic_##name##Fishing, 4, 4), \
+}; \
+static const struct SpriteFrameImage sPicTable_##name##Watering[] = { \
+    overworld_frame(gObjectEventPic_##name##Watering, 4, 4, 0), \
+    overworld_frame(gObjectEventPic_##name##Watering, 4, 4, 2), \
+    overworld_frame(gObjectEventPic_##name##Watering, 4, 4, 4), \
+    overworld_frame(gObjectEventPic_##name##Watering, 4, 4, 1), \
+    overworld_frame(gObjectEventPic_##name##Watering, 4, 4, 1), \
+    overworld_frame(gObjectEventPic_##name##Watering, 4, 4, 3), \
+    overworld_frame(gObjectEventPic_##name##Watering, 4, 4, 3), \
+    overworld_frame(gObjectEventPic_##name##Watering, 4, 4, 5), \
+    overworld_frame(gObjectEventPic_##name##Watering, 4, 4, 5), \
+}; \
+static const struct SpriteFrameImage sPicTable_##name##Decorating[] = { \
+    obj_frame_tiles(gObjectEventPic_##name##Decorating), \
+};
+
+DEFINE_PLAYER_PIC_TABLES(Dawn)
+DEFINE_PLAYER_PIC_TABLES(DawnPlatinum)
+DEFINE_PLAYER_PIC_TABLES(Ethan)
+DEFINE_PLAYER_PIC_TABLES(Kris)
+DEFINE_PLAYER_PIC_TABLES(Lucas)
+DEFINE_PLAYER_PIC_TABLES(LucasPlatinum)
+DEFINE_PLAYER_PIC_TABLES(Lyra)
+DEFINE_PLAYER_PIC_TABLES(Red)
+DEFINE_PLAYER_PIC_TABLES(Leaf)
+
+#undef DEFINE_PLAYER_PIC_TABLES
+
 static const struct SpriteFrameImage sPicTable_Cameraman[] = {
     overworld_ascending_frames(gObjectEventPic_Cameraman, 2, 4),
 };

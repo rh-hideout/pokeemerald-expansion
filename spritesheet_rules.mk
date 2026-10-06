@@ -123,6 +123,19 @@ $(OBJEVENTGFXDIR)/people/may/underwater.4bpp: %.4bpp: %.png
 	$(GFX) $< $@ -mwidth 4 -mheight 4
 
 
+PLAYER_OUTFIT_GFX_DIRS := $(addprefix $(OBJEVENTGFXDIR)/people/,dawn dawn_platinum ethan kris lucas lucas_platinum lyra red leaf)
+PLAYER_OUTFIT_WALKING_SHEETS := $(foreach dir,$(PLAYER_OUTFIT_GFX_DIRS),$(addprefix $(dir)/,walking.4bpp running.4bpp))
+PLAYER_OUTFIT_32X32_SHEETS := $(foreach dir,$(PLAYER_OUTFIT_GFX_DIRS),$(addprefix $(dir)/,field_move.4bpp surfing.4bpp mach_bike.4bpp acro_bike.4bpp fishing.4bpp watering.4bpp underwater.4bpp))
+
+$(PLAYER_OUTFIT_WALKING_SHEETS): %.4bpp: %.png
+	$(GFX) $< $@ -mwidth 2 -mheight 4
+
+$(PLAYER_OUTFIT_32X32_SHEETS): %.4bpp: %.png
+	$(GFX) $< $@ -mwidth 4 -mheight 4
+
+$(PLAYER_OUTFIT_WALKING_SHEETS) $(PLAYER_OUTFIT_32X32_SHEETS): spritesheet_rules.mk
+
+
 $(OBJEVENTGFXDIR)/people/ruby_sapphire_brendan/walking.4bpp: %.4bpp: %.png
 	$(GFX) $< $@ -mwidth 2 -mheight 4
 

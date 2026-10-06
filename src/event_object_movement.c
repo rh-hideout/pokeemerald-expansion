@@ -508,6 +508,15 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_EnemyZigzagoon,        OBJ_EVENT_PAL_TAG_ZIGZAGOON},
     {gObjectEventPal_May,                   OBJ_EVENT_PAL_TAG_MAY},
     {gObjectEventPal_MayReflection,         OBJ_EVENT_PAL_TAG_MAY_REFLECTION},
+    {gObjectEventPal_Dawn,                  OBJ_EVENT_PAL_TAG_DAWN},
+    {gObjectEventPal_DawnPlatinum,          OBJ_EVENT_PAL_TAG_DAWN_PLATINUM},
+    {gObjectEventPal_Ethan,                 OBJ_EVENT_PAL_TAG_ETHAN},
+    {gObjectEventPal_Kris,                  OBJ_EVENT_PAL_TAG_KRIS},
+    {gObjectEventPal_Lucas,                 OBJ_EVENT_PAL_TAG_LUCAS},
+    {gObjectEventPal_LucasPlatinum,         OBJ_EVENT_PAL_TAG_LUCAS_PLATINUM},
+    {gObjectEventPal_Lyra,                  OBJ_EVENT_PAL_TAG_LYRA},
+    {gObjectEventPal_Red,                   OBJ_EVENT_PAL_TAG_RED},
+    {gObjectEventPal_Leaf,                  OBJ_EVENT_PAL_TAG_LEAF},
     {gObjectEventPal_MovingBox,             OBJ_EVENT_PAL_TAG_MOVING_BOX},
     {gObjectEventPal_CableCar,              OBJ_EVENT_PAL_TAG_CABLE_CAR},
     {gObjectEventPal_SSTidal,               OBJ_EVENT_PAL_TAG_SSTIDAL},
@@ -2980,8 +2989,12 @@ static void ObjectEventSetGraphics(struct ObjectEvent *objectEvent, const struct
 
 void ObjectEventSetGraphicsId(struct ObjectEvent *objectEvent, u16 graphicsId)
 {
+    const struct ObjectEventGraphicsInfo *graphicsInfo = GetObjectEventGraphicsInfo(graphicsId);
+
+    if (objectEvent->isPlayer)
+        LoadObjectEventPalette(graphicsInfo->paletteTag);
     objectEvent->graphicsId = graphicsId;
-    ObjectEventSetGraphics(objectEvent, GetObjectEventGraphicsInfo(graphicsId));
+    ObjectEventSetGraphics(objectEvent, graphicsInfo);
     objectEvent->graphicsId = graphicsId;
 }
 
@@ -3169,16 +3182,42 @@ u8 LoadObjectEventPalette(u16 paletteTag)
 u8 LoadPlayerObjectEventPalette(u8 gender)
 {
     u16 paletteTag;
-    switch (gender)
+
+    if (gender == gPlayerAvatar.gender
+     && gPlayerAvatar.objectEventId < OBJECT_EVENTS_COUNT
+     && gObjectEvents[gPlayerAvatar.objectEventId].active)
     {
-        default:
-        case MALE:
-            paletteTag = OBJ_EVENT_PAL_TAG_BRENDAN;
-            break;
-        case FEMALE:
-            paletteTag = OBJ_EVENT_PAL_TAG_MAY;
-            break;
+        u16 graphicsId = GetPlayerAvatarGraphicsIdByCurrentState();
+        paletteTag = GetObjectEventGraphicsInfo(graphicsId)->paletteTag;
     }
+    else
+    {
+        switch (VarGet(VAR_PLAYER_OUTFIT))
+        {
+        case PLAYER_OUTFIT_RS:
+            paletteTag = gender == FEMALE ? OBJ_EVENT_PAL_TAG_RS_MAY : OBJ_EVENT_PAL_TAG_RS_BRENDAN;
+            break;
+        case PLAYER_OUTFIT_ETHAN:
+            paletteTag = gender == FEMALE ? OBJ_EVENT_PAL_TAG_DAWN : OBJ_EVENT_PAL_TAG_ETHAN;
+            break;
+        case PLAYER_OUTFIT_LUCAS:
+            paletteTag = gender == FEMALE ? OBJ_EVENT_PAL_TAG_DAWN_PLATINUM : OBJ_EVENT_PAL_TAG_LUCAS;
+            break;
+        case PLAYER_OUTFIT_LUCAS_PLATINUM:
+            paletteTag = gender == FEMALE ? OBJ_EVENT_PAL_TAG_KRIS : OBJ_EVENT_PAL_TAG_LUCAS_PLATINUM;
+            break;
+        case PLAYER_OUTFIT_RED:
+            paletteTag = gender == FEMALE ? OBJ_EVENT_PAL_TAG_LEAF : OBJ_EVENT_PAL_TAG_RED;
+            break;
+        case PLAYER_OUTFIT_LYRA:
+            paletteTag = gender == FEMALE ? OBJ_EVENT_PAL_TAG_LYRA : OBJ_EVENT_PAL_TAG_BRENDAN;
+            break;
+        default:
+            paletteTag = gender == FEMALE ? OBJ_EVENT_PAL_TAG_MAY : OBJ_EVENT_PAL_TAG_BRENDAN;
+            break;
+        }
+    }
+
     return LoadObjectEventPalette(paletteTag);
 }
 

@@ -236,8 +236,22 @@ LittlerootTown_BrendansHouse_2F_Movement_PlayerWatchBrendanEast:
 LittlerootTown_BrendansHouse_2F_EventScript_PC::
 	lockall
 	checkplayergender
-	goto_if_eq VAR_RESULT, MALE, LittlerootTown_BrendansHouse_2F_EventScript_CheckPlayersPC
+	goto_if_eq VAR_RESULT, MALE, LittlerootTown_BrendansHouse_2F_EventScript_ChoosePlayerOutfit
 	goto_if_eq VAR_RESULT, FEMALE, LittlerootTown_BrendansHouse_2F_EventScript_CheckRivalsPC
+	end
+
+LittlerootTown_BrendansHouse_2F_EventScript_ChoosePlayerOutfit::
+	multichoice 0, 0, MULTI_PLAYER_OUTFIT_MALE, FALSE
+	goto_if_eq VAR_RESULT, MULTI_B_PRESSED, LittlerootTown_BrendansHouse_2F_EventScript_CancelOutfit
+	goto_if_eq VAR_RESULT, PLAYER_OUTFIT_MALE_USE_PC, LittlerootTown_BrendansHouse_2F_EventScript_CheckPlayersPC
+	copyvar VAR_PLAYER_OUTFIT, VAR_RESULT
+	special UpdatePlayerAvatarOutfit
+	msgbox LittlerootTown_BrendansHouse_2F_Text_PlayerOutfitChanged, MSGBOX_DEFAULT
+	releaseall
+	end
+
+LittlerootTown_BrendansHouse_2F_EventScript_CancelOutfit::
+	releaseall
 	end
 
 LittlerootTown_BrendansHouse_2F_EventScript_CheckPlayersPC::
@@ -261,6 +275,9 @@ LittlerootTown_BrendansHouse_2F_EventScript_CheckRivalsPC::
 	msgbox gText_PokemonTrainerSchoolEmail, MSGBOX_DEFAULT
 	releaseall
 	end
+
+LittlerootTown_BrendansHouse_2F_Text_PlayerOutfitChanged:
+	.string "You changed into a different outfit.$"
 
 PlayersHouse_2F_EventScript_Notebook::
 	msgbox PlayersHouse_2F_Text_Notebook, MSGBOX_SIGN

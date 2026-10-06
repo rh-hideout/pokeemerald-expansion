@@ -248,10 +248,92 @@
 #define OBJ_EVENT_GFX_LIGHT_SPRITE               241
 #define OBJ_EVENT_GFX_APRICORN_TREE              242
 
+#define OBJ_EVENT_GFX_DAWN_NORMAL                243
+#define OBJ_EVENT_GFX_DAWN_MACH_BIKE             244
+#define OBJ_EVENT_GFX_DAWN_ACRO_BIKE             245
+#define OBJ_EVENT_GFX_DAWN_SURFING               246
+#define OBJ_EVENT_GFX_DAWN_FIELD_MOVE            247
+#define OBJ_EVENT_GFX_DAWN_UNDERWATER            248
+#define OBJ_EVENT_GFX_DAWN_FISHING               249
+#define OBJ_EVENT_GFX_DAWN_WATERING              250
+#define OBJ_EVENT_GFX_DAWN_DECORATING            251
+#define OBJ_EVENT_GFX_DAWN_PLATINUM_NORMAL       252
+#define OBJ_EVENT_GFX_DAWN_PLATINUM_MACH_BIKE    253
+#define OBJ_EVENT_GFX_DAWN_PLATINUM_ACRO_BIKE    254
+#define OBJ_EVENT_GFX_DAWN_PLATINUM_SURFING      255
+#define OBJ_EVENT_GFX_DAWN_PLATINUM_FIELD_MOVE   256
+#define OBJ_EVENT_GFX_DAWN_PLATINUM_UNDERWATER   257
+#define OBJ_EVENT_GFX_DAWN_PLATINUM_FISHING      258
+#define OBJ_EVENT_GFX_DAWN_PLATINUM_WATERING     259
+#define OBJ_EVENT_GFX_DAWN_PLATINUM_DECORATING   260
+#define OBJ_EVENT_GFX_ETHAN_NORMAL               261
+#define OBJ_EVENT_GFX_ETHAN_MACH_BIKE            262
+#define OBJ_EVENT_GFX_ETHAN_ACRO_BIKE            263
+#define OBJ_EVENT_GFX_ETHAN_SURFING              264
+#define OBJ_EVENT_GFX_ETHAN_FIELD_MOVE           265
+#define OBJ_EVENT_GFX_ETHAN_UNDERWATER           266
+#define OBJ_EVENT_GFX_ETHAN_FISHING              267
+#define OBJ_EVENT_GFX_ETHAN_WATERING             268
+#define OBJ_EVENT_GFX_ETHAN_DECORATING           269
+#define OBJ_EVENT_GFX_KRIS_NORMAL                270
+#define OBJ_EVENT_GFX_KRIS_MACH_BIKE             271
+#define OBJ_EVENT_GFX_KRIS_ACRO_BIKE             272
+#define OBJ_EVENT_GFX_KRIS_SURFING               273
+#define OBJ_EVENT_GFX_KRIS_FIELD_MOVE            274
+#define OBJ_EVENT_GFX_KRIS_UNDERWATER            275
+#define OBJ_EVENT_GFX_KRIS_FISHING               276
+#define OBJ_EVENT_GFX_KRIS_WATERING              277
+#define OBJ_EVENT_GFX_KRIS_DECORATING            278
+#define OBJ_EVENT_GFX_LUCAS_NORMAL               279
+#define OBJ_EVENT_GFX_LUCAS_MACH_BIKE            280
+#define OBJ_EVENT_GFX_LUCAS_ACRO_BIKE            281
+#define OBJ_EVENT_GFX_LUCAS_SURFING              282
+#define OBJ_EVENT_GFX_LUCAS_FIELD_MOVE           283
+#define OBJ_EVENT_GFX_LUCAS_UNDERWATER           284
+#define OBJ_EVENT_GFX_LUCAS_FISHING              285
+#define OBJ_EVENT_GFX_LUCAS_WATERING             286
+#define OBJ_EVENT_GFX_LUCAS_DECORATING           287
+#define OBJ_EVENT_GFX_LUCAS_PLATINUM_NORMAL      288
+#define OBJ_EVENT_GFX_LUCAS_PLATINUM_MACH_BIKE   289
+#define OBJ_EVENT_GFX_LUCAS_PLATINUM_ACRO_BIKE   290
+#define OBJ_EVENT_GFX_LUCAS_PLATINUM_SURFING     291
+#define OBJ_EVENT_GFX_LUCAS_PLATINUM_FIELD_MOVE  292
+#define OBJ_EVENT_GFX_LUCAS_PLATINUM_UNDERWATER  293
+#define OBJ_EVENT_GFX_LUCAS_PLATINUM_FISHING     294
+#define OBJ_EVENT_GFX_LUCAS_PLATINUM_WATERING    295
+#define OBJ_EVENT_GFX_LUCAS_PLATINUM_DECORATING  296
+#define OBJ_EVENT_GFX_LYRA_NORMAL                297
+#define OBJ_EVENT_GFX_LYRA_MACH_BIKE             298
+#define OBJ_EVENT_GFX_LYRA_ACRO_BIKE             299
+#define OBJ_EVENT_GFX_LYRA_SURFING               300
+#define OBJ_EVENT_GFX_LYRA_FIELD_MOVE            301
+#define OBJ_EVENT_GFX_LYRA_UNDERWATER            302
+#define OBJ_EVENT_GFX_LYRA_FISHING               303
+#define OBJ_EVENT_GFX_LYRA_WATERING              304
+#define OBJ_EVENT_GFX_LYRA_DECORATING            305
+#define OBJ_EVENT_GFX_RED_NORMAL                 306
+#define OBJ_EVENT_GFX_RED_MACH_BIKE              307
+#define OBJ_EVENT_GFX_RED_ACRO_BIKE              308
+#define OBJ_EVENT_GFX_RED_SURFING                309
+#define OBJ_EVENT_GFX_RED_FIELD_MOVE             310
+#define OBJ_EVENT_GFX_RED_UNDERWATER             311
+#define OBJ_EVENT_GFX_RED_FISHING                312
+#define OBJ_EVENT_GFX_RED_WATERING               313
+#define OBJ_EVENT_GFX_RED_DECORATING             314
+#define OBJ_EVENT_GFX_LEAF_NORMAL                315
+#define OBJ_EVENT_GFX_LEAF_MACH_BIKE             316
+#define OBJ_EVENT_GFX_LEAF_ACRO_BIKE             317
+#define OBJ_EVENT_GFX_LEAF_SURFING               318
+#define OBJ_EVENT_GFX_LEAF_FIELD_MOVE            319
+#define OBJ_EVENT_GFX_LEAF_UNDERWATER            320
+#define OBJ_EVENT_GFX_LEAF_FISHING               321
+#define OBJ_EVENT_GFX_LEAF_WATERING              322
+#define OBJ_EVENT_GFX_LEAF_DECORATING            323
+
 // NOTE: The maximum amount of object events has been expanded from 255 to 65535.
 // Since dynamic graphics ids still require at least 16 free values, the actual limit
 // is 65519, but even considering follower Pokémon, this should be more than enough :)
-#define NUM_OBJ_EVENT_GFX                        243
+#define NUM_OBJ_EVENT_GFX                        324
 
 
 // These are dynamic object gfx ids.
@@ -381,6 +463,15 @@
 #define OBJ_EVENT_PAL_TAG_RS_BRENDAN              0x1122
 #define OBJ_EVENT_PAL_TAG_RS_MAY                  0x1123
 #define OBJ_EVENT_PAL_TAG_DYNAMIC                 0x1124
+#define OBJ_EVENT_PAL_TAG_DAWN                   0x1125
+#define OBJ_EVENT_PAL_TAG_DAWN_PLATINUM          0x1126
+#define OBJ_EVENT_PAL_TAG_ETHAN                  0x1127
+#define OBJ_EVENT_PAL_TAG_KRIS                   0x1128
+#define OBJ_EVENT_PAL_TAG_LUCAS                  0x1129
+#define OBJ_EVENT_PAL_TAG_LUCAS_PLATINUM         0x112A
+#define OBJ_EVENT_PAL_TAG_LYRA                   0x112B
+#define OBJ_EVENT_PAL_TAG_RED                    0x112C
+#define OBJ_EVENT_PAL_TAG_LEAF                   0x112D
 
 #if OW_FOLLOWERS_POKEBALLS
 // Vanilla
