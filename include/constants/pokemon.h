@@ -100,6 +100,14 @@ enum __attribute__((packed)) Stat
 // Shiny odds
 #define SHINY_ODDS 8 // Actual probability is SHINY_ODDS/65536
 
+enum ShinyOddsOption
+{
+    SHINY_ODDS_OPTION_DEFAULT,
+    SHINY_ODDS_OPTION_1_IN_1000,
+    SHINY_ODDS_OPTION_1_IN_100,
+    SHINY_ODDS_OPTION_1_IN_4,
+};
+
 // Ribbon IDs used by TV and Pokénav
 #define CHAMPION_RIBBON       0
 #define COOL_RIBBON_NORMAL    1

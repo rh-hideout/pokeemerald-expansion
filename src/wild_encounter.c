@@ -585,12 +585,16 @@ void CreateWildMon(u16 species, u8 level)
         else
             gender = MON_FEMALE;
 
+        SetWildShinyOddsActive(TRUE);
         CreateMonWithGenderNatureLetter(&gEnemyParty[0], species, level, USE_RANDOM_IVS, gender, PickWildMonNature(), 0);
+        SetWildShinyOddsActive(FALSE);
         NuzlockePrepareWildEncounter(species);
         return;
     }
 
+    SetWildShinyOddsActive(TRUE);
     CreateMonWithNature(&gEnemyParty[0], species, level, USE_RANDOM_IVS, PickWildMonNature());
+    SetWildShinyOddsActive(FALSE);
     NuzlockePrepareWildEncounter(species);
 }
 #ifdef BUGFIX

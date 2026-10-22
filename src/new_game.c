@@ -107,6 +107,7 @@ static void SetDefaultOptions(void)
     gSaveBlock2Ptr->optionsExpShare = TRUE;
     gSaveBlock2Ptr->optionsFollowerPokemon = FALSE;
     gSaveBlock2Ptr->optionsHideEffectiveness = FALSE;
+    gSaveBlock2Ptr->optionsWildShinyOdds = SHINY_ODDS_OPTION_DEFAULT;
     gSaveBlock2Ptr->regionMapZoom = FALSE;
 }
 

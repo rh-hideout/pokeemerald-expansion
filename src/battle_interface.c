@@ -1715,7 +1715,7 @@ static void SpriteCB_StatusSummaryBalls_OnSwitchout(struct Sprite *sprite)
 static void UpdateNickInHealthbox(u8 healthboxSpriteId, struct Pokemon *mon)
 {
     u8 nickname[POKEMON_NAME_LENGTH + 1];
-    void *ptr;
+    u8 *ptr;
     u32 windowId, spriteTileNum, species;
     u8 *windowTileData;
     u8 gender;
@@ -1727,6 +1727,11 @@ static void UpdateNickInHealthbox(u8 healthboxSpriteId, struct Pokemon *mon)
     GetMonData(mon, MON_DATA_NICKNAME, nickname);
     StringGet_Nickname(nickname);
     ptr = StringAppend(gDisplayedStringBattle, nickname);
+    if (IsMonShiny(mon))
+    {
+        *ptr++ = CHAR_BULLET;
+        *ptr = EOS;
+    }
 
     gender = GetMonGender(mon);
     species = GetMonData(mon, MON_DATA_SPECIES);

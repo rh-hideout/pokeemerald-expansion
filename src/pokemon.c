@@ -95,6 +95,7 @@ EWRAM_DATA struct Pokemon gEnemyParty[PARTY_SIZE] = {0};
 EWRAM_DATA struct SpriteTemplate gMultiuseSpriteTemplate = {0};
 EWRAM_DATA static struct MonSpritesGfxManager *sMonSpritesGfxManagers[MON_SPR_GFX_MANAGERS_COUNT] = {NULL};
 EWRAM_DATA static u8 sTriedEvolving = 0;
+EWRAM_DATA static bool32 sWildShinyOddsActive = FALSE;
 EWRAM_DATA u16 gFollowerSteps = 0;
 
 #include "data/abilities.h"
@@ -1038,6 +1039,30 @@ void CreateMon(struct Pokemon *mon, u16 species, u8 level, u8 fixedIV, u8 hasFix
     CalculateMonStats(mon);
 }
 
+void SetWildShinyOddsActive(bool32 active)
+{
+    sWildShinyOddsActive = active;
+}
+
+static u32 GetShinyOddsForMon(void)
+{
+    if (!sWildShinyOddsActive)
+        return SHINY_ODDS;
+
+    switch (gSaveBlock2Ptr->optionsWildShinyOdds)
+    {
+    case SHINY_ODDS_OPTION_1_IN_1000:
+        return 66;
+    case SHINY_ODDS_OPTION_1_IN_100:
+        return 655;
+    case SHINY_ODDS_OPTION_1_IN_4:
+        return 16384;
+    case SHINY_ODDS_OPTION_DEFAULT:
+    default:
+        return SHINY_ODDS;
+    }
+}
+
 void CreateBoxMon(struct BoxPokemon *boxMon, u16 species, u8 level, u8 fixedIV, u8 hasFixedPersonality, u32 fixedPersonality, u8 otIdType, u32 fixedOtId)
 {
     u8 speciesName[POKEMON_NAME_LENGTH + 1];
@@ -1048,6 +1073,7 @@ void CreateBoxMon(struct BoxPokemon *boxMon, u16 species, u8 level, u8 fixedIV, 
     enum Stat availableIVs[NUM_STATS];
     enum Stat selectedIvs[NUM_STATS];
     bool32 isShiny;
+    u32 shinyOdds = GetShinyOddsForMon();
 
     ZeroBoxMonData(boxMon);
 
@@ -1060,7 +1086,7 @@ void CreateBoxMon(struct BoxPokemon *boxMon, u16 species, u8 level, u8 fixedIV, 
     else if (otIdType == OT_ID_PRESET)
     {
         value = fixedOtId;
-        isShiny = GET_SHINY_VALUE(value, hasFixedPersonality ? fixedPersonality : personality) < SHINY_ODDS;
+        isShiny = GET_SHINY_VALUE(value, hasFixedPersonality ? fixedPersonality : personality) < shinyOdds;
     }
     else // Player is the OT
     {
@@ -1096,13 +1122,13 @@ void CreateBoxMon(struct BoxPokemon *boxMon, u16 species, u8 level, u8 fixedIV, 
             if (gDexNavSpecies)
                 totalRerolls += CalculateDexNavShinyRolls();
 
-            while (GET_SHINY_VALUE(value, personality) >= SHINY_ODDS && totalRerolls > 0)
+            while (GET_SHINY_VALUE(value, personality) >= shinyOdds && totalRerolls > 0)
             {
                 personality = Random32();
                 totalRerolls--;
             }
 
-            isShiny = GET_SHINY_VALUE(value, personality) < SHINY_ODDS;
+            isShiny = GET_SHINY_VALUE(value, personality) < shinyOdds;
         }
     }
 

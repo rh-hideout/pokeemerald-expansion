@@ -44,6 +44,7 @@ enum
     MENUITEM_FOLLOWER,
     MENUITEM_EXPSHARE,
     MENUITEM_DOUBLEWILD,
+    MENUITEM_SHINYODDS,
     MENUITEM_DYNAMICLEVEL,
     MENUITEM_DYNAMICTRAINER,
     MENUITEM_BATTLESTYLE,
@@ -91,6 +92,8 @@ static u8 ExpShare_ProcessInput(u8 selection);
 static void ExpShare_DrawChoices(u8 selection, u8 relIndex);
 static u8 DoubleWild_ProcessInput(u8 selection);
 static void DoubleWild_DrawChoices(u8 selection, u8 relIndex);
+static u8 ShinyOdds_ProcessInput(u8 selection);
+static void ShinyOdds_DrawChoices(u8 selection, u8 relIndex);
 static u8 DynamicWild_ProcessInput(u8 selection);
 static void DynamicWild_DrawChoices(u8 selection, u8 relIndex);
 static u8 DynamicTrainer_ProcessInput(u8 selection);
@@ -114,6 +117,7 @@ static void DrawOptionMenuTexts(u8 taskId);
 static void DrawBgWindowFrames(void);
 
 EWRAM_DATA static bool8 sArrowPressed = FALSE;
+EWRAM_DATA static u8 sWildShinyOddsSelection;
 
 static const u8 gText_Option[]             = _("OPTION");
 static const u8 gText_TextSpeedSlow[]      = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}SLOW");
@@ -127,6 +131,10 @@ static const u8 gText_ExpShareGen6[]       = _("{COLOR GREEN}{SHADOW LIGHT_GREEN
 static const u8 gText_ExpShareGen3[]       = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}GEN 3");
 static const u8 gText_WildDoublesOn[]      = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}ON");
 static const u8 gText_WildDoublesOff[]     = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}OFF");
+static const u8 gText_ShinyOddsDefault[]   = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}DEFAULT");
+static const u8 gText_ShinyOdds1000[]      = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}1/1000");
+static const u8 gText_ShinyOdds100[]       = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}1/100");
+static const u8 gText_ShinyOdds4[]         = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}1/4");
 static const u8 gText_DynamicWildOn[]      = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}ON");
 static const u8 gText_DynamicWildOff[]     = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}OFF");
 static const u8 gText_DynamicTrainerOn[]   = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}ON");
@@ -158,6 +166,7 @@ static const u8 *const sOptionMenuItemsNames[MENUITEM_COUNT] =
     [MENUITEM_FOLLOWER]    = COMPOUND_STRING("FOLLOWER"),
     [MENUITEM_EXPSHARE]    = COMPOUND_STRING("EXP. SHARE"),
     [MENUITEM_DOUBLEWILD]  = COMPOUND_STRING("WILD DOUBLES"),
+    [MENUITEM_SHINYODDS]   = COMPOUND_STRING("SHINY ODDS"),
     [MENUITEM_DYNAMICLEVEL]= COMPOUND_STRING("DYNAMIC WILD LEVELS"),
     [MENUITEM_DYNAMICTRAINER]= COMPOUND_STRING("DYNAMIC TRAINER LEVELS"),
     [MENUITEM_BATTLESTYLE] = COMPOUND_STRING("BATTLE STYLE"),
@@ -315,6 +324,9 @@ void CB2_InitOptionMenu(void)
         gTasks[taskId].tFollower = gSaveBlock2Ptr->optionsFollowerPokemon ? 0 : 1;
         gTasks[taskId].tExpShare = gSaveBlock2Ptr->optionsExpShare ? 0 : 1;
         gTasks[taskId].tDoubleWild = gSaveBlock2Ptr->optionsForceDoubleWildBattles ? 0 : 1;
+        sWildShinyOddsSelection = gSaveBlock2Ptr->optionsWildShinyOdds;
+        if (sWildShinyOddsSelection > SHINY_ODDS_OPTION_1_IN_4)
+            sWildShinyOddsSelection = SHINY_ODDS_OPTION_DEFAULT;
         gTasks[taskId].tDynamicWild = gSaveBlock2Ptr->optionsDynamicWildLevels ? 0 : 1;
         gTasks[taskId].tDynamicTrainer = gSaveBlock2Ptr->optionsDynamicTrainerLevels ? 0 : 1;
         gTasks[taskId].tBattleStyle = gSaveBlock2Ptr->optionsBattleStyle;
@@ -481,6 +493,19 @@ static void Task_OptionMenuProcessInput(u8 taskId)
                 }
             }
             break;
+        case MENUITEM_SHINYODDS:
+            previousOption = sWildShinyOddsSelection;
+            sWildShinyOddsSelection = ShinyOdds_ProcessInput(sWildShinyOddsSelection);
+
+            if (previousOption != sWildShinyOddsSelection)
+            {
+                if (menuIndex >= gTasks[taskId].tScrollOffset && menuIndex < gTasks[taskId].tScrollOffset + OPTION_VISIBLE_COUNT)
+                {
+                    relIndex = menuIndex - gTasks[taskId].tScrollOffset;
+                    ShinyOdds_DrawChoices(sWildShinyOddsSelection, relIndex);
+                }
+            }
+            break;
         case MENUITEM_DYNAMICLEVEL:
             previousOption = gTasks[taskId].tDynamicWild;
             gTasks[taskId].tDynamicWild = DynamicWild_ProcessInput(gTasks[taskId].tDynamicWild);
@@ -606,6 +631,7 @@ static void Task_OptionMenuSave(u8 taskId)
     gSaveBlock2Ptr->optionsFollowerPokemon = gTasks[taskId].tFollower ? FALSE : TRUE;
     gSaveBlock2Ptr->optionsExpShare = gTasks[taskId].tExpShare ? FALSE : TRUE;
     gSaveBlock2Ptr->optionsForceDoubleWildBattles = gTasks[taskId].tDoubleWild ? FALSE : TRUE;
+    gSaveBlock2Ptr->optionsWildShinyOdds = sWildShinyOddsSelection;
     gSaveBlock2Ptr->optionsDynamicWildLevels = gTasks[taskId].tDynamicWild ? FALSE : TRUE;
     gSaveBlock2Ptr->optionsDynamicTrainerLevels = gTasks[taskId].tDynamicTrainer ? FALSE : TRUE;
     gSaveBlock2Ptr->optionsBattleStyle = gTasks[taskId].tBattleStyle;
@@ -825,6 +851,61 @@ static void DoubleWild_DrawChoices(u8 selection, u8 relIndex)
 
     DrawOptionMenuChoice(gText_WildDoublesOn, 104, y, styles[0]);
     DrawOptionMenuChoice(gText_WildDoublesOff, GetStringRightAlignXOffset(FONT_NORMAL, gText_WildDoublesOff, 198), y, styles[1]);
+}
+
+static u8 ShinyOdds_ProcessInput(u8 selection)
+{
+    if (JOY_NEW(DPAD_RIGHT))
+    {
+        if (selection < SHINY_ODDS_OPTION_1_IN_4)
+            selection++;
+        else
+            selection = SHINY_ODDS_OPTION_DEFAULT;
+
+        sArrowPressed = TRUE;
+    }
+    if (JOY_NEW(DPAD_LEFT))
+    {
+        if (selection != SHINY_ODDS_OPTION_DEFAULT)
+            selection--;
+        else
+            selection = SHINY_ODDS_OPTION_1_IN_4;
+
+        sArrowPressed = TRUE;
+    }
+    return selection;
+}
+
+static void ShinyOdds_DrawChoices(u8 selection, u8 relIndex)
+{
+    static const u8 *const sChoices[] =
+    {
+        gText_ShinyOddsDefault,
+        gText_ShinyOdds1000,
+        gText_ShinyOdds100,
+        gText_ShinyOdds4,
+    };
+    s32 widths[ARRAY_COUNT(sChoices)];
+    s32 totalWidth = 0;
+    s32 gap;
+    s32 x = 80;
+    u8 styles[ARRAY_COUNT(sChoices)] = {0};
+    u8 y = relIndex * 16;
+    u8 i;
+
+    styles[selection] = 1;
+    for (i = 0; i < ARRAY_COUNT(sChoices); i++)
+    {
+        widths[i] = GetStringWidth(FONT_NORMAL, sChoices[i], 0);
+        totalWidth += widths[i];
+    }
+    gap = (208 - x - totalWidth) / (ARRAY_COUNT(sChoices) - 1);
+
+    for (i = 0; i < ARRAY_COUNT(sChoices); i++)
+    {
+        DrawOptionMenuChoice(sChoices[i], x, y, styles[i]);
+        x += widths[i] + gap;
+    }
 }
 
 static u8 DynamicWild_ProcessInput(u8 selection)
@@ -1169,6 +1250,9 @@ static void DrawOptionMenuTexts(u8 taskId)
             break;
         case MENUITEM_DOUBLEWILD:
             DoubleWild_DrawChoices(gTasks[taskId].tDoubleWild, j);
+            break;
+        case MENUITEM_SHINYODDS:
+            ShinyOdds_DrawChoices(sWildShinyOddsSelection, j);
             break;
         case MENUITEM_DYNAMICLEVEL:
             DynamicWild_DrawChoices(gTasks[taskId].tDynamicWild, j);

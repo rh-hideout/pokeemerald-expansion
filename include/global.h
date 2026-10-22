@@ -598,7 +598,8 @@ struct SaveBlock2
     /*0x91*/ u8 optionsAutoRun; // whether the player runs without holding B
     /*0x92*/ u8 optionsFollowerPokemon; // whether the first eligible party Pokémon follows the player
     /*0x93*/ u8 optionsHideEffectiveness; // whether move type effectiveness is hidden in battle
-             u8 filler_94[0x4];
+    /*0x94*/ u8 optionsWildShinyOdds;
+             u8 filler_95[0x3];
     /*0x98*/ struct Time localTimeOffset;
     /*0xA0*/ struct Time lastBerryTreeUpdate;
     /*0xA8*/ u32 gcnLinkFlags; // Read by Pokémon Colosseum/XD
