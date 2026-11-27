@@ -4576,29 +4576,10 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RedVSSeeker = {
     .inanimate = FALSE,
     .tracks = TRACKS_FOOT,
     .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
-    .oam = &gObjectEventBaseOam_16x32,
-    .subspriteTables = sOamTables_16x32,
-    .anims = sAnimTable_RedGreenVSSeeker,
-    .images = sPicTable_RedItem,
-    .affineAnims = gDummySpriteAffineAnimTable,
-};
-
-const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RedVSSeekerBike = {
-    .tileTag = TAG_NONE,
-    .paletteTag = OBJ_EVENT_PAL_TAG_PLAYER_RED,
-    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_BRIDGE_REFLECTION,
-    .size = 512,
-    .width = 32,
-    .height = 32,
-    .paletteSlot = PALSLOT_PLAYER,
-    .shadowSize = SHADOW_SIZE_M,
-    .inanimate = FALSE,
-    .tracks = TRACKS_FOOT,
-    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
     .oam = &gObjectEventBaseOam_32x32,
     .subspriteTables = sOamTables_32x32,
-    .anims = sAnimTable_RedGreenVSSeekerBike,
-    .images = sPicTable_RedVSSeekerBike,
+    .anims = sAnimTable_VSSeeker,
+    .images = sPicTable_RedVSSeeker,
     .affineAnims = gDummySpriteAffineAnimTable,
 };
 
@@ -4633,29 +4614,10 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GreenVSSeeker = {
     .inanimate = FALSE,
     .tracks = TRACKS_FOOT,
     .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
-    .oam = &gObjectEventBaseOam_16x32,
-    .subspriteTables = sOamTables_16x32,
-    .anims = sAnimTable_RedGreenVSSeeker,
-    .images = sPicTable_GreenItem,
-    .affineAnims = gDummySpriteAffineAnimTable,
-};
-
-const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GreenVSSeekerBike = {
-    .tileTag = TAG_NONE,
-    .paletteTag = OBJ_EVENT_PAL_TAG_PLAYER_RED,
-    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_BRIDGE_REFLECTION,
-    .size = 512,
-    .width = 32,
-    .height = 32,
-    .paletteSlot = PALSLOT_PLAYER,
-    .shadowSize = SHADOW_SIZE_M,
-    .inanimate = FALSE,
-    .tracks = TRACKS_FOOT,
-    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
     .oam = &gObjectEventBaseOam_32x32,
     .subspriteTables = sOamTables_32x32,
-    .anims = sAnimTable_RedGreenVSSeekerBike,
-    .images = sPicTable_GreenVSSeekerBike,
+    .anims = sAnimTable_VSSeeker,
+    .images = sPicTable_GreenVSSeeker,
     .affineAnims = gDummySpriteAffineAnimTable,
 };
 

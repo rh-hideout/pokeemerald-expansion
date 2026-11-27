@@ -1739,6 +1739,21 @@ void SetPlayerInvisibility(bool8 invisible)
         gSprites[gObjectEvents[gPlayerAvatar.objectEventId].fieldEffectSpriteId].invisible = invisible;
 }
 
+void SetPlayerAvatarTurnOnVSSeeker(void)
+{
+    EndORASDowsing();
+
+    u32 graphicsId = GetPlayerAvatarGraphicsIdByStateId(PLAYER_AVATAR_STATE_VSSEEKER);
+    ObjectEventSetGraphicsId(&gObjectEvents[gPlayerAvatar.objectEventId], graphicsId);
+
+    // FRLG player avatar would have unique graphicsId for VS Seeker
+    u32 animNum = ANIM_FIELD_MOVE;
+    if (graphicsId != GetPlayerAvatarGraphicsIdByStateId(PLAYER_AVATAR_STATE_FIELD_MOVE))
+        animNum = TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_BIKE) ? ANIM_VS_SEEKER_BIKE : ANIM_VS_SEEKER;
+
+    StartSpriteAnim(&gSprites[gPlayerAvatar.spriteId], animNum);
+}
+
 void SetPlayerAvatarFieldMove(void)
 {
     EndORASDowsing();
