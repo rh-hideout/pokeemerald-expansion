@@ -31,13 +31,15 @@ EventScript_CutTreeWithTool::
 	lockall
 	msgbox Text_WantToCut, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, EventScript_CancelCut
-	msgbox Text_PlayerUsedCutTool, MSGBOX_DEFAULT
+	bufferitemname STR_VAR_1, ITEM_CUT_KEY
+	msgbox Text_PlayerUsedFieldKey, MSGBOX_DEFAULT
 	closemessage
 	setvar VAR_0x8004, FALSE
 	goto EventScript_CutTreeDown
 
-Text_PlayerUsedCutTool:
-	.string "{PLAYER} used the CUT KEY!$"
+@ Shared by every field-move key item; buffer the key's name into STR_VAR_1.
+Text_PlayerUsedFieldKey:
+	.string "{PLAYER} used the {STR_VAR_1}!$"
 
 @ Use cut from party menu
 EventScript_UseCut::
@@ -112,13 +114,11 @@ EventScript_SmashRock:: @ fallthrough
 EventScript_RockSmashWithTool::
 	msgbox Text_WantToSmash, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, EventScript_CancelSmash
-	msgbox Text_PlayerUsedRockSmashKey, MSGBOX_DEFAULT
+	bufferitemname STR_VAR_1, ITEM_ROCK_SMASH_KEY
+	msgbox Text_PlayerUsedFieldKey, MSGBOX_DEFAULT
 	closemessage
 	setvar VAR_0x8004, FALSE
 	goto EventScript_SmashRock
-
-Text_PlayerUsedRockSmashKey:
-	.string "{PLAYER} used the ROCK SMASH KEY!$"
 
 EventScript_FollowerFieldMove:
 	getdirectiontoface VAR_0x8005, OBJ_EVENT_ID_FOLLOWER, OBJ_EVENT_ID_PLAYER
@@ -252,6 +252,8 @@ Text_CantSmash:
 EventScript_StrengthBoulder::
 	lockall
 	goto_if_set FLAG_SYS_USE_STRENGTH, EventScript_CheckActivatedBoulder
+	checkitem ITEM_STRENGTH_KEY
+	goto_if_eq VAR_RESULT, TRUE, EventScript_StrengthWithTool
 	checkfieldmove FIELD_MOVE_STRENGTH, TRUE
 	goto_if_eq VAR_RESULT, PARTY_SIZE, EventScript_CantStrength
 	setfieldeffectargument 0, VAR_RESULT
@@ -273,6 +275,16 @@ EventScript_UseStrength::
 EventScript_ActivateStrength::
 	setflag FLAG_SYS_USE_STRENGTH
 	msgbox Text_MonUsedStrength, MSGBOX_DEFAULT
+	releaseall
+	end
+
+@ Use the reusable key item; no party Pokemon needs to know STRENGTH.
+EventScript_StrengthWithTool::
+	msgbox Text_WantToStrength, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, EventScript_CancelStrength
+	setflag FLAG_SYS_USE_STRENGTH
+	bufferitemname STR_VAR_1, ITEM_STRENGTH_KEY
+	msgbox Text_PlayerUsedFieldKey, MSGBOX_DEFAULT
 	releaseall
 	end
 
