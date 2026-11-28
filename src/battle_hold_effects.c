@@ -1205,7 +1205,7 @@ enum ItemEffect ItemBattleEffects(enum BattlerId itemBattler, enum BattlerId bat
         gBattleScripting.battler = gPotentialItemEffectBattler = itemBattler;
     }
 
-    if (gItemsInfo[item].pocket == POCKET_BERRIES && (effect || gBattleScripting.overrideBerryRequirements > 0))
+    if (GetItemPocket(item) == POCKET_BERRIES && (effect || gBattleScripting.overrideBerryRequirements > 0))
     {
         GetBattlerPartyState(itemBattler)->belchActive = TRUE;
         gSpecialStatuses[itemBattler].ateBerry = TRUE;
