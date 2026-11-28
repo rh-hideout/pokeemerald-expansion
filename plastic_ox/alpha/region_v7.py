@@ -49,8 +49,8 @@ LANE_PORTALS = {
     'rustboro_route44','route33_goldenrod','goldenrod_route35',
     'route119_fortree','route36_shortcut',
     'route110_lavender','lavender_route8',
-    'route7_route103','oldale_route103','route103_cinnabar','cinnabar_sea',
-    'sea_mossdeep','mossdeep_route19','mossdeep_route127','route19_saffron','saffron_route34',
+    'route7_route103','oldale_route103','route103_cinnabar',
+    'mossdeep_route19','mossdeep_route127','route19_saffron','saffron_route34',
     'route34_route115','blackthorn_route45','route45_route46',
     'lavender_harbor','harbor_frontier',
 }
@@ -135,8 +135,8 @@ TRAILS = [
     ('route7_route103','Route7_hns','W','Route103','E',FUJI),
     ('oldale_route103','OldaleTown','N','Route103',(10,20),FUJI),
     ('route103_cinnabar','Route103',(10,15),'CinnabarIsland_Frlg',(12,12),FUJI),
-    ('cinnabar_sea','CinnabarIsland_Frlg','E','PlasticOx_Route20West','W',MANSION),
-    ('sea_mossdeep','PlasticOx_Route20East','E','MossdeepCity','W',MANSION),
+    # Cinnabar -> Route 20 West and Route 20 East -> Mossdeep are open sea
+    # connections, not portals: south_isles.py (SEAMS) owns them.
     ('mossdeep_route19','MossdeepCity','N','Route19_Frlg','S',[]),
     # Open sea south of Mossdeep: the three Regi caves, each sealed by its tablet.
     ('mossdeep_route127','MossdeepCity','S','Route127','N',[]),

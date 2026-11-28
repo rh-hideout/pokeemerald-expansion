@@ -82,14 +82,30 @@ static const struct BorderZone sBorderZones[] =
     {LAYOUT_GOLDENROD_CITY_HNS, 35, 35, 46, HI, ONE(0x009)},
 };
 
-bool32 PlasticOx_GetBorderOverride(s32 x, s32 y, u16 *metatileId)
+// Open sea past a map connection whose neighbour uses other tilesets. The
+// engine would otherwise extend this map's own edge column into the camera
+// margin (src/fieldmap.c FillConnectionWithCurrentMapEdge); these zones swap
+// in plain water art and keep the edge's own passability. Unlike sBorderZones
+// they also apply to walkable cells, so they are only for water seams.
+// plastic_ox/alpha/south_isles.py SEAMS documents the connections.
+static const struct BorderZone sSeamZones[] =
+{
+    // Cinnabar Island, east, toward Route 20 West: column 23 is the quay's
+    // piling edge, which striped the whole sea when repeated.
+    {LAYOUT_CINNABAR_ISLAND, 24, HI, LO, HI, ONE(0x12B)},
+    // Mossdeep City, west, toward Route 20 East: open water rather than the
+    // west beach's shallows stretched out.
+    {LAYOUT_MOSSDEEP_CITY, LO, -1, LO, HI, ONE(0x170)},
+};
+
+static bool32 FindZone(const struct BorderZone *zones, u32 count, s32 x, s32 y, u16 *metatileId)
 {
     u32 i;
     u16 layoutId = gMapHeader.mapLayoutId;
 
-    for (i = 0; i < ARRAY_COUNT(sBorderZones); i++)
+    for (i = 0; i < count; i++)
     {
-        const struct BorderZone *zone = &sBorderZones[i];
+        const struct BorderZone *zone = &zones[i];
 
         if (zone->layoutId == layoutId
          && x >= zone->left && x <= zone->right
@@ -100,4 +116,14 @@ bool32 PlasticOx_GetBorderOverride(s32 x, s32 y, u16 *metatileId)
         }
     }
     return FALSE;
+}
+
+bool32 PlasticOx_GetBorderOverride(s32 x, s32 y, u16 *metatileId)
+{
+    return FindZone(sBorderZones, ARRAY_COUNT(sBorderZones), x, y, metatileId);
+}
+
+bool32 PlasticOx_GetSeamOverride(s32 x, s32 y, u16 *metatileId)
+{
+    return FindZone(sSeamZones, ARRAY_COUNT(sSeamZones), x, y, metatileId);
 }

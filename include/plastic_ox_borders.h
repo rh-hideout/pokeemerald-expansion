@@ -6,5 +6,6 @@
 // metatile id to draw when (x, y), in map coordinates outside the layout,
 // falls in an authored zone of the current layout.
 bool32 PlasticOx_GetBorderOverride(s32 x, s32 y, u16 *metatileId);
+bool32 PlasticOx_GetSeamOverride(s32 x, s32 y, u16 *metatileId);
 
 #endif // GUARD_PLASTIC_OX_BORDERS_H

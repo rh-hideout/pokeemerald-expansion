@@ -288,6 +288,7 @@ static void FillConnectionWithCurrentMapEdge(const struct MapHeader *mapHeader, 
     s32 neighborY;
     const struct MapLayout *neighbor = connectedMapHeader->mapLayout;
     u16 block;
+    u16 seamMetatile;
 
     for (destY = y; destY < y + height; destY++)
     {
@@ -333,6 +334,9 @@ static void FillConnectionWithCurrentMapEdge(const struct MapHeader *mapHeader, 
             }
             else
                 block = GetBorderBlockAt(destX, destY);
+            // Open-sea seams draw plain water past the edge (plastic_ox_borders.c).
+            if (PlasticOx_GetSeamOverride(localX, localY, &seamMetatile))
+                block = (block & ~MAPGRID_METATILE_ID_MASK) | seamMetatile;
 
             gBackupMapLayout.map[destX + destY * gBackupMapLayout.width] = block;
         }

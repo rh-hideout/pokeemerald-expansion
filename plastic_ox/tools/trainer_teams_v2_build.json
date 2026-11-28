@@ -9492,6 +9492,1633 @@
      "flagged": false
     }
    ]
+  },
+  "TRAINER_ALICE": {
+   "checkpoint": "cinnabar",
+   "cap": 42,
+   "tier": "UU",
+   "monsters": [
+    {
+     "species": "SPECIES_SHARPEDO",
+     "level": 40,
+     "moves": [
+      "MOVE_SURF",
+      "MOVE_ICE_BEAM",
+      "MOVE_CRUNCH",
+      "MOVE_ENDURE"
+     ],
+     "ability": "Rough Skin",
+     "item": "Salac Berry",
+     "nature": "Timid",
+     "evs": {
+      "hp": 4,
+      "spa": 252,
+      "spe": 252
+     },
+     "set_name": "Sharknado",
+     "set_source": "gen3_movesets.json",
+     "notes": [
+      "Hydro Pump -> Surf (egg or special-case only)"
+     ],
+     "ivs": null,
+     "hp_type": null,
+     "why_available": "wild / special acquisition",
+     "tier": "RU",
+     "flagged": false
+    },
+    {
+     "species": "SPECIES_OCTILLERY",
+     "level": 39,
+     "moves": [
+      "MOVE_SURF",
+      "MOVE_FIRE_BLAST",
+      "MOVE_HIDDEN_POWER",
+      "MOVE_THUNDER_WAVE"
+     ],
+     "ability": "Suction Cups",
+     "item": "Leftovers",
+     "nature": "Modest",
+     "evs": {
+      "hp": 244,
+      "def": 12,
+      "spa": 252
+     },
+     "set_name": "Lead",
+     "set_source": "gen3_movesets.json",
+     "notes": [
+      "Hidden Power type Electric dropped: trainerproc has no HP-type field in the .party format"
+     ],
+     "ivs": null,
+     "hp_type": "Electric",
+     "why_available": "wild / special acquisition",
+     "tier": "NU",
+     "flagged": false
+    },
+    {
+     "species": "SPECIES_WAILORD",
+     "level": 40,
+     "moves": [
+      "MOVE_SURF",
+      "MOVE_WATER_PULSE",
+      "MOVE_HIDDEN_POWER",
+      "MOVE_TOXIC"
+     ],
+     "ability": "Water Veil",
+     "item": "Leftovers",
+     "nature": "Timid",
+     "evs": {
+      "hp": 4,
+      "spa": 252,
+      "spe": 252
+     },
+     "set_name": "learnset-derived",
+     "set_source": "derived from the ROM learnset (no tier-dex entry)",
+     "notes": [],
+     "ivs": null,
+     "hp_type": null,
+     "why_available": "wild / special acquisition",
+     "tier": "NU",
+     "flagged": false
+    }
+   ]
+  },
+  "TRAINER_BARRY": {
+   "checkpoint": "mossdeep",
+   "cap": 50,
+   "tier": "UUBL",
+   "monsters": [
+    {
+     "species": "SPECIES_KINGDRA",
+     "level": 47,
+     "moves": [
+      "MOVE_RAIN_DANCE",
+      "MOVE_SURF",
+      "MOVE_ICE_BEAM",
+      "MOVE_HIDDEN_POWER"
+     ],
+     "ability": "Swift Swim",
+     "item": "Lum Berry",
+     "nature": "Modest",
+     "evs": {
+      "hp": 104,
+      "spa": 252,
+      "spe": 152
+     },
+     "set_name": "Rain Dance Sweeper",
+     "set_source": "gen3_movesets.json",
+     "notes": [
+      "Hidden Power type Grass dropped: trainerproc has no HP-type field in the .party format"
+     ],
+     "ivs": null,
+     "hp_type": "Grass",
+     "why_available": "wild / special acquisition",
+     "tier": "UUBL",
+     "flagged": false
+    },
+    {
+     "species": "SPECIES_SLOWBRO",
+     "level": 47,
+     "moves": [
+      "MOVE_SURF",
+      "MOVE_PSYCHIC",
+      "MOVE_REST",
+      "MOVE_CALM_MIND"
+     ],
+     "ability": "Own Tempo",
+     "item": "Leftovers",
+     "nature": "Bold",
+     "evs": {
+      "hp": 252,
+      "def": 176,
+      "spa": 28,
+      "spd": 52
+     },
+     "set_name": "Defensive",
+     "set_source": "gen3_movesets.json",
+     "notes": [],
+     "ivs": null,
+     "hp_type": null,
+     "why_available": "wild / special acquisition",
+     "tier": "UUBL",
+     "flagged": false
+    },
+    {
+     "species": "SPECIES_LAPRAS",
+     "level": 47,
+     "moves": [
+      "MOVE_ICE_BEAM",
+      "MOVE_THUNDERBOLT",
+      "MOVE_TOXIC",
+      "MOVE_ROAR"
+     ],
+     "ability": "Water Absorb",
+     "item": "Leftovers",
+     "nature": "Bold",
+     "evs": {
+      "hp": 252,
+      "def": 164,
+      "spa": 92
+     },
+     "set_name": "Utility",
+     "set_source": "gen3_movesets.json",
+     "notes": [],
+     "ivs": null,
+     "hp_type": null,
+     "why_available": "wild / special acquisition",
+     "tier": "UU",
+     "flagged": false
+    },
+    {
+     "species": "SPECIES_WALREIN",
+     "level": 47,
+     "moves": [
+      "MOVE_HYPER_BEAM",
+      "MOVE_EARTHQUAKE",
+      "MOVE_ICE_BEAM",
+      "MOVE_REST"
+     ],
+     "ability": "Thick Fat",
+     "item": "Leftovers",
+     "nature": "Sassy",
+     "evs": {
+      "hp": 252,
+      "spa": 4,
+      "spd": 252
+     },
+     "set_name": "Curse",
+     "set_source": "gen3_movesets.json",
+     "notes": [
+      "Curse -> Hyper Beam (egg or special-case only)"
+     ],
+     "ivs": null,
+     "hp_type": null,
+     "why_available": "wild / special acquisition",
+     "tier": "UU",
+     "flagged": false
+    },
+    {
+     "species": "SPECIES_CROBAT",
+     "level": 47,
+     "moves": [
+      "MOVE_SLEEP_TALK",
+      "MOVE_HYPER_BEAM",
+      "MOVE_HIDDEN_POWER",
+      "MOVE_TOXIC"
+     ],
+     "ability": "Inner Focus",
+     "item": "Leftovers",
+     "nature": "Jolly",
+     "evs": {
+      "hp": 252,
+      "def": 4,
+      "spe": 252
+     },
+     "set_name": "Sleep Talk",
+     "set_source": "gen3_movesets.json",
+     "notes": [
+      "Whirlwind -> Hyper Beam (egg or special-case only)"
+     ],
+     "ivs": null,
+     "hp_type": null,
+     "why_available": "wild / special acquisition",
+     "tier": "UUBL",
+     "flagged": false
+    },
+    {
+     "species": "SPECIES_VAPOREON",
+     "level": 47,
+     "moves": [
+      "MOVE_ACID_ARMOR",
+      "MOVE_BATON_PASS",
+      "MOVE_ROAR",
+      "MOVE_HIDDEN_POWER"
+     ],
+     "ability": "Water Absorb",
+     "item": "Leftovers",
+     "nature": "Bold",
+     "evs": {
+      "hp": 252,
+      "def": 228,
+      "spd": 28
+     },
+     "set_name": "Acid Armor + Baton Pass",
+     "set_source": "gen3_movesets.json",
+     "notes": [],
+     "ivs": null,
+     "hp_type": null,
+     "why_available": "evolves from EEVEE (Water_Stone)",
+     "tier": "UUBL",
+     "flagged": false
+    }
+   ]
+  },
+  "TRAINER_BETH": {
+   "checkpoint": "cinnabar",
+   "cap": 42,
+   "tier": "UU",
+   "monsters": [
+    {
+     "species": "SPECIES_AZUMARILL",
+     "level": 39,
+     "moves": [
+      "MOVE_SURF",
+      "MOVE_FOCUS_PUNCH",
+      "MOVE_HIDDEN_POWER",
+      "MOVE_HYPER_BEAM"
+     ],
+     "ability": "Huge Power",
+     "item": "Leftovers",
+     "nature": "Adamant",
+     "evs": {
+      "hp": 252,
+      "atk": 252,
+      "spe": 4
+     },
+     "set_name": "SubPunch",
+     "set_source": "gen3_movesets.json",
+     "notes": [
+      "Sing -> Hyper Beam (egg or special-case only)",
+      "Hidden Power type Ghost dropped: trainerproc has no HP-type field in the .party format"
+     ],
+     "ivs": null,
+     "hp_type": "Ghost",
+     "why_available": "wild / special acquisition",
+     "tier": "RU",
+     "flagged": false
+    },
+    {
+     "species": "SPECIES_PELIPPER",
+     "level": 39,
+     "moves": [
+      "MOVE_SURF",
+      "MOVE_ICE_BEAM",
+      "MOVE_REST",
+      "MOVE_SLEEP_TALK"
+     ],
+     "ability": "Keen Eye",
+     "item": "Leftovers",
+     "nature": "Bold",
+     "evs": {
+      "hp": 252,
+      "def": 252,
+      "spe": 4
+     },
+     "set_name": "Defensive",
+     "set_source": "gen3_movesets.json",
+     "notes": [],
+     "ivs": null,
+     "hp_type": null,
+     "why_available": "wild / special acquisition",
+     "tier": "NU",
+     "flagged": false
+    },
+    {
+     "species": "SPECIES_GOREBYSS",
+     "level": 40,
+     "moves": [
+      "MOVE_RAIN_DANCE",
+      "MOVE_SURF",
+      "MOVE_ICE_BEAM",
+      "MOVE_HIDDEN_POWER"
+     ],
+     "ability": "Swift Swim",
+     "item": "Leftovers",
+     "nature": "Modest",
+     "evs": {
+      "hp": 56,
+      "spa": 252,
+      "spe": 200
+     },
+     "set_name": "Rain Dance Sweeper",
+     "set_source": "gen3_movesets.json",
+     "notes": [
+      "Hidden Power type Grass dropped: trainerproc has no HP-type field in the .party format"
+     ],
+     "ivs": null,
+     "hp_type": "Grass",
+     "why_available": "evolves from CLAMPERL (Deep_Sea_Scale)",
+     "tier": "UU",
+     "flagged": false
+    }
+   ]
+  },
+  "TRAINER_CARTER": {
+   "checkpoint": "cinnabar",
+   "cap": 42,
+   "tier": "UU",
+   "monsters": [
+    {
+     "species": "SPECIES_QUAGSIRE",
+     "level": 39,
+     "moves": [
+      "MOVE_HYPER_BEAM",
+      "MOVE_EARTHQUAKE",
+      "MOVE_ICE_BEAM",
+      "MOVE_REST"
+     ],
+     "ability": "Water Absorb",
+     "item": "Leftovers",
+     "nature": "Brave",
+     "evs": {
+      "hp": 252,
+      "atk": 64,
+      "spd": 192
+     },
+     "set_name": "Curse",
+     "set_source": "gen3_movesets.json",
+     "notes": [
+      "Curse -> Hyper Beam (egg or special-case only)"
+     ],
+     "ivs": null,
+     "hp_type": null,
+     "why_available": "wild / special acquisition",
+     "tier": "UU",
+     "flagged": false
+    },
+    {
+     "species": "SPECIES_CRAWDAUNT",
+     "level": 39,
+     "moves": [
+      "MOVE_DOUBLE_EDGE",
+      "MOVE_HIDDEN_POWER",
+      "MOVE_BRICK_BREAK",
+      "MOVE_SURF"
+     ],
+     "ability": "Hyper Cutter",
+     "item": "Choice Band",
+     "nature": "Naughty",
+     "evs": {
+      "atk": 252,
+      "spa": 132,
+      "spe": 124
+     },
+     "set_name": "Mixed Choice Band",
+     "set_source": "gen3_movesets.json",
+     "notes": [
+      "Hidden Power type Ghost dropped: trainerproc has no HP-type field in the .party format"
+     ],
+     "ivs": null,
+     "hp_type": "Ghost",
+     "why_available": "wild / special acquisition",
+     "tier": "NU",
+     "flagged": false
+    },
+    {
+     "species": "SPECIES_RELICANTH",
+     "level": 39,
+     "moves": [
+      "MOVE_ROCK_SLIDE",
+      "MOVE_EARTHQUAKE",
+      "MOVE_TOXIC",
+      "MOVE_PROTECT"
+     ],
+     "ability": "Swift Swim",
+     "item": "Leftovers",
+     "nature": "Impish",
+     "evs": {
+      "hp": 252,
+      "def": 156,
+      "spd": 100
+     },
+     "set_name": "Physical Wall",
+     "set_source": "gen3_movesets.json",
+     "notes": [],
+     "ivs": null,
+     "hp_type": null,
+     "why_available": "wild / special acquisition",
+     "tier": "NU",
+     "flagged": false
+    }
+   ]
+  },
+  "TRAINER_CLAUDE": {
+   "checkpoint": "cinnabar",
+   "cap": 42,
+   "tier": "UU",
+   "monsters": [
+    {
+     "species": "SPECIES_SEAKING",
+     "level": 42,
+     "moves": [
+      "MOVE_RAIN_DANCE",
+      "MOVE_SURF",
+      "MOVE_HYPER_BEAM",
+      "MOVE_HIDDEN_POWER"
+     ],
+     "ability": "Swift Swim",
+     "item": "Leftovers",
+     "nature": "Mild",
+     "evs": {
+      "atk": 184,
+      "spa": 252,
+      "spe": 72
+     },
+     "set_name": "Rain Dance Sweeper",
+     "set_source": "gen3_movesets.json",
+     "notes": [
+      "Megahorn -> Hyper Beam (cannot learn)",
+      "Hidden Power type Grass dropped: trainerproc has no HP-type field in the .party format"
+     ],
+     "ivs": null,
+     "hp_type": "Grass",
+     "why_available": "wild / special acquisition",
+     "tier": "PU",
+     "flagged": false
+    },
+    {
+     "species": "SPECIES_KINGLER",
+     "level": 42,
+     "moves": [
+      "MOVE_BODY_SLAM",
+      "MOVE_HYPER_BEAM",
+      "MOVE_TOXIC",
+      "MOVE_SURF"
+     ],
+     "ability": "Hyper Cutter",
+     "item": "Leftovers",
+     "nature": "Adamant",
+     "evs": {
+      "hp": 252,
+      "atk": 180,
+      "spe": 72
+     },
+     "set_name": "Defensive",
+     "set_source": "gen3_movesets.json",
+     "notes": [
+      "Knock Off -> Hyper Beam (egg or special-case only)"
+     ],
+     "ivs": null,
+     "hp_type": null,
+     "why_available": "wild / special acquisition",
+     "tier": "PU",
+     "flagged": false
+    },
+    {
+     "species": "SPECIES_OCTILLERY",
+     "level": 42,
+     "moves": [
+      "MOVE_SURF",
+      "MOVE_FIRE_BLAST",
+      "MOVE_HIDDEN_POWER",
+      "MOVE_THUNDER_WAVE"
+     ],
+     "ability": "Suction Cups",
+     "item": "Leftovers",
+     "nature": "Modest",
+     "evs": {
+      "hp": 244,
+      "def": 12,
+      "spa": 252
+     },
+     "set_name": "Lead",
+     "set_source": "gen3_movesets.json",
+     "notes": [
+      "Hidden Power type Electric dropped: trainerproc has no HP-type field in the .party format"
+     ],
+     "ivs": null,
+     "hp_type": "Electric",
+     "why_available": "wild / special acquisition",
+     "tier": "NU",
+     "flagged": false
+    },
+    {
+     "species": "SPECIES_LANTURN",
+     "level": 42,
+     "moves": [
+      "MOVE_REST",
+      "MOVE_SLEEP_TALK",
+      "MOVE_THUNDERBOLT",
+      "MOVE_SURF"
+     ],
+     "ability": "Volt Absorb",
+     "item": "Leftovers",
+     "nature": "Modest",
+     "evs": {
+      "hp": 40,
+      "spa": 252,
+      "spd": 218
+     },
+     "set_name": "RestTalk",
+     "set_source": "gen3_movesets.json",
+     "notes": [],
+     "ivs": null,
+     "hp_type": null,
+     "why_available": "wild / special acquisition",
+     "tier": "UU",
+     "flagged": false
+    },
+    {
+     "species": "SPECIES_WHISCASH",
+     "level": 42,
+     "moves": [
+      "MOVE_EARTHQUAKE",
+      "MOVE_ICE_BEAM",
+      "MOVE_TOXIC",
+      "MOVE_PROTECT"
+     ],
+     "ability": "Oblivious",
+     "item": "Leftovers",
+     "nature": "Relaxed",
+     "evs": {
+      "hp": 252,
+      "atk": 4,
+      "def": 252
+     },
+     "set_name": "Defensive",
+     "set_source": "gen3_movesets.json",
+     "notes": [],
+     "ivs": null,
+     "hp_type": null,
+     "why_available": "wild / special acquisition",
+     "tier": "NU",
+     "flagged": false
+    },
+    {
+     "species": "SPECIES_QUAGSIRE",
+     "level": 42,
+     "moves": [
+      "MOVE_HYPER_BEAM",
+      "MOVE_EARTHQUAKE",
+      "MOVE_ICE_BEAM",
+      "MOVE_REST"
+     ],
+     "ability": "Water Absorb",
+     "item": "Leftovers",
+     "nature": "Brave",
+     "evs": {
+      "hp": 252,
+      "atk": 64,
+      "spd": 192
+     },
+     "set_name": "Curse",
+     "set_source": "gen3_movesets.json",
+     "notes": [
+      "Curse -> Hyper Beam (egg or special-case only)"
+     ],
+     "ivs": null,
+     "hp_type": null,
+     "why_available": "wild / special acquisition",
+     "tier": "UU",
+     "flagged": false
+    }
+   ]
+  },
+  "TRAINER_DARRIN": {
+   "checkpoint": "mossdeep",
+   "cap": 50,
+   "tier": "UUBL",
+   "monsters": [
+    {
+     "species": "SPECIES_GOLDUCK",
+     "level": 44,
+     "moves": [
+      "MOVE_CALM_MIND",
+      "MOVE_SURF",
+      "MOVE_ICE_BEAM",
+      "MOVE_ENDURE"
+     ],
+     "ability": "Cloud Nine",
+     "item": "Salac Berry",
+     "nature": "Modest",
+     "evs": {
+      "def": 4,
+      "spa": 252,
+      "spe": 252
+     },
+     "set_name": "Calm Mind",
+     "set_source": "gen3_movesets.json",
+     "notes": [],
+     "ivs": null,
+     "hp_type": null,
+     "why_available": "wild / special acquisition",
+     "tier": "UU",
+     "flagged": false
+    },
+    {
+     "species": "SPECIES_TENTACRUEL",
+     "level": 45,
+     "moves": [
+      "MOVE_SURF",
+      "MOVE_ICE_BEAM",
+      "MOVE_GIGA_DRAIN",
+      "MOVE_HIDDEN_POWER"
+     ],
+     "ability": "Liquid Ooze",
+     "item": "Leftovers",
+     "nature": "Timid",
+     "evs": {
+      "hp": 72,
+      "spa": 252,
+      "spe": 184
+     },
+     "set_name": "Special Sweeper",
+     "set_source": "gen3_movesets.json",
+     "notes": [],
+     "ivs": null,
+     "hp_type": null,
+     "why_available": "wild / special acquisition",
+     "tier": "UU",
+     "flagged": false
+    }
+   ]
+  },
+  "TRAINER_DEAN": {
+   "checkpoint": "cinnabar",
+   "cap": 42,
+   "tier": "UU",
+   "monsters": [
+    {
+     "species": "SPECIES_TENTACRUEL",
+     "level": 42,
+     "moves": [
+      "MOVE_SURF",
+      "MOVE_SLUDGE_BOMB",
+      "MOVE_HIDDEN_POWER",
+      "MOVE_SWORDS_DANCE"
+     ],
+     "ability": "Clear Body",
+     "item": "Leftovers",
+     "nature": "Hasty",
+     "evs": {
+      "atk": 232,
+      "spa": 92,
+      "spe": 184
+     },
+     "set_name": "Druidcruel",
+     "set_source": "gen3_movesets.json",
+     "notes": [
+      "Hydro Pump -> Surf (level-up move needs Lv55)"
+     ],
+     "ivs": null,
+     "hp_type": null,
+     "why_available": "wild / special acquisition",
+     "tier": "UU",
+     "flagged": false
+    },
+    {
+     "species": "SPECIES_LANTURN",
+     "level": 42,
+     "moves": [
+      "MOVE_THUNDERBOLT",
+      "MOVE_CONFUSE_RAY",
+      "MOVE_THUNDER_WAVE",
+      "MOVE_SURF"
+     ],
+     "ability": "Volt Absorb",
+     "item": "Leftovers",
+     "nature": "Modest",
+     "evs": {
+      "hp": 40,
+      "spa": 252,
+      "spd": 218
+     },
+     "set_name": "Parafusion",
+     "set_source": "gen3_movesets.json",
+     "notes": [],
+     "ivs": null,
+     "hp_type": null,
+     "why_available": "wild / special acquisition",
+     "tier": "UU",
+     "flagged": false
+    },
+    {
+     "species": "SPECIES_PELIPPER",
+     "level": 42,
+     "moves": [
+      "MOVE_SURF",
+      "MOVE_ICE_BEAM",
+      "MOVE_REST",
+      "MOVE_SLEEP_TALK"
+     ],
+     "ability": "Keen Eye",
+     "item": "Leftovers",
+     "nature": "Bold",
+     "evs": {
+      "hp": 252,
+      "def": 252,
+      "spe": 4
+     },
+     "set_name": "Defensive",
+     "set_source": "gen3_movesets.json",
+     "notes": [],
+     "ivs": null,
+     "hp_type": null,
+     "why_available": "wild / special acquisition",
+     "tier": "NU",
+     "flagged": false
+    },
+    {
+     "species": "SPECIES_GOLDUCK",
+     "level": 42,
+     "moves": [
+      "MOVE_CALM_MIND",
+      "MOVE_SURF",
+      "MOVE_PSYCHIC",
+      "MOVE_HIDDEN_POWER"
+     ],
+     "ability": "Cloud Nine",
+     "item": "Leftovers",
+     "nature": "Timid",
+     "evs": {
+      "hp": 4,
+      "spa": 252,
+      "spe": 252
+     },
+     "set_name": "Calm Mind",
+     "set_source": "gen3_movesets.json",
+     "notes": [
+      "Hydro Pump -> Surf (level-up move needs Lv58)",
+      "Hidden Power type Grass dropped: trainerproc has no HP-type field in the .party format"
+     ],
+     "ivs": null,
+     "hp_type": "Grass",
+     "why_available": "evolves from Psyduck at Lv33",
+     "tier": "UU",
+     "flagged": false
+    },
+    {
+     "species": "SPECIES_QUAGSIRE",
+     "level": 42,
+     "moves": [
+      "MOVE_HYPER_BEAM",
+      "MOVE_EARTHQUAKE",
+      "MOVE_ICE_BEAM",
+      "MOVE_REST"
+     ],
+     "ability": "Water Absorb",
+     "item": "Leftovers",
+     "nature": "Brave",
+     "evs": {
+      "hp": 252,
+      "atk": 64,
+      "spd": 192
+     },
+     "set_name": "Curse",
+     "set_source": "gen3_movesets.json",
+     "notes": [
+      "Curse -> Hyper Beam (egg or special-case only)"
+     ],
+     "ivs": null,
+     "hp_type": null,
+     "why_available": "wild / special acquisition",
+     "tier": "UU",
+     "flagged": false
+    },
+    {
+     "species": "SPECIES_WALREIN",
+     "level": 42,
+     "moves": [
+      "MOVE_HYPER_BEAM",
+      "MOVE_EARTHQUAKE",
+      "MOVE_ICE_BEAM",
+      "MOVE_REST"
+     ],
+     "ability": "Thick Fat",
+     "item": "Leftovers",
+     "nature": "Sassy",
+     "evs": {
+      "hp": 252,
+      "spa": 4,
+      "spd": 252
+     },
+     "set_name": "Curse",
+     "set_source": "gen3_movesets.json",
+     "notes": [
+      "Curse -> Hyper Beam (egg or special-case only)"
+     ],
+     "ivs": null,
+     "hp_type": null,
+     "why_available": "evolves from Sealeo at Lv42",
+     "tier": "UU",
+     "flagged": false
+    }
+   ]
+  },
+  "TRAINER_JACK": {
+   "checkpoint": "cinnabar",
+   "cap": 42,
+   "tier": "UU",
+   "monsters": [
+    {
+     "species": "SPECIES_TENTACRUEL",
+     "level": 40,
+     "moves": [
+      "MOVE_SURF",
+      "MOVE_SLUDGE_BOMB",
+      "MOVE_HIDDEN_POWER",
+      "MOVE_SWORDS_DANCE"
+     ],
+     "ability": "Clear Body",
+     "item": "Leftovers",
+     "nature": "Hasty",
+     "evs": {
+      "atk": 232,
+      "spa": 92,
+      "spe": 184
+     },
+     "set_name": "Druidcruel",
+     "set_source": "gen3_movesets.json",
+     "notes": [
+      "Hydro Pump -> Surf (level-up move needs Lv55)"
+     ],
+     "ivs": null,
+     "hp_type": null,
+     "why_available": "wild / special acquisition",
+     "tier": "UU",
+     "flagged": false
+    },
+    {
+     "species": "SPECIES_POLIWRATH",
+     "level": 40,
+     "moves": [
+      "MOVE_BRICK_BREAK",
+      "MOVE_FOCUS_PUNCH",
+      "MOVE_ROCK_TOMB",
+      "MOVE_HIDDEN_POWER"
+     ],
+     "ability": "Water Absorb",
+     "item": "Choice Band",
+     "nature": "Adamant",
+     "evs": {
+      "hp": 72,
+      "atk": 252,
+      "spe": 184
+     },
+     "set_name": "Choice Band",
+     "set_source": "gen3_movesets.json",
+     "notes": [
+      "Hidden Power type Ghost dropped: trainerproc has no HP-type field in the .party format"
+     ],
+     "ivs": null,
+     "hp_type": "Ghost",
+     "why_available": "evolves from POLIWHIRL (Water_Stone)",
+     "tier": "RU",
+     "flagged": false
+    }
+   ]
+  },
+  "TRAINER_JEROME": {
+   "checkpoint": "cinnabar",
+   "cap": 42,
+   "tier": "UU",
+   "monsters": [
+    {
+     "species": "SPECIES_GOLDUCK",
+     "level": 40,
+     "moves": [
+      "MOVE_CALM_MIND",
+      "MOVE_SURF",
+      "MOVE_PSYCHIC",
+      "MOVE_HIDDEN_POWER"
+     ],
+     "ability": "Cloud Nine",
+     "item": "Leftovers",
+     "nature": "Timid",
+     "evs": {
+      "hp": 4,
+      "spa": 252,
+      "spe": 252
+     },
+     "set_name": "Calm Mind",
+     "set_source": "gen3_movesets.json",
+     "notes": [
+      "Hydro Pump -> Surf (level-up move needs Lv58)",
+      "Hidden Power type Grass dropped: trainerproc has no HP-type field in the .party format"
+     ],
+     "ivs": null,
+     "hp_type": "Grass",
+     "why_available": "evolves from Psyduck at Lv33",
+     "tier": "UU",
+     "flagged": false
+    },
+    {
+     "species": "SPECIES_DEWGONG",
+     "level": 40,
+     "moves": [
+      "MOVE_ICE_BEAM",
+      "MOVE_SURF",
+      "MOVE_HIDDEN_POWER",
+      "MOVE_HYPER_BEAM"
+     ],
+     "ability": "Thick Fat",
+     "item": "Leftovers",
+     "nature": "Modest",
+     "evs": {
+      "hp": 252,
+      "spa": 252,
+      "spe": 4
+     },
+     "set_name": "Special Attacker",
+     "set_source": "gen3_movesets.json",
+     "notes": [
+      "Encore -> Hyper Beam (egg or special-case only)",
+      "Hidden Power type Electric dropped: trainerproc has no HP-type field in the .party format"
+     ],
+     "ivs": null,
+     "hp_type": "Electric",
+     "why_available": "wild / special acquisition",
+     "tier": "NU",
+     "flagged": false
+    },
+    {
+     "species": "SPECIES_PELIPPER",
+     "level": 40,
+     "moves": [
+      "MOVE_SURF",
+      "MOVE_ICE_BEAM",
+      "MOVE_REST",
+      "MOVE_SLEEP_TALK"
+     ],
+     "ability": "Keen Eye",
+     "item": "Leftovers",
+     "nature": "Bold",
+     "evs": {
+      "hp": 252,
+      "def": 252,
+      "spe": 4
+     },
+     "set_name": "Defensive",
+     "set_source": "gen3_movesets.json",
+     "notes": [],
+     "ivs": null,
+     "hp_type": null,
+     "why_available": "wild / special acquisition",
+     "tier": "NU",
+     "flagged": false
+    }
+   ]
+  },
+  "TRAINER_KATIE": {
+   "checkpoint": "mossdeep",
+   "cap": 50,
+   "tier": "UUBL",
+   "monsters": [
+    {
+     "species": "SPECIES_GOREBYSS",
+     "level": 44,
+     "moves": [
+      "MOVE_RAIN_DANCE",
+      "MOVE_SURF",
+      "MOVE_ICE_BEAM",
+      "MOVE_HIDDEN_POWER"
+     ],
+     "ability": "Swift Swim",
+     "item": "Leftovers",
+     "nature": "Modest",
+     "evs": {
+      "hp": 56,
+      "spa": 252,
+      "spe": 200
+     },
+     "set_name": "Rain Dance Sweeper",
+     "set_source": "gen3_movesets.json",
+     "notes": [
+      "Hidden Power type Grass dropped: trainerproc has no HP-type field in the .party format"
+     ],
+     "ivs": null,
+     "hp_type": "Grass",
+     "why_available": "evolves from CLAMPERL (Deep_Sea_Scale)",
+     "tier": "UU",
+     "flagged": false
+    },
+    {
+     "species": "SPECIES_LANTURN",
+     "level": 44,
+     "moves": [
+      "MOVE_THUNDERBOLT",
+      "MOVE_SURF",
+      "MOVE_REST",
+      "MOVE_SLEEP_TALK"
+     ],
+     "ability": "Volt Absorb",
+     "item": "Leftovers",
+     "nature": "Modest",
+     "evs": {
+      "hp": 40,
+      "spa": 252,
+      "spd": 216
+     },
+     "set_name": "RestTalk",
+     "set_source": "gen3_movesets.json",
+     "notes": [],
+     "ivs": null,
+     "hp_type": null,
+     "why_available": "wild / special acquisition",
+     "tier": "UU",
+     "flagged": false
+    },
+    {
+     "species": "SPECIES_JYNX",
+     "level": 45,
+     "moves": [
+      "MOVE_MEAN_LOOK",
+      "MOVE_LOVELY_KISS",
+      "MOVE_CALM_MIND",
+      "MOVE_ICE_BEAM"
+     ],
+     "ability": "Oblivious",
+     "item": "Lum Berry",
+     "nature": "Timid",
+     "evs": {
+      "spa": 252,
+      "spd": 4,
+      "spe": 252
+     },
+     "set_name": "Calm Mind Trapper",
+     "set_source": "gen3_movesets.json",
+     "notes": [],
+     "ivs": null,
+     "hp_type": null,
+     "why_available": "wild / special acquisition",
+     "tier": "UUBL",
+     "flagged": false
+    }
+   ]
+  },
+  "TRAINER_MISSY": {
+   "checkpoint": "cinnabar",
+   "cap": 42,
+   "tier": "UU",
+   "monsters": [
+    {
+     "species": "SPECIES_DEWGONG",
+     "level": 40,
+     "moves": [
+      "MOVE_ICE_BEAM",
+      "MOVE_SURF",
+      "MOVE_REST",
+      "MOVE_SLEEP_TALK"
+     ],
+     "ability": "Thick Fat",
+     "item": "Leftovers",
+     "nature": "Calm",
+     "evs": {
+      "hp": 252,
+      "spd": 252,
+      "spe": 4
+     },
+     "set_name": "Specially Defensive",
+     "set_source": "gen3_movesets.json",
+     "notes": [],
+     "ivs": null,
+     "hp_type": null,
+     "why_available": "wild / special acquisition",
+     "tier": "NU",
+     "flagged": false
+    },
+    {
+     "species": "SPECIES_POLITOED",
+     "level": 40,
+     "moves": [
+      "MOVE_SURF",
+      "MOVE_HYPNOSIS",
+      "MOVE_ICE_BEAM",
+      "MOVE_HIDDEN_POWER"
+     ],
+     "ability": "Water Absorb",
+     "item": "Leftovers",
+     "nature": "Bold",
+     "evs": {
+      "hp": 252,
+      "spa": 156,
+      "spe": 100
+     },
+     "set_name": "Special Attacker + Hypnosis",
+     "set_source": "gen3_movesets.json",
+     "notes": [
+      "Hidden Power type Grass dropped: trainerproc has no HP-type field in the .party format"
+     ],
+     "ivs": null,
+     "hp_type": "Grass",
+     "why_available": "wild / special acquisition",
+     "tier": "RU",
+     "flagged": false
+    }
+   ]
+  },
+  "TRAINER_NOLAN": {
+   "checkpoint": "cinnabar",
+   "cap": 42,
+   "tier": "UU",
+   "monsters": [
+    {
+     "species": "SPECIES_SHARPEDO",
+     "level": 40,
+     "moves": [
+      "MOVE_SURF",
+      "MOVE_ICE_BEAM",
+      "MOVE_CRUNCH",
+      "MOVE_ENDURE"
+     ],
+     "ability": "Rough Skin",
+     "item": "Salac Berry",
+     "nature": "Timid",
+     "evs": {
+      "hp": 4,
+      "spa": 252,
+      "spe": 252
+     },
+     "set_name": "Sharknado",
+     "set_source": "gen3_movesets.json",
+     "notes": [
+      "Hydro Pump -> Surf (egg or special-case only)"
+     ],
+     "ivs": null,
+     "hp_type": null,
+     "why_available": "wild / special acquisition",
+     "tier": "RU",
+     "flagged": false
+    },
+    {
+     "species": "SPECIES_CRAWDAUNT",
+     "level": 39,
+     "moves": [
+      "MOVE_DOUBLE_EDGE",
+      "MOVE_HIDDEN_POWER",
+      "MOVE_BRICK_BREAK",
+      "MOVE_SURF"
+     ],
+     "ability": "Hyper Cutter",
+     "item": "Choice Band",
+     "nature": "Naughty",
+     "evs": {
+      "atk": 252,
+      "spa": 132,
+      "spe": 124
+     },
+     "set_name": "Mixed Choice Band",
+     "set_source": "gen3_movesets.json",
+     "notes": [
+      "Hidden Power type Ghost dropped: trainerproc has no HP-type field in the .party format"
+     ],
+     "ivs": null,
+     "hp_type": "Ghost",
+     "why_available": "wild / special acquisition",
+     "tier": "NU",
+     "flagged": false
+    },
+    {
+     "species": "SPECIES_HUNTAIL",
+     "level": 40,
+     "moves": [
+      "MOVE_RAIN_DANCE",
+      "MOVE_SURF",
+      "MOVE_ICE_BEAM",
+      "MOVE_HIDDEN_POWER"
+     ],
+     "ability": "Swift Swim",
+     "item": "Lum Berry",
+     "nature": "Modest",
+     "evs": {
+      "hp": 4,
+      "spa": 252,
+      "spe": 252
+     },
+     "set_name": "Rain Dance Sweeper",
+     "set_source": "gen3_movesets.json",
+     "notes": [
+      "Hydro Pump -> Surf (level-up move needs Lv50)",
+      "Hidden Power type Electric dropped: trainerproc has no HP-type field in the .party format"
+     ],
+     "ivs": null,
+     "hp_type": "Electric",
+     "why_available": "wild / special acquisition",
+     "tier": "NU",
+     "flagged": false
+    }
+   ]
+  },
+  "TRAINER_ROLAND": {
+   "checkpoint": "cinnabar",
+   "cap": 42,
+   "tier": "UU",
+   "monsters": [
+    {
+     "species": "SPECIES_WALREIN",
+     "level": 40,
+     "moves": [
+      "MOVE_HYPER_BEAM",
+      "MOVE_EARTHQUAKE",
+      "MOVE_ICE_BEAM",
+      "MOVE_REST"
+     ],
+     "ability": "Thick Fat",
+     "item": "Leftovers",
+     "nature": "Sassy",
+     "evs": {
+      "hp": 252,
+      "spa": 4,
+      "spd": 252
+     },
+     "set_name": "Curse",
+     "set_source": "gen3_movesets.json",
+     "notes": [
+      "Curse -> Hyper Beam (egg or special-case only)"
+     ],
+     "ivs": null,
+     "hp_type": null,
+     "why_available": "evolves from Sealeo at Lv42",
+     "tier": "UU",
+     "flagged": false
+    },
+    {
+     "species": "SPECIES_POLITOED",
+     "level": 40,
+     "moves": [
+      "MOVE_SURF",
+      "MOVE_HYPNOSIS",
+      "MOVE_ICE_BEAM",
+      "MOVE_HIDDEN_POWER"
+     ],
+     "ability": "Water Absorb",
+     "item": "Leftovers",
+     "nature": "Bold",
+     "evs": {
+      "hp": 252,
+      "spa": 156,
+      "spe": 100
+     },
+     "set_name": "Special Attacker + Hypnosis",
+     "set_source": "gen3_movesets.json",
+     "notes": [
+      "Hidden Power type Grass dropped: trainerproc has no HP-type field in the .party format"
+     ],
+     "ivs": null,
+     "hp_type": "Grass",
+     "why_available": "wild / special acquisition",
+     "tier": "RU",
+     "flagged": false
+    }
+   ]
+  },
+  "TRAINER_SPENCER": {
+   "checkpoint": "cinnabar",
+   "cap": 42,
+   "tier": "UU",
+   "monsters": [
+    {
+     "species": "SPECIES_TENTACRUEL",
+     "level": 39,
+     "moves": [
+      "MOVE_SURF",
+      "MOVE_SLUDGE_BOMB",
+      "MOVE_HIDDEN_POWER",
+      "MOVE_SWORDS_DANCE"
+     ],
+     "ability": "Clear Body",
+     "item": "Leftovers",
+     "nature": "Hasty",
+     "evs": {
+      "atk": 232,
+      "spa": 92,
+      "spe": 184
+     },
+     "set_name": "Druidcruel",
+     "set_source": "gen3_movesets.json",
+     "notes": [
+      "Hydro Pump -> Surf (level-up move needs Lv55)"
+     ],
+     "ivs": null,
+     "hp_type": null,
+     "why_available": "wild / special acquisition",
+     "tier": "UU",
+     "flagged": false
+    },
+    {
+     "species": "SPECIES_POLIWRATH",
+     "level": 39,
+     "moves": [
+      "MOVE_BRICK_BREAK",
+      "MOVE_FOCUS_PUNCH",
+      "MOVE_ROCK_TOMB",
+      "MOVE_HIDDEN_POWER"
+     ],
+     "ability": "Water Absorb",
+     "item": "Choice Band",
+     "nature": "Adamant",
+     "evs": {
+      "hp": 72,
+      "atk": 252,
+      "spe": 184
+     },
+     "set_name": "Choice Band",
+     "set_source": "gen3_movesets.json",
+     "notes": [
+      "Hidden Power type Ghost dropped: trainerproc has no HP-type field in the .party format"
+     ],
+     "ivs": null,
+     "hp_type": "Ghost",
+     "why_available": "evolves from POLIWHIRL (Water_Stone)",
+     "tier": "RU",
+     "flagged": false
+    }
+   ]
+  },
+  "TRAINER_TARA": {
+   "checkpoint": "cinnabar",
+   "cap": 42,
+   "tier": "UU",
+   "monsters": [
+    {
+     "species": "SPECIES_SEAKING",
+     "level": 39,
+     "moves": [
+      "MOVE_RAIN_DANCE",
+      "MOVE_SURF",
+      "MOVE_HYPER_BEAM",
+      "MOVE_HIDDEN_POWER"
+     ],
+     "ability": "Swift Swim",
+     "item": "Leftovers",
+     "nature": "Mild",
+     "evs": {
+      "atk": 184,
+      "spa": 252,
+      "spe": 72
+     },
+     "set_name": "Rain Dance Sweeper",
+     "set_source": "gen3_movesets.json",
+     "notes": [
+      "Megahorn -> Hyper Beam (cannot learn)",
+      "Hidden Power type Grass dropped: trainerproc has no HP-type field in the .party format"
+     ],
+     "ivs": null,
+     "hp_type": "Grass",
+     "why_available": "wild / special acquisition",
+     "tier": "PU",
+     "flagged": false
+    },
+    {
+     "species": "SPECIES_AZUMARILL",
+     "level": 39,
+     "moves": [
+      "MOVE_SURF",
+      "MOVE_FOCUS_PUNCH",
+      "MOVE_HIDDEN_POWER",
+      "MOVE_HYPER_BEAM"
+     ],
+     "ability": "Huge Power",
+     "item": "Leftovers",
+     "nature": "Adamant",
+     "evs": {
+      "hp": 252,
+      "atk": 252,
+      "spe": 4
+     },
+     "set_name": "SubPunch",
+     "set_source": "gen3_movesets.json",
+     "notes": [
+      "Sing -> Hyper Beam (egg or special-case only)",
+      "Hidden Power type Ghost dropped: trainerproc has no HP-type field in the .party format"
+     ],
+     "ivs": null,
+     "hp_type": "Ghost",
+     "why_available": "wild / special acquisition",
+     "tier": "RU",
+     "flagged": false
+    },
+    {
+     "species": "SPECIES_GOREBYSS",
+     "level": 39,
+     "moves": [
+      "MOVE_RAIN_DANCE",
+      "MOVE_SURF",
+      "MOVE_ICE_BEAM",
+      "MOVE_HIDDEN_POWER"
+     ],
+     "ability": "Swift Swim",
+     "item": "Leftovers",
+     "nature": "Modest",
+     "evs": {
+      "hp": 56,
+      "spa": 252,
+      "spe": 200
+     },
+     "set_name": "Rain Dance Sweeper",
+     "set_source": "gen3_movesets.json",
+     "notes": [
+      "Hidden Power type Grass dropped: trainerproc has no HP-type field in the .party format"
+     ],
+     "ivs": null,
+     "hp_type": "Grass",
+     "why_available": "evolves from CLAMPERL (Deep_Sea_Scale)",
+     "tier": "UU",
+     "flagged": false
+    }
+   ]
+  },
+  "TRAINER_WADE": {
+   "checkpoint": "cinnabar",
+   "cap": 42,
+   "tier": "UU",
+   "monsters": [
+    {
+     "species": "SPECIES_SEAKING",
+     "level": 41,
+     "moves": [
+      "MOVE_RAIN_DANCE",
+      "MOVE_SURF",
+      "MOVE_HYPER_BEAM",
+      "MOVE_HIDDEN_POWER"
+     ],
+     "ability": "Swift Swim",
+     "item": "Leftovers",
+     "nature": "Mild",
+     "evs": {
+      "atk": 184,
+      "spa": 252,
+      "spe": 72
+     },
+     "set_name": "Rain Dance Sweeper",
+     "set_source": "gen3_movesets.json",
+     "notes": [
+      "Megahorn -> Hyper Beam (cannot learn)",
+      "Hidden Power type Grass dropped: trainerproc has no HP-type field in the .party format"
+     ],
+     "ivs": null,
+     "hp_type": "Grass",
+     "why_available": "wild / special acquisition",
+     "tier": "PU",
+     "flagged": false
+    },
+    {
+     "species": "SPECIES_KINGLER",
+     "level": 41,
+     "moves": [
+      "MOVE_BODY_SLAM",
+      "MOVE_HYPER_BEAM",
+      "MOVE_TOXIC",
+      "MOVE_SURF"
+     ],
+     "ability": "Hyper Cutter",
+     "item": "Leftovers",
+     "nature": "Adamant",
+     "evs": {
+      "hp": 252,
+      "atk": 180,
+      "spe": 72
+     },
+     "set_name": "Defensive",
+     "set_source": "gen3_movesets.json",
+     "notes": [
+      "Knock Off -> Hyper Beam (egg or special-case only)"
+     ],
+     "ivs": null,
+     "hp_type": null,
+     "why_available": "wild / special acquisition",
+     "tier": "PU",
+     "flagged": false
+    },
+    {
+     "species": "SPECIES_OCTILLERY",
+     "level": 41,
+     "moves": [
+      "MOVE_SURF",
+      "MOVE_FIRE_BLAST",
+      "MOVE_HIDDEN_POWER",
+      "MOVE_THUNDER_WAVE"
+     ],
+     "ability": "Suction Cups",
+     "item": "Leftovers",
+     "nature": "Modest",
+     "evs": {
+      "hp": 244,
+      "def": 12,
+      "spa": 252
+     },
+     "set_name": "Lead",
+     "set_source": "gen3_movesets.json",
+     "notes": [
+      "Hidden Power type Electric dropped: trainerproc has no HP-type field in the .party format"
+     ],
+     "ivs": null,
+     "hp_type": "Electric",
+     "why_available": "wild / special acquisition",
+     "tier": "NU",
+     "flagged": false
+    },
+    {
+     "species": "SPECIES_SEADRA",
+     "level": 41,
+     "moves": [
+      "MOVE_SURF",
+      "MOVE_ICE_BEAM",
+      "MOVE_HIDDEN_POWER",
+      "MOVE_WATER_PULSE"
+     ],
+     "ability": "Poison Point",
+     "item": "Leftovers",
+     "nature": "Timid",
+     "evs": {
+      "hp": 4,
+      "spa": 252,
+      "spe": 252
+     },
+     "set_name": "Special Attacker",
+     "set_source": "gen3_movesets.json",
+     "notes": [
+      "Hydro Pump -> Surf (level-up move needs Lv51)",
+      "Hidden Power type Grass dropped: trainerproc has no HP-type field in the .party format"
+     ],
+     "ivs": null,
+     "hp_type": "Grass",
+     "why_available": "wild / special acquisition",
+     "tier": "PU",
+     "flagged": false
+    },
+    {
+     "species": "SPECIES_LANTURN",
+     "level": 41,
+     "moves": [
+      "MOVE_THUNDERBOLT",
+      "MOVE_CONFUSE_RAY",
+      "MOVE_THUNDER_WAVE",
+      "MOVE_SURF"
+     ],
+     "ability": "Volt Absorb",
+     "item": "Leftovers",
+     "nature": "Modest",
+     "evs": {
+      "hp": 40,
+      "spa": 252,
+      "spd": 218
+     },
+     "set_name": "Parafusion",
+     "set_source": "gen3_movesets.json",
+     "notes": [],
+     "ivs": null,
+     "hp_type": null,
+     "why_available": "wild / special acquisition",
+     "tier": "UU",
+     "flagged": false
+    },
+    {
+     "species": "SPECIES_WHISCASH",
+     "level": 41,
+     "moves": [
+      "MOVE_EARTHQUAKE",
+      "MOVE_HIDDEN_POWER",
+      "MOVE_ICE_BEAM",
+      "MOVE_TOXIC"
+     ],
+     "ability": "Oblivious",
+     "item": "Leftovers",
+     "nature": "Naughty",
+     "evs": {
+      "hp": 172,
+      "atk": 160,
+      "spe": 176
+     },
+     "set_name": "Substitute",
+     "set_source": "gen3_movesets.json",
+     "notes": [],
+     "ivs": null,
+     "hp_type": null,
+     "why_available": "wild / special acquisition",
+     "tier": "NU",
+     "flagged": false
+    }
+   ]
   }
  }
 }
