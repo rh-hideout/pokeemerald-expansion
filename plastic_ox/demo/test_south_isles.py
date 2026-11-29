@@ -171,7 +171,7 @@ def emulator_checks() -> None:
     print('  ok  no portal back to ROUTE 103 from the Cinnabar road')
     said('PokemonMansion_B1F_Frlg', 21, 26, K.KEY_DOWN, 'FILE 3', 'IN SEQUENCE')
     assert not g.flag('FLAG_POX_STORY_MANSION')
-    said('PokemonMansion_B1F_Frlg', 5, 8, K.KEY_UP, 'Not yet, if you please', 'three files', shot='entei_waits')
+    said('PokemonMansion_B1F_Frlg', 5, 22, K.KEY_UP, 'Not yet, if you please', 'three files', shot='entei_waits')
     assert not g.flag('FLAG_POX_ENTEI')
     print('  ok  the ENTEI sage waits for the whole archive')
     t = said('PokemonMansion_2F_Frlg', 24, 4, K.KEY_RIGHT, 'ARCHIVE, FILE 1', 'living state')
@@ -262,7 +262,7 @@ def emulator_checks() -> None:
 
     # Last, because it ends in a battle: once FILE 3 is read the sage takes the challenge.
     flags(FLAG_POX_STORY_MANSION=True, FLAG_POX_ENTEI=False)
-    g.warp('PokemonMansion_B1F_Frlg', 5, 8)
+    g.warp('PokemonMansion_B1F_Frlg', 5, 22)
     g.frame(60)
     r = talk(g, K.KEY_UP)
     assert r['battle'] and any('Forgive me' in t for t in r['text']), r['text']

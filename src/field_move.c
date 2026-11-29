@@ -34,10 +34,11 @@ static bool32 IsFieldMoveUnlocked_RockSmash(void)
     return FlagGet(FLAG_BADGE03_GET);
 }
 
+// In Plastic Ox these moves are gated only by their key item (see keyItem below).
 static bool32 IsFieldMoveUnlocked_Strength(void)
 {
     if (FlagGet(FLAG_POX_TRIGGERS_ENABLED))
-        return CheckBagHasItem(ITEM_STRENGTH_KEY, 1);
+        return FALSE;
 
     return FlagGet(FLAG_BADGE04_GET);
 }
@@ -45,16 +46,13 @@ static bool32 IsFieldMoveUnlocked_Strength(void)
 static bool32 IsFieldMoveUnlocked_Surf(void)
 {
     if (FlagGet(FLAG_POX_TRIGGERS_ENABLED))
-        return CheckBagHasItem(ITEM_SURF_KEY, 1);
+        return FALSE;
 
     return FlagGet(FLAG_BADGE05_GET);
 }
 
 static bool32 IsFieldMoveUnlocked_Fly(void)
 {
-    if (CheckBagHasItem(ITEM_FLY_KEY, 1))
-        return TRUE;
-
     if (IS_FRLG)
         return FlagGet(FLAG_BADGE03_GET);
 
@@ -122,6 +120,7 @@ const struct FieldMoveInfo gFieldMoveInfo[FIELD_MOVES_COUNT] =
         .isUnlockedFunc = IsFieldMoveUnlocked_Cut,
         .moveID = MOVE_CUT,
         .partyMsgID = PARTY_MSG_NOTHING_TO_CUT,
+        .keyItem = ITEM_CUT_KEY,
     },
 
     [FIELD_MOVE_FLASH] =
@@ -138,6 +137,7 @@ const struct FieldMoveInfo gFieldMoveInfo[FIELD_MOVES_COUNT] =
         .isUnlockedFunc = IsFieldMoveUnlocked_RockSmash,
         .moveID = MOVE_ROCK_SMASH,
         .partyMsgID = PARTY_MSG_CANT_USE_HERE,
+        .keyItem = ITEM_ROCK_SMASH_KEY,
     },
 
     [FIELD_MOVE_STRENGTH] =
@@ -146,6 +146,7 @@ const struct FieldMoveInfo gFieldMoveInfo[FIELD_MOVES_COUNT] =
         .isUnlockedFunc = IsFieldMoveUnlocked_Strength,
         .moveID = MOVE_STRENGTH,
         .partyMsgID = PARTY_MSG_CANT_USE_HERE,
+        .keyItem = ITEM_STRENGTH_KEY,
     },
 
     [FIELD_MOVE_SURF] =
@@ -154,6 +155,7 @@ const struct FieldMoveInfo gFieldMoveInfo[FIELD_MOVES_COUNT] =
         .isUnlockedFunc = IsFieldMoveUnlocked_Surf,
         .moveID = MOVE_SURF,
         .partyMsgID = PARTY_MSG_CANT_SURF_HERE,
+        .keyItem = ITEM_SURF_KEY,
     },
 
     [FIELD_MOVE_FLY] =
@@ -162,6 +164,7 @@ const struct FieldMoveInfo gFieldMoveInfo[FIELD_MOVES_COUNT] =
         .isUnlockedFunc = IsFieldMoveUnlocked_Fly,
         .moveID = MOVE_FLY,
         .partyMsgID = PARTY_MSG_CANT_USE_HERE,
+        .keyItem = ITEM_FLY_KEY,
     },
 
     [FIELD_MOVE_DIVE] =
@@ -242,3 +245,13 @@ const struct FieldMoveInfo gFieldMoveInfo[FIELD_MOVES_COUNT] =
         .partyMsgID = PARTY_MSG_CANT_USE_HERE,
     },
 };
+
+bool32 IsFieldMoveUnlocked(enum FieldMove fieldMove)
+{
+    u32 keyItem = gFieldMoveInfo[fieldMove].keyItem;
+
+    if (keyItem != ITEM_NONE && CheckBagHasItem(keyItem, 1))
+        return TRUE;
+
+    return gFieldMoveInfo[fieldMove].isUnlockedFunc();
+}

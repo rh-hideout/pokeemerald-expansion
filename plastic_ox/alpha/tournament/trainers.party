@@ -294,7 +294,7 @@ Timid Nature
 - Hidden Power
 
 === TRAINER_PLASTIC_OX_RAIKOU_SAGE ===
-Name: SAGE
+Name: KOJI
 Class: Expert
 Pic: Sage Hns
 Gender: Male
@@ -369,7 +369,7 @@ Timid Nature
 - Reflect
 
 === TRAINER_PLASTIC_OX_REGIROCK_SAGE ===
-Name: SAGE
+Name: GAKU
 Class: Expert
 Pic: Sage Hns
 Gender: Male
@@ -439,7 +439,7 @@ Adamant Nature
 - Explosion
 
 === TRAINER_PLASTIC_OX_REGICE_SAGE ===
-Name: SAGE
+Name: NICO
 Class: Expert
 Pic: Sage Hns
 Gender: Male
@@ -514,7 +514,7 @@ Quiet Nature
 - Thunder Wave
 
 === TRAINER_PLASTIC_OX_REGISTEEL_SAGE ===
-Name: SAGE
+Name: MASA
 Class: Expert
 Pic: Sage Hns
 Gender: Male
