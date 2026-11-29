@@ -1,11 +1,19 @@
 #include "global.h"
 #include "test/battle.h"
 
+ASSUMPTIONS
+{
+    ASSUME(GetSpeciesType(SPECIES_TERAPAGOS_TERASTAL, 0) == TYPE_NORMAL);
+    ASSUME(GetSpeciesType(SPECIES_TERAPAGOS_TERASTAL, 1) == TYPE_NORMAL);
+}
+
 SINGLE_BATTLE_TEST("Tera Shell makes all moves against Terapagos not very effective when at full HP")
 {
     u16 hp;
+
     PARAMETRIZE { hp = 100; }
     PARAMETRIZE { hp = 99; }
+
     GIVEN {
         PLAYER(SPECIES_TERAPAGOS_TERASTAL) { Ability(ABILITY_TERA_SHELL); HP(hp); MaxHP(100); }
         OPPONENT(SPECIES_WOBBUFFET);
@@ -34,6 +42,7 @@ SINGLE_BATTLE_TEST("Tera Shell makes all hits of multi-hit moves against Terapag
 {
     s16 firstHit;
     s16 secondHit;
+
     GIVEN {
         PLAYER(SPECIES_TERAPAGOS_TERASTAL) { Ability(ABILITY_TERA_SHELL); }
         OPPONENT(SPECIES_WOBBUFFET);
@@ -57,6 +66,7 @@ DOUBLE_BATTLE_TEST("Tera Shell only makes the first hit of a double battle turn 
 {
     s16 firstHit;
     s16 secondHit;
+
     GIVEN {
         PLAYER(SPECIES_TERAPAGOS_TERASTAL) { Ability(ABILITY_TERA_SHELL); }
         PLAYER(SPECIES_WOBBUFFET);
@@ -110,5 +120,28 @@ SINGLE_BATTLE_TEST("Tera Shell respects immunity")
             ABILITY_POPUP(player, ABILITY_TERA_SHELL);
             ANIMATION(ANIM_TYPE_MOVE, MOVE_SHADOW_BALL, opponent);
         }
+    }
+}
+
+SINGLE_BATTLE_TEST("Tera Shell applies only once to Flying Press", s16 damage)
+{
+    u32 hp;
+
+    PARAMETRIZE { hp = 99; }
+    PARAMETRIZE { hp = 100; }
+
+    GIVEN {
+        ASSUME(GetMoveEffect(MOVE_FLYING_PRESS) == EFFECT_TWO_TYPED_MOVE);
+        ASSUME(GetMoveType(MOVE_FLYING_PRESS) == TYPE_FIGHTING);
+        ASSUME(GetMoveArgType(MOVE_FLYING_PRESS) == TYPE_FLYING);
+        PLAYER(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_TERAPAGOS_TERASTAL) { Ability(ABILITY_TERA_SHELL); HP(hp); MaxHP(100); }
+    } WHEN {
+        TURN { MOVE(player, MOVE_FLYING_PRESS); }
+    } SCENE {
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_FLYING_PRESS, player);
+        HP_BAR(opponent, captureDamage: &results[i].damage);
+    } FINALLY {
+        EXPECT_MUL_EQ(results[0].damage, UQ_4_12(0.25), results[1].damage);
     }
 }
