@@ -406,12 +406,21 @@ def apply_region(read, put):
         d=load(name);d['region']='REGION_HOENN';d['coord_events']=[]
         save(name,d)
 
-    # Seafoam's doors lead back onto the FRLG ROUTE 20, as in FireRed: the
-    # route's own rocks keep its two sides apart (south_isles.SEAMS).
+    # Seafoam's doors lead back onto the FRLG ROUTE 20; the route's own rocks
+    # keep its two sides apart (south_isles.SEAMS). The CINNABAR-side door
+    # (72,14) opens on 1F's WEST entrance: FireRed's boulder puzzle starts
+    # there, and the east entrance only leads to B3F's current, which is
+    # passable after the boulders stop it. So the far door (60,8) is the
+    # east entrance, the cave's exit.
     sea=load('SeafoamIslands_1F_Frlg')
-    sea['warp_events'][3].update(dest_map=mid('Route20_Frlg'),dest_warp_id='0')
-    sea['warp_events'][4].update(dest_map=mid('Route20_Frlg'),dest_warp_id='1')
+    sea['warp_events'][3].update(dest_map=mid('Route20_Frlg'),dest_warp_id='1')
+    sea['warp_events'][4].update(dest_map=mid('Route20_Frlg'),dest_warp_id='0')
     save('SeafoamIslands_1F_Frlg',sea)
+    r20=load('Route20_Frlg')
+    for w in r20['warp_events']:
+        if w['dest_map']==mid('SeafoamIslands_1F_Frlg'):
+            w['dest_warp_id']={(72,14):'3',(60,8):'4'}[(w['x'],w['y'])]
+    save('Route20_Frlg',r20)
 
     # Select ports once. Pinning coordinates keeps actor/flag edits from moving roads.
     path='plastic_ox/alpha/region_ports.json'

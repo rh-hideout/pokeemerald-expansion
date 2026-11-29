@@ -13,8 +13,9 @@ Mansion unread, so nothing is story-gated:
     SEAFOAM cannot be surfed around;
   * the whole trip for real: Surf off CINNABAR's quay across the seam, swim to
     the (72,14) door, get turned back by the warden without STRENGTH, enter
-    with the STRENGTH KEY at SEAFOAM 1F's east entrance, leave by its west
-    entrance at (60,8), swim to the east edge and across into MOSSDEEP;
+    with the STRENGTH KEY at SEAFOAM 1F's west entrance (where FireRed's
+    boulder puzzle starts; test_seafoam_puzzle.py solves it), leave by its
+    east entrance at (60,8), swim to the east edge and across into MOSSDEEP;
   * the MOSSDEEP seam on three lanes both ways, and the trip back;
   * one trainer on each of ROUTE 21 North / South and two on ROUTE 20
     starts a battle under its own trainer id.
@@ -308,14 +309,15 @@ def emulator_checks():
     g.frame(30)
     st = g.state()
     assert (st['x'], st['y']) == (72, 15), ('warden blocked with the STRENGTH KEY', st)
-    enter('UP', 'SeafoamIslands_1F_Frlg', (32, 21), 'Route 20 (72,14) door')
-    g.shot('south_sea_seafoam_east_entrance')
-    print("  ok  ROUTE 20 (72,14) -> SEAFOAM 1F's east entrance (32,21): the cave runs east to west")
+    enter('UP', 'SeafoamIslands_1F_Frlg', (6, 21), 'Route 20 (72,14) door')
+    g.shot('south_sea_seafoam_west_entrance')
+    print("  ok  ROUTE 20 (72,14) -> SEAFOAM 1F's west entrance (6,21), where the boulder puzzle starts")
 
-    # 3. Out of the cave's west entrance onto the MOSSDEEP side, then swim on.
-    ok, note = g.goto('SeafoamIslands_1F_Frlg', 6, 20)
+    # 3. Out of the cave's east entrance onto the MOSSDEEP side, then swim on
+    # (the walk through, puzzle and all, is test_seafoam_puzzle.py).
+    ok, note = g.goto('SeafoamIslands_1F_Frlg', 32, 20)
     assert ok, note
-    enter('DOWN', 'Route20_Frlg', (60, 8), "Seafoam 1F west entrance")
+    enter('DOWN', 'Route20_Frlg', (60, 8), "Seafoam 1F east entrance")
     g.frame(60)
     g.shot('south_sea_route20_east_side')
     # The door's rock joins SEAFOAM's north island; its far shore (76,4)
@@ -325,7 +327,7 @@ def emulator_checks():
     g.shot('south_sea_route20_mossdeep_edge')
     stroke('RIGHT', 'MossdeepCity', (0, 20))
     g.shot('south_sea_mossdeep_landing')
-    print('  ok  SEAFOAM 1F west entrance -> ROUTE 20 (60,8) -> swim east -> MOSSDEEP')
+    print('  ok  SEAFOAM 1F east entrance -> ROUTE 20 (60,8) -> swim east -> MOSSDEEP')
 
     # 4. The seam on every lane, both ways.
     for row in (3, 10, 17):
@@ -339,8 +341,8 @@ def emulator_checks():
     stroke('LEFT', 'Route20_Frlg', (119, 5))
     print('  ok  ROUTE 20 <-> MOSSDEEP by Surf across the seam, three lanes, both ways')
 
-    # 5. And back: from MOSSDEEP the only door is (60,8), into the cave's west
-    # entrance; the cave's east entrance returns to the CINNABAR side.
+    # 5. And back: from MOSSDEEP the only door is (60,8), into the cave's east
+    # entrance; the cave's west entrance returns to the CINNABAR side.
     # A real launch from MOSSDEEP's west beach (the seam loop above only set
     # the Surf flag), across the seam and back to SEAFOAM's north island.
     g.reboot()
@@ -360,11 +362,11 @@ def emulator_checks():
     swim(76, 4, 'Mossdeep edge -> the north island')
     assert not g.surfing(), 'still surfing on the north island'
     walk(60, 9, 'north island -> the (60,8) door')
-    enter('UP', 'SeafoamIslands_1F_Frlg', (6, 21), 'Route 20 (60,8) door')
-    ok, note = g.goto('SeafoamIslands_1F_Frlg', 32, 20)
+    enter('UP', 'SeafoamIslands_1F_Frlg', (32, 21), 'Route 20 (60,8) door')
+    ok, note = g.goto('SeafoamIslands_1F_Frlg', 6, 20)
     assert ok, note
-    enter('DOWN', 'Route20_Frlg', (72, 14), 'Seafoam 1F east entrance')
-    print('  ok  MOSSDEEP side -> (60,8) -> SEAFOAM west entrance; SEAFOAM east entrance -> (72,14)')
+    enter('DOWN', 'Route20_Frlg', (72, 14), 'Seafoam 1F west entrance')
+    print('  ok  MOSSDEEP side -> (60,8) -> SEAFOAM east entrance; SEAFOAM west entrance -> (72,14)')
 
     # A real wild battle on a Mansion floor and on Seafoam B4F, checked against
     # the new table's twelve land slots.
