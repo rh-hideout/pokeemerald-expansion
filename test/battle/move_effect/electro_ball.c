@@ -72,6 +72,7 @@ SINGLE_BATTLE_TEST("Electro Ball has 40 power when the target's effective Speed 
 
     PARAMETRIZE { speed = 100; } // 40 power
     PARAMETRIZE { speed = 5; } // 40 power
+
     GIVEN {
         ASSUME_STAT_CHANGE(MOVE_SCARY_FACE, speed: -2);
         PLAYER(SPECIES_WOBBUFFET) { Speed(10); }
