@@ -137,6 +137,6 @@ SINGLE_BATTLE_TEST("Revival Blessing revives Shedinja with 1 HP")
         ANIMATION(ANIM_TYPE_MOVE, MOVE_REVIVAL_BLESSING, player);
         MESSAGE("Shedinja was revived and is ready to fight again!");
     } THEN {
-        EXPECT_EQ(GetMonData(&PLAYER_PARTY[1], MON_DATA_HP), 1);
+        EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][1], MON_DATA_HP), 1);
     }
 }
