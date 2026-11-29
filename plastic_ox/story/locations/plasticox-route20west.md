@@ -48,6 +48,8 @@ The landing holds one angler and one sign; the cave has one worker at each door.
 | Rock islets | `(2,8)` `(13,9)` `(8,13)` | always | plain `MB_NORMAL` rock, no object | one gets a marker or a nesting bird; no more |
 | Donor duplicate | `Route20_Frlg` | unreachable | 120×20, eleven trainer objects, two Seafoam warps, its own copy of the reset | retire (see Open questions) |
 
+- **Seafoam warden** (HIKER, 61,9, beside the west door): stepping onto the door's approach (60,9) without STRENGTH (the STRENGTH KEY or a party Pokemon that knows it) gets the player turned back: the boulders inside seal the passage. With STRENGTH the step is free. Talking to him gives a short word about the shifted boulders.
+
 ## Dialogue guidance
 
 - **Who speaks:** today nobody. If voices are added they belong to the rock, not the water: a bait digger on the shoals, a diver working a float line, a fisherman waiting out the swell, and one sign. The swimmers' FRLG battle lines are the only challenges.

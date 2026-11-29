@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import json
 import re
+import struct
 import sys
 from pathlib import Path
 
@@ -160,6 +161,31 @@ def emulator_checks():
     stroke('LEFT', 'PlasticOx_Route20East', (53, 5))
     g.shot('south_sea_mossdeep_edge')
     print('  ok  ROUTE 20 EAST <-> MOSSDEEP by Surf across the seam, three lanes, both ways')
+
+    # Seafoam's west door: the warden turns the player back without STRENGTH
+    # (no key, no party move), and lets them walk in once the key is in the bag.
+    strength_key = int(re.search(r'ITEM_STRENGTH_KEY = (\d+)', (ROOT / 'include/constants/items.h').read_text())[1])
+    g.release_scripts()
+    g.run_bytecode(bytes([g.script_opcode('ScrCmd_removeitem')]) + struct.pack('<HH', strength_key, 99))
+    assert g.fieldmove_holder(3)  # FIELD_MOVE_STRENGTH is None, 'fixture party knows STRENGTH'
+    ok, note = g.goto('PlasticOx_Route20West', 60, 10)
+    assert ok, note
+    g.step_one_tile('UP')
+    for _ in range(40):
+        g.tap(K.KEY_A, hold=2, wait=10)
+    g.frame(120)
+    st = g.state()
+    assert map_key() == key_of['PlasticOx_Route20West'] and (st['x'], st['y']) == (60, 10), \
+        ('warden did not turn the player back', st)
+    g.shot('south_sea_seafoam_warden_blocks')
+    g.release_scripts()
+    g.run_bytecode(bytes([g.script_opcode('ScrCmd_additem')]) + struct.pack('<HH', strength_key, 1))
+    g.step_one_tile('UP')
+    g.frame(30)
+    g.step_one_tile('UP')
+    g.frame(180)
+    assert map_key() == key_of['SeafoamIslands_1F_Frlg'], ('STRENGTH KEY did not open the west door', g.state())
+    print('  ok  SEAFOAM west door: warden blocks without STRENGTH, the STRENGTH KEY lets the player in')
 
     # A real wild battle on a Mansion floor and on Seafoam B4F, checked against
     # the new table's twelve land slots.

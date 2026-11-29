@@ -93,6 +93,7 @@ NPCS = {
     'Swimmer': "I swam in from the MOSSDEEP side to get out of the sun. Flat water the whole way.|You'll see the launch tower before you see the beach.",
     # --- Route 20 West landing ---
     'Angler': "Two hours out of CINNABAR and the wind turned. My line has been dry since the turn.|The cave breathes on the ebb. If you can feel it pulling, you're already at the door.",
+    'SeafoamWarden': "I watch this door for the island folk. The boulders inside have shifted since the last storm.|With STRENGTH you'll shove them clear. Go on through whenever you're ready.",
     'CaveSign': raw("SEAFOAM ISLANDS - WEST DOOR\nNo landing past this rock.", "Watch the swell."),
     'EastQuaySign': raw("EAST QUAY\nROUTE 20 - SEAFOAM ISLANDS", "FERRY SERVICE SUSPENDED\nSwimmers: hold for the black rock."),
     # --- Mossdeep City ---
@@ -125,6 +126,7 @@ REFUSALS = ('BlaineNotReady', 'TwinsNotReady', 'TwinsTwoMons', 'TwinsDone', 'Arc
 
 # Text-only labels used by patched story scripts.
 TEXTS = {
+    'SeafoamDoorBlocked': "Hold up there. The boulders past this door have the whole passage sealed.|Nobody gets through SEAFOAM without STRENGTH. Come back when you can move rock.",
     'VolcanoBadge': raw("{PLAYER} received the VOLCANO BADGE\nfrom BLAINE."),
     'BlaineAfter': "BLAINE: You read them. I can tell. People come out of that house walking slower.|I kept that door shut for thirty years because I didn't understand what was behind it. I still don't. Now it's your problem as well.|The east quay will take you on. Tell FUJI I kept my end.",
     'MindBadge': raw("TATE: Best game all season.\nLIZA: Take the MIND BADGE.", "{PLAYER} received the MIND BADGE\nfrom TATE and LIZA.", "TATE: The SPACE CENTER people…\nLIZA: …count things.", "TATE: Go and be counted."),
@@ -424,6 +426,25 @@ def scripts():
             texts.append(f'{P}Text_{label}::\n' + string(body))
     for label, body in TEXTS.items():
         texts.append(f'{P}Text_{label}::\n' + string(body))
+    out.append(f'''@ Route 20 West: the warden at the Seafoam west door. No STRENGTH, no entry.
+{P}SeafoamDoorCheck::
+	checkitem ITEM_STRENGTH_KEY
+	goto_if_eq VAR_RESULT, TRUE, {P}SeafoamDoorOpen
+	checkfieldmove FIELD_MOVE_STRENGTH, TRUE
+	goto_if_ne VAR_RESULT, PARTY_SIZE, {P}SeafoamDoorOpen
+	lockall
+	applymovement LOCALID_PLAYER, Common_Movement_FaceRight
+	waitmovement 0
+	msgbox {P}Text_SeafoamDoorBlocked, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_PLAYER, Common_Movement_WalkDown
+	waitmovement 0
+	releaseall
+	end
+{P}SeafoamDoorOpen::
+	end
+
+''')
     out.append(f'''@ BLAINE after the badge: the key speech until the Mansion is read, then
 @ a last word. Pox_MansionKey still re-grants a missing key or machine.
 {P}BlaineKey::
@@ -500,6 +521,8 @@ ADDED = {
     ],
     'PlasticOx_Route20West': [
         npc('OBJ_EVENT_GFX_FISHERMAN', 58, 11, 'Angler'),
+        # Beside the west door; the coord event on (60,9) is his block.
+        npc('OBJ_EVENT_GFX_HIKER', 61, 9, 'SeafoamWarden', movement='MOVEMENT_TYPE_FACE_LEFT'),
     ],
     'MossdeepCity': [
         npc('OBJ_EVENT_GFX_SAILOR', 4, 21, 'DockClerk', movement='MOVEMENT_TYPE_FACE_LEFT'),
@@ -827,6 +850,12 @@ def install(read, put):
     d['bg_events'] = [b for b in d.get('bg_events', []) if b.get('script') != P + 'CaveSign']
     d['bg_events'].append(dict(type='sign', x=64, y=8, elevation=0,
                                player_facing_dir='BG_EVENT_PLAYER_FACING_ANY', script=P + 'CaveSign'))
+    # The step in front of the west door: without STRENGTH (key or a party
+    # Pokemon), the warden turns the player back. VAR_TEMP_0 is 0 on every load,
+    # so the trigger always runs; with STRENGTH it ends at once.
+    d['coord_events'] = [c for c in d.get('coord_events', []) if c.get('script') != P + 'SeafoamDoorCheck']
+    d['coord_events'].append(dict(type='trigger', x=60, y=9, elevation=3, var='VAR_TEMP_0',
+                                  var_value='0', script=P + 'SeafoamDoorCheck'))
     save('PlasticOx_Route20West', d)
 
     # Cinnabar Pokemon Center: FRLG's One Island BILL and the two journal props

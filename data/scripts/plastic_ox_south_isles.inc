@@ -79,6 +79,10 @@ PoxIsles_Angler::
 	msgbox PoxIsles_Text_Angler, MSGBOX_NPC
 	end
 
+PoxIsles_SeafoamWarden::
+	msgbox PoxIsles_Text_SeafoamWarden, MSGBOX_NPC
+	end
+
 PoxIsles_CaveSign::
 	msgbox PoxIsles_Text_CaveSign, MSGBOX_SIGN
 	end
@@ -171,6 +175,25 @@ PoxIsles_ReportBusy::
 	msgbox PoxIsles_Text_ReportBusy, MSGBOX_DEFAULT
 	releaseall
 	end
+
+@ Route 20 West: the warden at the Seafoam west door. No STRENGTH, no entry.
+PoxIsles_SeafoamDoorCheck::
+	checkitem ITEM_STRENGTH_KEY
+	goto_if_eq VAR_RESULT, TRUE, PoxIsles_SeafoamDoorOpen
+	checkfieldmove FIELD_MOVE_STRENGTH, TRUE
+	goto_if_ne VAR_RESULT, PARTY_SIZE, PoxIsles_SeafoamDoorOpen
+	lockall
+	applymovement LOCALID_PLAYER, Common_Movement_FaceRight
+	waitmovement 0
+	msgbox PoxIsles_Text_SeafoamDoorBlocked, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_PLAYER, Common_Movement_WalkDown
+	waitmovement 0
+	releaseall
+	end
+PoxIsles_SeafoamDoorOpen::
+	end
+
 
 @ BLAINE after the badge: the key speech until the Mansion is read, then
 @ a last word. Pox_MansionKey still re-grants a missing key or machine.
@@ -417,6 +440,9 @@ PoxIsles_Text_Swimmer::
 PoxIsles_Text_Angler::
 	.string "Two hours out of CINNABAR and\nthe wind turned. My line has\lbeen dry since the turn.\pThe cave breathes on the ebb. If\nyou can feel it pulling, you're\lalready at the door.$"
 
+PoxIsles_Text_SeafoamWarden::
+	.string "I watch this door for the island\nfolk. The boulders inside have\lshifted since the last storm.\pWith STRENGTH you'll shove them\nclear. Go on through whenever\lyou're ready.$"
+
 PoxIsles_Text_CaveSign::
 	.string "SEAFOAM ISLANDS - WEST DOOR\nNo landing past this rock.\pWatch the swell.$"
 
@@ -473,6 +499,9 @@ PoxIsles_Text_SpaceBusy::
 
 PoxIsles_Text_ReportBusy::
 	.string "Not now. I'm in the middle of a\ncount.\pCome back when TATE and LIZA\nhave signed off on you. I want\lsomeone who has walked the whole\lroad, from the start to here.$"
+
+PoxIsles_Text_SeafoamDoorBlocked::
+	.string "Hold up there. The boulders past\nthis door have the whole passage\lsealed.\pNobody gets through SEAFOAM\nwithout STRENGTH. Come back when\lyou can move rock.$"
 
 PoxIsles_Text_VolcanoBadge::
 	.string "{PLAYER} received the VOLCANO BADGE\nfrom BLAINE.$"
