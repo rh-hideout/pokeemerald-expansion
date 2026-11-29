@@ -89,7 +89,7 @@ If you want that running `make -j<output of nproc>` to directly compile one of f
 +BUILD_NAME   ?= leafgreen
 +MAP_VERSION  ?= firered
 
-ifeq (firered,$(MAKECMDGOALS))
+ifneq (, $(filter firered,$(MAKECMDGOALS)))
   	GAME_VERSION 	:= FIRERED
 	TITLE       	:= POKEMON FIRE
 	GAME_CODE   	:= BPRE
@@ -97,13 +97,13 @@ ifeq (firered,$(MAKECMDGOALS))
 	MAP_VERSION 	:= firered
 else
 
--ifeq (leafgreen,$(MAKECMDGOALS))
+-ifneq (, $(filter leafgreen,$(MAKECMDGOALS)))
 -	GAME_VERSION 	:= LEAFGREEN
 -	TITLE       	:= POKEMON LEAF
 -	GAME_CODE   	:= BPGE
 -	BUILD_NAME  	:= leafgreen
 -	MAP_VERSION 	:= firered
-+ifeq (emerald,$(MAKECMDGOALS))
++ifneq (, $(filter emerald,$(MAKECMDGOALS)))
 +	GAME_VERSION 	:= EMERALD
 +	TITLE       	:= POKEMON EMER
 +	GAME_CODE   	:= BPEE
