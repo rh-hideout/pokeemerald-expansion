@@ -11119,6 +11119,925 @@
      "flagged": false
     }
    ]
+  },
+  "TRAINER_PLASTIC_OX_CINNABAR_AVERY": {
+   "checkpoint": "cinnabar",
+   "cap": 42,
+   "tier": "UU",
+   "monsters": [
+    {
+     "species": "SPECIES_KINGLER",
+     "level": 39,
+     "moves": [
+      "MOVE_DOUBLE_EDGE",
+      "MOVE_HIDDEN_POWER",
+      "MOVE_SURF",
+      "MOVE_BLIZZARD"
+     ],
+     "ability": "Hyper Cutter",
+     "item": "Choice Band",
+     "nature": "Naughty",
+     "evs": {
+      "atk": 252,
+      "spa": 4,
+      "spe": 252
+     },
+     "set_name": "Choice Band",
+     "set_source": "gen3_movesets.json",
+     "notes": [
+      "Hidden Power type Ghost dropped: trainerproc has no HP-type field in the .party format"
+     ],
+     "ivs": null,
+     "hp_type": "Ghost",
+     "why_available": "wild / special acquisition",
+     "tier": "PU",
+     "flagged": false
+    },
+    {
+     "species": "SPECIES_GOLDUCK",
+     "level": 39,
+     "moves": [
+      "MOVE_CALM_MIND",
+      "MOVE_SURF",
+      "MOVE_PSYCHIC",
+      "MOVE_HIDDEN_POWER"
+     ],
+     "ability": "Cloud Nine",
+     "item": "Leftovers",
+     "nature": "Timid",
+     "evs": {
+      "hp": 4,
+      "spa": 252,
+      "spe": 252
+     },
+     "set_name": "Calm Mind",
+     "set_source": "gen3_movesets.json",
+     "notes": [
+      "Hydro Pump -> Surf (level-up move needs Lv58)",
+      "Hidden Power type Grass dropped: trainerproc has no HP-type field in the .party format"
+     ],
+     "ivs": null,
+     "hp_type": "Grass",
+     "why_available": "evolves from Psyduck at Lv33",
+     "tier": "UU",
+     "flagged": false
+    },
+    {
+     "species": "SPECIES_TORKOAL",
+     "level": 39,
+     "moves": [
+      "MOVE_FLAMETHROWER",
+      "MOVE_EXPLOSION",
+      "MOVE_TOXIC",
+      "MOVE_HIDDEN_POWER"
+     ],
+     "ability": "White Smoke",
+     "item": "Leftovers",
+     "nature": "Relaxed",
+     "evs": {
+      "hp": 252,
+      "def": 32,
+      "spa": 148,
+      "spd": 76
+     },
+     "set_name": "Tank",
+     "set_source": "gen3_movesets.json",
+     "notes": [
+      "Hidden Power type Grass dropped: trainerproc has no HP-type field in the .party format"
+     ],
+     "ivs": null,
+     "hp_type": "Grass",
+     "why_available": "wild / special acquisition",
+     "tier": "NU",
+     "flagged": false
+    }
+   ]
+  },
+  "TRAINER_PLASTIC_OX_CINNABAR_DEREK": {
+   "checkpoint": "cinnabar",
+   "cap": 42,
+   "tier": "UU",
+   "monsters": [
+    {
+     "species": "SPECIES_MAGMAR",
+     "level": 40,
+     "moves": [
+      "MOVE_FIRE_BLAST",
+      "MOVE_THUNDER_PUNCH",
+      "MOVE_HIDDEN_POWER",
+      "MOVE_FOCUS_PUNCH"
+     ],
+     "ability": "Flame Body",
+     "item": "Charcoal",
+     "nature": "Hasty",
+     "evs": {
+      "atk": 64,
+      "spa": 252,
+      "spe": 192
+     },
+     "set_name": "Mixed Attacker",
+     "set_source": "gen3_movesets.json",
+     "notes": [
+      "Hidden Power type Grass dropped: trainerproc has no HP-type field in the .party format"
+     ],
+     "ivs": null,
+     "hp_type": "Grass",
+     "why_available": "evolves from Magby at Lv30",
+     "tier": "RU",
+     "flagged": false
+    },
+    {
+     "species": "SPECIES_HYPNO",
+     "level": 40,
+     "moves": [
+      "MOVE_SEISMIC_TOSS",
+      "MOVE_THUNDER_WAVE",
+      "MOVE_HYPER_BEAM",
+      "MOVE_REFLECT"
+     ],
+     "ability": "Insomnia",
+     "item": "Leftovers",
+     "nature": "Bold",
+     "evs": {
+      "hp": 252,
+      "def": 192,
+      "spe": 64
+     },
+     "set_name": "Support",
+     "set_source": "gen3_movesets.json",
+     "notes": [
+      "Wish -> Hyper Beam (cannot learn)"
+     ],
+     "ivs": null,
+     "hp_type": null,
+     "why_available": "wild / special acquisition",
+     "tier": "RU",
+     "flagged": false
+    },
+    {
+     "species": "SPECIES_CAMERUPT",
+     "level": 40,
+     "moves": [
+      "MOVE_EARTHQUAKE",
+      "MOVE_FIRE_BLAST",
+      "MOVE_TOXIC",
+      "MOVE_EXPLOSION"
+     ],
+     "ability": "Magma Armor",
+     "item": "Leftovers",
+     "nature": "Brave",
+     "evs": {
+      "hp": 28,
+      "atk": 188,
+      "spa": 136,
+      "spd": 156
+     },
+     "set_name": "Tank",
+     "set_source": "gen3_movesets.json",
+     "notes": [],
+     "ivs": null,
+     "hp_type": null,
+     "why_available": "evolves from Numel at Lv33",
+     "tier": "RU",
+     "flagged": false
+    }
+   ]
+  },
+  "TRAINER_PLASTIC_OX_CINNABAR_DUSTY": {
+   "checkpoint": "cinnabar",
+   "cap": 42,
+   "tier": "UU",
+   "monsters": [
+    {
+     "species": "SPECIES_NINETALES",
+     "level": 40,
+     "moves": [
+      "MOVE_FIRE_BLAST",
+      "MOVE_GRUDGE",
+      "MOVE_HIDDEN_POWER",
+      "MOVE_WILL_O_WISP"
+     ],
+     "ability": "Flash Fire",
+     "item": "Leftovers",
+     "nature": "Timid",
+     "evs": {
+      "hp": 100,
+      "spa": 252,
+      "spe": 156
+     },
+     "set_name": "Grudge",
+     "set_source": "gen3_movesets.json",
+     "notes": [
+      "Hidden Power type Grass dropped: trainerproc has no HP-type field in the .party format"
+     ],
+     "ivs": null,
+     "hp_type": "Grass",
+     "why_available": "wild / special acquisition",
+     "tier": "RU",
+     "flagged": false
+    },
+    {
+     "species": "SPECIES_ARBOK",
+     "level": 40,
+     "moves": [
+      "MOVE_SLUDGE_BOMB",
+      "MOVE_EARTHQUAKE",
+      "MOVE_ROCK_SLIDE",
+      "MOVE_SLEEP_TALK"
+     ],
+     "ability": "Intimidate",
+     "item": "Choice Band",
+     "nature": "Jolly",
+     "evs": {
+      "atk": 252,
+      "def": 4,
+      "spe": 252
+     },
+     "set_name": "Choice Band",
+     "set_source": "gen3_movesets.json",
+     "notes": [],
+     "ivs": null,
+     "hp_type": null,
+     "why_available": "wild / special acquisition",
+     "tier": "PU",
+     "flagged": false
+    }
+   ]
+  },
+  "TRAINER_PLASTIC_OX_CINNABAR_ERIK": {
+   "checkpoint": "cinnabar",
+   "cap": 42,
+   "tier": "UU",
+   "monsters": [
+    {
+     "species": "SPECIES_ELECTRODE",
+     "level": 38,
+     "moves": [
+      "MOVE_THUNDERBOLT",
+      "MOVE_THUNDER_WAVE",
+      "MOVE_EXPLOSION",
+      "MOVE_HIDDEN_POWER"
+     ],
+     "ability": "Static",
+     "item": "Petaya Berry",
+     "nature": "Rash",
+     "evs": {
+      "hp": 12,
+      "atk": 32,
+      "def": 116,
+      "spa": 252,
+      "spe": 96
+     },
+     "set_name": "Substitute",
+     "set_source": "gen3_movesets.json",
+     "notes": [
+      "Hidden Power type Ice dropped: trainerproc has no HP-type field in the .party format"
+     ],
+     "ivs": null,
+     "hp_type": "Ice",
+     "why_available": "evolves from Voltorb at Lv30",
+     "tier": "UU",
+     "flagged": false
+    },
+    {
+     "species": "SPECIES_RAPIDASH",
+     "level": 38,
+     "moves": [
+      "MOVE_HYPER_BEAM",
+      "MOVE_OVERHEAT",
+      "MOVE_IRON_TAIL",
+      "MOVE_HIDDEN_POWER"
+     ],
+     "ability": "Flash Fire",
+     "item": "Leftovers",
+     "nature": "Hasty",
+     "evs": {
+      "atk": 252,
+      "spa": 110,
+      "spe": 148
+     },
+     "set_name": "Mixed Attacker",
+     "set_source": "gen3_movesets.json",
+     "notes": [
+      "Hypnosis -> Hyper Beam (egg or special-case only)",
+      "Hidden Power type Rock dropped: trainerproc has no HP-type field in the .party format"
+     ],
+     "ivs": null,
+     "hp_type": "Rock",
+     "why_available": "wild / special acquisition",
+     "tier": "RU",
+     "flagged": false
+    }
+   ]
+  },
+  "TRAINER_PLASTIC_OX_CINNABAR_QUINN": {
+   "checkpoint": "cinnabar",
+   "cap": 42,
+   "tier": "UU",
+   "monsters": [
+    {
+     "species": "SPECIES_NINETALES",
+     "level": 38,
+     "moves": [
+      "MOVE_FIRE_BLAST",
+      "MOVE_GRUDGE",
+      "MOVE_HIDDEN_POWER",
+      "MOVE_WILL_O_WISP"
+     ],
+     "ability": "Flash Fire",
+     "item": "Leftovers",
+     "nature": "Timid",
+     "evs": {
+      "hp": 100,
+      "spa": 252,
+      "spe": 156
+     },
+     "set_name": "Grudge",
+     "set_source": "gen3_movesets.json",
+     "notes": [
+      "Hidden Power type Grass dropped: trainerproc has no HP-type field in the .party format"
+     ],
+     "ivs": null,
+     "hp_type": "Grass",
+     "why_available": "wild / special acquisition",
+     "tier": "RU",
+     "flagged": false
+    },
+    {
+     "species": "SPECIES_MAGMAR",
+     "level": 38,
+     "moves": [
+      "MOVE_FIRE_BLAST",
+      "MOVE_THUNDER_PUNCH",
+      "MOVE_HIDDEN_POWER",
+      "MOVE_FOCUS_PUNCH"
+     ],
+     "ability": "Flame Body",
+     "item": "Charcoal",
+     "nature": "Hasty",
+     "evs": {
+      "atk": 64,
+      "spa": 252,
+      "spe": 192
+     },
+     "set_name": "Mixed Attacker",
+     "set_source": "gen3_movesets.json",
+     "notes": [
+      "Hidden Power type Grass dropped: trainerproc has no HP-type field in the .party format"
+     ],
+     "ivs": null,
+     "hp_type": "Grass",
+     "why_available": "evolves from Magby at Lv30",
+     "tier": "RU",
+     "flagged": false
+    }
+   ]
+  },
+  "TRAINER_PLASTIC_OX_CINNABAR_RAMON": {
+   "checkpoint": "cinnabar",
+   "cap": 42,
+   "tier": "UU",
+   "monsters": [
+    {
+     "species": "SPECIES_PERSIAN",
+     "level": 39,
+     "moves": [
+      "MOVE_IRON_TAIL",
+      "MOVE_RETURN",
+      "MOVE_SHADOW_BALL",
+      "MOVE_HYPER_BEAM"
+     ],
+     "ability": "Limber",
+     "item": "Liechi Berry",
+     "nature": "Jolly",
+     "evs": {
+      "hp": 80,
+      "atk": 252,
+      "spe": 176
+     },
+     "set_name": "Liechi Berry",
+     "set_source": "gen3_movesets.json",
+     "notes": [
+      "Hypnosis -> Hyper Beam (egg or special-case only)"
+     ],
+     "ivs": null,
+     "hp_type": null,
+     "why_available": "wild / special acquisition",
+     "tier": "RU",
+     "flagged": false
+    },
+    {
+     "species": "SPECIES_MUK",
+     "level": 39,
+     "moves": [
+      "MOVE_SLUDGE_BOMB",
+      "MOVE_ICE_PUNCH",
+      "MOVE_EXPLOSION",
+      "MOVE_HIDDEN_POWER"
+     ],
+     "ability": "Sticky Hold",
+     "item": "Leftovers",
+     "nature": "Brave",
+     "evs": {
+      "hp": 252,
+      "atk": 252,
+      "spd": 4
+     },
+     "set_name": "Standard",
+     "set_source": "gen3_movesets.json",
+     "notes": [
+      "Hidden Power type Ghost dropped: trainerproc has no HP-type field in the .party format"
+     ],
+     "ivs": null,
+     "hp_type": "Ghost",
+     "why_available": "evolves from Grimer at Lv38",
+     "tier": "UU",
+     "flagged": false
+    }
+   ]
+  },
+  "TRAINER_PLASTIC_OX_CINNABAR_ZAC": {
+   "checkpoint": "cinnabar",
+   "cap": 42,
+   "tier": "UU",
+   "monsters": [
+    {
+     "species": "SPECIES_RAPIDASH",
+     "level": 41,
+     "moves": [
+      "MOVE_HYPER_BEAM",
+      "MOVE_OVERHEAT",
+      "MOVE_IRON_TAIL",
+      "MOVE_HIDDEN_POWER"
+     ],
+     "ability": "Flash Fire",
+     "item": "Leftovers",
+     "nature": "Hasty",
+     "evs": {
+      "atk": 252,
+      "spa": 110,
+      "spe": 148
+     },
+     "set_name": "Mixed Attacker",
+     "set_source": "gen3_movesets.json",
+     "notes": [
+      "Hypnosis -> Hyper Beam (egg or special-case only)",
+      "Hidden Power type Rock dropped: trainerproc has no HP-type field in the .party format"
+     ],
+     "ivs": null,
+     "hp_type": "Rock",
+     "why_available": "wild / special acquisition",
+     "tier": "RU",
+     "flagged": false
+    },
+    {
+     "species": "SPECIES_ELECTRODE",
+     "level": 41,
+     "moves": [
+      "MOVE_THUNDERBOLT",
+      "MOVE_THUNDER_WAVE",
+      "MOVE_EXPLOSION",
+      "MOVE_HIDDEN_POWER"
+     ],
+     "ability": "Static",
+     "item": "Petaya Berry",
+     "nature": "Rash",
+     "evs": {
+      "hp": 12,
+      "atk": 32,
+      "def": 116,
+      "spa": 252,
+      "spe": 96
+     },
+     "set_name": "Substitute",
+     "set_source": "gen3_movesets.json",
+     "notes": [
+      "Hidden Power type Ice dropped: trainerproc has no HP-type field in the .party format"
+     ],
+     "ivs": null,
+     "hp_type": "Ice",
+     "why_available": "evolves from Voltorb at Lv30",
+     "tier": "UU",
+     "flagged": false
+    },
+    {
+     "species": "SPECIES_MAGCARGO",
+     "level": 41,
+     "moves": [
+      "MOVE_FLAMETHROWER",
+      "MOVE_TOXIC",
+      "MOVE_REST",
+      "MOVE_SLEEP_TALK"
+     ],
+     "ability": "Flame Body",
+     "item": "Leftovers",
+     "nature": "Sassy",
+     "evs": {
+      "hp": 252,
+      "spa": 4,
+      "spd": 252
+     },
+     "set_name": "Specially Defensive",
+     "set_source": "gen3_movesets.json",
+     "notes": [],
+     "ivs": null,
+     "hp_type": null,
+     "why_available": "evolves from Slugma at Lv20",
+     "tier": "PU",
+     "flagged": false
+    }
+   ]
+  },
+  "TRAINER_PLASTIC_OX_MANSION_ARNIE": {
+   "checkpoint": "mossdeep",
+   "cap": 50,
+   "tier": "UUBL",
+   "monsters": [
+    {
+     "species": "SPECIES_MUK",
+     "level": 44,
+     "moves": [
+      "MOVE_SLUDGE_BOMB",
+      "MOVE_FOCUS_PUNCH",
+      "MOVE_HIDDEN_POWER",
+      "MOVE_EXPLOSION"
+     ],
+     "ability": "Sticky Hold",
+     "item": "Choice Band",
+     "nature": "Adamant",
+     "evs": {
+      "hp": 252,
+      "atk": 252,
+      "spd": 4
+     },
+     "set_name": "Choice Band",
+     "set_source": "gen3_movesets.json",
+     "notes": [
+      "Hidden Power type Ghost dropped: trainerproc has no HP-type field in the .party format"
+     ],
+     "ivs": null,
+     "hp_type": "Ghost",
+     "why_available": "wild / special acquisition",
+     "tier": "UU",
+     "flagged": false
+    },
+    {
+     "species": "SPECIES_WEEZING",
+     "level": 44,
+     "moves": [
+      "MOVE_SLUDGE_BOMB",
+      "MOVE_FLAMETHROWER",
+      "MOVE_HAZE",
+      "MOVE_EXPLOSION"
+     ],
+     "ability": "Levitate",
+     "item": "Leftovers",
+     "nature": "Brave",
+     "evs": {
+      "hp": 252,
+      "atk": 178,
+      "spa": 68,
+      "spe": 12
+     },
+     "set_name": "Offensive",
+     "set_source": "gen3_movesets.json",
+     "notes": [],
+     "ivs": null,
+     "hp_type": null,
+     "why_available": "wild / special acquisition",
+     "tier": "UUBL",
+     "flagged": false
+    },
+    {
+     "species": "SPECIES_RATICATE",
+     "level": 44,
+     "moves": [
+      "MOVE_HIDDEN_POWER",
+      "MOVE_HYPER_BEAM",
+      "MOVE_RETURN",
+      "MOVE_SHADOW_BALL"
+     ],
+     "ability": "Guts",
+     "item": "Liechi Berry",
+     "nature": "Jolly",
+     "evs": {
+      "atk": 252,
+      "def": 4,
+      "spe": 252
+     },
+     "set_name": "Reversal",
+     "set_source": "gen3_movesets.json",
+     "notes": [
+      "Reversal -> Hyper Beam (egg or special-case only)"
+     ],
+     "ivs": null,
+     "hp_type": null,
+     "why_available": "wild / special acquisition",
+     "tier": "NU",
+     "flagged": false
+    }
+   ]
+  },
+  "TRAINER_PLASTIC_OX_MANSION_BRAYDON": {
+   "checkpoint": "mossdeep",
+   "cap": 50,
+   "tier": "UUBL",
+   "monsters": [
+    {
+     "species": "SPECIES_ELECTABUZZ",
+     "level": 45,
+     "moves": [
+      "MOVE_THUNDERBOLT",
+      "MOVE_ICE_PUNCH",
+      "MOVE_HIDDEN_POWER",
+      "MOVE_HYPER_BEAM"
+     ],
+     "ability": "Static",
+     "item": "Leftovers",
+     "nature": "Modest",
+     "evs": {
+      "atk": 84,
+      "spa": 208,
+      "spe": 216
+     },
+     "set_name": "Mixed Sweeper",
+     "set_source": "gen3_movesets.json",
+     "notes": [
+      "Cross Chop -> Hyper Beam (egg or special-case only)",
+      "Hidden Power type Grass dropped: trainerproc has no HP-type field in the .party format"
+     ],
+     "ivs": null,
+     "hp_type": "Grass",
+     "why_available": "wild / special acquisition",
+     "tier": "UU",
+     "flagged": false
+    },
+    {
+     "species": "SPECIES_ELECTRODE",
+     "level": 45,
+     "moves": [
+      "MOVE_THUNDERBOLT",
+      "MOVE_THUNDER_WAVE",
+      "MOVE_HIDDEN_POWER",
+      "MOVE_EXPLOSION"
+     ],
+     "ability": "Static",
+     "item": "Leftovers",
+     "nature": "Hasty",
+     "evs": {
+      "atk": 164,
+      "spa": 168,
+      "spe": 176
+     },
+     "set_name": "Explosion",
+     "set_source": "gen3_movesets.json",
+     "notes": [
+      "Hidden Power type Grass dropped: trainerproc has no HP-type field in the .party format"
+     ],
+     "ivs": null,
+     "hp_type": "Grass",
+     "why_available": "wild / special acquisition",
+     "tier": "UU",
+     "flagged": false
+    },
+    {
+     "species": "SPECIES_HYPNO",
+     "level": 46,
+     "moves": [
+      "MOVE_SEISMIC_TOSS",
+      "MOVE_THUNDER_WAVE",
+      "MOVE_HYPER_BEAM",
+      "MOVE_REFLECT"
+     ],
+     "ability": "Insomnia",
+     "item": "Leftovers",
+     "nature": "Bold",
+     "evs": {
+      "hp": 252,
+      "def": 192,
+      "spe": 64
+     },
+     "set_name": "Support",
+     "set_source": "gen3_movesets.json",
+     "notes": [
+      "Wish -> Hyper Beam (cannot learn)"
+     ],
+     "ivs": null,
+     "hp_type": null,
+     "why_available": "wild / special acquisition",
+     "tier": "RU",
+     "flagged": false
+    }
+   ]
+  },
+  "TRAINER_PLASTIC_OX_MANSION_IVAN": {
+   "checkpoint": "mossdeep",
+   "cap": 50,
+   "tier": "UUBL",
+   "monsters": [
+    {
+     "species": "SPECIES_DUSCLOPS",
+     "level": 46,
+     "moves": [
+      "MOVE_CALM_MIND",
+      "MOVE_ICE_BEAM",
+      "MOVE_WILL_O_WISP",
+      "MOVE_HYPER_BEAM"
+     ],
+     "ability": "Pressure",
+     "item": "Leftovers",
+     "nature": "Bold",
+     "evs": {
+      "hp": 252,
+      "def": 200,
+      "spa": 56
+     },
+     "set_name": "Calm Mind",
+     "set_source": "gen3_movesets.json",
+     "notes": [
+      "Pain Split -> Hyper Beam (egg or special-case only)"
+     ],
+     "ivs": null,
+     "hp_type": null,
+     "why_available": "wild / special acquisition",
+     "tier": "UUBL",
+     "flagged": false
+    },
+    {
+     "species": "SPECIES_DITTO",
+     "level": 46,
+     "moves": [
+      "MOVE_TRANSFORM"
+     ],
+     "ability": "Limber",
+     "item": "Metal Powder",
+     "nature": "Impish",
+     "evs": {
+      "hp": 252,
+      "def": 128,
+      "spd": 128
+     },
+     "set_name": "Transform",
+     "set_source": "gen3_movesets.json",
+     "notes": [
+      "only 1 legal move(s) in this ROM's learnset; trainerproc fills the rest from the level-up learnset"
+     ],
+     "ivs": null,
+     "hp_type": null,
+     "why_available": "wild / special acquisition",
+     "tier": "PU",
+     "flagged": false
+    },
+    {
+     "species": "SPECIES_ELECTABUZZ",
+     "level": 47,
+     "moves": [
+      "MOVE_THUNDERBOLT",
+      "MOVE_LIGHT_SCREEN",
+      "MOVE_COUNTER",
+      "MOVE_TOXIC"
+     ],
+     "ability": "Static",
+     "item": "Leftovers",
+     "nature": "Modest",
+     "evs": {
+      "hp": 84,
+      "spa": 208,
+      "spe": 216
+     },
+     "set_name": "Support",
+     "set_source": "gen3_movesets.json",
+     "notes": [],
+     "ivs": null,
+     "hp_type": null,
+     "why_available": "wild / special acquisition",
+     "tier": "UU",
+     "flagged": false
+    }
+   ]
+  },
+  "TRAINER_PLASTIC_OX_MANSION_LEWIS": {
+   "checkpoint": "mossdeep",
+   "cap": 50,
+   "tier": "UUBL",
+   "monsters": [
+    {
+     "species": "SPECIES_HOUNDOOM",
+     "level": 46,
+     "moves": [
+      "MOVE_FLAMETHROWER",
+      "MOVE_FIRE_BLAST",
+      "MOVE_HIDDEN_POWER",
+      "MOVE_TOXIC"
+     ],
+     "ability": "Early Bird",
+     "item": "Leftovers",
+     "nature": "Timid",
+     "evs": {
+      "hp": 4,
+      "spa": 252,
+      "spe": 252
+     },
+     "set_name": "learnset-derived",
+     "set_source": "derived from the ROM learnset (no tier-dex entry)",
+     "notes": [],
+     "ivs": null,
+     "hp_type": null,
+     "why_available": "wild / special acquisition",
+     "tier": "UUBL",
+     "flagged": false
+    },
+    {
+     "species": "SPECIES_MAROWAK",
+     "level": 46,
+     "moves": [
+      "MOVE_SWORDS_DANCE",
+      "MOVE_BONEMERANG",
+      "MOVE_ROCK_SLIDE",
+      "MOVE_FOCUS_PUNCH"
+     ],
+     "ability": "Rock Head",
+     "item": "Thick Club",
+     "nature": "Jolly",
+     "evs": {
+      "hp": 4,
+      "atk": 252,
+      "spe": 252
+     },
+     "set_name": "Swords Dance",
+     "set_source": "gen3_movesets.json",
+     "notes": [],
+     "ivs": null,
+     "hp_type": null,
+     "why_available": "wild / special acquisition",
+     "tier": "UUBL",
+     "flagged": false
+    }
+   ]
+  },
+  "TRAINER_PLASTIC_OX_MANSION_SIMON": {
+   "checkpoint": "mossdeep",
+   "cap": 50,
+   "tier": "UUBL",
+   "monsters": [
+    {
+     "species": "SPECIES_MAGMAR",
+     "level": 45,
+     "moves": [
+      "MOVE_FLAMETHROWER",
+      "MOVE_HYPER_BEAM",
+      "MOVE_THUNDER_PUNCH",
+      "MOVE_HIDDEN_POWER"
+     ],
+     "ability": "Flame Body",
+     "item": "Leftovers",
+     "nature": "Mild",
+     "evs": {
+      "atk": 64,
+      "spa": 252,
+      "spe": 192
+     },
+     "set_name": "Mixed Sweeper",
+     "set_source": "gen3_movesets.json",
+     "notes": [
+      "Cross Chop -> Hyper Beam (egg or special-case only)",
+      "Hidden Power type Grass dropped: trainerproc has no HP-type field in the .party format"
+     ],
+     "ivs": null,
+     "hp_type": "Grass",
+     "why_available": "wild / special acquisition",
+     "tier": "RU",
+     "flagged": false
+    },
+    {
+     "species": "SPECIES_NINETALES",
+     "level": 45,
+     "moves": [
+      "MOVE_FIRE_BLAST",
+      "MOVE_GRUDGE",
+      "MOVE_HIDDEN_POWER",
+      "MOVE_WILL_O_WISP"
+     ],
+     "ability": "Flash Fire",
+     "item": "Leftovers",
+     "nature": "Timid",
+     "evs": {
+      "hp": 100,
+      "spa": 252,
+      "spe": 156
+     },
+     "set_name": "Grudge",
+     "set_source": "gen3_movesets.json",
+     "notes": [
+      "Hidden Power type Grass dropped: trainerproc has no HP-type field in the .party format"
+     ],
+     "ivs": null,
+     "hp_type": "Grass",
+     "why_available": "wild / special acquisition",
+     "tier": "RU",
+     "flagged": false
+    }
+   ]
   }
  }
 }

@@ -221,7 +221,8 @@ def build():
         return out
     pools['pox_general'] = block('POX_EVENT_FLAGS_START', 'POX_EVENT_FLAGS_COUNT', 0, 64)
     block('POX_EVENT_FLAGS_START', 'POX_EVENT_FLAGS_COUNT', 64, None)  # Sage trainers: collisions only
-    pools['pox_ext'] = block('POX_EXT_FLAGS_START', 'POX_EXT_FLAGS_COUNT')
+    block('POX_EXT_FLAGS_START', 'POX_EXT_FLAGS_COUNT', 64, 192)  # Kanto trainer wins (ids 975+): collisions only
+    pools['pox_ext'] = block('POX_EXT_FLAGS_START', 'POX_EXT_FLAGS_COUNT', 0, 64) + block('POX_EXT_FLAGS_START', 'POX_EXT_FLAGS_COUNT', 192, None)
     return dict(pools=pools, collisions=collisions, info=info, reachable=len(reachable))
 
 

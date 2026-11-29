@@ -17668,8 +17668,8 @@ Relaxed Nature
 Name: ROXANNE
 Class: Leader
 Pic: Leader Roxanne
-Gender: Male
-Music: Male
+Gender: Female
+Music: Female
 Double Battle: No
 AI: Basic Trainer / Smart Switching / PP Stall Prevention
 
@@ -17814,7 +17814,7 @@ Adamant Nature
 === TRAINER_PLASTIC_OX_MORTY ===
 Name: MORTY
 Class: Leader
-Pic: Leader Roxanne
+Pic: Leader Morty Hns
 Gender: Male
 Music: Male
 Double Battle: No
@@ -17888,9 +17888,9 @@ Careful Nature
 === TRAINER_PLASTIC_OX_WINONA ===
 Name: WINONA
 Class: Leader
-Pic: Leader Roxanne
-Gender: Male
-Music: Male
+Pic: Leader Winona
+Gender: Female
+Music: Female
 Double Battle: No
 AI: Basic Trainer / Smart Switching / PP Stall Prevention
 
@@ -17961,7 +17961,7 @@ Timid Nature
 === TRAINER_PLASTIC_OX_BLAINE ===
 Name: BLAINE
 Class: Leader
-Pic: Leader Roxanne
+Pic: Leader Blaine Frlg
 Gender: Male
 Music: Male
 Double Battle: No
@@ -18033,7 +18033,7 @@ Adamant Nature
 === TRAINER_PLASTIC_OX_TATELIZA ===
 Name: TATE&LIZA
 Class: Leader
-Pic: Leader Roxanne
+Pic: Leader Tate And Liza
 Gender: Male
 Music: Male
 Double Battle: Yes
@@ -18174,9 +18174,9 @@ Modest Nature
 === TRAINER_PLASTIC_OX_CLAIR ===
 Name: CLAIR
 Class: Leader
-Pic: Leader Roxanne
-Gender: Male
-Music: Male
+Pic: Leader Clair Hns
+Gender: Female
+Music: Female
 Double Battle: No
 AI: Basic Trainer / Smart Switching / PP Stall Prevention
 
@@ -23270,7 +23270,7 @@ Timid Nature
 === TRAINER_PLASTIC_OX_SUICUNE_SAGE ===
 Name: MORTY
 Class: Leader
-Pic: Leader Roxanne
+Pic: Leader Morty Hns
 Gender: Male
 Music: Male
 Double Battle: No
@@ -23511,3 +23511,409 @@ AI: Basic Trainer / Smart Switching / PP Stall Prevention
 Magikarp
 Level: 5
 - Splash
+
+=== TRAINER_PLASTIC_OX_CINNABAR_QUINN ===
+Name: QUINN
+Class: Burglar Frlg
+Pic: Burglar Frlg
+Gender: Male
+Music: Suspicious
+Double Battle: No
+AI: Check Bad Move
+
+Ninetales @ Leftovers
+Level: 38
+Ability: Flash Fire
+EVs: 100 HP / 252 SpA / 156 Spe
+Timid Nature
+- Fire Blast
+- Grudge
+- Hidden Power
+- Will-O-Wisp
+
+Magmar @ Charcoal
+Level: 38
+Ability: Flame Body
+EVs: 64 Atk / 252 SpA / 192 Spe
+Hasty Nature
+- Fire Blast
+- Thunder Punch
+- Hidden Power
+- Focus Punch
+
+=== TRAINER_PLASTIC_OX_CINNABAR_ERIK ===
+Name: ERIK
+Class: Super Nerd Frlg
+Pic: Super Nerd Frlg
+Gender: Male
+Music: Suspicious
+Double Battle: No
+AI: Check Bad Move
+
+Electrode @ Petaya Berry
+Level: 38
+Ability: Static
+EVs: 12 HP / 32 Atk / 116 Def / 252 SpA / 96 Spe
+Rash Nature
+- Thunderbolt
+- Thunder Wave
+- Explosion
+- Hidden Power
+
+Rapidash @ Leftovers
+Level: 38
+Ability: Flash Fire
+EVs: 252 Atk / 110 SpA / 148 Spe
+Hasty Nature
+- Hyper Beam
+- Overheat
+- Iron Tail
+- Hidden Power
+
+=== TRAINER_PLASTIC_OX_CINNABAR_AVERY ===
+Name: AVERY
+Class: Super Nerd Frlg
+Pic: Super Nerd Frlg
+Gender: Male
+Music: Suspicious
+Double Battle: No
+AI: Check Bad Move
+
+Kingler @ Choice Band
+Level: 39
+Ability: Hyper Cutter
+EVs: 252 Atk / 4 SpA / 252 Spe
+Naughty Nature
+- Double-Edge
+- Hidden Power
+- Surf
+- Blizzard
+
+Golduck @ Leftovers
+Level: 39
+Ability: Cloud Nine
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Calm Mind
+- Surf
+- Psychic
+- Hidden Power
+
+Torkoal @ Leftovers
+Level: 39
+Ability: White Smoke
+EVs: 252 HP / 32 Def / 148 SpA / 76 SpD
+Relaxed Nature
+- Flamethrower
+- Explosion
+- Toxic
+- Hidden Power
+
+=== TRAINER_PLASTIC_OX_CINNABAR_RAMON ===
+Name: RAMON
+Class: Burglar Frlg
+Pic: Burglar Frlg
+Gender: Male
+Music: Suspicious
+Double Battle: No
+AI: Check Bad Move
+
+Persian @ Liechi Berry
+Level: 39
+Ability: Limber
+EVs: 80 HP / 252 Atk / 176 Spe
+Jolly Nature
+- Iron Tail
+- Return
+- Shadow Ball
+- Hyper Beam
+
+Muk @ Leftovers
+Level: 39
+Ability: Sticky Hold
+EVs: 252 HP / 252 Atk / 4 SpD
+Brave Nature
+- Sludge Bomb
+- Ice Punch
+- Explosion
+- Hidden Power
+
+=== TRAINER_PLASTIC_OX_CINNABAR_DEREK ===
+Name: DEREK
+Class: Super Nerd Frlg
+Pic: Super Nerd Frlg
+Gender: Male
+Music: Suspicious
+Double Battle: No
+AI: Check Bad Move
+
+Magmar @ Charcoal
+Level: 40
+Ability: Flame Body
+EVs: 64 Atk / 252 SpA / 192 Spe
+Hasty Nature
+- Fire Blast
+- Thunder Punch
+- Hidden Power
+- Focus Punch
+
+Hypno @ Leftovers
+Level: 40
+Ability: Insomnia
+EVs: 252 HP / 192 Def / 64 Spe
+Bold Nature
+- Seismic Toss
+- Thunder Wave
+- Hyper Beam
+- Reflect
+
+Camerupt @ Leftovers
+Level: 40
+Ability: Magma Armor
+EVs: 28 HP / 188 Atk / 136 SpA / 156 SpD
+Brave Nature
+- Earthquake
+- Fire Blast
+- Toxic
+- Explosion
+
+=== TRAINER_PLASTIC_OX_CINNABAR_DUSTY ===
+Name: DUSTY
+Class: Burglar Frlg
+Pic: Burglar Frlg
+Gender: Male
+Music: Suspicious
+Double Battle: No
+AI: Check Bad Move
+
+Ninetales @ Leftovers
+Level: 40
+Ability: Flash Fire
+EVs: 100 HP / 252 SpA / 156 Spe
+Timid Nature
+- Fire Blast
+- Grudge
+- Hidden Power
+- Will-O-Wisp
+
+Arbok @ Choice Band
+Level: 40
+Ability: Intimidate
+EVs: 252 Atk / 4 Def / 252 Spe
+Jolly Nature
+- Sludge Bomb
+- Earthquake
+- Rock Slide
+- Sleep Talk
+
+=== TRAINER_PLASTIC_OX_CINNABAR_ZAC ===
+Name: ZAC
+Class: Super Nerd Frlg
+Pic: Super Nerd Frlg
+Gender: Male
+Music: Suspicious
+Double Battle: No
+AI: Check Bad Move
+
+Rapidash @ Leftovers
+Level: 41
+Ability: Flash Fire
+EVs: 252 Atk / 110 SpA / 148 Spe
+Hasty Nature
+- Hyper Beam
+- Overheat
+- Iron Tail
+- Hidden Power
+
+Electrode @ Petaya Berry
+Level: 41
+Ability: Static
+EVs: 12 HP / 32 Atk / 116 Def / 252 SpA / 96 Spe
+Rash Nature
+- Thunderbolt
+- Thunder Wave
+- Explosion
+- Hidden Power
+
+Magcargo @ Leftovers
+Level: 41
+Ability: Flame Body
+EVs: 252 HP / 4 SpA / 252 SpD
+Sassy Nature
+- Flamethrower
+- Toxic
+- Rest
+- Sleep Talk
+
+=== TRAINER_PLASTIC_OX_MANSION_ARNIE ===
+Name: ARNIE
+Class: Burglar Frlg
+Pic: Burglar Frlg
+Gender: Male
+Music: Suspicious
+Double Battle: No
+AI: Check Bad Move
+
+Muk @ Choice Band
+Level: 44
+Ability: Sticky Hold
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Sludge Bomb
+- Focus Punch
+- Hidden Power
+- Explosion
+
+Weezing @ Leftovers
+Level: 44
+Ability: Levitate
+EVs: 252 HP / 178 Atk / 68 SpA / 12 Spe
+Brave Nature
+- Sludge Bomb
+- Flamethrower
+- Haze
+- Explosion
+
+Raticate @ Liechi Berry
+Level: 44
+Ability: Guts
+EVs: 252 Atk / 4 Def / 252 Spe
+Jolly Nature
+- Hidden Power
+- Hyper Beam
+- Return
+- Shadow Ball
+
+=== TRAINER_PLASTIC_OX_MANSION_SIMON ===
+Name: SIMON
+Class: Burglar Frlg
+Pic: Burglar Frlg
+Gender: Male
+Music: Suspicious
+Double Battle: No
+AI: Check Bad Move
+
+Magmar @ Leftovers
+Level: 45
+Ability: Flame Body
+EVs: 64 Atk / 252 SpA / 192 Spe
+Mild Nature
+- Flamethrower
+- Hyper Beam
+- Thunder Punch
+- Hidden Power
+
+Ninetales @ Leftovers
+Level: 45
+Ability: Flash Fire
+EVs: 100 HP / 252 SpA / 156 Spe
+Timid Nature
+- Fire Blast
+- Grudge
+- Hidden Power
+- Will-O-Wisp
+
+=== TRAINER_PLASTIC_OX_MANSION_BRAYDON ===
+Name: BRAYDON
+Class: Scientist Frlg
+Pic: Scientist Frlg
+Gender: Male
+Music: Suspicious
+Double Battle: No
+AI: Check Bad Move
+
+Electabuzz @ Leftovers
+Level: 45
+Ability: Static
+EVs: 84 Atk / 208 SpA / 216 Spe
+Modest Nature
+- Thunderbolt
+- Ice Punch
+- Hidden Power
+- Hyper Beam
+
+Electrode @ Leftovers
+Level: 45
+Ability: Static
+EVs: 164 Atk / 168 SpA / 176 Spe
+Hasty Nature
+- Thunderbolt
+- Thunder Wave
+- Hidden Power
+- Explosion
+
+Hypno @ Leftovers
+Level: 46
+Ability: Insomnia
+EVs: 252 HP / 192 Def / 64 Spe
+Bold Nature
+- Seismic Toss
+- Thunder Wave
+- Hyper Beam
+- Reflect
+
+=== TRAINER_PLASTIC_OX_MANSION_LEWIS ===
+Name: LEWIS
+Class: Burglar Frlg
+Pic: Burglar Frlg
+Gender: Male
+Music: Suspicious
+Double Battle: No
+AI: Check Bad Move
+
+Houndoom @ Leftovers
+Level: 46
+Ability: Early Bird
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Flamethrower
+- Fire Blast
+- Hidden Power
+- Toxic
+
+Marowak @ Thick Club
+Level: 46
+Ability: Rock Head
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Swords Dance
+- Bonemerang
+- Rock Slide
+- Focus Punch
+
+=== TRAINER_PLASTIC_OX_MANSION_IVAN ===
+Name: IVAN
+Class: Scientist Frlg
+Pic: Scientist Frlg
+Gender: Male
+Music: Suspicious
+Double Battle: No
+AI: Check Bad Move
+
+Dusclops @ Leftovers
+Level: 46
+Ability: Pressure
+EVs: 252 HP / 200 Def / 56 SpA
+Bold Nature
+- Calm Mind
+- Ice Beam
+- Will-O-Wisp
+- Hyper Beam
+
+Ditto @ Metal Powder
+Level: 46
+Ability: Limber
+EVs: 252 HP / 128 Def / 128 SpD
+Impish Nature
+- Transform
+
+Electabuzz @ Leftovers
+Level: 47
+Ability: Static
+EVs: 84 HP / 208 SpA / 216 Spe
+Modest Nature
+- Thunderbolt
+- Light Screen
+- Counter
+- Toxic
+

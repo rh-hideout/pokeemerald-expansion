@@ -1,0 +1,25 @@
+{
+ "_doc": "Live trainer-reference errors accepted for now. audit_trainer_refs.py --check fails on anything not listed here and on entries that no longer occur. Remove entries as they are fixed.",
+ "known": [
+  {
+   "map": "CeruleanCity_Frlg",
+   "trainer": "TRAINER_TEAM_ROCKET_GRUNT_5",
+   "why": "Not accessible in play: Cerulean City is only kept for Cerulean Cave, though a warp chain still links it, so the reachability scan counts it."
+  },
+  {
+   "map": "CeruleanCity_Gym_Frlg",
+   "trainer": "TRAINER_SWIMMER_MALE_LUIS",
+   "why": "Not accessible in play: Cerulean City is only kept for Cerulean Cave, though a warp chain still links it, so the reachability scan counts it."
+  },
+  {
+   "map": "CeruleanCity_Gym_Frlg",
+   "trainer": "TRAINER_PICNICKER_DIANA",
+   "why": "Not accessible in play: Cerulean City is only kept for Cerulean Cave, though a warp chain still links it, so the reachability scan counts it."
+  },
+  {
+   "map": "CeruleanCity_Gym_Frlg",
+   "trainer": "TRAINER_LEADER_MISTY",
+   "why": "Not accessible in play: Cerulean City is only kept for Cerulean Cave, though a warp chain still links it, so the reachability scan counts it."
+  }
+ ]
+}

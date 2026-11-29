@@ -15,6 +15,11 @@
 // and plastic_ox/tools/audit_flags.py. Never renumber a released ID.
 #define POX_EXT_FLAGS_START 0xB80
 #define POX_EXT_FLAGS_COUNT 1024
+// Win flags for Plastic Ox trainers with ids 975+ (TRAINER_FLAG in flags.h):
+// Kanto trainers moved off FRLG trainer ids. 128 slots, 0xBC0-0xC3F.
+#define POX_KANTO_TRAINER_FLAGS_START (POX_EXT_FLAGS_START + 64)
+#define POX_KANTO_TRAINER_FLAGS_COUNT 128
+#define POX_KANTO_TRAINER_ID_START 975
 #define FLAG_POX_MANSION_SWITCH (POX_EVENT_FLAGS_START + 0)
 #define FLAG_POX_CINNABAR_QUIZ_1 (POX_EVENT_FLAGS_START + 1)
 #define FLAG_POX_CINNABAR_QUIZ_2 (POX_EVENT_FLAGS_START + 2)
