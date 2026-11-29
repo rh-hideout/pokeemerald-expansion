@@ -733,9 +733,10 @@ def install_sea_encounters(read, put):
 SEAMS = [
     # The FRLG ROUTE 20 (120x20) is the whole passage, as in FireRed. Its own
     # rocks split the water: the west edge reaches only the door at (72,14)
-    # (SEAFOAM 1F's east entrance), the east edge only the door at (60,8)
-    # (its west exit), so the cave is the only way across and runs in its
-    # intended east-to-west direction.
+    # (SEAFOAM 1F's west entrance, where FireRed's boulder puzzle starts),
+    # the east edge only the door at (60,8) (its east entrance, reachable
+    # from inside only once the boulders stop B3F's current), so the cave
+    # is the only way across.
     ('CinnabarIsland_Frlg', 'right', 'MAP_ROUTE20', 0),
     ('Route20_Frlg', 'left', 'MAP_CINNABAR_ISLAND', 0),
     # ROUTE 20 rows 0..19 meet MOSSDEEP rows 10..29, the open water of its
