@@ -50,7 +50,7 @@ jobs:
       - name: ROM (Emerald)
         env:
           GAME_VERSION: EMERALD
-        run: make -j$(nproc) -O all
+        run: make emerald -j$(nproc) -O all
 
   build-firered:
     if: github.actor != 'allcontributors[bot]'
@@ -156,7 +156,7 @@ jobs:
 
       - name: Release
         env:
-          GAME_VERSION: EMERALD
+          GAME_VERSION: FIRERED
         run: make -j$(nproc) release
 
   test:
@@ -195,7 +195,7 @@ jobs:
 
       - name: Test
         env:
-          GAME_VERSION: EMERALD
+          GAME_VERSION: FIRERED
           TEST: 1
         run: make -j$(nproc) check
 
