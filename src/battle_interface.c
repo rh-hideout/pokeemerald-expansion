@@ -3562,18 +3562,18 @@ void ShowWeatherIndicator(bool32 instant)
         return;
 
     u32 weather = GetWeather();
+
     if (weather == B_WEATHER_NONE)
         return;
 
-    assertf (GetBattleWeather(weather) <= NELEMS(sSpriteSheet_WeatherIndicators) &&
-                sSpriteSheet_WeatherIndicators[(GetBattleWeather(weather) - 1)].size != 0,
+    assertf (GetBattleWeather(weather) <= NELEMS(sSpriteSheet_WeatherIndicators)
+             && sSpriteSheet_WeatherIndicators[(GetBattleWeather(weather) - 1)].size != 0,
              "Battle Weather %d has no indicator sprite",
              weather)
     {
 
         return;
     }
-
 
     u32 taskId = FindTaskIdByFunc(Task_WeatherIndicatorHandler);
     if (taskId == TASK_NONE)
