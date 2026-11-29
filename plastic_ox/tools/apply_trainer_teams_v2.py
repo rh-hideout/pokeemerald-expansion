@@ -334,9 +334,11 @@ ROSTERS: dict[str, tuple[str, list[tuple[str, int]]]] = {
         ("SPECIES_DUSCLOPS", 46), ("SPECIES_DITTO", 46), ("SPECIES_ELECTABUZZ", 47)]),
 
     # ---- Gym 6, Mossdeep, UUBL cap 50 ------------------------------------
+    # Singles. The maintainer's requested ADV UUBL six (2026-11-29), hand-authored
+    # in authored_trainers.party; Miltank and Regirock are signature exceptions.
     "TRAINER_PLASTIC_OX_TATELIZA": ("mossdeep", [
-        ("SPECIES_ALAKAZAM", 46), ("SPECIES_SLOWBRO", 46), ("SPECIES_MACHAMP", 45),
-        ("SPECIES_URSARING", 45), ("SPECIES_STEELIX", 44), ("SPECIES_HOUNDOOM", 44)]),
+        ("SPECIES_SLOWBRO", 50), ("SPECIES_LUDICOLO", 50), ("SPECIES_MILTANK", 50),
+        ("SPECIES_REGIROCK", 50), ("SPECIES_ALAKAZAM", 50), ("SPECIES_BLAZIKEN", 50)]),
 
     # ---- Gym 7, Saffron, OU cap 55 ---------------------------------------
     # BRUNO is the OU Gym 7 (story bible), on the Saffron cap beside GIOVANNI
@@ -491,6 +493,8 @@ SIGNATURE_EXCEPTIONS = {
                                   "SPECIES_MISDREAVUS", "SPECIES_SOLROCK"],
     # Bruno's requested fixed six: these four are not obtainable by Saffron
     # (three are one-off legendaries the player meets later or elsewhere).
+    # Tate & Liza's requested fixed six: neither is obtainable by Mossdeep.
+    "TRAINER_PLASTIC_OX_TATELIZA": ["SPECIES_MILTANK", "SPECIES_REGIROCK"],
     "TRAINER_PLASTIC_OX_BRUNO": ["SPECIES_ZAPDOS", "SPECIES_HERACROSS",
                                  "SPECIES_REGIROCK", "SPECIES_CELEBI"],
 }

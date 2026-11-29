@@ -174,6 +174,7 @@ Pox_SpaceReport::
 	delay 16
 	msgbox Pox_Text_SC_ReportSaffron, MSGBOX_DEFAULT
 	setflag FLAG_POX_STORY_SPACE_CENTER
+	msgbox Pox_Text_SC_ReportOpen, MSGBOX_DEFAULT
 	release
 	end
 
@@ -196,11 +197,33 @@ Pox_SC_Vale_After::
 	release
 	end
 
+Pox_SC_Window::
+	goto_if_unset FLAG_POX_TRIGGERS_ENABLED, Pox_End
+	lock
+	faceplayer
+	goto_if_set FLAG_POX_STORY_SPACE_CENTER, Pox_SC_Window_After
+	msgbox Pox_Text_SC_Window, MSGBOX_DEFAULT
+	release
+	end
+
+Pox_SC_Window_After::
+	msgbox Pox_Text_SC_WindowAfter, MSGBOX_DEFAULT
+	closemessage
+	turnobject VAR_LAST_TALKED, DIR_WEST
+	delay 48
+	faceplayer
+	msgbox Pox_Text_SC_WindowAfter2, MSGBOX_DEFAULT
+	release
+	end
+
 Pox_Text_SC_ReportSurvey::
 	.string "The WEATHER INSTITUTE sent us\ntheir survey. Their habitat\llines kept moving, and kept\llanding somewhere suitable.\pWe wanted to know if that held\nat a larger scale. It does.\pThe region is not arranged\nrandomly. Habitats and strong\lTRAINERS have become easier to\lreach.\pIt looks like an environment\narranged for training.$"
 
 Pox_Text_SC_ReportSaffron::
 	.string "One more thing. The data lines\ninto SAFFRON are carrying far\lmore than anyone's results.\pTransfer traffic is converging\non SAFFRON, at SILPH CO. We\lcannot identify its source.$"
+
+Pox_Text_SC_ReportOpen::
+	.string "SAFFRON asked us to hold its\ngates until somebody outside the\lcity had seen these numbers.\pYou have. I'll send word. The\nroads in should open before the\lnext launch window.$"
 
 Pox_Text_SC_ReportAfter::
 	.string "The traffic into SAFFRON hasn't\nslowed. We log it every launch\lwindow.\pThe roads into the city should\nbe open to you now.$"
@@ -210,6 +233,15 @@ Pox_Text_SC_Vale::
 
 Pox_Text_SC_ValeAfter::
 	.string "I've sent everything to head\noffice. The lines into SAFFRON\lare busier than they should be.\pAt the INSTITUTE I called that\ninteresting. I'm not sure that's\lthe word anymore.$"
+
+Pox_Text_SC_Window::
+	.string "I'm the director. Yes, the chief\ndownstairs works for me. Don't\ltell him.\pThe telescope's booked until the\ncount is done. Everyone wants to\llook up. Nobody wants to look at\lthe numbers.$"
+
+Pox_Text_SC_WindowAfter::
+	.string "So you've heard it. Come and\nlook.\pEvery light on that coast is a\nroute somebody walked. From up\lhere they run together, like\lthey were drawn to meet.$"
+
+Pox_Text_SC_WindowAfter2::
+	.string "A neighbour used to borrow this\ntelescope to watch meteor\ltrails. He hasn't been by in a\lwhile.\pPeople with somewhere to be stop\ncoming. I expect you'll stop\lcoming too.$"
 
 Pox_WI_File001::
 	msgbox Pox_Text_WI_File001, MSGBOX_SIGN

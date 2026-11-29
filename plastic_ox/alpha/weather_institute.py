@@ -281,6 +281,7 @@ script(f"""
     	delay 16
     	msgbox Pox_Text_SC_ReportSaffron, MSGBOX_DEFAULT
     	setflag {SPACE}
+    	msgbox Pox_Text_SC_ReportOpen, MSGBOX_DEFAULT
     	release
     	end
 
@@ -302,6 +303,25 @@ script(f"""
     	msgbox Pox_Text_SC_ValeAfter, MSGBOX_DEFAULT
     	release
     	end
+
+    Pox_SC_Window::
+    	goto_if_unset FLAG_POX_TRIGGERS_ENABLED, Pox_End
+    	lock
+    	faceplayer
+    	goto_if_set {SPACE}, Pox_SC_Window_After
+    	msgbox Pox_Text_SC_Window, MSGBOX_DEFAULT
+    	release
+    	end
+
+    Pox_SC_Window_After::
+    	msgbox Pox_Text_SC_WindowAfter, MSGBOX_DEFAULT
+    	closemessage
+    	turnobject VAR_LAST_TALKED, DIR_WEST
+    	delay 48
+    	faceplayer
+    	msgbox Pox_Text_SC_WindowAfter2, MSGBOX_DEFAULT
+    	release
+    	end
     """)
 string("Pox_Text_SC_ReportSurvey",
        "The WEATHER INSTITUTE sent us their survey. Their habitat lines kept moving, "
@@ -315,6 +335,10 @@ string("Pox_Text_SC_ReportSaffron",
        "results.|"
        "Transfer traffic is converging on SAFFRON, at SILPH CO. We cannot identify its "
        "source.")
+string("Pox_Text_SC_ReportOpen",
+       "SAFFRON asked us to hold its gates until somebody outside the city had seen "
+       "these numbers.|"
+       "You have. I'll send word. The roads in should open before the next launch window.")
 string("Pox_Text_SC_ReportAfter",
        "The traffic into SAFFRON hasn't slowed. We log it every launch window.|"
        "The roads into the city should be open to you now.")
@@ -327,6 +351,20 @@ string("Pox_Text_SC_ValeAfter",
        "I've sent everything to head office. The lines into SAFFRON are busier than they "
        "should be.|"
        "At the INSTITUTE I called that interesting. I'm not sure that's the word anymore.")
+
+# 2F window: the director at the strait window, where STEVEN used to stand.
+string("Pox_Text_SC_Window",
+       "I'm the director. Yes, the chief downstairs works for me. Don't tell him.|"
+       "The telescope's booked until the count is done. Everyone wants to look up. "
+       "Nobody wants to look at the numbers.")
+string("Pox_Text_SC_WindowAfter",
+       "So you've heard it. Come and look.|"
+       "Every light on that coast is a route somebody walked. From up here they run "
+       "together, like they were drawn to meet.")
+string("Pox_Text_SC_WindowAfter2",
+       "A neighbour used to borrow this telescope to watch meteor trails. He hasn't been by "
+       "in a while.|"
+       "People with somewhere to be stop coming. I expect you'll stop coming too.")
 
 # --------------------------------------------------------------------------
 # Optional research files. (map, label, tiles, title, body)
@@ -460,6 +498,10 @@ place(load("MossdeepCity_SpaceCenter_1F"),
       [obj("OBJ_EVENT_GFX_SCIENTIST", 4, 3, "Pox_SC_Vale", "FLAG_POX_HIDE_STORY_NPCS",
            "MOVEMENT_TYPE_FACE_UP")],
       signs("MossdeepCity_SpaceCenter_1F"))
+
+# Space Center 2F: the director at the strait window (STEVEN's old spot).
+place(load("MossdeepCity_SpaceCenter_2F"),
+      [obj("OBJ_EVENT_GFX_SCIENTIST_1", 1, 8, "Pox_SC_Window", "0")], [])
 
 FIRST_FLOOR_SCRIPTS = """\
 Route119_WeatherInstitute_1F_MapScripts::

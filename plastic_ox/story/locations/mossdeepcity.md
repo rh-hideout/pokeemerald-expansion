@@ -19,12 +19,12 @@ status: implemented
 
 ## Snapshot
 
-The island at the bottom of the map: white rock and wish tags on the shore, a harbour that runs on tides, a Space Center that runs on launch windows. The player comes ashore from Seafoam's east exit, wins Tate & Liza's UUBL double battle for Badge 6, then walks into the Space Center, where a scientist reads the journey back to them as a measurement. That report is reveal-ladder step 11, and the same flag opens every Saffron surface entrance. The emotional note is **competence**: everyone here has a job with a schedule, and nobody is impressed by the player.
+The island at the bottom of the map: white rock and wish tags on the shore, a harbour that runs on tides, a Space Center that runs on launch windows. The player comes ashore from Seafoam's east exit, fights through the Gym's double battles and then wins Tate & Liza's UUBL single battle for Badge 6, then walks into the Space Center, where a scientist reads the journey back to them as a measurement. That report is reveal-ladder step 11, and the same flag opens every Saffron surface entrance. The emotional note is **competence**: everyone here has a job with a schedule, and nobody is impressed by the player.
 
 ## Plot points
 
 1. **Arrival is a working port.** The west edge is a map connection to `MAP_PLASTIC_OX_ROUTE20_EAST` (offset 10, `south_isles.SEAMS`, since 2026-11-28): the player swims in off the Seafoam crossing, with no flag and no cutscene. North `(40,0)` goes to Route 19; the sailor at `(38,12)` says it reaches Saffron long before the gate does.
-2. **Gym 6 — Tate & Liza.** `Pox_TateLiza` at `(23,7)`/`(24,7)` requires `FLAG_BADGE05_GET` and `FLAG_POX_STORY_MANSION`, refuses with fewer than two healthy Pokémon (`Pox_Text_TwoMons`), and sets `FLAG_BADGE06_GET`. UUBL double battle; the Gym is a teleport-tile and floor-switch puzzle, so the walk is the puzzle and the fight is the payoff.
+2. **Gym 6 — Tate & Liza.** `Pox_TateLiza` at `(23,7)`/`(24,7)` requires `FLAG_BADGE05_GET` and `FLAG_POX_STORY_MANSION` and sets `FLAG_BADGE06_GET`. UUBL **single** battle: one shared six (Slowbro, Ludicolo, Miltank, Regirock, Alakazam, Blaziken, Lv 50), the twins taking turns calling moves. Every Gym trainer on the floor battles **doubles** (two Pokémon each, Lv 44–45) and refuses a one-Pokémon party in their own words (`PoxIsles_Text_Gym<Name>TwoMons`). The Gym is a teleport-tile and floor-switch puzzle, so the walk is the puzzle and the fight is the payoff.
 3. **The report — reveal-ladder step 11, built on Project Equilibrium.** `Pox_SpaceReport` at 1F `(7,2)` (authored in `plastic_ox/alpha/weather_institute.py`) is gated on `FLAG_BADGE06_GET` and sets `FLAG_POX_STORY_SPACE_CENTER`. Two beats with a pause between (the scientist turns to the console and back): first the Weather Institute's survey held at regional scale — the region is not arranged randomly, habitats and strong Trainers are easier to reach, it looks arranged for training; then the data lines into Saffron carry far more than anyone's results — transfer traffic converges on Silph Co. from an unidentified source. Afterwards a short repeat line.
    - **VALE** (Silph, met at the Weather Institute) stands at the 1F consoles `(4,3)` (`Pox_SC_Vale`, optional): the model "was most accurate where TRAINERS battle most often. Up here, it's accurate almost everywhere." After the report VALE is unsettled for the first time — lead-in to Silph Co.
    - **Research file 007** on the 1F console row `(3-5,1)` continues the Institute's PROJECT EQUILIBRIUM files.
@@ -42,10 +42,11 @@ The island at the bottom of the map: white rock and wish tags on the shore, a ha
 | Launch board | city `(32,12)` `PoxIsles_LaunchBoard` | `FLAG_POX_STORY_SPACE_CENTER` | the date pasted over three times; after the report the board is taken down. No letter, no threat | shipped |
 | Arrival | city `(4,21)` `PoxIsles_DockClerk` | always | logs the player off the Seafoam crossing, gives ferry times and points at the Gym and the white roof | shipped |
 | West sea seam | west edge, rows 10–29 | always | map connection to Route 20 East, both ways; plain water drawn past the edge (`sSeamZones`) | shipped 2026-11-28 |
-| Gym leaders | Gym `(23,7)`, `(24,7)` `Pox_TateLiza` | badge 5 + Mansion; two healthy mons | duet challenge ("…is just manners"), own refusal, own two-Pokémon line, "MIND BADGE" line that sends the player to the Space Center, own repeat line | shipped |
-| Gym guide and statues | Gym `(5,33)`, statues | `FLAG_BADGE06_GET` | describes a double battle and a mixed team, not the Hoenn psychic gym; post-victory branch and statue now key off badge 6 | shipped |
-| Gym trainers | Gym, twelve trainer scripts | always | vanilla RS psychic-teen lines, all distinct | keep |
+| Gym leaders | Gym `(23,7)`, `(24,7)` `Pox_TateLiza` | badge 5 + Mansion | singles: "Downstairs it's two at once. Up here it's one at a time.", own refusal, "MIND BADGE" line that sends the player to the Space Center, own repeat line | shipped 2026-11-29 |
+| Gym guide and statues | Gym `(5,33)`, statues | `FLAG_BADGE06_GET` | explains doubles on the floor and singles with the twins, and a mixed team; post-victory branch and statue key off badge 6 | shipped 2026-11-29 |
+| Gym trainers | Gym, twelve trainer scripts | always | double battles, two Pokémon each; intros, defeats and post-battle lines written around pairs, each with its own two-Pokémon refusal (`south_isles.py`) | shipped 2026-11-29 |
 | The report | 1F `(7,2)` `Pox_SpaceReport` | `FLAG_BADGE06_GET`, then flag set | two beats with a turn to the console between; before badge 6 the chief waves the player off in his own words (`PoxIsles_ReportBusy`) | shipped |
+| Director at the window | 2F `(1,8)` `Pox_SC_Window` | `FLAG_POX_STORY_SPACE_CENTER` | telescope booked before the report; afterwards the coast's routes "drawn to meet" and the absent meteor-watching neighbour | shipped 2026-11-29 |
 | Field staff | 1F and 2F, e.g. `Pox_Facility_MossdeepCity_SpaceCenter_1F_9` | always | one line each by job; the child who wants to ride a rocket is now a visible child at 1F `(1,6)` (it was an invisible object on the plan table) | shipped |
 | Eevee | 1F `(5,7)` `Pox_Space` | `FLAG_POX_STORY_SPACE_CENTER`, `FLAG_POX_GIFT_SPACE` | a study animal retired to the road; busy with feeding time before the report (`PoxIsles_SpaceBusy`) | shipped |
 | Villain leftovers | city `(44,23)`–`(44,26)`, `(45,25)`; Space Center 1F / 2F | `FLAG_POX_HIDE_UNUSED_ACTOR` | never on screen; the objects and their dead Hoenn scripts remain in the data | delete with their scripts (artifact cleanup) |
@@ -69,7 +70,7 @@ The island at the bottom of the map: white rock and wish tags on the shore, a ha
 
 > SPACE CENTER SCIENTIST: We can measure the routes. We can't measure the reason. That's the part I'd like to hand to somebody else.
 
-> TATE & LIZA: Two of us. Two of you. Everything after that is just manners.
+> TATE & LIZA: Downstairs it's two at once. Up here it's one at a time.
 
 > FISHERMAN: Thirty years off these steps. Mostly MAGNEMITE. The harbour's louder than the water now.
 
@@ -90,17 +91,17 @@ The island at the bottom of the map: white rock and wish tags on the shore, a ha
 - Wiki page: `mossdeepcity.html`
 - Maps: `MossdeepCity` (`MAP_MOSSDEEP_CITY`), `MossdeepCity_Gym` (`MAP_MOSSDEEP_CITY_GYM`), `MossdeepCity_SpaceCenter_1F` (`MAP_MOSSDEEP_CITY_SPACE_CENTER_1F`), `MossdeepCity_SpaceCenter_2F` (`MAP_MOSSDEEP_CITY_SPACE_CENTER_2F`)
 - Scripts: `data/scripts/plastic_ox_story.inc` (`Pox_TateLiza`, `Pox_SpaceReport`, `Pox_Space`, `Pox_SaffronRoad`, `Pox_FacilityWorker`), `data/maps/MossdeepCity/scripts.inc`, `data/maps/MossdeepCity_Gym/scripts.inc`
-- Trainers / items: `TRAINER_PLASTIC_OX_TATELIZA` (six mons, Lv 44–46, Leftovers-heavy), `ITEM_KINGS_ROCK`, `ITEM_OLD_ROD`, `ITEM_NET_BALL`
+- Trainers / items: `TRAINER_PLASTIC_OX_TATELIZA` (singles, six mons at Lv 50, hand-authored in `plastic_ox/tools/authored_trainers.party`; Miltank and Regirock are signature exceptions), `ITEM_KINGS_ROCK`, `ITEM_OLD_ROD`, `ITEM_NET_BALL`
 - Town, Gym, Center, Mart and Space Center wording for this pass is authored in `plastic_ox/alpha/south_isles.py` (emits `data/scripts/plastic_ox_south_isles.inc`, prefix `PoxIsles_`). Harness: `plastic_ox/demo/test_south_isles.py`.
 - Magma removed (2026-11-27): the fourteen Magma objects (five in town, nine in the Space Center) are gone from the map data. `south_isles.prune` also drops every block of the town and Space Center scripts that nothing reaches any more, including the Magma/Aqua sailor text. The debug menu's Steven multi battle still reaches one 2F block, which keeps its lines minus the Magma movements.
 - Interiors (2026-11-27): the houses (taster, Fortree mail, Super Rod, hideout family), Steven's house (Steven, rock display, postgame letter) and the Game Corner (two people beside the dark link cabinets) speak their own lines. Mechanics are unchanged.
 - Gym guide: `PoxIsles_MossdeepGymGuide` runs `CheckMossdeepGymUUBLRules` (ADV UUBL: species at UUBL or below, no Ubers, OHKO/evasion/Assist/Swagger clauses) and names the first offender as the twins' rule. It warns but does not block.
-- Known gaps: `FLAG_DEFEATED_MOSSDEEP_GYM` and `FLAG_RECEIVED_HM_DIVE` are never set here, so anything still keyed on them is dead (the Gym guide and statues now use `FLAG_BADGE06_GET`); 2F Steven is hidden from a new game, so only the 1F Steven is met; the leader record uses `Pic: Leader Roxanne` with `Gender: Male` for a two-person team.
+- Known gaps: `FLAG_DEFEATED_MOSSDEEP_GYM` and `FLAG_RECEIVED_HM_DIVE` are never set here, so anything still keyed on them is dead (the Gym guide and statues now use `FLAG_BADGE06_GET`); Steven is not in the Space Center at all (removed 2026-11-29: he is first revealed at the Elite Four); the leader record uses `Pic: Leader Roxanne` with `Gender: Male` for a two-person team.
 
 ## Open questions
 
-- Is 2F a room or a view? Recommend one post-report scene at the window, then retire the stairs; the current nine duplicates are worse than an empty floor.
+- ~~Is 2F a room or a view?~~ A view (2026-11-29): the director stands at the strait window where Steven used to (`Pox_SC_Window`, 2F `(1,8)`). Before the report the telescope is booked; after it, the director shows the player the coast's routes running together and mentions a neighbour who used to borrow the telescope for meteor trails (a quiet nod to Steven, no League reference).
 - ~~Delete the Magma clusters, or re-skin them as Space Center staff?~~ Deleted on 2026-11-27.
-- Split the report at the flag, or keep one box? Recommend split: the flag currently flips mid-conversation, hiding the moment Saffron opens.
-- Should Steven appear in the Space Center at all? He is a Mossdeep neighbour and a League-tier trainer; recommend one line, no League reference.
+- ~~Split the report at the flag?~~ Done (2026-11-29): the flag is set after both beats, then a third box (`Pox_Text_SC_ReportOpen`) says Saffron asked the Space Center to hold its gates until an outsider had seen the numbers, so the moment Saffron opens is spoken.
+- ~~Should Steven appear in the Space Center at all?~~ No (2026-11-29): he is first revealed at the Elite Four.
 - Is the Old Rod's Badge 6 gate deliberate? It is the only gift tied to the Gym, and it makes the badge feel civic rather than heroic.

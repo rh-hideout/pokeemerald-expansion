@@ -141,11 +141,6 @@ PoxIsles_TwinsNotReady::
 	releaseall
 	end
 
-PoxIsles_TwinsTwoMons::
-	msgbox PoxIsles_Text_TwinsTwoMons, MSGBOX_DEFAULT
-	releaseall
-	end
-
 PoxIsles_TwinsDone::
 	msgbox PoxIsles_Text_TwinsDone, MSGBOX_DEFAULT
 	releaseall
@@ -479,9 +474,6 @@ PoxIsles_Text_BlaineNotReady::
 PoxIsles_Text_TwinsNotReady::
 	.string "TATE: Not yet.\nLIZA: Not quite yet.\pTATE: Five BADGES, and the long\nway round by sea.\pLIZA: Then we'll play.$"
 
-PoxIsles_Text_TwinsTwoMons::
-	.string "TATE: It takes two…\nLIZA: …on both sides.\pTATE: Bring two POKéMON that can\nstill stand.\pLIZA: We'll wait.$"
-
 PoxIsles_Text_TwinsDone::
 	.string "TATE: You already beat us.\nLIZA: We remember. We were there.\pTATE: The SPACE CENTER is east of\nthe GYM.\pLIZA: Past the white rock.$"
 
@@ -559,6 +551,42 @@ PoxIsles_Text_TwinsRuleBatonPass::
 
 PoxIsles_Text_TwinsRuleBoostPasser::
 	.string "Wait. {STR_VAR_1} passes\n{STR_VAR_2} boosts too.\pTATE and LIZA allow one boost\npasser. Twins' rule.\pPick one passer before you cross.$"
+
+PoxIsles_Text_GymPrestonTwoMons::
+	.string "Only one of yours can stand?\nDown here it's two at a time.\lCome back with a pair.$"
+
+PoxIsles_Text_GymVirgilTwoMons::
+	.string "One POKéMON won't get you across\nthis floor. Bring a second and\lI'll be here.$"
+
+PoxIsles_Text_GymBlakeTwoMons::
+	.string "Fufufu… I sense only one POKéMON\nfit to battle. My mind needs two\ltargets.$"
+
+PoxIsles_Text_GymHannahTwoMons::
+	.string "Two on two, I said. You're one\nshort. Go heal up and stay\lpositive.$"
+
+PoxIsles_Text_GymSamanthaTwoMons::
+	.string "Your future has two POKéMON in\nit. Your present has one. Fix\lthat first.$"
+
+PoxIsles_Text_GymMauraTwoMons::
+	.string "You've worn your team down to\none. Rest them, then come back\lwith company.$"
+
+PoxIsles_Text_GymSylviaTwoMons::
+	.string "Just one? How sad. Two of mine\nare waiting for two of yours.$"
+
+PoxIsles_Text_GymNateTwoMons::
+	.string "Hohoho. A double battle needs\ntwo of yours, young one. I'll\lwait.$"
+
+PoxIsles_Text_GymMaceyTwoMons::
+	.string "You can't even field two. You're\ndefinitely not getting past me\llike that.$"
+
+PoxIsles_Text_GymCliffordTwoMons::
+	.string "At my age I've learned to count.\nOne POKéMON is not a double\lbattle.$"
+
+PoxIsles_Text_GymNicholasTwoMons::
+	.string "Wroo… Only one? That's half the\nhard-battling power. Go get the\lother half.$"
+
+PoxIsles_Text_GymKathleenTwoMons::
+	.string "One POKéMON? That's not horrible\nenough. Bring two.$"
 
 PoxIsles_Text_TwinsRuleClean::
 	.string "Your team passes the twins'\nrules. I checked twice, the way\lthey would.$"

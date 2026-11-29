@@ -542,7 +542,7 @@ Do not add a major exposition scene here. This is an exploration breath between 
 
 **Battle tier: UUBL**
 
-The double battle should feel mechanically distinctive and appropriately late-game.
+The Gym trainers on the floor battle doubles; Tate & Liza themselves battle singles with one shared team, taking turns giving orders. The contrast should feel mechanically distinctive and appropriately late-game.
 
 After the Gym, the player gains access to the Space Center investigation.
 

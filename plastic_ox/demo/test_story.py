@@ -442,11 +442,6 @@ def battle_tests():
         for f in re.findall(r'goto_if_unset (FLAG_\w+)',body):
             g.flag(f,True)
         completion=re.search(r'goto_if_set (FLAG_\w+)',body)[1]
-        if name=='TateLiza':
-            g.run('Pox_TateLiza')
-            assert not g.flag(completion),'double badge awarded with one Pokemon'
-            assert not g.u32(g.syms['gBattleTypeFlags']),'double battle started with one Pokemon'
-            g.run('Pox_Family')
         maps=[(p.parent.name,json.loads(p.read_text())) for p in (ROOT/'data/maps').glob('*/map.json')]
         # Line-of-sight trainers (the 7F tower Rockets) keep the story script
         # behind a PoxLavender_<name>Sight label that opens with trainerbattle.
@@ -467,7 +462,8 @@ def battle_tests():
         assert trainer_id==g.const('TRAINER_PLASTIC_OX_'+name.upper()),(name,trainer_id)
         assert not g.flag(completion),'reward granted before victory: '+name
         if name=='TateLiza':
-            assert g.u32(g.syms['gBattleTypeFlags'])&1,'not a double battle'
+            # The twins battle singles; their Gym trainers battle doubles.
+            assert not g.u32(g.syms['gBattleTypeFlags'])&1,'twins should battle singles'
         g.shot('story_battle_'+name+'.png')
         print(name+': correct trainer battle, reward awaits victory PASS',flush=True)
 

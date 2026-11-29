@@ -81,6 +81,79 @@ Modest Nature
 - Hidden Power
 - Psychic
 
+=== TRAINER_PLASTIC_OX_TATELIZA ===
+Name: TATE&LIZA
+Class: Leader
+Pic: Leader Tate And Liza
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Basic Trainer / Smart Switching / PP Stall Prevention
+
+Slowbro @ Leftovers
+Level: 50
+Ability: Own Tempo
+IVs: 31 HP / 0 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Def / 4 SpA
+Bold Nature
+- Psychic
+- Surf
+- Thunder Wave
+- Rest
+
+Ludicolo @ Leftovers
+Level: 50
+Ability: Rain Dish
+IVs: 31 HP / 0 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 76 SpA / 180 SpD
+Calm Nature
+- Leech Seed
+- Giga Drain
+- Ice Beam
+- Protect
+
+Miltank (F) @ Leftovers
+Level: 50
+Ability: Thick Fat
+EVs: 252 HP / 4 Def / 252 SpD
+Careful Nature
+- Body Slam
+- Milk Drink
+- Shadow Ball
+- Earthquake
+
+Regirock @ Leftovers
+Level: 50
+Ability: Clear Body
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Rock Slide
+- Earthquake
+- Thunder Wave
+- Explosion
+
+Alakazam @ Leftovers
+Level: 50
+Ability: Synchronize
+IVs: 31 HP / 0 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Psychic
+- Fire Punch
+- Ice Punch
+- Encore
+
+Blaziken @ Lum Berry
+Level: 50
+Ability: Blaze
+IVs: 31 HP / 30 Atk / 31 Def / 30 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 252 SpA / 4 Spe
+Naughty Nature
+- Fire Blast
+- Brick Break
+- Hidden Power
+- Quick Attack
+
 === TRAINER_PLASTIC_OX_CLAIR ===
 Name: CLAIR
 Class: Leader
