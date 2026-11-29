@@ -130,11 +130,11 @@ def emulator_checks() -> None:
     # --- Cinnabar before the badge ---
     said(CIN, 14, 7, K.KEY_UP, 'old research house', "won't lock a GYM", shot='cinnabar_street')
     said(CIN, 11, 12, K.KEY_UP, 'Six questions', 'question four')
-    said(CIN, 21, 11, K.KEY_RIGHT, 'off the timetable', 'BLAINE first', shot='cinnabar_quay')
+    said(CIN, 21, 11, K.KEY_RIGHT, 'off the timetable', 'swimming it', 'black rock', shot='cinnabar_quay')
     said(CIN, 17, 6, K.KEY_UP, 'Tomatoes', 'matches')
     said(CIN, 7, 10, K.KEY_LEFT, 'Coffee break', 'up the hill')
     assert not said(CIN, 12, 13, K.KEY_DOWN), 'Cinnabar must carry no ROUTE 103 sign'
-    said(CIN, 21, 9, K.KEY_RIGHT, 'EAST QUAY', 'SEAFOAM ISLANDS', 'scratched out', absent=('Marked passage',))
+    said(CIN, 21, 9, K.KEY_RIGHT, 'EAST QUAY', 'SEAFOAM ISLANDS', 'hold for the black rock', absent=('Marked passage',))
     print('  ok  Cinnabar islanders, quay and road signs (before the badge)')
     said('CinnabarIsland_Gym_Frlg', 5, 5, K.KEY_UP, 'Four BADGES', 'door charge')
     said('CinnabarIsland_Gym_Frlg', 24, 21, K.KEY_UP, 'Forget the BURN HEALS', 'nothing heavier than UU', 'Nothing BLAINE would object to')
@@ -159,7 +159,7 @@ def emulator_checks() -> None:
     flags(FLAG_BADGE04_GET=True, FLAG_POX_STORY_FUJI=True, FLAG_BADGE05_GET=True, FLAG_POX_MANSION_KEY=True)
     said(CIN, 14, 7, K.KEY_UP, 'SECRET KEY', 'statues', 'SAGE', absent=('MANSION KEY',))
     said(CIN, 11, 12, K.KEY_UP, 'Six for six', 'key')
-    said(CIN, 21, 11, K.KEY_RIGHT, "BLAINE's key", 'still unread')
+    said(CIN, 21, 11, K.KEY_RIGHT, "BLAINE's key", 'house on the hill first')
     said('CinnabarIsland_Gym_Frlg', 24, 21, K.KEY_UP, 'old firefighter')
     print('  ok  with the key: neighbour, gym regular, dock hand and gym guide move on')
     # Route 103 -> Cinnabar is one-way: the old (12,12) return portal is gone.
@@ -181,12 +181,12 @@ def emulator_checks() -> None:
     said('PokemonMansion_B1F_Frlg', 21, 26, K.KEY_DOWN, 'FILE 3', 'BURNED TOWER', 'shipping slip',
          shot='mansion_archive3')
     assert g.flag('FLAG_POX_STORY_MANSION')
-    print('  ok  archive files: sealed out of order, read in order, re-readable; file 3 opens the sea')
+    print('  ok  archive files: sealed out of order, read in order, re-readable; file 3 ends the investigation')
 
     # --- after the Mansion ---
     said(CIN, 14, 7, K.KEY_UP, 'a long time', 'eye on the door')
     said(CIN, 11, 12, K.KEY_UP, "don't bet on that")
-    said(CIN, 21, 11, K.KEY_RIGHT, 'east channel is yours', 'black rock')
+    said(CIN, 21, 11, K.KEY_RIGHT, 'sleep better', 'far side of the rock')
     said('CinnabarIsland_Gym_Frlg', 5, 5, K.KEY_UP, 'walking slower', 'Tell FUJI')
     print('  ok  after the Mansion the island is finished with the player, and the quay says so')
     said('CinnabarIsland_PokemonCenter_1F_Frlg', 13, 6, K.KEY_RIGHT, 'bets on the GYM quiz', shot='cinnabar_center')

@@ -79,8 +79,16 @@ PoxIsles_Angler::
 	msgbox PoxIsles_Text_Angler, MSGBOX_NPC
 	end
 
+PoxIsles_SeafoamWarden::
+	msgbox PoxIsles_Text_SeafoamWarden, MSGBOX_NPC
+	end
+
 PoxIsles_CaveSign::
 	msgbox PoxIsles_Text_CaveSign, MSGBOX_SIGN
+	end
+
+PoxIsles_EastQuaySign::
+	msgbox PoxIsles_Text_EastQuaySign, MSGBOX_SIGN
 	end
 
 PoxIsles_SaffronSailor::
@@ -167,6 +175,25 @@ PoxIsles_ReportBusy::
 	msgbox PoxIsles_Text_ReportBusy, MSGBOX_DEFAULT
 	releaseall
 	end
+
+@ Route 20 West: the warden at the Seafoam west door. No STRENGTH, no entry.
+PoxIsles_SeafoamDoorCheck::
+	checkitem ITEM_STRENGTH_KEY
+	goto_if_eq VAR_RESULT, TRUE, PoxIsles_SeafoamDoorOpen
+	checkfieldmove FIELD_MOVE_STRENGTH, TRUE
+	goto_if_ne VAR_RESULT, PARTY_SIZE, PoxIsles_SeafoamDoorOpen
+	lockall
+	applymovement LOCALID_PLAYER, Common_Movement_FaceRight
+	waitmovement 0
+	msgbox PoxIsles_Text_SeafoamDoorBlocked, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_PLAYER, Common_Movement_WalkDown
+	waitmovement 0
+	releaseall
+	end
+PoxIsles_SeafoamDoorOpen::
+	end
+
 
 @ BLAINE after the badge: the key speech until the Mansion is read, then
 @ a last word. Pox_MansionKey still re-grants a missing key or machine.
@@ -288,6 +315,86 @@ PoxIsles_MossdeepGymGuide_BoostPasser::
 	release
 	end
 
+PoxIsles_TrainerCarter::
+	trainerbattle_single TRAINER_CARTER, Route21_North_Text_RonaldIntro, Route21_North_Text_RonaldDefeat
+	msgbox Route21_North_Text_RonaldPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+PoxIsles_TrainerWade::
+	trainerbattle_single TRAINER_WADE, Route21_North_Text_WadeIntro, Route21_North_Text_WadeDefeat
+	msgbox Route21_North_Text_WadePostBattle, MSGBOX_AUTOCLOSE
+	end
+
+PoxIsles_TrainerSpencer::
+	trainerbattle_single TRAINER_SPENCER, Route21_North_Text_SpencerIntro, Route21_North_Text_SpencerDefeat
+	msgbox Route21_North_Text_SpencerPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+PoxIsles_TrainerBeth::
+	trainerbattle_single TRAINER_BETH, Route21_North_Text_LilIntro, Route21_North_Text_LilDefeat
+	msgbox Route21_North_Text_LilPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+PoxIsles_TrainerClaude::
+	trainerbattle_single TRAINER_CLAUDE, Route21_South_Text_ClaudeIntro, Route21_South_Text_ClaudeDefeat
+	msgbox Route21_South_Text_ClaudePostBattle, MSGBOX_AUTOCLOSE
+	end
+
+PoxIsles_TrainerNolan::
+	trainerbattle_single TRAINER_NOLAN, Route21_South_Text_NolanIntro, Route21_South_Text_NolanDefeat
+	msgbox Route21_South_Text_NolanPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+PoxIsles_TrainerJack::
+	trainerbattle_single TRAINER_JACK, Route21_South_Text_JackIntro, Route21_South_Text_JackDefeat
+	msgbox Route21_South_Text_JackPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+PoxIsles_TrainerJerome::
+	trainerbattle_single TRAINER_JEROME, Route21_South_Text_JeromeIntro, Route21_South_Text_JeromeDefeat
+	msgbox Route21_South_Text_JeromePostBattle, MSGBOX_AUTOCLOSE
+	end
+
+PoxIsles_TrainerRoland::
+	trainerbattle_single TRAINER_ROLAND, Route21_South_Text_RolandIntro, Route21_South_Text_RolandDefeat
+	msgbox Route21_South_Text_RolandPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+PoxIsles_TrainerTara::
+	trainerbattle_single TRAINER_TARA, Route20_Text_MelissaIntro, Route20_Text_MelissaDefeat
+	msgbox Route20_Text_MelissaPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+PoxIsles_TrainerDean::
+	trainerbattle_single TRAINER_DEAN, Route20_Text_DeanIntro, Route20_Text_DeanDefeat
+	msgbox Route20_Text_DeanPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+PoxIsles_TrainerMissy::
+	trainerbattle_single TRAINER_MISSY, Route20_Text_NoraIntro, Route20_Text_NoraDefeat
+	msgbox Route20_Text_NoraPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+PoxIsles_TrainerAlice::
+	trainerbattle_single TRAINER_ALICE, Route20_Text_TiffanyIntro, Route20_Text_TiffanyDefeat
+	msgbox Route20_Text_TiffanyPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+PoxIsles_TrainerKatie::
+	trainerbattle_single TRAINER_KATIE, Route20_Text_ShirleyIntro, Route20_Text_ShirleyDefeat
+	msgbox Route20_Text_ShirleyPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+PoxIsles_TrainerDarrin::
+	trainerbattle_single TRAINER_DARRIN, Route20_Text_DarrinIntro, Route20_Text_DarrinDefeat
+	msgbox Route20_Text_DarrinPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+PoxIsles_TrainerBarry::
+	trainerbattle_single TRAINER_BARRY, Route20_Text_BarryIntro, Route20_Text_BarryDefeat
+	msgbox Route20_Text_BarryPostBattle, MSGBOX_AUTOCLOSE
+	end
+
 PoxIsles_Text_MansionGuide::
 	.string "That's the old research house.\nNobody has lived in it since the\lfire.\pBLAINE keeps it locked and keeps\nthe key on him. He'll lock a\lhouse. He won't lock a GYM.$"
 
@@ -307,13 +414,13 @@ PoxIsles_Text_GymRegular_2::
 	.string "The whole island knows you went\nthrough the house. Nobody is\lgoing to ask what was in it.\pWe bet on quiz doors here. We\ndon't bet on that.$"
 
 PoxIsles_Text_DockHand::
-	.string "Sea's flat as a plate and I\nstill can't take you anywhere.\lThe ferry is off the timetable.\pThe east channel is for people\nwith business east. Yours is\lwith BLAINE first.$"
+	.string "Sea's flat as a plate and the\nferry is still off the\ltimetable. If you're going east,\lyou're swimming it.\pStraight out from this quay and\nhold for the black rock. The\ldoor into SEAFOAM is on its\lsouth face.$"
 
 PoxIsles_Text_DockHand_1::
-	.string "That's BLAINE's key in your bag.\nHis rule: nobody crosses with\lthe house on the hill still\lunread.\pHe wants it used, not carried\noff the island.$"
+	.string "That's BLAINE's key in your bag.\nHe wants it used, not carried\loff the island.\pThe house on the hill first, if\nyou'll take advice from a man\lwho ties boats up for a living.$"
 
 PoxIsles_Text_DockHand_2::
-	.string "Read the lot, did you. Then the\neast channel is yours.\pStraight out from this quay and\nhold for the black rock. The\ldoor into SEAFOAM is on its\lsouth face.$"
+	.string "Read the lot, did you. BLAINE\nwill sleep better for it.\pThe channel is calm today.\nMOSSDEEP is on the far side of\lthe rock, if the cave lets you\lthrough.$"
 
 PoxIsles_Text_Greenhouse::
 	.string "The ash is good for one thing.\nTomatoes.\pWe pipe the hot water under the\nbeds. Ripe in midwinter, and\lthey taste a little of matches.$"
@@ -333,8 +440,14 @@ PoxIsles_Text_Swimmer::
 PoxIsles_Text_Angler::
 	.string "Two hours out of CINNABAR and\nthe wind turned. My line has\lbeen dry since the turn.\pThe cave breathes on the ebb. If\nyou can feel it pulling, you're\lalready at the door.$"
 
+PoxIsles_Text_SeafoamWarden::
+	.string "I watch this door for the island\nfolk. The boulders inside have\lshifted since the last storm.\pWith STRENGTH you'll shove them\nclear. Go on through whenever\lyou're ready.$"
+
 PoxIsles_Text_CaveSign::
 	.string "SEAFOAM ISLANDS - WEST DOOR\nNo landing past this rock.\pWatch the swell.$"
+
+PoxIsles_Text_EastQuaySign::
+	.string "EAST QUAY\nROUTE 20 - SEAFOAM ISLANDS\pFERRY SERVICE SUSPENDED\nSwimmers: hold for the black rock.$"
 
 PoxIsles_Text_SaffronSailor::
 	.string "The north shore runs up ROUTE 19\nto SAFFRON. The water gets you\lthere long before the gate lets\lyou in.\pThe city has been shut a good\nwhile. Nobody has said why. I\ljust turn the boats around.$"
@@ -387,6 +500,9 @@ PoxIsles_Text_SpaceBusy::
 PoxIsles_Text_ReportBusy::
 	.string "Not now. I'm in the middle of a\ncount.\pCome back when TATE and LIZA\nhave signed off on you. I want\lsomeone who has walked the whole\lroad, from the start to here.$"
 
+PoxIsles_Text_SeafoamDoorBlocked::
+	.string "Hold up there. The boulders past\nthis door have the whole passage\lsealed.\pNobody gets through SEAFOAM\nwithout STRENGTH. Come back when\lyou can move rock.$"
+
 PoxIsles_Text_VolcanoBadge::
 	.string "{PLAYER} received the VOLCANO BADGE\nfrom BLAINE.$"
 
@@ -395,12 +511,6 @@ PoxIsles_Text_BlaineAfter::
 
 PoxIsles_Text_MindBadge::
 	.string "TATE: Best game all season.\nLIZA: Take the MIND BADGE.\p{PLAYER} received the MIND BADGE\nfrom TATE and LIZA.\pTATE: The SPACE CENTER people…\nLIZA: …count things.\pTATE: Go and be counted.$"
-
-PoxIsles_Text_SeaClosed::
-	.string "A sharp whistle from the quay.\nThe DOCK HAND is waving you back\lto shore.\pThe east channel isn't open to\nyou yet.$"
-
-PoxIsles_Text_CrossingClosed::
-	.string "The crossing to SEAFOAM is\nrunning hard. Your POKéMON turns\lback for the beach.$"
 
 PoxIsles_Text_EnteiWaits::
 	.string "SAGE: Not yet, if you please. My\nguest is listening to the house.\pThere are three files in these\nrooms. Read them all, in their\lorder, then come back down.\pENTEI will know whether you\nhave. I would rather it did not\lhave to wonder.$"

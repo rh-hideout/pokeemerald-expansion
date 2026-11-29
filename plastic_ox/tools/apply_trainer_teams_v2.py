@@ -262,6 +262,49 @@ ROSTERS: dict[str, tuple[str, list[tuple[str, int]]]] = {
         ("SPECIES_OMASTAR", 42), ("SPECIES_VILEPLUME", 42), ("SPECIES_ARCANINE", 42),
         ("SPECIES_KANGASKHAN", 42), ("SPECIES_MISDREAVUS", 42), ("SPECIES_SOLROCK", 42)]),
 
+    # ---- The southern sea: Routes 21 and 20 -----------------------------
+    # Reused vanilla Hoenn swimmer / fisherman ids whose own maps are
+    # unreachable here (their trainer flags are free); placed and scripted by
+    # plastic_ox/alpha/south_isles.py with the FRLG Route 20 / 21 lines. Route
+    # 21 and Route 20 West are on the way to and from Blaine (UU, cap 42);
+    # Route 20 East is only reached through Seafoam, after his key (UUBL).
+    "TRAINER_WADE": ("cinnabar", [
+        ("SPECIES_SEAKING", 40), ("SPECIES_KINGLER", 40), ("SPECIES_OCTILLERY", 40),
+        ("SPECIES_SEADRA", 40), ("SPECIES_LANTURN", 41), ("SPECIES_WHISCASH", 41)]),
+    "TRAINER_CARTER": ("cinnabar", [
+        ("SPECIES_QUAGSIRE", 39), ("SPECIES_CRAWDAUNT", 39), ("SPECIES_RELICANTH", 39)]),
+    "TRAINER_SPENCER": ("cinnabar", [
+        ("SPECIES_TENTACRUEL", 39), ("SPECIES_POLIWRATH", 39)]),
+    "TRAINER_BETH": ("cinnabar", [
+        ("SPECIES_AZUMARILL", 39), ("SPECIES_PELIPPER", 39), ("SPECIES_GOREBYSS", 40)]),
+    "TRAINER_CLAUDE": ("cinnabar", [
+        ("SPECIES_SEAKING", 41), ("SPECIES_KINGLER", 41), ("SPECIES_OCTILLERY", 41),
+        ("SPECIES_LANTURN", 41), ("SPECIES_WHISCASH", 41), ("SPECIES_QUAGSIRE", 42)]),
+    "TRAINER_NOLAN": ("cinnabar", [
+        ("SPECIES_SHARPEDO", 40), ("SPECIES_CRAWDAUNT", 39), ("SPECIES_HUNTAIL", 40)]),
+    "TRAINER_JACK": ("cinnabar", [
+        ("SPECIES_TENTACRUEL", 40), ("SPECIES_POLIWRATH", 40)]),
+    "TRAINER_JEROME": ("cinnabar", [
+        ("SPECIES_GOLDUCK", 40), ("SPECIES_DEWGONG", 40), ("SPECIES_PELIPPER", 40)]),
+    "TRAINER_ROLAND": ("cinnabar", [
+        ("SPECIES_WALREIN", 40), ("SPECIES_POLITOED", 40)]),
+    "TRAINER_DEAN": ("cinnabar", [
+        ("SPECIES_TENTACRUEL", 41), ("SPECIES_LANTURN", 41), ("SPECIES_PELIPPER", 40),
+        ("SPECIES_GOLDUCK", 41), ("SPECIES_QUAGSIRE", 40), ("SPECIES_WALREIN", 42)]),
+    "TRAINER_TARA": ("cinnabar", [
+        ("SPECIES_SEAKING", 39), ("SPECIES_AZUMARILL", 39), ("SPECIES_GOREBYSS", 39)]),
+    "TRAINER_MISSY": ("cinnabar", [
+        ("SPECIES_DEWGONG", 40), ("SPECIES_POLITOED", 40)]),
+    "TRAINER_ALICE": ("cinnabar", [
+        ("SPECIES_SHARPEDO", 40), ("SPECIES_OCTILLERY", 39), ("SPECIES_WAILORD", 40)]),
+    "TRAINER_BARRY": ("mossdeep", [
+        ("SPECIES_KINGDRA", 47), ("SPECIES_SLOWBRO", 46), ("SPECIES_LAPRAS", 46),
+        ("SPECIES_WALREIN", 46), ("SPECIES_CROBAT", 46), ("SPECIES_VAPOREON", 47)]),
+    "TRAINER_KATIE": ("mossdeep", [
+        ("SPECIES_GOREBYSS", 44), ("SPECIES_LANTURN", 44), ("SPECIES_JYNX", 45)]),
+    "TRAINER_DARRIN": ("mossdeep", [
+        ("SPECIES_GOLDUCK", 44), ("SPECIES_TENTACRUEL", 45)]),
+
     # ---- Gym 6, Mossdeep, UUBL cap 50 ------------------------------------
     "TRAINER_PLASTIC_OX_TATELIZA": ("mossdeep", [
         ("SPECIES_ALAKAZAM", 46), ("SPECIES_SLOWBRO", 46), ("SPECIES_MACHAMP", 45),
@@ -993,6 +1036,12 @@ LATE_SALTS = {"TRAINER_PLASTIC_OX_TOWERGRUNT3": 3000,
               "TRAINER_PLASTIC_OX_ECRUTEAK_RIN": 3012,
               "TRAINER_PLASTIC_OX_DOJO_KENJI": 3018,
               "TRAINER_PLASTIC_OX_DOJO_NOB": 3021}
+# The southern-sea trainers (Routes 20 and 21) arrived after that, in map order.
+LATE_SALTS.update({name: 3024 + 3 * i for i, name in enumerate([
+    "TRAINER_WADE", "TRAINER_CARTER", "TRAINER_SPENCER", "TRAINER_BETH",
+    "TRAINER_CLAUDE", "TRAINER_NOLAN", "TRAINER_JACK", "TRAINER_JEROME", "TRAINER_ROLAND",
+    "TRAINER_DEAN", "TRAINER_TARA", "TRAINER_MISSY", "TRAINER_ALICE",
+    "TRAINER_BARRY", "TRAINER_KATIE", "TRAINER_DARRIN"])})
 # Retired trainers keep their place in the salt order, so dropping them from
 # ROSTERS never reshuffles the trainers sorted after them.
 RETIRED_SALT_SLOTS = {f"TRAINER_PLASTIC_OX_KIMONO{s}"
@@ -1035,8 +1084,15 @@ ROUTE_GROUPS = {
     "Route36_hns": ["PU_ROUTE36", "JOHTO_ALAN"],
     "Route37_hns": ["JOHTO_GREG", "JOHTO_ANN_ANNE"],
     "NationalPark_Normal_hns": ["PU_PARK", "JOHTO_BEVERLY", "JOHTO_JACK", "JOHTO_KRISE"],
+    # Reused vanilla ids keep their own names (see the southern-sea ROSTERS).
+    "Route21_North_Frlg": ["TRAINER_WADE", "TRAINER_CARTER", "TRAINER_SPENCER", "TRAINER_BETH"],
+    "Route21_South_Frlg": ["TRAINER_CLAUDE", "TRAINER_NOLAN", "TRAINER_JACK", "TRAINER_JEROME",
+                           "TRAINER_ROLAND"],
+    "PlasticOx_Route20West": ["TRAINER_DEAN", "TRAINER_TARA", "TRAINER_MISSY", "TRAINER_ALICE"],
+    "PlasticOx_Route20East": ["TRAINER_BARRY", "TRAINER_KATIE", "TRAINER_DARRIN"],
 }
-ROUTE_GROUPS = {area: ["TRAINER_PLASTIC_OX_" + name for name in names]
+ROUTE_GROUPS = {area: [name if name.startswith("TRAINER_") else "TRAINER_PLASTIC_OX_" + name
+                       for name in names]
                 for area, names in ROUTE_GROUPS.items()}
 ROUTE_BOSSES = {names[0] for names in ROUTE_GROUPS.values()}
 ROUTE_TRAINERS = {name for names in ROUTE_GROUPS.values() for name in names}

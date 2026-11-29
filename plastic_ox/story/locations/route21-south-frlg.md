@@ -19,9 +19,9 @@ The second 24×50 panel of the Pallet–Cinnabar water line, from Route 21 North
 
 ## Plot points
 
-1. **Cinnabar's only ungated side.** The beach connection at `x 12–15` is a bare map connection. The island's other two edges are scripted: the Route 103 approach is refused without `FLAG_POX_STORY_FUJI`, and the Route 20 sea exit without `FLAG_POX_STORY_MANSION`. So a surfer can walk onto Cinnabar here with no scene, no flag, and no text — `PoxRegion_Arrival_CinnabarIsland_Frlg` is an empty stub.
+1. **Cinnabar's only ungated side.** The beach connection at `x 12–15` is a bare map connection. The Route 103 approach is refused without `FLAG_POX_STORY_FUJI`; the east sea edge to Route 20 West has been an open connection since 2026-11-28. So a surfer can walk onto Cinnabar here with no scene, no flag, and no text — `PoxRegion_Arrival_CinnabarIsland_Frlg` is an empty stub.
 2. **Surf sets the clock.** Surf needs `ITEM_SURF_KEY`, handed over by Fuji together with `FLAG_POX_STORY_FUJI` in the same conversation that names Route 8, the Underground Path, Route 7 and Route 103. The sea road is not a pre-Fuji bypass — it is a second way into the same leg, one that quietly skips the road Fuji describes.
-3. **A triathlon coast with no race.** Jerome trains for a triathlon, Roland is sunburnt, Jack asks where the player caught their Pokémon, Claude suspects the sea is a giant pool, Nolan has one bite. Their parties (Lv 31–37) sit in `trainers_frlg.inc` inside `.if IS_FRLG` and compile out, so every object prints only its post-battle line: nobody here can fight, and nobody explains the island.
+3. **A triathlon coast that fights back.** Jerome trains for a triathlon, Roland is sunburnt, Jack asks where the player caught their Pokémon, Claude suspects the sea is a giant pool, Nolan has one bite. Since 2026-11-28 all five battle under reused Hoenn ids with the same names (`TRAINER_CLAUDE` is the six-Pokémon boss), cinnabar checkpoint, UU, Lv 39–42, speaking FRLG's lines. Nobody explains the island.
 4. **Must not:** stage the Mansion's research, name Entei, pre-empt Blaine's key, or let the beach arrival speak in portal language. This is the last quiet water before the chapter's science; keep it quiet.
 
 ## Key interactions
@@ -49,7 +49,7 @@ The second 24×50 panel of the Pallet–Cinnabar water line, from Route 21 North
 
 > JEROME: Bike tomorrow, run the day after. Today is only the water, and the water is going well.
 
-- **Do not:** mention Blaine, the Gym, the Mansion, Entei, Bill, Silph or the convergence; turn any swimmer into a challenger; or let a line suggest the player has arrived "early".
+- **Do not:** mention Blaine, the Gym, the Mansion, Entei, Bill, Silph or the convergence; or let a line suggest the player has arrived "early".
 
 ## Inspiration
 
@@ -61,7 +61,7 @@ The second 24×50 panel of the Pallet–Cinnabar water line, from Route 21 North
 - Maps: `Route21_South_Frlg` (`MAP_ROUTE21_SOUTH`, `LAYOUT_ROUTE21_SOUTH`, 24×50, FRLG general and Cinnabar Island tilesets, music `MUS_RG_ROUTE3`)
 - Scripts: `data/maps/Route21_South_Frlg/scripts.inc`; `PoxRegion_Arrival_Route21_South_Frlg` is an empty stub; talk wrappers in `data/scripts/plastic_ox_region.inc`
 - Wild: `gPoxUURoute21South`, identical to the north panel (see `route21-north-frlg.md`): grass Tangela/Vileplume/Venomoth/Jumpluff/Parasect, Surf Tentacruel/Pelipper/Lanturn, rods Magikarp (Old Rod slot 1)/Seaking/Kingler/Seadra/Octillery; UU cap, Lv 36–41.
-- Trainers / items: `TRAINER_FISHERMAN_CLAUDE`, `TRAINER_FISHERMAN_NOLAN`, `TRAINER_SWIMMER_MALE_JACK`, `TRAINER_SWIMMER_MALE_JEROME`, `TRAINER_SWIMMER_MALE_ROLAND` — all compiled out; the map carries no items
+- Trainers / items: `TRAINER_CLAUDE`, `TRAINER_NOLAN`, `TRAINER_JACK`, `TRAINER_JEROME`, `TRAINER_ROLAND` (placed by `south_isles.SEA_TRAINERS`, parties in `plastic_ox/tools/apply_trainer_teams_v2.py`); the map carries no items
 - Known gaps: the Cinnabar seam has no coordinate trigger while the island's other two edges do; the arrival script does nothing; the five parties cannot be fought; no signs, no hidden items, no item balls.
 
 ## Open questions

@@ -7,7 +7,8 @@ stage: "10 — Seafoam passage"
 depth: full
 wiki: plasticox-route20east
 maps: [PlasticOx_Route20East]
-flags: [FLAG_POX_STORY_MANSION, FLAG_POX_TRIGGERS_ENABLED]
+flags: []
+trainers: [TRAINER_KATIE, TRAINER_DARRIN, TRAINER_BARRY]
 status: drafted
 ---
 
@@ -16,53 +17,52 @@ status: drafted
 ## Snapshot
 
 The eastern half of the Seafoam passage: open water from the cave's east mouth to
-Mossdeep's western beach. The player surfaces at `(6,14)`, crosses 47 tiles of
-empty sea, and steps onto Mossdeep at `(53,10)`. There is nothing here — no
-object, no trainer, no encounter table — and that is the point: after the ice and
-boulders, the route is a held breath before Mossdeep's Gym and Space Center.
+Mossdeep's western beach. The player surfaces at `(6,14)` and swims east across a
+map connection straight into Mossdeep's west water (Route 20 East rows 0–19 meet
+Mossdeep rows 10–29). Three swimmers work the lane: the last trainers of the
+sea leg before Mossdeep's Gym and Space Center.
 
 ## Plot points
 
-1. **Out of the cave, not around it.** The only entrance is the Seafoam warp at
-   `(6,14)` (Seafoam `1F` warp 4). The map declares no connections on any edge;
-   the sea beyond the lane is `MB_OCEAN_WATER` with no surfable exit, so the
-   "no surf-around" rule holds by geometry rather than by a visible obstacle.
-2. **The exit is a story gate.** The coord at `(53,10)` runs
-   `PoxRegion_sea_mossdeep_a`: it warps to `MossdeepCity` `(0,21)` once
-   `FLAG_POX_STORY_MANSION` is set. Before the Mansion it refuses and puts the
-   player back at `(52,10)` — which is one tile west, so the trigger can fire
-   again on the next step east. Normal play never sees this, because Route 20
-   West already requires the same flag.
+1. **Out of the cave, not around it.** The cave mouth at `(6,14)` (Seafoam `1F`
+   warp 4) is the only way in from the west: the map has no west connection,
+   so Route 20 West's water never meets this lane. The "no surf-around" rule
+   holds by geometry.
+2. **The east edge is open sea.** Since 2026-11-28 the old portal
+   (`PoxRegion_sea_mossdeep_a`, gated on `FLAG_POX_STORY_MANSION`) is gone. A
+   right connection to `MAP_MOSSDEEP_CITY` (offset −10) carries the player across
+   in either direction with no flag and no message (`south_isles.SEAMS`). The
+   tilesets differ, so each side draws plain water past its edge
+   (`src/plastic_ox_borders.c` `sSeamZones`).
 3. **Reveal-ladder step 10 is a gap, not a scene.** Seafoam is the exploration
    breath between Cinnabar's archives and Mossdeep's Space Center. Nothing here
    advances the mystery; the route must not add a lore NPC or a washed-up clue.
-4. **The sea is empty on purpose.** Zero objects, zero trainers, zero wild or
-   fishing entries, and no signs. If encounters are added later they belong to
-   the Seafoam floors, not this lane; surf fishing here would undercut the
-   directed-dungeon design.
-5. **Mossdeep is next.** The landing at `(0,21)` is the town's west beach, in
-   front of the Gym 6 and Space Center chapter. The route's job is to deliver
-   the player there with no business in between.
+4. **Three swimmers, no table.** KATIE `(27,10)`, DARRIN `(40,11)` and BARRY
+   `(45,9)` (the route's six-Pokémon boss) stand where FRLG put Route 20's
+   eastern swimmers and speak FRLG's lines. They are fought after Seafoam, so
+   their teams sit at the mossdeep checkpoint (UUBL, Lv 44–47). The water itself
+   still has no encounter table; the Seafoam floors carry the wild Pokémon.
+5. **Mossdeep is next.** The beach is the town's west shore, in front of the
+   Gym 6 and Space Center chapter.
 
 **Must not:** name Bill, Silph, the adaptive system, or the Space Center
-findings; add a Rocket, a shipwreck, or a researcher; put an item or a trainer on
-the water; explain why the sea is closed.
+findings; add a Rocket, a shipwreck, or a researcher; put an item on the water;
+explain why the ferry is off.
 
 ## Key interactions
 
 | Interaction | Where | Trigger / state | Current behavior | Target behavior |
 | --- | --- | --- | --- | --- |
-| Seafoam east mouth | `PlasticOx_Route20East` `(6,14)` | always | warp to `MAP_SEAFOAM_ISLANDS_1F` warp 4 | keep; the cave must be the only way in |
-| Mossdeep crossing | `(53,10)` `PoxRegion_sea_mossdeep_a` | `FLAG_POX_STORY_MANSION` set | warp to `MossdeepCity` `(0,21)` | keep; no message on the successful trip |
-| Closed arm | `(53,10)`, same script | Mansion flag unset | message, warp to `(52,10)` | make the refusal a line a person says at the Mossdeep end, or remove the arm as unreachable |
-| Empty sea | whole map | — | no objects, no encounters, no signs | keep empty; do not "fix" it with filler |
+| Seafoam east mouth | `PlasticOx_Route20East` `(6,14)` | always | warp to `MAP_SEAFOAM_ISLANDS_1F` warp 4 | keep; the cave must be the only way in from the west |
+| Mossdeep crossing | east edge, rows 0–19 | always | map connection to `MossdeepCity` rows 10–29, both ways | shipped 2026-11-28 |
+| Swimmers | `(27,10)`, `(40,11)`, `(45,9)` | sight | `TRAINER_KATIE`, `TRAINER_DARRIN`, `TRAINER_BARRY` (boss) with FRLG's Shirley / Darrin / Barry lines | shipped 2026-11-28 |
+| Wild Pokémon | whole map | — | no encounter table | keep; Seafoam carries them |
 | Map identity | `map.json` | — | `REGION_HOENN`, music `MUS_RG_ROUTE3` on a Kanto sea lane | align region/music with the other Kanto sea routes |
 
 ## Dialogue guidance
 
-- There is no one to talk to, and that is a deliberate contrast with the crowded
-  Cinnabar and the staffed Space Center. Do not add a talker to make the map
-  feel busy.
+- The only voices are the three swimmers' FRLG battle lines. Do not add a
+  talker to make the map feel busy.
 - If a voice is ever added, it should be a working one at the edge of the
   passage — a diver checking a marker buoy, a ferry spotter on the Mossdeep
   beach, a fisherman who cannot believe the water is this empty. One line, and
@@ -103,15 +103,15 @@ the water; explain why the sea is closed.
 - Maps: `PlasticOx_Route20East` (`MAP_PLASTIC_OX_ROUTE20_EAST`), 47×20, layout
   `LAYOUT_PLASTIC_OX_ROUTE20_EAST`
 - Warp: `(6,14)` → `MAP_SEAFOAM_ISLANDS_1F` warp 4
-- Gate: `(53,10)` `PoxRegion_sea_mossdeep_a`; success → `MossdeepCity` `(0,21)`;
-  refusal → `(52,10)` with `PoxRegion_ClosedText`
-- Return: `PoxRegion_sea_mossdeep_b` (Mossdeep side) warps back to `(52,10)`
-- Flags: `FLAG_POX_STORY_MANSION` (open), `FLAG_POX_TRIGGERS_ENABLED` (test
-  bypass)
-- Audited 2026-11-27 with the Cinnabar / Seafoam / Mossdeep dialogue pass and left empty on purpose; the only voices near it are the swimmer inside Seafoam's east door and the dock clerk on Mossdeep's beach.
-- Known gaps: zero objects and zero encounters; `REGION_HOENN` on a Kanto sea
-  lane, and `MUS_RG_ROUTE3` is the Kanto Route 3 theme; the refusal arm is
-  unreachable in normal play and lands adjacent to its own trigger.
+- Seam: right connection to `MAP_MOSSDEEP_CITY`, offset −10 (Mossdeep's left
+  connection back, offset 10), owned by `plastic_ox/alpha/south_isles.py` `SEAMS`;
+  no flag
+- Trainers: `south_isles.SEA_TRAINERS` (placement, `PoxIsles_Trainer*` scripts);
+  parties in `plastic_ox/tools/apply_trainer_teams_v2.py` ROSTERS; harness
+  `plastic_ox/demo/test_south_sea.py`
+- Audited 2026-11-27 with the Cinnabar / Seafoam / Mossdeep dialogue pass and left empty on purpose; on 2026-11-28 the Mossdeep portal became a sea connection and three swimmers were added at the maintainer's request.
+- Known gaps: no encounter table; `REGION_HOENN` on a Kanto sea lane, and
+  `MUS_RG_ROUTE3` is the Kanto Route 3 theme.
 
 ## Open questions
 

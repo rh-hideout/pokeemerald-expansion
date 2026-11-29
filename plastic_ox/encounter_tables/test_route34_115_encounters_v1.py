@@ -96,8 +96,10 @@ check(any(b.get("script") == "PlasticOx_EventScript_HeadbuttTree" and (b["x"], b
           for b in route115["bg_events"]), "Route 115 headbutt tree bg event missing")
 
 # The progression model sees the new acquisitions at the right checkpoints.
-for sp in ("SPECIES_CHANSEY", "SPECIES_HERACROSS"):
-    check(sp not in P.acquired_at("mossdeep"), f"{sp} credited before Saffron opens")
+# Heracross waits for Saffron. Chansey no longer does: Seafoam B4F (the
+# Mansion/Seafoam UUBL tables, mossdeep checkpoint) has it first.
+check("SPECIES_HERACROSS" not in P.acquired_at("mossdeep"), "SPECIES_HERACROSS credited before Saffron opens")
+check("SPECIES_CHANSEY" in P.acquired_at("mossdeep"), "SPECIES_CHANSEY not credited at mossdeep (Seafoam B4F)")
 for sp in ("SPECIES_CHANSEY", "SPECIES_HERACROSS", "SPECIES_DITTO"):
     check(sp in P.acquired_at("saffron"), f"{sp} not credited at saffron")
 

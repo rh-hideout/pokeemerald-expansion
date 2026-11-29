@@ -2,18 +2,10 @@
 # Known drift: do NOT regenerate these blindly. Maintained by plastic_ox/tools/check_generated.py --update.
 data/maps/BattleFrontier_OutsideWest/map.json
 data/maps/BlackthornCity_hns/map.json
-data/maps/CinnabarIsland_Frlg/map.json
 data/maps/EcruteakCity_hns/map.json
 data/maps/FortreeCity/map.json
 data/maps/Gate_EcruteakCity_Route38_hns/map.json
 data/maps/GoldenrodCity_BillsHouse_hns/map.json
-data/maps/GoldenrodCity_DepartmentStore_7F_hns/map.json
-data/maps/GoldenrodCity_GameCorner_hns/map.json
-data/maps/GoldenrodCity_GameCorner_hns/scripts.inc
-data/maps/GoldenrodCity_UndergroundStorage_hns/map.json
-data/maps/GoldenrodCity_UndergroundStorage_hns/scripts.inc
-data/maps/GoldenrodCity_UndergroundTunnel_hns/map.json
-data/maps/GoldenrodCity_UndergroundTunnel_hns/scripts.inc
 data/maps/GoldenrodCity_hns/map.json
 data/maps/IlexForest_hns/map.json
 data/maps/LavenderTown_hns/map.json
@@ -24,8 +16,6 @@ data/maps/MtMoon_B2F_Frlg/scripts.inc
 data/maps/OldaleTown/map.json
 data/maps/PalletTown_ProfessorOaksLab_Frlg/map.json
 data/maps/PlasticOx_Harbor/map.json
-data/maps/PlasticOx_Route20East/map.json
-data/maps/PlasticOx_Route20West/map.json
 data/maps/PlasticOx_WhitneyGym/map.json
 data/maps/PlasticOx_WhitneyGym/scripts.inc
 data/maps/Route103/map.json

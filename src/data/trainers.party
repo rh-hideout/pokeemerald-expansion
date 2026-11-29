@@ -2797,17 +2797,25 @@ Music: Swimmer
 Double Battle: No
 AI: Check Bad Move
 
-Tentacool
-Level: 24
-IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
+Golduck @ Salac Berry
+Level: 44
+Ability: Cloud Nine
+EVs: 4 Def / 252 SpA / 252 Spe
+Modest Nature
+- Calm Mind
+- Surf
+- Ice Beam
+- Endure
 
-Wingull
-Level: 24
-IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
-
-Lombre
-Level: 24
-IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
+Tentacruel @ Leftovers
+Level: 45
+Ability: Liquid Ooze
+EVs: 72 HP / 252 SpA / 184 Spe
+Timid Nature
+- Surf
+- Ice Beam
+- Giga Drain
+- Hidden Power
 
 === TRAINER_TONY_1 ===
 Name: TONY
@@ -2831,9 +2839,35 @@ Music: Swimmer
 Double Battle: No
 AI: Check Bad Move
 
-Tentacruel
-Level: 26
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Golduck @ Leftovers
+Level: 40
+Ability: Cloud Nine
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Calm Mind
+- Surf
+- Psychic
+- Hidden Power
+
+Dewgong @ Leftovers
+Level: 40
+Ability: Thick Fat
+EVs: 252 HP / 252 SpA / 4 Spe
+Modest Nature
+- Ice Beam
+- Surf
+- Hidden Power
+- Hyper Beam
+
+Pelipper @ Leftovers
+Level: 40
+Ability: Keen Eye
+EVs: 252 HP / 252 Def / 4 Spe
+Bold Nature
+- Surf
+- Ice Beam
+- Rest
+- Sleep Talk
 
 === TRAINER_MATTHEW ===
 Name: MATTHEW
@@ -2874,13 +2908,25 @@ Music: Swimmer
 Double Battle: No
 AI: Check Bad Move
 
-Tentacruel
-Level: 33
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Tentacruel @ Leftovers
+Level: 39
+Ability: Clear Body
+EVs: 232 Atk / 92 SpA / 184 Spe
+Hasty Nature
+- Surf
+- Sludge Bomb
+- Hidden Power
+- Swords Dance
 
-Pelipper
-Level: 33
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Poliwrath @ Choice Band
+Level: 39
+Ability: Water Absorb
+EVs: 72 HP / 252 Atk / 184 Spe
+Adamant Nature
+- Brick Break
+- Focus Punch
+- Rock Tomb
+- Hidden Power
 
 === TRAINER_ROLAND ===
 Name: ROLAND
@@ -2891,9 +2937,25 @@ Music: Swimmer
 Double Battle: No
 AI: Check Bad Move
 
-Sharpedo
-Level: 34
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Walrein @ Leftovers
+Level: 40
+Ability: Thick Fat
+EVs: 252 HP / 4 SpA / 252 SpD
+Sassy Nature
+- Hyper Beam
+- Earthquake
+- Ice Beam
+- Rest
+
+Politoed @ Leftovers
+Level: 40
+Ability: Water Absorb
+EVs: 252 HP / 156 SpA / 100 Spe
+Bold Nature
+- Surf
+- Hypnosis
+- Ice Beam
+- Hidden Power
 
 === TRAINER_NOLEN ===
 Name: NOLEN
@@ -2930,9 +2992,65 @@ Music: Swimmer
 Double Battle: No
 AI: Check Bad Move
 
-Gyarados
-Level: 34
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Kingdra @ Lum Berry
+Level: 47
+Ability: Swift Swim
+EVs: 104 HP / 252 SpA / 152 Spe
+Modest Nature
+- Rain Dance
+- Surf
+- Ice Beam
+- Hidden Power
+
+Slowbro @ Leftovers
+Level: 47
+Ability: Own Tempo
+EVs: 252 HP / 176 Def / 28 SpA / 52 SpD
+Bold Nature
+- Surf
+- Psychic
+- Rest
+- Calm Mind
+
+Lapras @ Leftovers
+Level: 47
+Ability: Water Absorb
+EVs: 252 HP / 164 Def / 92 SpA
+Bold Nature
+- Ice Beam
+- Thunderbolt
+- Toxic
+- Roar
+
+Walrein @ Leftovers
+Level: 47
+Ability: Thick Fat
+EVs: 252 HP / 4 SpA / 252 SpD
+Sassy Nature
+- Hyper Beam
+- Earthquake
+- Ice Beam
+- Rest
+
+Crobat @ Leftovers
+Level: 47
+Ability: Inner Focus
+EVs: 252 HP / 4 Def / 252 Spe
+Jolly Nature
+- Sleep Talk
+- Hyper Beam
+- Hidden Power
+- Toxic
+
+Vaporeon @ Leftovers
+Level: 47
+Ability: Water Absorb
+EVs: 252 HP / 228 Def / 28 SpD
+Bold Nature
+- Acid Armor
+- Baton Pass
+- Roar
+- Hidden Power
 
 === TRAINER_DEAN ===
 Name: DEAN
@@ -2943,17 +3061,65 @@ Music: Swimmer
 Double Battle: No
 AI: Check Bad Move
 
-Sharpedo
-Level: 31
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Tentacruel @ Leftovers
+Level: 42
+Ability: Clear Body
+EVs: 232 Atk / 92 SpA / 184 Spe
+Hasty Nature
+- Surf
+- Sludge Bomb
+- Hidden Power
+- Swords Dance
 
-Pelipper
-Level: 31
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Lanturn @ Leftovers
+Level: 42
+Ability: Volt Absorb
+EVs: 40 HP / 252 SpA / 218 SpD
+Modest Nature
+- Thunderbolt
+- Confuse Ray
+- Thunder Wave
+- Surf
 
-Mantine
-Level: 31
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Pelipper @ Leftovers
+Level: 42
+Ability: Keen Eye
+EVs: 252 HP / 252 Def / 4 Spe
+Bold Nature
+- Surf
+- Ice Beam
+- Rest
+- Sleep Talk
+
+Golduck @ Leftovers
+Level: 42
+Ability: Cloud Nine
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Calm Mind
+- Surf
+- Psychic
+- Hidden Power
+
+Quagsire @ Leftovers
+Level: 42
+Ability: Water Absorb
+EVs: 252 HP / 64 Atk / 192 SpD
+Brave Nature
+- Hyper Beam
+- Earthquake
+- Ice Beam
+- Rest
+
+Walrein @ Leftovers
+Level: 42
+Ability: Thick Fat
+EVs: 252 HP / 4 SpA / 252 SpD
+Sassy Nature
+- Hyper Beam
+- Earthquake
+- Ice Beam
+- Rest
 
 === TRAINER_RODNEY ===
 Name: RODNEY
@@ -3063,9 +3229,25 @@ Music: Swimmer
 Double Battle: No
 AI: Check Bad Move
 
-Gyarados
-Level: 34
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Tentacruel @ Leftovers
+Level: 40
+Ability: Clear Body
+EVs: 232 Atk / 92 SpA / 184 Spe
+Hasty Nature
+- Surf
+- Sludge Bomb
+- Hidden Power
+- Swords Dance
+
+Poliwrath @ Choice Band
+Level: 40
+Ability: Water Absorb
+EVs: 72 HP / 252 Atk / 184 Spe
+Adamant Nature
+- Brick Break
+- Focus Punch
+- Rock Tomb
+- Hidden Power
 
 === TRAINER_DUDLEY ===
 Name: DUDLEY
@@ -6446,17 +6628,65 @@ Music: Hiker
 Double Battle: No
 AI: Check Bad Move
 
-Magikarp
-Level: 16
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Seaking @ Leftovers
+Level: 42
+Ability: Swift Swim
+EVs: 184 Atk / 252 SpA / 72 Spe
+Mild Nature
+- Rain Dance
+- Surf
+- Hyper Beam
+- Hidden Power
 
-Goldeen
-Level: 17
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Kingler @ Leftovers
+Level: 42
+Ability: Hyper Cutter
+EVs: 252 HP / 180 Atk / 72 Spe
+Adamant Nature
+- Body Slam
+- Hyper Beam
+- Toxic
+- Surf
 
-Barboach
-Level: 18
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Octillery @ Leftovers
+Level: 42
+Ability: Suction Cups
+EVs: 244 HP / 12 Def / 252 SpA
+Modest Nature
+- Surf
+- Fire Blast
+- Hidden Power
+- Thunder Wave
+
+Lanturn @ Leftovers
+Level: 42
+Ability: Volt Absorb
+EVs: 40 HP / 252 SpA / 218 SpD
+Modest Nature
+- Rest
+- Sleep Talk
+- Thunderbolt
+- Surf
+
+Whiscash @ Leftovers
+Level: 42
+Ability: Oblivious
+EVs: 252 HP / 4 Atk / 252 Def
+Relaxed Nature
+- Earthquake
+- Ice Beam
+- Toxic
+- Protect
+
+Quagsire @ Leftovers
+Level: 42
+Ability: Water Absorb
+EVs: 252 HP / 64 Atk / 192 SpD
+Brave Nature
+- Hyper Beam
+- Earthquake
+- Ice Beam
+- Rest
 
 === TRAINER_ELLIOT_1 ===
 Name: ELLIOT
@@ -6526,9 +6756,35 @@ Music: Hiker
 Double Battle: No
 AI: Check Bad Move
 
-Barboach
-Level: 19
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Sharpedo @ Salac Berry
+Level: 40
+Ability: Rough Skin
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Surf
+- Ice Beam
+- Crunch
+- Endure
+
+Crawdaunt @ Choice Band
+Level: 39
+Ability: Hyper Cutter
+EVs: 252 Atk / 132 SpA / 124 Spe
+Naughty Nature
+- Double-Edge
+- Hidden Power
+- Brick Break
+- Surf
+
+Huntail @ Lum Berry
+Level: 40
+Ability: Swift Swim
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+- Rain Dance
+- Surf
+- Ice Beam
+- Hidden Power
 
 === TRAINER_BARNY ===
 Name: BARNY
@@ -6556,9 +6812,65 @@ Music: Hiker
 Double Battle: No
 AI: Check Bad Move
 
-Tentacool
-Level: 16
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Seaking @ Leftovers
+Level: 41
+Ability: Swift Swim
+EVs: 184 Atk / 252 SpA / 72 Spe
+Mild Nature
+- Rain Dance
+- Surf
+- Hyper Beam
+- Hidden Power
+
+Kingler @ Leftovers
+Level: 41
+Ability: Hyper Cutter
+EVs: 252 HP / 180 Atk / 72 Spe
+Adamant Nature
+- Body Slam
+- Hyper Beam
+- Toxic
+- Surf
+
+Octillery @ Leftovers
+Level: 41
+Ability: Suction Cups
+EVs: 244 HP / 12 Def / 252 SpA
+Modest Nature
+- Surf
+- Fire Blast
+- Hidden Power
+- Thunder Wave
+
+Seadra @ Leftovers
+Level: 41
+Ability: Poison Point
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Surf
+- Ice Beam
+- Hidden Power
+- Water Pulse
+
+Lanturn @ Leftovers
+Level: 41
+Ability: Volt Absorb
+EVs: 40 HP / 252 SpA / 218 SpD
+Modest Nature
+- Thunderbolt
+- Confuse Ray
+- Thunder Wave
+- Surf
+
+Whiscash @ Leftovers
+Level: 41
+Ability: Oblivious
+EVs: 172 HP / 160 Atk / 176 Spe
+Naughty Nature
+- Earthquake
+- Hidden Power
+- Ice Beam
+- Toxic
 
 === TRAINER_CARTER ===
 Name: CARTER
@@ -6569,13 +6881,35 @@ Music: Hiker
 Double Battle: No
 AI: Check Bad Move
 
-Wailmer
-Level: 25
-IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
+Quagsire @ Leftovers
+Level: 39
+Ability: Water Absorb
+EVs: 252 HP / 64 Atk / 192 SpD
+Brave Nature
+- Hyper Beam
+- Earthquake
+- Ice Beam
+- Rest
 
-Tentacruel
-Level: 25
-IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
+Crawdaunt @ Choice Band
+Level: 39
+Ability: Hyper Cutter
+EVs: 252 Atk / 132 SpA / 124 Spe
+Naughty Nature
+- Double-Edge
+- Hidden Power
+- Brick Break
+- Surf
+
+Relicanth @ Leftovers
+Level: 39
+Ability: Swift Swim
+EVs: 252 HP / 156 Def / 100 SpD
+Impish Nature
+- Rock Slide
+- Earthquake
+- Toxic
+- Protect
 
 === TRAINER_ELLIOT_2 ===
 Name: ELLIOT
@@ -8279,9 +8613,35 @@ Music: Swimmer
 Double Battle: No
 AI: Check Bad Move
 
-Seaking
-Level: 26
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Azumarill @ Leftovers
+Level: 39
+Ability: Huge Power
+EVs: 252 HP / 252 Atk / 4 Spe
+Adamant Nature
+- Surf
+- Focus Punch
+- Hidden Power
+- Hyper Beam
+
+Pelipper @ Leftovers
+Level: 39
+Ability: Keen Eye
+EVs: 252 HP / 252 Def / 4 Spe
+Bold Nature
+- Surf
+- Ice Beam
+- Rest
+- Sleep Talk
+
+Gorebyss @ Leftovers
+Level: 40
+Ability: Swift Swim
+EVs: 56 HP / 252 SpA / 200 Spe
+Modest Nature
+- Rain Dance
+- Surf
+- Ice Beam
+- Hidden Power
 
 === TRAINER_TARA ===
 Name: TARA
@@ -8292,13 +8652,35 @@ Music: Swimmer
 Double Battle: No
 AI: Check Bad Move
 
-Seadra
-Level: 25
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Seaking @ Leftovers
+Level: 39
+Ability: Swift Swim
+EVs: 184 Atk / 252 SpA / 72 Spe
+Mild Nature
+- Rain Dance
+- Surf
+- Hyper Beam
+- Hidden Power
 
-Azumarill
-Level: 25
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Azumarill @ Leftovers
+Level: 39
+Ability: Huge Power
+EVs: 252 HP / 252 Atk / 4 Spe
+Adamant Nature
+- Surf
+- Focus Punch
+- Hidden Power
+- Hyper Beam
+
+Gorebyss @ Leftovers
+Level: 39
+Ability: Swift Swim
+EVs: 56 HP / 252 SpA / 200 Spe
+Modest Nature
+- Rain Dance
+- Surf
+- Ice Beam
+- Hidden Power
 
 === TRAINER_MISSY ===
 Name: MISSY
@@ -8309,9 +8691,25 @@ Music: Swimmer
 Double Battle: No
 AI: Check Bad Move
 
-Seaking
-Level: 26
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Dewgong @ Leftovers
+Level: 40
+Ability: Thick Fat
+EVs: 252 HP / 252 SpD / 4 Spe
+Calm Nature
+- Ice Beam
+- Surf
+- Rest
+- Sleep Talk
+
+Politoed @ Leftovers
+Level: 40
+Ability: Water Absorb
+EVs: 252 HP / 156 SpA / 100 Spe
+Bold Nature
+- Surf
+- Hypnosis
+- Ice Beam
+- Hidden Power
 
 === TRAINER_ALICE ===
 Name: ALICE
@@ -8322,17 +8720,35 @@ Music: Swimmer
 Double Battle: No
 AI: Check Bad Move
 
-Seaking
-Level: 24
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Sharpedo @ Salac Berry
+Level: 40
+Ability: Rough Skin
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Surf
+- Ice Beam
+- Crunch
+- Endure
 
-Wingull
-Level: 24
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Octillery @ Leftovers
+Level: 39
+Ability: Suction Cups
+EVs: 244 HP / 12 Def / 252 SpA
+Modest Nature
+- Surf
+- Fire Blast
+- Hidden Power
+- Thunder Wave
 
-Kingler
-Level: 24
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Wailord @ Leftovers
+Level: 40
+Ability: Water Veil
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Surf
+- Water Pulse
+- Hidden Power
+- Toxic
 
 === TRAINER_JENNY_1 ===
 Name: JENNY
@@ -8425,13 +8841,35 @@ Music: Swimmer
 Double Battle: No
 AI: Check Bad Move
 
-Seaking
-Level: 33
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Gorebyss @ Leftovers
+Level: 44
+Ability: Swift Swim
+EVs: 56 HP / 252 SpA / 200 Spe
+Modest Nature
+- Rain Dance
+- Surf
+- Ice Beam
+- Hidden Power
 
-Sealeo
-Level: 33
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Lanturn @ Leftovers
+Level: 44
+Ability: Volt Absorb
+EVs: 40 HP / 252 SpA / 216 SpD
+Modest Nature
+- Thunderbolt
+- Surf
+- Rest
+- Sleep Talk
+
+Jynx @ Lum Berry
+Level: 45
+Ability: Oblivious
+EVs: 252 SpA / 4 SpD / 252 Spe
+Timid Nature
+- Mean Look
+- Lovely Kiss
+- Calm Mind
+- Ice Beam
 
 === TRAINER_SUSIE ===
 Name: SUSIE

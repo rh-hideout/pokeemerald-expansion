@@ -15,7 +15,11 @@ lavender.py, so it owns the final wording of the stage 9-11 leg:
   rules special (warn, not block); the ENTEI sage waits for archive FILE 3.
 * Mossdeep: the Magma people are deleted and unreachable scripts pruned; the
   houses, Steven's house and the Game Corner speak their own lines; Route 20
-  West gets a UU sea table (East stays barren).
+  West gets a UU sea table (East has no table).
+* The southern sea is open water (SEAMS): Cinnabar <-> Route 20 West and
+  Route 20 East <-> Mossdeep are map connections with no story gate, and
+  Routes 20 and 21 carry trainers (SEA_TRAINERS). The Pokemon Mansion and the
+  Seafoam floors get per-floor UUBL tables, CHANSEY on Seafoam B4F (CAVES).
 * Mossdeep: the town speaks in tides and launch windows, the SAFFRON sailor
   and the launch-board woman change with FLAG_POX_STORY_SPACE_CENTER, TATE &
   LIZA get their own challenge / refusal / badge lines, the Gym guide stops
@@ -75,9 +79,9 @@ NPCS = {
         (MANSION, "The whole island knows you went through the house. Nobody is going to ask what was in it.|We bet on quiz doors here. We don't bet on that."),
     ],
     'DockHand': [
-        "Sea's flat as a plate and I still can't take you anywhere. The ferry is off the timetable.|The east channel is for people with business east. Yours is with BLAINE first.",
-        ('FLAG_BADGE05_GET', "That's BLAINE's key in your bag. His rule: nobody crosses with the house on the hill still unread.|He wants it used, not carried off the island."),
-        (MANSION, "Read the lot, did you. Then the east channel is yours.|Straight out from this quay and hold for the black rock. The door into SEAFOAM is on its south face."),
+        "Sea's flat as a plate and the ferry is still off the timetable. If you're going east, you're swimming it.|Straight out from this quay and hold for the black rock. The door into SEAFOAM is on its south face.",
+        ('FLAG_BADGE05_GET', "That's BLAINE's key in your bag. He wants it used, not carried off the island.|The house on the hill first, if you'll take advice from a man who ties boats up for a living."),
+        (MANSION, "Read the lot, did you. BLAINE will sleep better for it.|The channel is calm today. MOSSDEEP is on the far side of the rock, if the cave lets you through."),
     ],
     'Greenhouse': "The ash is good for one thing. Tomatoes.|We pipe the hot water under the beds. Ripe in midwinter, and they taste a little of matches.",
     'LabTech': "Coffee break. The pot in the LAB hasn't been switched off since before I was hired.|We revive fossils, mostly. It's quieter work than what they used to do up the hill.",
@@ -89,7 +93,9 @@ NPCS = {
     'Swimmer': "I swam in from the MOSSDEEP side to get out of the sun. Flat water the whole way.|You'll see the launch tower before you see the beach.",
     # --- Route 20 West landing ---
     'Angler': "Two hours out of CINNABAR and the wind turned. My line has been dry since the turn.|The cave breathes on the ebb. If you can feel it pulling, you're already at the door.",
+    'SeafoamWarden': "I watch this door for the island folk. The boulders inside have shifted since the last storm.|With STRENGTH you'll shove them clear. Go on through whenever you're ready.",
     'CaveSign': raw("SEAFOAM ISLANDS - WEST DOOR\nNo landing past this rock.", "Watch the swell."),
+    'EastQuaySign': raw("EAST QUAY\nROUTE 20 - SEAFOAM ISLANDS", "FERRY SERVICE SUSPENDED\nSwimmers: hold for the black rock."),
     # --- Mossdeep City ---
     'SaffronSailor': [
         "The north shore runs up ROUTE 19 to SAFFRON. The water gets you there long before the gate lets you in.|The city has been shut a good while. Nobody has said why. I just turn the boats around.",
@@ -120,11 +126,10 @@ REFUSALS = ('BlaineNotReady', 'TwinsNotReady', 'TwinsTwoMons', 'TwinsDone', 'Arc
 
 # Text-only labels used by patched story scripts.
 TEXTS = {
+    'SeafoamDoorBlocked': "Hold up there. The boulders past this door have the whole passage sealed.|Nobody gets through SEAFOAM without STRENGTH. Come back when you can move rock.",
     'VolcanoBadge': raw("{PLAYER} received the VOLCANO BADGE\nfrom BLAINE."),
     'BlaineAfter': "BLAINE: You read them. I can tell. People come out of that house walking slower.|I kept that door shut for thirty years because I didn't understand what was behind it. I still don't. Now it's your problem as well.|The east quay will take you on. Tell FUJI I kept my end.",
     'MindBadge': raw("TATE: Best game all season.\nLIZA: Take the MIND BADGE.", "{PLAYER} received the MIND BADGE\nfrom TATE and LIZA.", "TATE: The SPACE CENTER people…\nLIZA: …count things.", "TATE: Go and be counted."),
-    'SeaClosed': "A sharp whistle from the quay. The DOCK HAND is waving you back to shore.|The east channel isn't open to you yet.",
-    'CrossingClosed': "The crossing to SEAFOAM is running hard. Your POKéMON turns back for the beach.",
     # The Entei sage waits for the whole archive (FLAG_POX_STORY_MANSION, set by FILE 3).
     'EnteiWaits': "SAGE: Not yet, if you please. My guest is listening to the house.|There are three files in these rooms. Read them all, in their order, then come back down.|ENTEI will know whether you have. I would rather it did not have to wonder.",
     # Gym guides run the gym's rules check (CheckCinnabarGymUURules /
@@ -165,9 +170,6 @@ REWRITES = {
         'Pox_Text_TateLiza': raw("TATE: You came across the water.\nLIZA: And through the cave.", "TATE: There are two of us.\nLIZA: There are two of yours.", "TATE: Everything after that…\nLIZA: …is just manners."),
         'Pox_Text_Space': "This EEVEE rode along on our observations for two years. It adapts to wherever it is put, which is what we were measuring.|The study is closed. It shouldn't spend its days in a lab because our paperwork did.|It could use a road. You seem to have one.",
         'Pox_Text_Space_GiftDone': "How is EEVEE taking to the road? Don't write it down for us. We've stopped keeping that log.",
-    },
-    REGION: {
-        'PoxRegion_cinnabar_sea_a_Text': raw("EAST QUAY\nROUTE 20 - SEAFOAM ISLANDS", "FERRY SERVICE SUSPENDED\nThe last sailing is scratched out."),
     },
     M % 'CinnabarIsland_Gym_Frlg': {
         'CinnabarIsland_Gym_Text_ErikIntro': "I wrote question four. Nobody gets question four.",
@@ -325,8 +327,6 @@ BLOCKS = [
     (STORY, 'Pox_Archive3::', 'Pox_Text_Archive3::', [('Pox_NotReady', P + 'Archive3Sealed'), ('Pox_Done', P + 'Archive3Again')]),
     (STORY, 'Pox_Space::', 'Pox_Text_Space::', [('Pox_NotReady', P + 'SpaceBusy')]),
     ('data/scripts/plastic_ox_weather_institute.inc', 'Pox_SpaceReport::', 'Pox_SC_Report_After::', [('Pox_NotReady', P + 'ReportBusy')]),
-    (REGION, 'PoxRegion_cinnabar_sea_a_Closed::', 'PoxRegion_cinnabar_sea_a_Sign::', [('PoxRegion_ClosedText', P + 'Text_SeaClosed')]),
-    (REGION, 'PoxRegion_sea_mossdeep_b_Closed::', 'PoxRegion_mossdeep_route19_a::', [('PoxRegion_ClosedText', P + 'Text_CrossingClosed')]),
     # The Hoenn gym flags are never set here; the badge is the record.
     (M % 'MossdeepCity_Gym', 'MossdeepCity_Gym_EventScript_GymGuide::', 'MossdeepCity_Gym_EventScript_GymGuidePostVictory::',
      [('FLAG_DEFEATED_MOSSDEEP_GYM', 'FLAG_BADGE06_GET')]),
@@ -426,6 +426,25 @@ def scripts():
             texts.append(f'{P}Text_{label}::\n' + string(body))
     for label, body in TEXTS.items():
         texts.append(f'{P}Text_{label}::\n' + string(body))
+    out.append(f'''@ Route 20 West: the warden at the Seafoam west door. No STRENGTH, no entry.
+{P}SeafoamDoorCheck::
+	checkitem ITEM_STRENGTH_KEY
+	goto_if_eq VAR_RESULT, TRUE, {P}SeafoamDoorOpen
+	checkfieldmove FIELD_MOVE_STRENGTH, TRUE
+	goto_if_ne VAR_RESULT, PARTY_SIZE, {P}SeafoamDoorOpen
+	lockall
+	applymovement LOCALID_PLAYER, Common_Movement_FaceRight
+	waitmovement 0
+	msgbox {P}Text_SeafoamDoorBlocked, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_PLAYER, Common_Movement_WalkDown
+	waitmovement 0
+	releaseall
+	end
+{P}SeafoamDoorOpen::
+	end
+
+''')
     out.append(f'''@ BLAINE after the badge: the key speech until the Mansion is read, then
 @ a last word. Pox_MansionKey still re-grants a missing key or machine.
 {P}BlaineKey::
@@ -456,6 +475,7 @@ def scripts():
 	release
 	end
 ''' + ''.join(guide(*g) for g in GUIDES))
+    out.append(sea_trainer_scripts())
     return '\n'.join(out) + '\n' + '\n'.join(texts)
 
 
@@ -501,6 +521,8 @@ ADDED = {
     ],
     'PlasticOx_Route20West': [
         npc('OBJ_EVENT_GFX_FISHERMAN', 58, 11, 'Angler'),
+        # Beside the west door; the coord event on (60,9) is his block.
+        npc('OBJ_EVENT_GFX_HIKER', 61, 9, 'SeafoamWarden', movement='MOVEMENT_TYPE_FACE_LEFT'),
     ],
     'MossdeepCity': [
         npc('OBJ_EVENT_GFX_SAILOR', 4, 21, 'DockClerk', movement='MOVEMENT_TYPE_FACE_LEFT'),
@@ -601,16 +623,202 @@ SEA_FISHING = [('MAGIKARP', 36, 38), ('SEAKING', 36, 39), ('KINGLER', 37, 40), (
                ('KINGLER', 38, 41), ('SEADRA', 38, 41), ('OCTILLERY', 38, 41), ('SEADRA', 39, 41), ('LANTURN', 39, 41)]
 
 
+# The Pokemon Mansion (after BLAINE's key) and the Seafoam floors are UUBL
+# ground: pox_progression counts them at the mossdeep checkpoint (UUBL, cap 50)
+# as gPoxUUBLPokemonMansion# / gPoxUUBLSeafoamIslands#. Every floor has its own
+# table; the strongest slots sit on the deeper floors, and CHANSEY lives only on
+# B4F, the bottom of the current puzzle. Land slots run 20/20/10/10/10/10/5/5/4/4/1/1.
+# map: (label, land rate, land rows, Surf rows or None, Super Rod rows or None)
+CAVE_FISHING = [('MAGIKARP', 40, 42), ('SEAKING', 40, 43), ('SEADRA', 42, 44), ('KINGLER', 42, 44), ('SEAKING', 42, 45),
+                ('KINGLER', 43, 46), ('SEADRA', 43, 46), ('LANTURN', 44, 46), ('OCTILLERY', 44, 47), ('KINGDRA', 45, 48)]
+CAVES = {
+    # Ground floor: the burned hall. Fire and the rats and sludge that moved in.
+    'MAP_POKEMON_MANSION_1F': ('gPoxUUBLPokemonMansion1F', 7, [
+        ('RATICATE', 40, 42), ('MAGMAR', 40, 42), ('MUK', 40, 42), ('NINETALES', 41, 43), ('RATICATE', 41, 43),
+        ('RAPIDASH', 41, 43), ('TORKOAL', 41, 43), ('MUK', 42, 43), ('ELECTRODE', 42, 43), ('MAGMAR', 42, 43),
+        ('WEEZING', 42, 44), ('HOUNDOOM', 42, 44)], None, None),
+    # Upstairs labs: the machines still hum.
+    'MAP_POKEMON_MANSION_2F': ('gPoxUUBLPokemonMansion2F', 7, [
+        ('ELECTRODE', 41, 43), ('HYPNO', 41, 43), ('PORYGON', 41, 43), ('MUK', 41, 43), ('ELECTABUZZ', 42, 44),
+        ('DITTO', 41, 43), ('HYPNO', 42, 44), ('ELECTABUZZ', 42, 44), ('MAGMAR', 42, 44), ('DITTO', 42, 44),
+        ('WEEZING', 43, 45), ('KADABRA', 43, 45)], None, None),
+    # Top floor: the study, and whatever haunts it.
+    'MAP_POKEMON_MANSION_3F': ('gPoxUUBLPokemonMansion3F', 7, [
+        ('HAUNTER', 42, 44), ('NINETALES', 42, 44), ('MISDREAVUS', 42, 44), ('RAPIDASH', 42, 44), ('HYPNO', 42, 44),
+        ('HAUNTER', 43, 45), ('MISDREAVUS', 43, 45), ('DITTO', 43, 45), ('DUSCLOPS', 43, 45), ('KADABRA', 43, 45),
+        ('HOUNDOOM', 44, 45), ('DUSCLOPS', 44, 45)], None, None),
+    # Basement: the experiment rooms below ENTEI's sage.
+    'MAP_POKEMON_MANSION_B1F': ('gPoxUUBLPokemonMansionB1F', 5, [
+        ('DITTO', 43, 45), ('WEEZING', 43, 45), ('MUK', 43, 45), ('MAGMAR', 43, 45), ('ELECTRODE', 44, 46),
+        ('HOUNDOOM', 44, 46), ('DITTO', 44, 46), ('ELECTABUZZ', 44, 46), ('WEEZING', 45, 46), ('MAROWAK', 45, 46),
+        ('HOUNDOOM', 45, 46), ('MAROWAK', 45, 46)], None, None),
+    'MAP_SEAFOAM_ISLANDS_1F': ('gPoxUUBLSeafoamIslands1F', 7, [
+        ('GOLBAT', 40, 42), ('DEWGONG', 40, 42), ('GOLDUCK', 40, 42), ('SEALEO', 40, 42), ('PILOSWINE', 41, 43),
+        ('GOLBAT', 41, 43), ('DEWGONG', 41, 43), ('SNEASEL', 41, 43), ('GOLDUCK', 42, 43), ('PILOSWINE', 42, 43),
+        ('SLOWBRO', 42, 44), ('CROBAT', 42, 44)], None, None),
+    'MAP_SEAFOAM_ISLANDS_B1F': ('gPoxUUBLSeafoamIslandsB1F', 7, [
+        ('GOLDUCK', 41, 43), ('PILOSWINE', 41, 43), ('DEWGONG', 41, 43), ('SNEASEL', 41, 43), ('GOLBAT', 42, 44),
+        ('SEALEO', 42, 44), ('GLALIE', 42, 44), ('SLOWBRO', 42, 44), ('PILOSWINE', 43, 44), ('LAPRAS', 43, 44),
+        ('JYNX', 43, 45), ('SLOWBRO', 43, 45)], None, None),
+    'MAP_SEAFOAM_ISLANDS_B2F': ('gPoxUUBLSeafoamIslandsB2F', 7, [
+        ('DEWGONG', 42, 44), ('SNEASEL', 42, 44), ('GLALIE', 42, 44), ('PILOSWINE', 42, 44), ('GOLBAT', 43, 45),
+        ('WALREIN', 43, 45), ('SLOWKING', 43, 45), ('LAPRAS', 43, 45), ('GOLDUCK', 43, 45), ('SEALEO', 43, 45),
+        ('CROBAT', 44, 46), ('JYNX', 44, 46)], None, None),
+    'MAP_SEAFOAM_ISLANDS_B3F': ('gPoxUUBLSeafoamIslandsB3F', 7, [
+        ('WALREIN', 43, 45), ('GLALIE', 43, 45), ('SNEASEL', 43, 45), ('DEWGONG', 43, 45), ('PILOSWINE', 44, 46),
+        ('LAPRAS', 44, 46), ('SLOWBRO', 44, 46), ('GOLBAT', 44, 46), ('SLOWKING', 44, 46), ('JYNX', 44, 46),
+        ('CROBAT', 45, 47), ('SLOWBRO', 45, 47)],
+        [('DEWGONG', 42, 45), ('TENTACRUEL', 42, 45), ('LAPRAS', 43, 46), ('SLOWBRO', 44, 46), ('KINGDRA', 45, 47)],
+        CAVE_FISHING),
+    # B4F is the hardest floor to reach (both currents, the boulders, ARTICUNO's
+    # pool): CHANSEY is found here and nowhere else in the wild.
+    'MAP_SEAFOAM_ISLANDS_B4F': ('gPoxUUBLSeafoamIslandsB4F', 7, [
+        ('WALREIN', 44, 46), ('DEWGONG', 44, 46), ('GLALIE', 44, 46), ('LAPRAS', 44, 46), ('SNEASEL', 45, 47),
+        ('CHANSEY', 45, 47), ('SLOWBRO', 45, 47), ('JYNX', 45, 47), ('CHANSEY', 46, 48), ('WALREIN', 46, 48),
+        ('CROBAT', 46, 48), ('CHANSEY', 47, 48)],
+        [('DEWGONG', 44, 46), ('LAPRAS', 44, 47), ('WALREIN', 45, 47), ('SLOWBRO', 45, 48), ('KINGDRA', 46, 48)],
+        CAVE_FISHING),
+}
+
+
 def install_sea_encounters(read, put):
     path = 'src/data/wild_encounters.json'
     data = json.loads(read(path))
     table = data['wild_encounter_groups'][0]['encounters']
-    table[:] = [e for e in table if e.get('map') not in SEA and e.get('map') not in BARREN]
+    # A cave table replaces that map's first (FireRed) entry in place, so the
+    # file keeps its order; the other version's duplicate goes.
+    caves, placed = {}, set()
+    for mapname, (label, rate, land, surf, fishing) in CAVES.items():
+        entry = dict(map=mapname, base_label=label, land_mons=dict(encounter_rate=rate, mons=_mons(land)))
+        if surf:
+            entry['water_mons'] = dict(encounter_rate=2, mons=_mons(surf))
+        if fishing:
+            entry['fishing_mons'] = dict(encounter_rate=20, mons=_mons(fishing))
+        caves[mapname] = entry
+    kept = []
+    for e in table:
+        name = e.get('map')
+        if name in SEA or name in BARREN:
+            continue
+        if name in caves:
+            if name not in placed:
+                kept.append(caves[name])
+                placed.add(name)
+            continue
+        kept.append(e)
+    table[:] = kept + [caves[name] for name in caves if name not in placed]
     for mapname, (label, rate, surf) in SEA.items():
         table.append(dict(map=mapname, base_label=label,
                           water_mons=dict(encounter_rate=rate, mons=_mons(surf)),
                           fishing_mons=dict(encounter_rate=20, mons=_mons(SEA_FISHING))))
     put(path, json.dumps(data, indent=2) + '\n')
+
+
+# --------------------------------------------------------------------------
+# The southern sea is one body of water. CINNABAR's east shore and ROUTE 20
+# WEST, and ROUTE 20 EAST and MOSSDEEP's west beach, are map connections the
+# player surfs across, in both directions and with no story gate (BLAINE's key
+# still opens the MANSION, and STRENGTH from it is what gets a player through
+# SEAFOAM). The two halves of ROUTE 20 stay apart: SEAFOAM is the only way
+# between them. region_v7 no longer emits the cinnabar_sea / sea_mossdeep
+# portal trails; any leftover trigger or sign of theirs is dropped here.
+# The tilesets differ (FRLG / HNS / Emerald), so the engine draws each map's
+# own sea border past the edge (src/fieldmap.c AreConnectionTilesetsCompatible).
+# (map, direction, neighbour map id, offset)
+SEAMS = [
+    # Same 20 rows: ROUTE 20 WEST is the FRLG ROUTE 20's first 66 columns.
+    ('CinnabarIsland_Frlg', 'right', 'MAP_PLASTIC_OX_ROUTE20_WEST', 0),
+    ('PlasticOx_Route20West', 'left', 'MAP_CINNABAR_ISLAND', 0),
+    # ROUTE 20 EAST rows 0..19 meet MOSSDEEP rows 10..29, the open water of
+    # its west beach (the old landing was MOSSDEEP row 20 = ROUTE 20 row 10).
+    ('PlasticOx_Route20East', 'right', 'MAP_MOSSDEEP_CITY', -10),
+    ('MossdeepCity', 'left', 'MAP_PLASTIC_OX_ROUTE20_EAST', 10),
+]
+RETIRED_PORTALS = ('PoxRegion_cinnabar_sea', 'PoxRegion_sea_mossdeep')
+
+
+def install_seams(load, save):
+    for name, direction, other, offset in SEAMS:
+        d = load(name)
+        d['connections'] = [c for c in d.get('connections') or [] if c['map'] != other]
+        d['connections'].append(dict(map=other, offset=offset, direction=direction))
+        for field in ('coord_events', 'object_events', 'bg_events'):
+            d[field] = [e for e in d.get(field, []) if not e.get('script', '').startswith(RETIRED_PORTALS)]
+        if name == 'CinnabarIsland_Frlg':
+            # The quay's signpost stays where the portal sign stood.
+            d['object_events'] = [o for o in d['object_events'] if o['script'] != P + 'EastQuaySign']
+            d['bg_events'] = [b for b in d['bg_events'] if b.get('script') != P + 'EastQuaySign']
+            d['object_events'].append(dict(npc('OBJ_EVENT_GFX_SIGN', 22, 9, 'EastQuaySign', elevation=0,
+                                               movement='MOVEMENT_TYPE_NONE')))
+            d['bg_events'].append(dict(type='sign', x=22, y=9, elevation=0,
+                                       player_facing_dir='BG_EVENT_PLAYER_FACING_ANY', script=P + 'EastQuaySign'))
+        save(name, d)
+
+
+# Trainers on ROUTES 21 and 20, with FRLG's own lines for those routes. The ids
+# are vanilla Hoenn swimmers and fishermen whose maps are unreachable here;
+# their parties belong to plastic_ox/tools/apply_trainer_teams_v2.py (ROSTERS).
+# Each takes the place, sprite, movement and sight of an FRLG trainer: ROUTE
+# 21's people already stand there (region_v7 left them as post-battle
+# talkers) and become trainers again in place; ROUTE 20's are copied from the
+# FRLG map, which the two halves split at column 66.
+# map: (FRLG source map, column offset, [(trainer id, FRLG text stem)])
+SEA_TRAINERS = {
+    'Route21_North_Frlg': ('Route21_North_Frlg', 0, [
+        ('TRAINER_CARTER', 'Route21_North_Text_Ronald'),
+        ('TRAINER_WADE', 'Route21_North_Text_Wade'),
+        ('TRAINER_SPENCER', 'Route21_North_Text_Spencer'),
+        ('TRAINER_BETH', 'Route21_North_Text_Lil'),
+    ]),
+    'Route21_South_Frlg': ('Route21_South_Frlg', 0, [
+        ('TRAINER_CLAUDE', 'Route21_South_Text_Claude'),
+        ('TRAINER_NOLAN', 'Route21_South_Text_Nolan'),
+        ('TRAINER_JACK', 'Route21_South_Text_Jack'),
+        ('TRAINER_JEROME', 'Route21_South_Text_Jerome'),
+        ('TRAINER_ROLAND', 'Route21_South_Text_Roland'),
+    ]),
+    'PlasticOx_Route20West': ('Route20_Frlg', 0, [
+        ('TRAINER_TARA', 'Route20_Text_Melissa'),
+        ('TRAINER_DEAN', 'Route20_Text_Dean'),
+        ('TRAINER_MISSY', 'Route20_Text_Nora'),
+        ('TRAINER_ALICE', 'Route20_Text_Tiffany'),
+    ]),
+    'PlasticOx_Route20East': ('Route20_Frlg', 66, [
+        ('TRAINER_KATIE', 'Route20_Text_Shirley'),
+        ('TRAINER_DARRIN', 'Route20_Text_Darrin'),
+        ('TRAINER_BARRY', 'Route20_Text_Barry'),
+    ]),
+}
+
+
+def trainer_label(trainer):
+    return P + 'Trainer' + trainer[len('TRAINER_'):].title().replace('_', '')
+
+
+def install_sea_trainers(load, save):
+    for name, (source, offset, trainers) in SEA_TRAINERS.items():
+        d = load(name)
+        frlg = load(source)['object_events'] if source != name else d['object_events']
+        for trainer, stem in trainers:
+            native = stem.replace('_Text_', '_EventScript_')
+            label = trainer_label(trainer)
+            template = next(o for o in frlg if o['script'] in (native, label))
+            mine = next((o for o in d['object_events'] if o['script'] in (native, label)), None)
+            if mine is None:
+                mine = dict(template, x=template['x'] - offset)
+                d['object_events'].append(mine)
+            mine.update(trainer_type='TRAINER_TYPE_NORMAL', script=label, flag='0',
+                        trainer_sight_or_berry_tree_id=str(max(2, int(template['trainer_sight_or_berry_tree_id']))))
+        save(name, d)
+
+
+def sea_trainer_scripts():
+    out = []
+    for _, _, trainers in SEA_TRAINERS.values():
+        for trainer, stem in trainers:
+            out.append(f'{trainer_label(trainer)}::\n\ttrainerbattle_single {trainer}, {stem}Intro, {stem}Defeat\n'
+                       f'\tmsgbox {stem}PostBattle, MSGBOX_AUTOCLOSE\n\tend\n')
+    return '\n'.join(out)
 
 
 def install(read, put):
@@ -619,6 +827,7 @@ def install(read, put):
 
     def save(name, data):
         put(f'data/maps/{name}/map.json', json.dumps(data, indent=2) + '\n')
+
 
     for name in sorted(set(ADDED) | set(REPOINT) | set(REMOVED)):
         d = load(name)
@@ -641,6 +850,12 @@ def install(read, put):
     d['bg_events'] = [b for b in d.get('bg_events', []) if b.get('script') != P + 'CaveSign']
     d['bg_events'].append(dict(type='sign', x=64, y=8, elevation=0,
                                player_facing_dir='BG_EVENT_PLAYER_FACING_ANY', script=P + 'CaveSign'))
+    # The step in front of the west door: without STRENGTH (key or a party
+    # Pokemon), the warden turns the player back. VAR_TEMP_0 is 0 on every load,
+    # so the trigger always runs; with STRENGTH it ends at once.
+    d['coord_events'] = [c for c in d.get('coord_events', []) if c.get('script') != P + 'SeafoamDoorCheck']
+    d['coord_events'].append(dict(type='trigger', x=60, y=9, elevation=3, var='VAR_TEMP_0',
+                                  var_value='0', script=P + 'SeafoamDoorCheck'))
     save('PlasticOx_Route20West', d)
 
     # Cinnabar Pokemon Center: FRLG's One Island BILL and the two journal props
@@ -686,6 +901,9 @@ def install(read, put):
     for name, path in zip(PRUNED, paths):
         words = set(_WORD.findall(read(f'data/maps/{name}/map.json')))
         put(path, prune(read(path), refs | words | {name + '_MapScripts'}, path, sorted(gone_ids)))
+    # After ADDED/REPOINT, which clear every PoxIsles_ object they don't own.
+    install_seams(load, save)
+    install_sea_trainers(load, save)
     install_sea_encounters(read, put)
 
     for path, labels in REWRITES.items():

@@ -127,7 +127,7 @@ CHECKPOINTS = [
     ("fortree",     "RU",   36, [], []),          # Route 119, Weather Institute, Fortree
     ("cinnabar",    "UU",   42, ["gPoxUUPokemonTower#", "gPoxUURoute#", "gPoxRoute44Hns:land_mons",
                                 "gPoxUURuinsOfAlph#"], []),  # Lavender tower, Routes 8/7/21, Cinnabar, Ruins of Alph dig
-    ("mossdeep",    "UUBL", 50, [], []),          # Mossdeep gym
+    ("mossdeep",    "UUBL", 50, ["gPoxUUBLPokemonMansion#", "gPoxUUBLSeafoamIslands#"], []),  # Mansion, Seafoam, Mossdeep gym
     ("saffron",     "OU",   55, ["gPoxOURoute34Hns", "gPoxOURoute115"],
                                 ["MAP_ROUTE34_HNS", "MAP_ROUTE115"]),  # Silph; Saffron -> Route 34 -> Route 115
     ("blackthorn",  "OU",   60, ["gPoxUUDarkCaveNorthSideHns#"], []),  # Clair; Dark Cave north half (UU Lv 33-37)

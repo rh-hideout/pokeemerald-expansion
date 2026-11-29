@@ -39,8 +39,6 @@ DISK_CROSSINGS = {
     'goldenrod_route35_b': dict(approach=[13, 47], direction='S', gate=True),
     'oldale_route103_a': dict(approach=[10, 1], direction='N', seam=True, requires=[]),
     'oldale_route103_b': dict(approach=[10, 20], direction='S', seam=True, requires=[]),
-    'cinnabar_sea_a': dict(tile=[23, 10], approach=[22, 10], mount=True),
-    'cinnabar_sea_b': dict(tile=[0, 10], approach=[1, 10], direction='W', surf=True, landing=[22, 10]),
 }
 
 
