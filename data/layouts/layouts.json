@@ -4494,8 +4494,8 @@
     {
       "id": "LAYOUT_FABAS_FOREST_HOUSE",
       "name": "FabasForest_House_Layout",
-      "width": 3,
-      "height": 5,
+      "width": 18,
+      "height": 6,
       "primary_tileset": "gTileset_Building",
       "secondary_tileset": "gTileset_GenericBuilding",
       "border_filepath": "data/layouts/FabasForest_House/border.bin",

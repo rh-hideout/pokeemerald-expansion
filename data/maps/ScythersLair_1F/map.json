@@ -4,7 +4,7 @@
   "layout": "LAYOUT_SCYTHERS_LAIR_1F",
   "music": "MUS_CONTEST_LOBBY",
   "region_map_section": "MAPSEC_SCYTHERS_LAIR",
-  "requires_flash": true,
+  "requires_flash": false,
   "weather": "WEATHER_NONE",
   "map_type": "MAP_TYPE_UNDERGROUND",
   "allow_cycling": false,

@@ -16,8 +16,15 @@
   "object_events": [],
   "warp_events": [
     {
+      "x": 0,
+      "y": 5,
+      "elevation": 0,
+      "dest_map": "MAP_FABAS_FOREST",
+      "dest_warp_id": "3"
+    },
+    {
       "x": 1,
-      "y": 1,
+      "y": 5,
       "elevation": 0,
       "dest_map": "MAP_FABAS_FOREST",
       "dest_warp_id": "3"
