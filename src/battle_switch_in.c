@@ -234,9 +234,9 @@ static bool32 FirstEventBlockEvents(struct BattleCalcValues *calcValues)
             BattleScriptCall(BattleScript_LunarDanceActivates);
             effect = TRUE;
         }
-        else if (gBattleStruct->zmove.healReplacement & 1u << battler)
+        else if (gBattleStruct->battlerState[battler].zMoveHealReplacement)
         {
-            gBattleStruct->zmove.healReplacement &= ~(1u << battler);
+            gBattleStruct->battlerState[battler].zMoveHealReplacement = FALSE;
             SetHealAmount(battler, GetNonDynamaxMaxHP(battler));
             gBattleScripting.battler = battler;
             gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_Z_HP_TRAP;

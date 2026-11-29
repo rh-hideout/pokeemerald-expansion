@@ -461,15 +461,6 @@ struct Illusion
     struct Pokemon *mon;
 };
 
-struct ZMoveData
-{
-    u8 viable:1;   // current move can become a z move
-    u8 viewing:1;  // if player is viewing the z move name instead of regular moves
-    u8 healReplacement:6;
-    u8 possibleZMoves[MAX_BATTLERS_COUNT];
-    u16 baseMoves[MAX_BATTLERS_COUNT];
-};
-
 struct DynamaxData
 {
     u16 dynamaxTurns[MAX_BATTLERS_COUNT];
@@ -533,6 +524,7 @@ struct BattlerState
     u32 forcedSwitch:1;
     u32 storedHealingWish:1;
     u32 storedLunarDance:1;
+    u32 zMoveHealReplacement:1;
     u32 usedEjectItem:1;
     u32 sleepClauseEffectExempt:1; // Stores whether effect should be exempt from triggering Sleep Clause (Effect Spore)
     u32 usedMicleBerry:1;
@@ -613,7 +605,9 @@ struct BattleStruct
     enum PartySlot expGetterMonId;
     u8 expOrderId:3;
     u8 teamGotExpMsgPrinted:1; // The 'Rest of your team got msg' has been printed.
-    u8 padding0:4;
+    u8 zMoveViable:4;
+    u8 zMoveViewing:4;
+    u8 padding0:2;
     u8 givenExpMons[2]; // Bits for enemy party's Pokémon that gave exp to player's party.
     u8 expSentInMons; // As bits for player party mons - not including exp share mons.
     u8 wildVictorySong;
@@ -689,7 +683,6 @@ struct BattleStruct
     u8 savedBattlerOrderIndexCount;
     u8 abilityPopUpSpriteIds[MAX_BATTLERS_COUNT][NUM_BATTLE_SIDES];    // two per battler
     enum Move baseMove; // z-move / dynamax base move
-    struct ZMoveData zmove;
     struct DynamaxData dynamax;
     struct BattleGimmickData gimmick;
     const u8 *trainerSlideMsg;
