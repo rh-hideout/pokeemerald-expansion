@@ -174,7 +174,7 @@ def emulator_checks() -> None:
     said('PokemonMansion_B1F_Frlg', 5, 22, K.KEY_UP, 'Not yet, if you please', 'three files', shot='entei_waits')
     assert not g.flag('FLAG_POX_ENTEI')
     print('  ok  the ENTEI sage waits for the whole archive')
-    t = said('PokemonMansion_2F_Frlg', 24, 4, K.KEY_RIGHT, 'ARCHIVE, FILE 1', 'living state')
+    t = said('PokemonMansion_2F_Frlg', 24, 4, K.KEY_RIGHT, 'ARCHIVE, FILE 1', 'store everything')
     assert g.flag('FLAG_POX_ARCHIVE_1'), t
     said('PokemonMansion_2F_Frlg', 24, 4, K.KEY_RIGHT, 'ARCHIVE, FILE 1', absent=('Good luck',))
     flags(FLAG_POX_ARCHIVE_2=True)
