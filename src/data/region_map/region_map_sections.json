@@ -1250,6 +1250,14 @@
     {
       "id": "MAPSEC_MAMA_HOLE",
       "name": "MAMA HOLE"
+    },
+    {
+      "id": "MAPSEC_FABAS_FOREST",
+      "name": "FABAS FOREST"
+    },
+    {
+      "id": "MAPSEC_SCYTHERS_LAIR",
+      "name": "SCYTHER'S LAIR"
     }
   ]
 }

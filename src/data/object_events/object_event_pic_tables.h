@@ -1293,6 +1293,10 @@ static const struct SpriteFrameImage sPicTable_PikachuOld[] = {
     overworld_frame(gObjectEventPic_PikachuOld, 2, 2, 2),
 };
 
+static const struct SpriteFrameImage sPicTable_ScytherObject[] = {
+    obj_frame_tiles(gObjectEventPic_ScytherObject),
+};
+
 static const struct SpriteFrameImage sPicTable_ZigzagoonOld[] = {
     overworld_frame(gObjectEventPic_ZigzagoonOld, 2, 2, 0),
     overworld_frame(gObjectEventPic_ZigzagoonOld, 2, 2, 1),
