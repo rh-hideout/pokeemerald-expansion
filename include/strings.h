@@ -2141,6 +2141,8 @@ extern const u8 MoveRelearner_Text_LevelUpMoveLWR[];
 extern const u8 MoveRelearner_Text_EggMoveLWR[];
 extern const u8 MoveRelearner_Text_TMMoveLWR[];
 extern const u8 MoveRelearner_Text_TutorMoveLWR[];
+extern const u8 MoveRelearner_Text_EventMoveLWR[];
+extern const u8 MoveRelearner_Text_CompendiumTeachWhich[];
 extern const u8 MoveRelearner_Text_MoveLWR[];
 
 extern const u8 gText_Ghost[];
