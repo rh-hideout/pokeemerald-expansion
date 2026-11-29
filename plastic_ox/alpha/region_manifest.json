@@ -331,46 +331,6 @@
       "label": "CinnabarIsland"
     },
     {
-      "id": "mossdeep_route19_a",
-      "source": "MossdeepCity",
-      "destination": "Route19_Frlg",
-      "tile": [
-        40,
-        0
-      ],
-      "approach": [
-        39,
-        0
-      ],
-      "direction": "E",
-      "landing": [
-        11,
-        13
-      ],
-      "requires": [],
-      "label": "Route19"
-    },
-    {
-      "id": "mossdeep_route19_b",
-      "source": "Route19_Frlg",
-      "destination": "MossdeepCity",
-      "tile": [
-        12,
-        13
-      ],
-      "approach": [
-        11,
-        13
-      ],
-      "direction": "E",
-      "landing": [
-        39,
-        0
-      ],
-      "requires": [],
-      "label": "MossdeepCity"
-    },
-    {
       "id": "mossdeep_route127_a",
       "source": "MossdeepCity",
       "destination": "Route127",
@@ -411,94 +371,6 @@
       "label": "MossdeepCity"
     },
     {
-      "id": "route19_saffron_a",
-      "source": "Route19_Frlg",
-      "destination": "SaffronCity_hns",
-      "tile": [
-        12,
-        0
-      ],
-      "approach": [
-        11,
-        0
-      ],
-      "direction": "E",
-      "landing": [
-        31,
-        44
-      ],
-      "requires": [
-        "FLAG_POX_STORY_SPACE_CENTER"
-      ],
-      "label": "SaffronCity"
-    },
-    {
-      "id": "route19_saffron_b",
-      "source": "SaffronCity_hns",
-      "destination": "Route19_Frlg",
-      "tile": [
-        32,
-        44
-      ],
-      "approach": [
-        31,
-        44
-      ],
-      "direction": "E",
-      "landing": [
-        11,
-        0
-      ],
-      "requires": [
-        "FLAG_POX_STORY_SPACE_CENTER"
-      ],
-      "label": "Route19"
-    },
-    {
-      "id": "saffron_route34_a",
-      "source": "SaffronCity_hns",
-      "destination": "Route34_hns",
-      "tile": [
-        30,
-        6
-      ],
-      "approach": [
-        29,
-        6
-      ],
-      "direction": "E",
-      "landing": [
-        31,
-        65
-      ],
-      "requires": [
-        "FLAG_POX_STORY_SPACE_CENTER"
-      ],
-      "label": "Route34"
-    },
-    {
-      "id": "saffron_route34_b",
-      "source": "Route34_hns",
-      "destination": "SaffronCity_hns",
-      "tile": [
-        31,
-        66
-      ],
-      "approach": [
-        31,
-        65
-      ],
-      "direction": "S",
-      "landing": [
-        29,
-        6
-      ],
-      "requires": [
-        "FLAG_POX_STORY_SPACE_CENTER"
-      ],
-      "label": "SaffronCity"
-    },
-    {
       "id": "route34_route115_a",
       "source": "Route34_hns",
       "destination": "Route115",
@@ -518,29 +390,8 @@
       "requires": [
         "FLAG_POX_STORY_SPACE_CENTER"
       ],
-      "label": "Route115"
-    },
-    {
-      "id": "route34_route115_b",
-      "source": "Route115",
-      "destination": "Route34_hns",
-      "tile": [
-        20,
-        79
-      ],
-      "approach": [
-        19,
-        79
-      ],
-      "direction": "E",
-      "landing": [
-        27,
-        1
-      ],
-      "requires": [
-        "FLAG_POX_STORY_SPACE_CENTER"
-      ],
-      "label": "Route34"
+      "label": "Route115",
+      "seam": true
     },
     {
       "id": "meteor_blackthorn_a",

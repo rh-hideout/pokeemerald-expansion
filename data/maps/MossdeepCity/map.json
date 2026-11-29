@@ -18,6 +18,11 @@
       "map": "MAP_ROUTE20",
       "offset": 10,
       "direction": "left"
+    },
+    {
+      "map": "MAP_ROUTE19",
+      "offset": 20,
+      "direction": "up"
     }
   ],
   "object_events": [
@@ -291,15 +296,6 @@
     }
   ],
   "coord_events": [
-    {
-      "type": "trigger",
-      "x": 40,
-      "y": 0,
-      "elevation": 0,
-      "var": "VAR_POX_PORTAL_TRIGGER",
-      "var_value": 0,
-      "script": "PoxRegion_mossdeep_route19_a"
-    },
     {
       "type": "trigger",
       "x": 34,

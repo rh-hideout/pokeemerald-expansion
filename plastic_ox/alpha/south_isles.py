@@ -833,8 +833,14 @@ SEAMS = [
     # west beach.
     ('Route20_Frlg', 'right', 'MAP_MOSSDEEP_CITY', -10),
     ('MossdeepCity', 'left', 'MAP_ROUTE20', 10),
+    # MOSSDEEP's north water (x 20..43) is ROUTE 19's south edge; the islet
+    # channel there is cleared by mossdeep_north_road.py. Surf north to the
+    # beach and the SAFFRON gatehouse at the top of the route.
+    ('MossdeepCity', 'up', 'MAP_ROUTE19', 20),
+    ('Route19_Frlg', 'down', 'MAP_MOSSDEEP_CITY', -20),
 ]
-RETIRED_PORTALS = ('PoxRegion_cinnabar_sea', 'PoxRegion_sea_mossdeep')
+RETIRED_PORTALS = ('PoxRegion_cinnabar_sea', 'PoxRegion_sea_mossdeep', 'PoxRegion_mossdeep_route19',
+                   'PoxRegion_route19_saffron', 'PoxRegion_saffron_route34')
 
 
 def install_seams(load, save):

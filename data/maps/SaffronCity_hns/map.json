@@ -130,32 +130,6 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "PoxSaffron_OldHall",
       "flag": "0"
-    },
-    {
-      "graphics_id": "OBJ_EVENT_GFX_SIGN",
-      "x": 31,
-      "y": 43,
-      "elevation": 0,
-      "movement_type": "MOVEMENT_TYPE_NONE",
-      "movement_range_x": 0,
-      "movement_range_y": 0,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "0",
-      "script": "PoxRegion_route19_saffron_b_Sign",
-      "flag": "0"
-    },
-    {
-      "graphics_id": "OBJ_EVENT_GFX_SIGN",
-      "x": 29,
-      "y": 7,
-      "elevation": 0,
-      "movement_type": "MOVEMENT_TYPE_NONE",
-      "movement_range_x": 0,
-      "movement_range_y": 0,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "0",
-      "script": "PoxRegion_saffron_route34_a_Sign",
-      "flag": "0"
     }
   ],
   "warp_events": [
@@ -214,45 +188,38 @@
       "elevation": 3,
       "dest_map": "MAP_SAFFRON_CITY_MR_PSYCHICS_HOUSE",
       "dest_warp_id": "1"
-    }
-  ],
-  "coord_events": [
-    {
-      "type": "trigger",
-      "x": 32,
-      "y": 44,
-      "elevation": 0,
-      "var": "VAR_POX_PORTAL_TRIGGER",
-      "var_value": 0,
-      "script": "PoxRegion_route19_saffron_b"
     },
     {
-      "type": "trigger",
-      "x": 30,
-      "y": 6,
-      "elevation": 0,
-      "var": "VAR_POX_PORTAL_TRIGGER",
-      "var_value": 0,
-      "script": "PoxRegion_saffron_route34_a"
-    }
-  ],
-  "bg_events": [
-    {
-      "type": "sign",
-      "x": 31,
-      "y": 43,
-      "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "PoxRegion_route19_saffron_b_Sign"
+      "x": 28,
+      "y": 46,
+      "elevation": 3,
+      "dest_map": "MAP_GATE_SAFFRON_CITY_ROUTE6_HNS",
+      "dest_warp_id": "0"
     },
     {
-      "type": "sign",
       "x": 29,
-      "y": 7,
-      "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "PoxRegion_saffron_route34_a_Sign"
+      "y": 46,
+      "elevation": 3,
+      "dest_map": "MAP_GATE_SAFFRON_CITY_ROUTE6_HNS",
+      "dest_warp_id": "0"
     },
+    {
+      "x": 28,
+      "y": 5,
+      "elevation": 3,
+      "dest_map": "MAP_GATE_SAFFRON_CITY_ROUTE5_HNS",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 29,
+      "y": 5,
+      "elevation": 3,
+      "dest_map": "MAP_GATE_SAFFRON_CITY_ROUTE5_HNS",
+      "dest_warp_id": "1"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [
     {
       "type": "sign",
       "x": 47,

@@ -12,7 +12,13 @@
   "allow_running": true,
   "show_map_name": true,
   "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
-  "connections": [],
+  "connections": [
+    {
+      "map": "MAP_ROUTE115",
+      "offset": 6,
+      "direction": "up"
+    }
+  ],
   "object_events": [
     {
       "graphics_id": "OBJ_EVENT_GFX_YOUNGSTER_HNS",
@@ -211,32 +217,6 @@
       "trainer_sight_or_berry_tree_id": "VAR_TEMP_1",
       "script": "NULL",
       "flag": "FLAG_TEMP_2"
-    },
-    {
-      "graphics_id": "OBJ_EVENT_GFX_SIGN",
-      "x": 31,
-      "y": 64,
-      "elevation": 0,
-      "movement_type": "MOVEMENT_TYPE_NONE",
-      "movement_range_x": 0,
-      "movement_range_y": 0,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "0",
-      "script": "PoxRegion_saffron_route34_b_Sign",
-      "flag": "0"
-    },
-    {
-      "graphics_id": "OBJ_EVENT_GFX_SIGN",
-      "x": 27,
-      "y": 2,
-      "elevation": 0,
-      "movement_type": "MOVEMENT_TYPE_NONE",
-      "movement_range_x": 0,
-      "movement_range_y": 0,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "0",
-      "script": "PoxRegion_route34_route115_a_Sign",
-      "flag": "0"
     }
   ],
   "warp_events": [
@@ -246,36 +226,37 @@
       "elevation": 0,
       "dest_map": "MAP_ROUTE117_POKEMON_DAY_CARE",
       "dest_warp_id": "0"
+    },
+    {
+      "x": 30,
+      "y": 67,
+      "elevation": 3,
+      "dest_map": "MAP_GATE_SAFFRON_CITY_ROUTE5_HNS",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 31,
+      "y": 67,
+      "elevation": 3,
+      "dest_map": "MAP_GATE_SAFFRON_CITY_ROUTE5_HNS",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 32,
+      "y": 67,
+      "elevation": 3,
+      "dest_map": "MAP_GATE_SAFFRON_CITY_ROUTE5_HNS",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 33,
+      "y": 67,
+      "elevation": 3,
+      "dest_map": "MAP_GATE_SAFFRON_CITY_ROUTE5_HNS",
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [
-    {
-      "type": "trigger",
-      "x": 31,
-      "y": 66,
-      "elevation": 0,
-      "var": "VAR_POX_PORTAL_TRIGGER",
-      "var_value": 0,
-      "script": "PoxRegion_saffron_route34_b"
-    },
-    {
-      "type": "trigger",
-      "x": 30,
-      "y": 66,
-      "elevation": 0,
-      "var": "VAR_POX_PORTAL_TRIGGER",
-      "var_value": 0,
-      "script": "PoxRegion_saffron_route34_b"
-    },
-    {
-      "type": "trigger",
-      "x": 32,
-      "y": 66,
-      "elevation": 0,
-      "var": "VAR_POX_PORTAL_TRIGGER",
-      "var_value": 0,
-      "script": "PoxRegion_saffron_route34_b"
-    },
     {
       "type": "trigger",
       "x": 27,
@@ -297,6 +278,15 @@
     {
       "type": "trigger",
       "x": 28,
+      "y": 0,
+      "elevation": 0,
+      "var": "VAR_POX_PORTAL_TRIGGER",
+      "var_value": 0,
+      "script": "PoxRegion_route34_route115_a"
+    },
+    {
+      "type": "trigger",
+      "x": 25,
       "y": 0,
       "elevation": 0,
       "var": "VAR_POX_PORTAL_TRIGGER",
@@ -352,22 +342,6 @@
       "elevation": 0,
       "item": "ITEM_RARE_CANDY",
       "flag": "FLAG_POX_HIDDEN_ROUTE34_18"
-    },
-    {
-      "type": "sign",
-      "x": 31,
-      "y": 64,
-      "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "PoxRegion_saffron_route34_b_Sign"
-    },
-    {
-      "type": "sign",
-      "x": 27,
-      "y": 2,
-      "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "PoxRegion_route34_route115_a_Sign"
     }
   ],
   "region": "REGION_HOENN"

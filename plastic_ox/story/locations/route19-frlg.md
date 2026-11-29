@@ -20,8 +20,8 @@ Open water between the southern gate of `SaffronCity_hns` and the Mossdeep appro
 
 ## Plot points
 
-1. **The Saffron passage.** At `(12,0)` `PoxRegion_route19_saffron_a` warps to `SaffronCity_hns` `(31,44)` only after `FLAG_POX_STORY_SPACE_CENTER`; before it, the closed text plays and the player is put back at `(11,0)`. Reveal-ladder step 12 is exactly what unlocks it, so the gate must read as a queue and a shift change, not a locked door with a label.
-2. **The Mossdeep passage.** At `(12,13)` `PoxRegion_mossdeep_route19_b` warps to `MossdeepCity` `(39,0)` and checks **no story flag**, only the `FLAG_POX_TRIGGERS_ENABLED` build bypass — thirteen tiles from the Saffron edge. That is the map's one real problem: the geography promises a Gym 6 approach to anyone who reaches the water.
+1. **The Saffron gatehouse.** The top of the route is Saffron's south gatehouse (layout from `plastic_ox/alpha/mossdeep_north_road.py`), doors `(11,5)`/`(12,5)` into `Gate_SaffronCity_Route6_hns`, whose far door opens on Saffron's south gate `(28,46)`. The guard (`PoxRegion_route19_saffron_Guard`, region_v7 `GATE_ROOMS`) turns the player back at the hall line until `FLAG_POX_STORY_SPACE_CENTER`. Reveal-ladder step 12 is exactly what unlocks it, so the gate reads as a person on shift, not a locked door with a label.
+2. **The Mossdeep sea.** The south edge is an open-water map connection to `MossdeepCity`'s north shore (`south_isles.py` `SEAMS`, Route 19 x 0..23 = Mossdeep x 20..43); the rock line under the islet is cleared so the channel is continuous. No story flag: Route 19 is only reachable from Mossdeep, or from Saffron once it is open.
 3. **Eleven parties, zero battles, vanilla water.** Every swimmer object carries no trainer type and every live `Route19_EventScript_*` wrapper in `data/scripts/plastic_ox_region.inc` is a plain `msgbox` of the post-battle line; the battle bodies in `data/scripts/trainers_frlg.inc` sit behind `.if IS_FRLG` and never compile. Surf is Tentacool only at Lv. 5–40, fishing Lv. 5–35 with Gyarados, Horsea, Krabby, Magikarp and Psyduck. Decide combat and the tables before writing dialogue.
 
 **Must not:** name Bill, Silph, or the adaptive system; let a swimmer explain the convergence or why Saffron was shut; open Saffron before the Space Center; stage a fourth Rocket appearance; put a current puzzle or rock maze in the water; give a swimmer a system-style objective line.
@@ -30,9 +30,8 @@ Open water between the southern gate of `SaffronCity_hns` and the Mossdeep appro
 
 | Interaction | Where | Trigger / state | Current behavior | Target behavior |
 | --- | --- | --- | --- | --- |
-| Saffron passage | `(12,0)` | `FLAG_POX_STORY_SPACE_CENTER` | open: warp to `SaffronCity_hns` `(31,44)`; closed: `PoxRegion_ClosedText`, bounce to `(11,0)` | keep both states; give the closed one a person |
-| Mossdeep passage | `(12,13)` | always, except the `FLAG_POX_TRIGGERS_ENABLED` bypass | warp to `MossdeepCity` `(39,0)` | add the missing gate; the sea must not be the Gym 6 shortcut |
-| Both signs | `(11,1)`, `(11,12)` | always | two generated "City / Marked passage ahead." strings | distance, crossing time, what waits at the gate; two different voices |
+| Saffron gatehouse | doors `(11,5)`/`(12,5)` | `FLAG_POX_STORY_SPACE_CENTER` | gate room guard refuses and steps the player back until the flag; then walk through to Saffron `(28,46)` | keep |
+| Mossdeep sea | south edge | always | Surf across the map connection | keep |
 | Six men in the water | `(15,10)` Reece, `(10,9)` Richard, `(12,17)` Tony, `(18,33)` Matthew, `(8,27)` Douglas, `(16,22)` David | always | post-battle lines only; no battle starts | restore the Lv. 27–30 parties, or give them jobs on the shingle |
 | South cluster | `(11,47)` Axle, `(14,48)` Alice, `(12,49)` Connie, `(9,48)` Anya, `(8,41)` Lia, `(9,41)` Luc | always | msgbox only; Axle's cramp and Anya's longing for Fuchsia are the best writing here, and `TRAINER_SIS_AND_BRO_LIA_LUC` (Goldeen, Seaking, Lv. 30) exists without a double battle to hold it | keep the voices, move the geography — Seafoam and Fuchsia are no longer this route's neighbours |
 
@@ -58,10 +57,10 @@ Open water between the southern gate of `SaffronCity_hns` and the Mossdeep appro
 
 ## Implementation hooks
 
-- Wiki page `route19-frlg.html`; map `Route19_Frlg` (`MAP_ROUTE19`, layout `LAYOUT_ROUTE19_HNS`, region Hoenn, vanilla `MAPSEC_ROUTE_19`); neighbours `MossdeepCity`, `SaffronCity_hns`, and the donor-connected `Route20_Frlg`.
-- Scripts: `data/maps/Route19_Frlg/scripts.inc` holds only the text and `Route19_EventScript_RouteSign`; live wrappers in `data/scripts/plastic_ox_region.inc`; dead battle bodies in `data/scripts/trainers_frlg.inc` behind `.if IS_FRLG`; both passages and the empty `PoxRegion_Arrival_Route19_Frlg` stub in the region file.
-- Gates: `FLAG_POX_STORY_SPACE_CENTER` on the Saffron passage only; `FLAG_POX_TRIGGERS_ENABLED` short-circuits every portal script; `VAR_POX_PORTAL_TRIGGER` is the coord-event var on both triggers and is zero, so both fire on contact.
-- Known gaps: the map declares 0 warps and 0 connections while `Route20_Frlg` (right, offset -40) declares a one-way drop (the `FuchsiaCity_Frlg` drop went when Fuchsia City was deleted on 2026-11-23) into it, so any Kanto-side access would be one-way in; the Mossdeep passage has no story gate at all, which makes the sea a Gym 6 approach for anything that reaches it; all eleven parties are unattached; each passage's `_Closed` branch is unreachable; a Hoenn region header sits on a Kanto sea map.
+- Wiki page `route19-frlg.html`; map `Route19_Frlg` (`MAP_ROUTE19`, layout `LAYOUT_ROUTE19_HNS`, region Hoenn, vanilla `MAPSEC_ROUTE_19`); neighbours `MossdeepCity` (south, sea connection) and `SaffronCity_hns` (north, through `Gate_SaffronCity_Route6_hns`).
+- Scripts: `data/maps/Route19_Frlg/scripts.inc` holds only the text and `Route19_EventScript_RouteSign`; live wrappers in `data/scripts/plastic_ox_region.inc`; dead battle bodies in `data/scripts/trainers_frlg.inc` behind `.if IS_FRLG`; the gate guard and the empty `PoxRegion_Arrival_Route19_Frlg` stub in the region file.
+- Gates: `FLAG_POX_STORY_SPACE_CENTER` on the gate room's guard line only; `FLAG_POX_TRIGGERS_ENABLED` short-circuits it.
+- Known gaps: all eleven parties are unattached; a Hoenn region header sits on a Kanto sea map.
 
 ## Open questions
 

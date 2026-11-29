@@ -385,42 +385,6 @@ PoxRegion_route103_cinnabar_a_Sign::
 PoxRegion_route103_cinnabar_a_Text::
 	.string "CINNABAR ISLAND\nFollow the passage south.$"
 
-PoxRegion_mossdeep_route19_a::
-	lockall
-	goto_if_unset FLAG_POX_TRIGGERS_ENABLED, PoxRegion_mossdeep_route19_a_Open
-PoxRegion_mossdeep_route19_a_Open::
-	warp MAP_ROUTE19, 11, 13
-	waitstate
-	releaseall
-	end
-PoxRegion_mossdeep_route19_a_Closed::
-	msgbox PoxRegion_ClosedText, MSGBOX_DEFAULT
-	warp MAP_MOSSDEEP_CITY, 39, 0
-	waitstate
-	releaseall
-	end
-
-PoxRegion_mossdeep_route19_b::
-	lockall
-	goto_if_unset FLAG_POX_TRIGGERS_ENABLED, PoxRegion_mossdeep_route19_b_Open
-PoxRegion_mossdeep_route19_b_Open::
-	warp MAP_MOSSDEEP_CITY, 39, 0
-	waitstate
-	releaseall
-	end
-PoxRegion_mossdeep_route19_b_Closed::
-	msgbox PoxRegion_ClosedText, MSGBOX_DEFAULT
-	warp MAP_ROUTE19, 11, 13
-	waitstate
-	releaseall
-	end
-
-PoxRegion_mossdeep_route19_b_Sign::
-	msgbox PoxRegion_mossdeep_route19_b_Text, MSGBOX_SIGN
-	end
-PoxRegion_mossdeep_route19_b_Text::
-	.string "MossdeepCity\nMarked passage ahead.\pYou are leaving ROUTE 19.$"
-
 PoxRegion_mossdeep_route127_a::
 	lockall
 	goto_if_unset FLAG_POX_TRIGGERS_ENABLED, PoxRegion_mossdeep_route127_a_Open
@@ -451,137 +415,21 @@ PoxRegion_mossdeep_route127_b_Closed::
 	releaseall
 	end
 
-PoxRegion_route19_saffron_a::
-	lockall
-	goto_if_unset FLAG_POX_TRIGGERS_ENABLED, PoxRegion_route19_saffron_a_Open
-	goto_if_unset FLAG_POX_STORY_SPACE_CENTER, PoxRegion_route19_saffron_a_Closed
-PoxRegion_route19_saffron_a_Open::
-	warp MAP_SAFFRON_CITY_HNS, 31, 44
-	waitstate
-	releaseall
-	end
-PoxRegion_route19_saffron_a_Closed::
-	msgbox PoxRegion_ClosedText, MSGBOX_DEFAULT
-	warp MAP_ROUTE19, 11, 0
-	waitstate
-	releaseall
-	end
-
-PoxRegion_route19_saffron_a_Sign::
-	msgbox PoxRegion_route19_saffron_a_Text, MSGBOX_SIGN
-	end
-PoxRegion_route19_saffron_a_Text::
-	.string "SaffronCity\nMarked passage ahead.\pYou are leaving ROUTE 19.$"
-
-PoxRegion_route19_saffron_b::
-	lockall
-	goto_if_unset FLAG_POX_TRIGGERS_ENABLED, PoxRegion_route19_saffron_b_Open
-	goto_if_unset FLAG_POX_STORY_SPACE_CENTER, PoxRegion_route19_saffron_b_Closed
-PoxRegion_route19_saffron_b_Open::
-	warp MAP_ROUTE19, 11, 0
-	waitstate
-	releaseall
-	end
-PoxRegion_route19_saffron_b_Closed::
-	msgbox PoxRegion_ClosedText, MSGBOX_DEFAULT
-	warp MAP_SAFFRON_CITY_HNS, 31, 44
-	waitstate
-	releaseall
-	end
-
-PoxRegion_route19_saffron_b_Sign::
-	msgbox PoxRegion_route19_saffron_b_Text, MSGBOX_SIGN
-	end
-PoxRegion_route19_saffron_b_Text::
-	.string "SAFFRON CITY - SOUTH GATE\nROUTE 19 and the MOSSDEEP road$"
-
-PoxRegion_saffron_route34_a::
-	lockall
-	goto_if_unset FLAG_POX_TRIGGERS_ENABLED, PoxRegion_saffron_route34_a_Open
-	goto_if_unset FLAG_POX_STORY_SPACE_CENTER, PoxRegion_saffron_route34_a_Closed
-PoxRegion_saffron_route34_a_Open::
-	warp MAP_ROUTE34_HNS, 31, 65
-	waitstate
-	releaseall
-	end
-PoxRegion_saffron_route34_a_Closed::
-	msgbox PoxRegion_ClosedText, MSGBOX_DEFAULT
-	warp MAP_SAFFRON_CITY_HNS, 29, 6
-	waitstate
-	releaseall
-	end
-
-PoxRegion_saffron_route34_a_Sign::
-	msgbox PoxRegion_saffron_route34_a_Text, MSGBOX_SIGN
-	end
-PoxRegion_saffron_route34_a_Text::
-	.string "SAFFRON CITY - NORTH GATE\nROUTE 34 to BLACKTHORN$"
-
-PoxRegion_saffron_route34_b::
-	lockall
-	goto_if_unset FLAG_POX_TRIGGERS_ENABLED, PoxRegion_saffron_route34_b_Open
-	goto_if_unset FLAG_POX_STORY_SPACE_CENTER, PoxRegion_saffron_route34_b_Closed
-PoxRegion_saffron_route34_b_Open::
-	warp MAP_SAFFRON_CITY_HNS, 29, 6
-	waitstate
-	releaseall
-	end
-PoxRegion_saffron_route34_b_Closed::
-	msgbox PoxRegion_ClosedText, MSGBOX_DEFAULT
-	warp MAP_ROUTE34_HNS, 31, 65
-	waitstate
-	releaseall
-	end
-
-PoxRegion_saffron_route34_b_Sign::
-	msgbox PoxRegion_saffron_route34_b_Text, MSGBOX_SIGN
-	end
-PoxRegion_saffron_route34_b_Text::
-	.string "SaffronCity\nMarked passage ahead.\pYou are leaving ROUTE 34.$"
-
 PoxRegion_route34_route115_a::
-	lockall
 	goto_if_unset FLAG_POX_TRIGGERS_ENABLED, PoxRegion_route34_route115_a_Open
 	goto_if_unset FLAG_POX_STORY_SPACE_CENTER, PoxRegion_route34_route115_a_Closed
 PoxRegion_route34_route115_a_Open::
-	warp MAP_ROUTE115, 19, 79
-	waitstate
-	releaseall
 	end
 PoxRegion_route34_route115_a_Closed::
-	msgbox PoxRegion_ClosedText, MSGBOX_DEFAULT
-	warp MAP_ROUTE34_HNS, 27, 1
-	waitstate
-	releaseall
-	end
-
-PoxRegion_route34_route115_a_Sign::
-	msgbox PoxRegion_route34_route115_a_Text, MSGBOX_SIGN
-	end
-PoxRegion_route34_route115_a_Text::
-	.string "Route115\nMarked passage ahead.\pYou are leaving ROUTE 34.$"
-
-PoxRegion_route34_route115_b::
 	lockall
-	goto_if_unset FLAG_POX_TRIGGERS_ENABLED, PoxRegion_route34_route115_b_Open
-	goto_if_unset FLAG_POX_STORY_SPACE_CENTER, PoxRegion_route34_route115_b_Closed
-PoxRegion_route34_route115_b_Open::
-	warp MAP_ROUTE34_HNS, 27, 1
-	waitstate
-	releaseall
-	end
-PoxRegion_route34_route115_b_Closed::
 	msgbox PoxRegion_ClosedText, MSGBOX_DEFAULT
-	warp MAP_ROUTE115, 19, 79
-	waitstate
+	applymovement OBJ_EVENT_ID_PLAYER, PoxRegion_route34_route115_a_StepBack
+	waitmovement 0
 	releaseall
 	end
-
-PoxRegion_route34_route115_b_Sign::
-	msgbox PoxRegion_route34_route115_b_Text, MSGBOX_SIGN
-	end
-PoxRegion_route34_route115_b_Text::
-	.string "Route34\nMarked passage ahead.\pYou are leaving ROUTE 115.$"
+PoxRegion_route34_route115_a_StepBack:
+	walk_down
+	step_end
 
 PoxRegion_meteor_blackthorn_a::
 	lockall
@@ -912,6 +760,66 @@ PoxRegion_route7_saffron_Guard_TalkText::
 	.string "Orders came down this morning.\nSame as yesterday. Same as the day\lbefore that.$"
 PoxRegion_route7_saffron_Guard_OpenText::
 	.string "The gate's open now. Mind the\ncrowds on the other side.$"
+
+PoxRegion_route19_saffron_Guard::
+	goto_if_unset FLAG_POX_TRIGGERS_ENABLED, PoxRegion_route19_saffron_Guard_Open
+	goto_if_unset FLAG_POX_STORY_SPACE_CENTER, PoxRegion_route19_saffron_Guard_Closed
+PoxRegion_route19_saffron_Guard_Open::
+	end
+PoxRegion_route19_saffron_Guard_Closed::
+	lockall
+	msgbox PoxRegion_route19_saffron_Guard_ClosedText, MSGBOX_DEFAULT
+	closemessage
+	applymovement OBJ_EVENT_ID_PLAYER, PoxRegion_route19_saffron_Guard_StepBack
+	waitmovement 0
+	releaseall
+	end
+PoxRegion_route19_saffron_Guard_StepBack:
+	walk_down
+	step_end
+PoxRegion_route19_saffron_GuardTalk::
+	goto_if_unset FLAG_POX_STORY_SPACE_CENTER, PoxRegion_route19_saffron_GuardTalk_Closed
+	msgbox PoxRegion_route19_saffron_Guard_OpenText, MSGBOX_NPC
+	end
+PoxRegion_route19_saffron_GuardTalk_Closed::
+	msgbox PoxRegion_route19_saffron_Guard_TalkText, MSGBOX_NPC
+	end
+PoxRegion_route19_saffron_Guard_ClosedText::
+	.string "Stop there. SAFFRON CITY is sealed\nuntil the city lifts the order.$"
+PoxRegion_route19_saffron_Guard_TalkText::
+	.string "Folks from MOSSDEEP keep rowing up\nhere hoping I'll bend. I won't.\pWord is the SPACE CENTER has the\ncity's ear. Try asking over there.$"
+PoxRegion_route19_saffron_Guard_OpenText::
+	.string "SAFFRON's gates are open. Straight\nup and you're in the city.$"
+
+PoxRegion_saffron_route34_Guard::
+	goto_if_unset FLAG_POX_TRIGGERS_ENABLED, PoxRegion_saffron_route34_Guard_Open
+	goto_if_unset FLAG_POX_STORY_SPACE_CENTER, PoxRegion_saffron_route34_Guard_Closed
+PoxRegion_saffron_route34_Guard_Open::
+	end
+PoxRegion_saffron_route34_Guard_Closed::
+	lockall
+	msgbox PoxRegion_saffron_route34_Guard_ClosedText, MSGBOX_DEFAULT
+	closemessage
+	applymovement OBJ_EVENT_ID_PLAYER, PoxRegion_saffron_route34_Guard_StepBack
+	waitmovement 0
+	releaseall
+	end
+PoxRegion_saffron_route34_Guard_StepBack:
+	walk_down
+	step_end
+PoxRegion_saffron_route34_GuardTalk::
+	goto_if_unset FLAG_POX_STORY_SPACE_CENTER, PoxRegion_saffron_route34_GuardTalk_Closed
+	msgbox PoxRegion_saffron_route34_Guard_OpenText, MSGBOX_NPC
+	end
+PoxRegion_saffron_route34_GuardTalk_Closed::
+	msgbox PoxRegion_saffron_route34_Guard_TalkText, MSGBOX_NPC
+	end
+PoxRegion_saffron_route34_Guard_ClosedText::
+	.string "ROUTE 34 is closed from this side\nuntil SAFFRON opens.$"
+PoxRegion_saffron_route34_Guard_TalkText::
+	.string "North of here it's ROUTE 34, then\nROUTE 115 and METEOR FALLS.\pPast the falls, BLACKTHORN. Bring\nsomething for the climb.$"
+PoxRegion_saffron_route34_Guard_OpenText::
+	.string "Road's clear to ROUTE 34. Mind the\ntall grass where it meets 115.$"
 
 PoxRoute2_Ether::
 	finditem ITEM_ETHER

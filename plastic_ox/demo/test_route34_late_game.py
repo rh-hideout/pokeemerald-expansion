@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Saffron's north road: Saffron -> Route 34 -> Route 115 -> Meteor Falls -> Blackthorn.
 
-Route 34 replaced the empty Route 5 (region_v7.py TRAILS saffron_route34 and
-route34_route115). This walks the whole road with ordinary D-pad movement, plus
+Route 34 replaced the empty Route 5: Saffron's north gatehouse (region_v7.py
+GATE_ROOMS saffron_route34) opens on Route 34's bottom gatehouse, and Route
+34's north grass is a seam onto Route 115 (SEAM_TRAILS route34_route115). This walks the whole road with ordinary D-pad movement, plus
 Surf on Route 115 as a player would. It also checks that the Saffron north gate
 stays shut before the Space Center, and that Route 116's old door into Route 34
 is gone.
@@ -22,16 +23,17 @@ def port(g, key):
 
 
 def closed_gate():
-    g = W.setup(('SaffronCity_hns', 29, 6))
+    room = 'Gate_SaffronCity_Route5_hns'
+    g = W.setup((room, 7, 8))
     g.flag('FLAG_POX_STORY_SPACE_CENTER', False)
-    g.warp('SaffronCity_hns', 29, 6)
+    g.warp(room, 7, 8)
     g.frame(60)
     for _ in range(3):
-        g.tap(K.KEY_RIGHT, hold=24, wait=60)
+        g.tap(K.KEY_UP, hold=24, wait=60)
         for _ in range(20):
             g.tap(K.KEY_A, hold=2, wait=10)
     g.frame(240)
-    assert W.current(g) == 'SaffronCity_hns', ('north gate opened early', W.current(g))
+    assert W.current(g) == room and g.state()['y'] >= 6, ('north gate opened early', W.current(g), g.state())
     print('PASS north gate closed before the Space Center', flush=True)
 
 
@@ -47,8 +49,18 @@ def walk():
     g.test_water = True
     g.warp('SaffronCity_hns', 16, 23)
     g.frame(60)
-    port(g, 'saffron_route34_a')
-    port(g, 'route34_route115_a')
+    for index in (10, 0):                        # Saffron north door, then the room's
+        w = W.MAPS[W.current(g)]['warp_events'][index]
+        W.navigate(g, lambda x, y: abs(x - w['x']) + abs(y - w['y']) == 1)
+        s = g.state()
+        d = next(k for k, (dx, dy) in W.DELTAS.items() if (s['x'] + dx, s['y'] + dy) == (w['x'], w['y']))
+        W.cross(g, d, W.BYID[w['dest_map']])
+        g.frame(60)
+    assert W.current(g) == 'Route34_hns', W.current(g)
+    print('PASS Saffron north gate -> Route 34', flush=True)
+    W.navigate(g, lambda x, y: y == 0 and 25 <= x <= 28)
+    W.cross(g, 'N', 'Route115')
+    print('PASS Route 34 grass -> Route 115', flush=True)
     w = W.MAPS['Route115']['warp_events'][0]          # Meteor Falls mouth
     W.navigate(g, lambda x, y: abs(x - w['x']) + abs(y - w['y']) == 1)
     for key in (K.KEY_UP, K.KEY_RIGHT, K.KEY_LEFT, K.KEY_DOWN):

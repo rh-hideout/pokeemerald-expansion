@@ -23,7 +23,9 @@ import story_notes  # noqa: E402
 import story_render  # noqa: E402
 import triggers  # noqa: E402
 SITE = WIKI / "site"
-EXTRA_PAGES = {"NewMauville_Inside"}
+# Also maps joined only by a south_isles.py sea seam and a gatehouse door,
+# which neither the region transitions nor its native seams list.
+EXTRA_PAGES = {"NewMauville_Inside", "Route19_Frlg"}
 MAP_TYPES = {"MAP_TYPE_ROUTE": "Route", "MAP_TYPE_TOWN": "Town", "MAP_TYPE_CITY": "City", "MAP_TYPE_UNDERGROUND": "Cave"}
 ENCOUNTER_FIELDS = ("land_mons", "water_mons", "rock_smash_mons", "fishing_mons", "hidden_mons")
 FIELD_NAMES = {"land_mons": "Walking", "water_mons": "Surfing", "rock_smash_mons": "Rock Smash", "fishing_mons": "Fishing", "hidden_mons": "Hidden"}
