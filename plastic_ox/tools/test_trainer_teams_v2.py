@@ -47,6 +47,7 @@ from apply_trainer_teams_v2 import (  # noqa: E402
 
 PARTY = P.ROOT / "src/data/trainers.party"
 BASELINE = HERE / "trainer_headers_baseline.json"
+TATELIZA = "TRAINER_PLASTIC_OX_TATELIZA"
 HEADER_FIELDS = ("Name:", "Class:", "Pic:", "Gender:", "Music:", "Double Battle:",
                  "AI:", "Battle Type:", "Items:", "Mugshot:", "Multi Party:")
 STAT_ORDER = ("hp", "atk", "def", "spa", "spd", "spe")
@@ -249,9 +250,10 @@ def main() -> int:
                     # Endgame allows inherited, egg and the NYPC Wish move.
                     # Gen III/roster/IV/EV checks live in test_league.py.
                     continue
-                if trainer in (WINONA, MORTY, BLAINE):
+                if trainer in (WINONA, MORTY, BLAINE, TATELIZA):
                     # Requested fixed sets keep moves (Belly Drum, Octillery's
                     # Thunder Wave, ...) the species may not have by Lv35; Morty and Blaine likewise.
+                    # Tate & Liza's ADV UUBL six carry egg moves (Leech Seed, Encore).
                     continue
                 if trainer == WHITNEY:
                     # Her fixed trainer-only set includes egg and later-level

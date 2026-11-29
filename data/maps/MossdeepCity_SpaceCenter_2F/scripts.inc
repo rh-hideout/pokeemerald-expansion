@@ -60,7 +60,7 @@ MossdeepCity_SpaceCenter_2F_EventScript_DefeatedMaxieTabitha::
 	fadescreen FADE_TO_BLACK
 	setflag FLAG_DEFEATED_MAGMA_SPACE_CENTER
 	setflag FLAG_HIDE_MOSSDEEP_CITY_STEVENS_HOUSE_STEVEN
-	removeobject LOCALID_SPACE_CENTER_2F_STEVEN
+	@ no STEVEN object on 2F
 	setflag FLAG_HIDE_MOSSDEEP_CITY_SPACE_CENTER_MAGMA_NOTE
 	clearflag FLAG_HIDE_MOSSDEEP_CITY_STEVENS_HOUSE_STEVEN
 	setvar VAR_STEVENS_HOUSE_STATE, 1
@@ -82,11 +82,11 @@ MossdeepCity_SpaceCenter_2F_EventScript_StevenFacePlayer::
 	return
 
 MossdeepCity_SpaceCenter_2F_EventScript_StevenFacePlayerSouth::
-	turnobject LOCALID_SPACE_CENTER_2F_STEVEN, DIR_NORTH
+	@ no STEVEN object on 2F (south)
 	return
 
 MossdeepCity_SpaceCenter_2F_EventScript_StevenFacePlayerWest::
-	turnobject LOCALID_SPACE_CENTER_2F_STEVEN, DIR_EAST
+	@ no STEVEN object on 2F (west)
 	return
 
 MossdeepCity_SpaceCenter_2F_EventScript_RivalRayquazaCall::

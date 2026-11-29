@@ -201,7 +201,7 @@ DEFEAT_LINES = {
     'Whitney': "WHITNEY: Huh. You kept up with every swap. Take the badge.",
     'Winona': "WINONA: You rode the wind better than my birds did today.",
     'Blaine': "BLAINE: Hah! You doused my flames without breaking a sweat!",
-    'TateLiza': "TATE: We lost… LIZA: …but we lost together.",
+    'TateLiza': "TATE: One at a time… LIZA: …and still not enough.",
     'Bruno': "BRUNO: ...Good. They got up every time. That is the whole art.",
     'Clair': "CLAIR: Fine. You've earned it. Don't expect me to say so twice.",
     'MoonGrunt1': "Ugh! The boss is gonna dock my pay for this.",
@@ -593,7 +593,7 @@ for i, (name, display, town, prereq, level, team) in enumerate(gymdata):
         own = dict(notready={flag_name: 'PoxSaffron_BrunoNotReady' for flag_name in prereq},
                    pre="\tspecialvar VAR_RESULT, CheckSaffronGymOURules\n\tgoto_if_ne VAR_RESULT, 0, PoxSaffron_BrunoRules")
     battle(name, display, intro, team, level, badges[i], prereq, extra,
-           double=name=='TateLiza', repeat=repeat, **own)
+           repeat=repeat, **own)
     if name in ['Roxanne','Winona','TateLiza']:
         native = {'Roxanne':'RustboroCity_Gym','Winona':'FortreeCity_Gym','TateLiza':'MossdeepCity_Gym'}[name]
         data = load_map(native)
@@ -1095,11 +1095,9 @@ FACILITY_LINES = {
     ('MossdeepCity_SpaceCenter_1F',3): "I've watched every launch from this bench since they built the place. The rumble still rattles my teeth.",
     ('MossdeepCity_SpaceCenter_1F',4): "The gift shop sold out of rocket keychains again. My kids won't forgive me if I go home without one.",
     ('MossdeepCity_SpaceCenter_1F',9): "When I grow up, I'm gonna ride a rocket! Mom says I have to eat my vegetables first.",
-    ('MossdeepCity_SpaceCenter_1F',10): "STEVEN: Meteorites tell you where a world has been. I came to see the ones kept here.",
     ('MossdeepCity_SpaceCenter_2F',0): "Dad brought me to look through the telescope! I saw a crater on the moon. It looked like a cookie!",
     ('MossdeepCity_SpaceCenter_2F',1): "I donated the telescope on this floor. Do have a look. The view over the strait is lovely.",
     ('MossdeepCity_SpaceCenter_2F',2): "Satellite pictures of the coast came back fuzzy again. We've recalibrated twice this week.",
-    ('MossdeepCity_SpaceCenter_2F',3): "STEVEN: From up here you can see all of MOSSDEEP's shoreline. I never tire of it.",
 }
 for (native,i),line in FACILITY_LINES.items():
     start(f'Facility_{native}_{i}')
@@ -1121,6 +1119,8 @@ for native in ['Route119_WeatherInstitute_1F','Route119_WeatherInstitute_2F',
                 obj['flag']='FLAG_POX_HIDE_UNUSED_ACTOR'
             elif (native,i) in FACILITY_LINES:
                 obj['script']=f'Pox_Facility_{native}_{i}'
+    # STEVEN is first revealed at the ELITE FOUR; he is not in the Space Center.
+    data['object_events']=[o for o in data['object_events'] if o['graphics_id']!='OBJ_EVENT_GFX_STEVEN']
     save_map(native,data)
     p=f'data/maps/{native}/scripts.inc'
     put(p,re.sub(r'\A.*?\t.byte 0',native+'_MapScripts::\n\t.byte 0',read(p),count=1,flags=re.S))

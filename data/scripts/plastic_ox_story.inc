@@ -462,11 +462,7 @@ goto_if_set FLAG_BADGE06_GET, PoxIsles_TwinsDone
 
 
 
-setvar VAR_0x8004, PARTY_SIZE
-	specialvar VAR_RESULT, CountPartyAliveNonEggMons_IgnoreVar0x8004Slot
-	goto_if_lt VAR_RESULT, 2, PoxIsles_TwinsTwoMons
-
-trainerbattle_double TRAINER_PLASTIC_OX_TATELIZA, Pox_Text_TateLiza, Pox_Text_TateLiza_Defeat, PoxIsles_Text_TwinsTwoMons, Pox_TateLiza_Won
+trainerbattle_single TRAINER_PLASTIC_OX_TATELIZA, Pox_Text_TateLiza, Pox_Text_TateLiza_Defeat, Pox_TateLiza_Won
 
 goto Pox_TateLiza_Won
 Pox_TateLiza_Won::
@@ -478,10 +474,10 @@ releaseall
 	end
 
 Pox_Text_TateLiza::
-	.string "TATE: You came across the water.\nLIZA: And through the cave.\pTATE: There are two of us.\nLIZA: There are two of yours.\pTATE: Everything after that…\nLIZA: …is just manners.$"
+	.string "TATE: You came across the water.\nLIZA: And through the cave.\pTATE: Downstairs it's two at once.\nLIZA: Up here it's one at a time.\pTATE: Six of ours, one on the field.\nLIZA: We take turns giving orders.\pTATE: You won't know whose turn…\nLIZA: …until it's over.$"
 
 Pox_Text_TateLiza_Defeat::
-	.string "TATE: We lost… LIZA: …but we\nlost together.$"
+	.string "TATE: One at a time… LIZA: …and\nstill not enough.$"
 
 Pox_Bruno::
 	goto_if_unset FLAG_POX_TRIGGERS_ENABLED, Pox_End
@@ -2156,18 +2152,6 @@ releaseall
 Pox_Text_Facility_MossdeepCity_SpaceCenter_1F_9::
 	.string "When I grow up, I'm gonna ride a\nrocket! Mom says I have to eat\pmy vegetables first.$"
 
-Pox_Facility_MossdeepCity_SpaceCenter_1F_10::
-	goto_if_unset FLAG_POX_TRIGGERS_ENABLED, Pox_End
-	lockall
-
-msgbox Pox_Text_Facility_MossdeepCity_SpaceCenter_1F_10, MSGBOX_DEFAULT
-
-releaseall
-	end
-
-Pox_Text_Facility_MossdeepCity_SpaceCenter_1F_10::
-	.string "STEVEN: Meteorites tell you\nwhere a world has been. I came\pto see the ones kept here.$"
-
 Pox_Facility_MossdeepCity_SpaceCenter_2F_0::
 	goto_if_unset FLAG_POX_TRIGGERS_ENABLED, Pox_End
 	lockall
@@ -2203,18 +2187,6 @@ releaseall
 
 Pox_Text_Facility_MossdeepCity_SpaceCenter_2F_2::
 	.string "Satellite pictures of the coast\ncame back fuzzy again. We've\precalibrated twice this week.$"
-
-Pox_Facility_MossdeepCity_SpaceCenter_2F_3::
-	goto_if_unset FLAG_POX_TRIGGERS_ENABLED, Pox_End
-	lockall
-
-msgbox Pox_Text_Facility_MossdeepCity_SpaceCenter_2F_3, MSGBOX_DEFAULT
-
-releaseall
-	end
-
-Pox_Text_Facility_MossdeepCity_SpaceCenter_2F_3::
-	.string "STEVEN: From up here you can see\nall of MOSSDEEP's shoreline. I\pnever tire of it.$"
 
 Pox_FacilityWorker::
 	goto_if_unset FLAG_POX_TRIGGERS_ENABLED, Pox_End

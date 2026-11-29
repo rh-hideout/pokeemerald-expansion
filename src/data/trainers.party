@@ -4371,12 +4371,16 @@ Class: Psychic
 Pic: Psychic M
 Gender: Male
 Music: Intense
-Double Battle: No
+Double Battle: Yes
 AI: Check Bad Move
 
 Gardevoir
-Level: 36
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Level: 45
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+
+Exeggutor
+Level: 44
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
 === TRAINER_VIRGIL ===
 Name: VIRGIL
@@ -4384,12 +4388,16 @@ Class: Psychic
 Pic: Psychic M
 Gender: Male
 Music: Intense
-Double Battle: No
+Double Battle: Yes
 AI: Check Bad Move
 
 Gardevoir
-Level: 36
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Level: 44
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+
+Hypno
+Level: 45
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
 === TRAINER_BLAKE ===
 Name: BLAKE
@@ -4397,12 +4405,16 @@ Class: Psychic
 Pic: Psychic M
 Gender: Male
 Music: Intense
-Double Battle: No
+Double Battle: Yes
 AI: Check Bad Move
 
 Girafarig
-Level: 36
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Level: 44
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+
+Slowking
+Level: 45
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
 === TRAINER_WILLIAM ===
 Name: WILLIAM
@@ -4543,12 +4555,16 @@ Class: Psychic
 Pic: Psychic F
 Gender: Female
 Music: Intense
-Double Battle: No
+Double Battle: Yes
 AI: Check Bad Move
 
 Gardevoir
-Level: 36
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Level: 45
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+
+Chimecho
+Level: 44
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
 === TRAINER_SAMANTHA ===
 Name: SAMANTHA
@@ -4556,12 +4572,16 @@ Class: Psychic
 Pic: Psychic F
 Gender: Female
 Music: Intense
-Double Battle: No
+Double Battle: Yes
 AI: Check Bad Move
 
 Xatu
-Level: 36
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Level: 44
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+
+Grumpig
+Level: 45
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
 === TRAINER_MAURA ===
 Name: MAURA
@@ -4569,12 +4589,16 @@ Class: Psychic
 Pic: Psychic F
 Gender: Female
 Music: Intense
-Double Battle: No
+Double Battle: Yes
 AI: Check Bad Move
 
 Kadabra
-Level: 36
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Level: 44
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+
+Jynx
+Level: 45
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
 === TRAINER_KAYLA ===
 Name: KAYLA
@@ -11181,12 +11205,16 @@ Class: Hex Maniac
 Pic: Hex Maniac
 Gender: Female
 Music: Suspicious
-Double Battle: No
+Double Battle: Yes
 AI: Check Bad Move
 
-Meditite
-Level: 36
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Sableye
+Level: 44
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+
+Dusclops
+Level: 45
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
 === TRAINER_LEONARDO ===
 Name: LEONARDO
@@ -11282,12 +11310,16 @@ Class: Gentleman
 Pic: Gentleman
 Gender: Male
 Music: Rich
-Double Battle: No
+Double Battle: Yes
 AI: Check Bad Move
 
 Grumpig
-Level: 36
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Level: 45
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+
+Lanturn
+Level: 44
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
 === TRAINER_KATHLEEN ===
 Name: KATHLEEN
@@ -11295,12 +11327,16 @@ Class: Hex Maniac
 Pic: Hex Maniac
 Gender: Female
 Music: Suspicious
-Double Battle: No
+Double Battle: Yes
 AI: Check Bad Move
 
 Kadabra
-Level: 36
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Level: 44
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+
+Banette
+Level: 45
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
 === TRAINER_CLIFFORD ===
 Name: CLIFFORD
@@ -11308,12 +11344,16 @@ Class: Gentleman
 Pic: Gentleman
 Gender: Male
 Music: Rich
-Double Battle: No
+Double Battle: Yes
 AI: Check Bad Move
 
 Girafarig
-Level: 36
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Level: 44
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+
+Slowbro
+Level: 45
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
 === TRAINER_NICHOLAS ===
 Name: NICHOLAS
@@ -11321,12 +11361,16 @@ Class: Psychic
 Pic: Psychic M
 Gender: Male
 Music: Intense
-Double Battle: No
+Double Battle: Yes
 AI: Check Bad Move
 
-Wobbuffet
-Level: 36
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Exeggutor
+Level: 44
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+
+Alakazam
+Level: 45
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
 === TRAINER_GRUNT_SPACE_CENTER_3 ===
 Name: GRUNT
@@ -11403,12 +11447,16 @@ Class: Psychic
 Pic: Psychic F
 Gender: Female
 Music: Intense
-Double Battle: No
+Double Battle: Yes
 AI: Check Bad Move
 
+Espeon
+Level: 45
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+
 Xatu
-Level: 36
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Level: 44
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
 === TRAINER_BRENDAN_RUSTBORO_TREECKO ===
 Name: BRENDAN
@@ -18036,68 +18084,72 @@ Class: Leader
 Pic: Leader Tate And Liza
 Gender: Male
 Music: Male
-Double Battle: Yes
+Double Battle: No
 AI: Basic Trainer / Smart Switching / PP Stall Prevention
 
-Alakazam @ Leftovers
-Level: 46
-Ability: Synchronize
-EVs: 4 HP / 252 SpA / 252 Spe
-Timid Nature
-- Calm Mind
-- Psychic
-- Fire Punch
-- Thunder Punch
-
 Slowbro @ Leftovers
-Level: 46
+Level: 50
 Ability: Own Tempo
-EVs: 252 HP / 176 Def / 28 SpA / 52 SpD
+IVs: 31 HP / 0 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Def / 4 SpA
 Bold Nature
-- Surf
 - Psychic
+- Surf
+- Thunder Wave
 - Rest
-- Calm Mind
 
-Machamp @ Leftovers
-Level: 45
-Ability: Guts
-EVs: 252 Atk / 4 SpD / 252 Spe
-Adamant Nature
-- Bulk Up
-- Hyper Beam
-- Rock Slide
-- Hidden Power
+Ludicolo @ Leftovers
+Level: 50
+Ability: Rain Dish
+IVs: 31 HP / 0 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 76 SpA / 180 SpD
+Calm Nature
+- Leech Seed
+- Giga Drain
+- Ice Beam
+- Protect
 
-Ursaring @ Leftovers
-Level: 45
-Ability: Guts
+Miltank (F) @ Leftovers
+Level: 50
+Ability: Thick Fat
 EVs: 252 HP / 4 Def / 252 SpD
 Careful Nature
-- Bulk Up
-- Return
-- Hidden Power
+- Body Slam
+- Milk Drink
+- Shadow Ball
 - Earthquake
 
-Steelix @ Choice Band
-Level: 44
-Ability: Rock Head
-EVs: 144 HP / 228 Atk / 136 SpD
+Regirock @ Leftovers
+Level: 50
+Ability: Clear Body
+EVs: 252 HP / 252 Atk / 4 SpD
 Adamant Nature
+- Rock Slide
 - Earthquake
-- Iron Tail
-- Double-Edge
+- Thunder Wave
 - Explosion
 
-Houndoom @ Leftovers
-Level: 44
-Ability: Early Bird
+Alakazam @ Leftovers
+Level: 50
+Ability: Synchronize
+IVs: 31 HP / 0 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 EVs: 4 HP / 252 SpA / 252 Spe
 Timid Nature
-- Flamethrower
+- Psychic
+- Fire Punch
+- Ice Punch
+- Encore
+
+Blaziken @ Lum Berry
+Level: 50
+Ability: Blaze
+IVs: 31 HP / 30 Atk / 31 Def / 30 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 252 SpA / 4 Spe
+Naughty Nature
 - Fire Blast
+- Brick Break
 - Hidden Power
-- Toxic
+- Quick Attack
 
 === TRAINER_PLASTIC_OX_BRUNO ===
 Name: BRUNO

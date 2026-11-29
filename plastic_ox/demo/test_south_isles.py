@@ -216,10 +216,11 @@ def emulator_checks() -> None:
     flags(FLAG_POX_STORY_MANSION=False)
     said('MossdeepCity_Gym', 23, 8, K.KEY_UP, 'Not quite yet', 'by sea')
     flags(FLAG_POX_STORY_MANSION=True)
-    said('MossdeepCity_Gym', 5, 34, K.KEY_UP, 'double battle', 'round one', "passes the twins' rules")
+    said('MossdeepCity_Gym', 5, 34, K.KEY_UP, 'two at a time', 'six on their bench', "passes the twins' rules")
     said('MossdeepCity_SpaceCenter_1F', 7, 3, K.KEY_UP, 'middle of a count', 'TATE and LIZA')
     said('MossdeepCity_SpaceCenter_1F', 5, 8, K.KEY_UP, 'feeding time')
     said('MossdeepCity_SpaceCenter_1F', 1, 7, K.KEY_UP, 'ride a rocket')
+    said('MossdeepCity_SpaceCenter_2F', 1, 9, K.KEY_UP, 'the director', 'telescope', absent=('STEVEN',))
     g.warp('MossdeepCity_SpaceCenter_1F', 2, 7)
     g.frame(60)
     g.shot(str(shots / 'south_isles_space_center_child.png'))
@@ -228,7 +229,8 @@ def emulator_checks() -> None:
     said(MOSS, 38, 13, K.KEY_UP, 'SAFFRON is open', 'easy part')
     said(MOSS, 32, 13, K.KEY_UP, 'fourth date', 'arguing about the wind')
     said('MossdeepCity_Gym', 23, 8, K.KEY_UP, 'already beat us', 'white rock')
-    said('MossdeepCity_Gym', 5, 34, K.KEY_UP, 'at their own game', 'SPACE CENTER')
+    said('MossdeepCity_Gym', 5, 34, K.KEY_UP, 'beaten one at a time', 'SPACE CENTER')
+    said('MossdeepCity_SpaceCenter_2F', 1, 9, K.KEY_UP, 'Come and look', 'meteor trails', absent=('STEVEN',))
     print('  ok  Mossdeep after the report: sailor, launch board, twins and gym guide turn over')
 
     # --- Mossdeep interiors ---
