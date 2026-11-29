@@ -79,10 +79,15 @@ Route34_EventScript_Npc11::
 	release
 	end
 
-Route34_EventScript_Npc12::
+@ The day-care house at (33,31) is the Route 117 interior, re-homed here.
+@ The keeper only swaps his idle line; every other state uses the engine's
+@ shared day-care script (data/scripts/day_care.inc).
+Route34_EventScript_DaycareMan::
 	lock
 	faceplayer
-	msgbox Route34_EventScript_Npc12_Text, MSGBOX_NPC
+	specialvar VAR_RESULT, GetDaycareState
+	goto_if_ne VAR_RESULT, DAYCARE_NO_MONS, Route117_EventScript_DaycareMan
+	msgbox Route34_Text_DaycareManIdle, MSGBOX_DEFAULT
 	release
 	end
 
@@ -142,8 +147,11 @@ Route34_EventScript_Npc10_Text:
 Route34_EventScript_Npc11_Text:
 	.string "I nap here. The border runs right\nthrough my blanket.$"
 
-Route34_EventScript_Npc12_Text:
-	.string "This route used to just end. Now it's\nsomebody's shortcut.$"
+Route34_Text_DaycareManIdle:
+	.string "Half the road leaves a POKéMON\n"
+	.string "with us on the way to the falls.\p"
+	.string "My wife does the paperwork inside.\n"
+	.string "I just watch the yard and count heads.$"
 
 Route34_EventScript_Npc13_Text:
 	.string "A POKé BALL with its owner's\nname scratched off. Someone will\pcome looking for it.$"
