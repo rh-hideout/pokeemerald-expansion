@@ -212,7 +212,7 @@ struct AiPartyMon
 {
     enum Species species;
     enum Item item;
-    enum HoldEffect heldEffect;
+    enum HoldEffect holdEffect;
     enum Ability ability;
     u16 level;
     enum Move moves[MAX_MON_MOVES];
@@ -666,8 +666,10 @@ struct BattleStruct
         struct BattleVideo battleVideo;
     } multiBuffer;
     u8 battlerKOAnimsRunning:3;
+    u8 ignoreOrbFailure:1; // Toxic / Flame orb aren't prevented by Safeguard / Flower Veil
+    u8 toxicChainPriority:1; // If Toxic Chain will trigger on target, all other non volatiles will be blocked
     u8 messagePrinted:1; // To prevented repeated attackmessages (Perish Song)
-    u8 unused1:4;
+    u8 padding4:2;
     struct BattleTvMovePoints tvMovePoints;
     struct BattleTv tv;
     enum PartySlot AI_monToSwitchIntoId[MAX_BATTLERS_COUNT];
@@ -726,9 +728,10 @@ struct BattleStruct
     enum PartySlot pursuitStoredSwitch:4; // Stored id for the Pursuit target's switch
     s32 battlerExpReward;
     enum Species prevTurnSpecies[MAX_BATTLERS_COUNT]; // Stores species the AI has in play at start of turn
-    s16 passiveHpUpdate[MAX_BATTLERS_COUNT]; // non-move damage and healing
-    s16 moveDamage[MAX_BATTLERS_COUNT];
-    u16 innardsOutHpLost[MAX_BATTLERS_COUNT];
+    s32 passiveHpUpdate[MAX_BATTLERS_COUNT]; // non-move damage and healing
+    u32 moveDamage[MAX_BATTLERS_COUNT];
+    u32 innardsOutHpLost[MAX_BATTLERS_COUNT];
+    u32 accumulatedDamage;
     u32 moveResultFlags[MAX_BATTLERS_COUNT];
     u32 savedMoveResultFlags[MAX_BATTLERS_COUNT]; // for Bounced moves
     u8 numSpreadTargets:3;
@@ -765,7 +768,6 @@ struct BattleStruct
     u8 intimidateActivated:1;
     u8 allowPartingShot:1;
     u8 adrenalineOrbActivated:1; // prevents looping after an adrenaline stat changed
-    s32 accumulatedDamage;
 };
 
 struct AiBattleData
@@ -1248,6 +1250,11 @@ static inline bool32 IsBattlerAlly(enum BattlerId battlerAtk, enum BattlerId bat
 static inline bool32 IsDoubleBattle(void)
 {
     return HasAnyBattleFlags(BATTLE_TYPE_DOUBLE | BATTLE_TYPE_MULTI | BATTLE_TYPE_INGAME_PARTNER | BATTLE_TYPE_TWO_OPPONENTS) != 0;
+}
+
+static inline bool32 IsMoveValid(enum Move move)
+{
+    return move != MOVE_NONE && move != MOVE_UNAVAILABLE;
 }
 
 static inline bool32 IsSpreadMove(enum MoveTarget moveTarget)
