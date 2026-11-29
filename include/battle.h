@@ -135,7 +135,8 @@ struct SpecialStatus
     u8 resultMessagePrinted:1;
     u8 critMessagePrinted:1;
     u8 protectMessagePrinted:1;
-    u8 padding:5;
+    u8 ateBerry:1;
+    u8 padding:4;
 
     u8 gemParam:7;
     u8 gemBoost:1;
@@ -560,7 +561,7 @@ struct PartyState
 {
     u32 intrepidSwordBoost:1;
     u32 dauntlessShieldBoost:1;
-    u32 ateBerry:1;
+    u32 belchActive:1;
     u32 battleBondBoost:1;
     u32 transformZeroToHero:1;
     u32 supersweetSyrup:1;
