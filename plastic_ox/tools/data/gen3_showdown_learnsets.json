@@ -1,0 +1,5988 @@
+{
+ "abra": {
+  "event_only": [],
+  "levelup": {
+   "teleport": 1
+  }
+ },
+ "absol": {
+  "event_only": [
+   "spite",
+   "wish"
+  ],
+  "levelup": {
+   "bite": 21,
+   "doubleteam": 31,
+   "futuresight": 41,
+   "leer": 5,
+   "perishsong": 46,
+   "quickattack": 13,
+   "razorwind": 17,
+   "scratch": 1,
+   "slash": 36,
+   "swordsdance": 26,
+   "taunt": 9
+  }
+ },
+ "aerodactyl": {
+  "event_only": [],
+  "levelup": {
+   "agility": 8,
+   "ancientpower": 29,
+   "bite": 15,
+   "hyperbeam": 50,
+   "scaryface": 36,
+   "supersonic": 22,
+   "takedown": 43,
+   "wingattack": 1
+  }
+ },
+ "aggron": {
+  "event_only": [],
+  "levelup": {
+   "doubleedge": 63,
+   "harden": 1,
+   "headbutt": 1,
+   "irondefense": 17,
+   "irontail": 29,
+   "metalclaw": 13,
+   "metalsound": 50,
+   "mudslap": 1,
+   "protect": 37,
+   "roar": 21,
+   "tackle": 1,
+   "takedown": 25
+  }
+ },
+ "aipom": {
+  "event_only": [],
+  "levelup": {
+   "agility": 50,
+   "astonish": 13,
+   "batonpass": 18,
+   "furyswipes": 31,
+   "sandattack": 6,
+   "scratch": 1,
+   "screech": 43,
+   "swift": 38,
+   "tailwhip": 1,
+   "tickle": 25
+  }
+ },
+ "alakazam": {
+  "event_only": [],
+  "levelup": {
+   "calmmind": 33,
+   "confusion": 1,
+   "disable": 18,
+   "futuresight": 30,
+   "kinesis": 1,
+   "psybeam": 21,
+   "psychic": 36,
+   "recover": 25,
+   "reflect": 23,
+   "teleport": 1,
+   "trick": 43
+  }
+ },
+ "altaria": {
+  "event_only": [
+   "healbell"
+  ],
+  "levelup": {
+   "astonish": 1,
+   "dragonbreath": 35,
+   "dragondance": 40,
+   "furyattack": 18,
+   "growl": 1,
+   "mist": 28,
+   "peck": 1,
+   "perishsong": 54,
+   "refresh": 45,
+   "safeguard": 21,
+   "sing": 1,
+   "skyattack": 59,
+   "takedown": 31
+  }
+ },
+ "ampharos": {
+  "event_only": [],
+  "levelup": {
+   "cottonspore": 27,
+   "growl": 1,
+   "lightscreen": 42,
+   "tackle": 1,
+   "thunder": 57,
+   "thunderpunch": 30,
+   "thundershock": 1,
+   "thunderwave": 1
+  }
+ },
+ "anorith": {
+  "event_only": [],
+  "levelup": {
+   "ancientpower": 37,
+   "furycutter": 43,
+   "harden": 7,
+   "metalclaw": 25,
+   "mudsport": 13,
+   "protect": 31,
+   "rockblast": 55,
+   "scratch": 1,
+   "slash": 49,
+   "watergun": 19
+  }
+ },
+ "arbok": {
+  "event_only": [
+   "refresh"
+  ],
+  "levelup": {
+   "acid": 38,
+   "bite": 1,
+   "glare": 20,
+   "haze": 56,
+   "leer": 1,
+   "poisonsting": 1,
+   "screech": 28,
+   "spitup": 46,
+   "stockpile": 46,
+   "swallow": 46,
+   "wrap": 1
+  }
+ },
+ "arcanine": {
+  "event_only": [],
+  "levelup": {
+   "bite": 1,
+   "ember": 1,
+   "extremespeed": 49,
+   "odorsleuth": 1,
+   "roar": 1
+  }
+ },
+ "ariados": {
+  "event_only": [],
+  "levelup": {
+   "agility": 53,
+   "constrict": 1,
+   "furyswipes": 34,
+   "leechlife": 25,
+   "nightshade": 17,
+   "poisonsting": 1,
+   "psychic": 63,
+   "scaryface": 1,
+   "spiderweb": 43,
+   "stringshot": 1
+  }
+ },
+ "armaldo": {
+  "event_only": [],
+  "levelup": {
+   "ancientpower": 37,
+   "furycutter": 46,
+   "harden": 1,
+   "metalclaw": 25,
+   "mudsport": 1,
+   "protect": 31,
+   "rockblast": 64,
+   "scratch": 1,
+   "slash": 55,
+   "watergun": 1
+  }
+ },
+ "aron": {
+  "event_only": [],
+  "levelup": {
+   "doubleedge": 44,
+   "harden": 4,
+   "headbutt": 10,
+   "irondefense": 17,
+   "irontail": 29,
+   "metalclaw": 13,
+   "metalsound": 39,
+   "mudslap": 7,
+   "protect": 34,
+   "roar": 21,
+   "tackle": 1,
+   "takedown": 25
+  }
+ },
+ "articuno": {
+  "event_only": [
+   "extrasensory",
+   "haze",
+   "healbell"
+  ],
+  "levelup": {
+   "agility": 25,
+   "blizzard": 73,
+   "gust": 1,
+   "icebeam": 49,
+   "mindreader": 37,
+   "mist": 13,
+   "powdersnow": 1,
+   "reflect": 61,
+   "sheercold": 85
+  }
+ },
+ "azumarill": {
+  "event_only": [],
+  "levelup": {
+   "bubblebeam": 24,
+   "defensecurl": 1,
+   "doubleedge": 34,
+   "hydropump": 57,
+   "raindance": 45,
+   "rollout": 15,
+   "tackle": 1,
+   "tailwhip": 1,
+   "watergun": 1
+  }
+ },
+ "azurill": {
+  "event_only": [],
+  "levelup": {
+   "bubble": 10,
+   "charm": 3,
+   "slam": 15,
+   "splash": 1,
+   "tailwhip": 6,
+   "watergun": 21
+  }
+ },
+ "bagon": {
+  "event_only": [
+   "irondefense",
+   "wish"
+  ],
+  "levelup": {
+   "bite": 5,
+   "crunch": 41,
+   "doubleedge": 53,
+   "dragonbreath": 33,
+   "dragonclaw": 49,
+   "ember": 25,
+   "focusenergy": 21,
+   "headbutt": 17,
+   "leer": 9,
+   "rage": 1,
+   "scaryface": 37
+  }
+ },
+ "baltoy": {
+  "event_only": [
+   "refresh"
+  ],
+  "levelup": {
+   "ancientpower": 25,
+   "confusion": 1,
+   "cosmicpower": 37,
+   "explosion": 45,
+   "harden": 3,
+   "mudslap": 7,
+   "psybeam": 11,
+   "rapidspin": 5,
+   "rocktomb": 15,
+   "sandstorm": 31,
+   "selfdestruct": 19
+  }
+ },
+ "banette": {
+  "event_only": [
+   "helpinghand"
+  ],
+  "levelup": {
+   "curse": 1,
+   "feintattack": 39,
+   "grudge": 64,
+   "knockoff": 1,
+   "nightshade": 1,
+   "screech": 1,
+   "shadowball": 48,
+   "snatch": 55,
+   "spite": 25,
+   "willowisp": 32
+  }
+ },
+ "barboach": {
+  "event_only": [],
+  "levelup": {
+   "amnesia": 21,
+   "earthquake": 31,
+   "fissure": 41,
+   "futuresight": 36,
+   "magnitude": 16,
+   "mudslap": 1,
+   "mudsport": 6,
+   "rest": 26,
+   "snore": 26,
+   "watergun": 11,
+   "watersport": 6
+  }
+ },
+ "bayleef": {
+  "event_only": [],
+  "levelup": {
+   "bodyslam": 31,
+   "growl": 1,
+   "lightscreen": 39,
+   "poisonpowder": 15,
+   "razorleaf": 1,
+   "reflect": 1,
+   "safeguard": 47,
+   "solarbeam": 55,
+   "synthesis": 23,
+   "tackle": 1
+  }
+ },
+ "beautifly": {
+  "event_only": [],
+  "levelup": {
+   "absorb": 1,
+   "attract": 31,
+   "gigadrain": 38,
+   "gust": 13,
+   "megadrain": 24,
+   "morningsun": 20,
+   "silverwind": 34,
+   "stunspore": 17,
+   "whirlwind": 27
+  }
+ },
+ "beedrill": {
+  "event_only": [
+   "batonpass"
+  ],
+  "levelup": {
+   "agility": 40,
+   "endeavor": 45,
+   "focusenergy": 15,
+   "furyattack": 1,
+   "pinmissile": 35,
+   "pursuit": 30,
+   "rage": 25,
+   "twineedle": 20
+  }
+ },
+ "beldum": {
+  "event_only": [],
+  "levelup": {
+   "takedown": 1
+  }
+ },
+ "bellossom": {
+  "event_only": [],
+  "levelup": {
+   "absorb": 1,
+   "magicalleaf": 1,
+   "petaldance": 44,
+   "solarbeam": 55,
+   "stunspore": 1,
+   "sweetscent": 1
+  }
+ },
+ "bellsprout": {
+  "event_only": [
+   "teeterdance"
+  ],
+  "levelup": {
+   "acid": 23,
+   "growth": 6,
+   "poisonpowder": 17,
+   "razorleaf": 37,
+   "slam": 45,
+   "sleeppowder": 15,
+   "stunspore": 19,
+   "sweetscent": 30,
+   "vinewhip": 1,
+   "wrap": 11
+  }
+ },
+ "blastoise": {
+  "event_only": [],
+  "levelup": {
+   "bite": 19,
+   "bubble": 1,
+   "hydropump": 68,
+   "protect": 31,
+   "raindance": 42,
+   "rapidspin": 25,
+   "skullbash": 55,
+   "tackle": 1,
+   "tailwhip": 1,
+   "watergun": 13,
+   "withdraw": 1
+  }
+ },
+ "blaziken": {
+  "event_only": [],
+  "levelup": {
+   "blazekick": 36,
+   "bulkup": 28,
+   "doublekick": 16,
+   "ember": 1,
+   "firepunch": 1,
+   "focusenergy": 1,
+   "growl": 1,
+   "mirrormove": 49,
+   "peck": 17,
+   "quickattack": 32,
+   "sandattack": 21,
+   "scratch": 1,
+   "skyuppercut": 59,
+   "slash": 42
+  }
+ },
+ "blissey": {
+  "event_only": [],
+  "levelup": {
+   "defensecurl": 33,
+   "doubleedge": 47,
+   "doubleslap": 13,
+   "eggbomb": 28,
+   "growl": 1,
+   "lightscreen": 40,
+   "minimize": 18,
+   "pound": 1,
+   "refresh": 7,
+   "sing": 23,
+   "softboiled": 10,
+   "tailwhip": 4
+  }
+ },
+ "breloom": {
+  "event_only": [],
+  "levelup": {
+   "absorb": 1,
+   "counter": 28,
+   "dynamicpunch": 54,
+   "headbutt": 22,
+   "leechseed": 1,
+   "machpunch": 23,
+   "megadrain": 16,
+   "mindreader": 45,
+   "skyuppercut": 36,
+   "stunspore": 1,
+   "tackle": 1
+  }
+ },
+ "bulbasaur": {
+  "event_only": [],
+  "levelup": {
+   "growl": 4,
+   "growth": 32,
+   "leechseed": 7,
+   "poisonpowder": 15,
+   "razorleaf": 20,
+   "sleeppowder": 15,
+   "solarbeam": 46,
+   "sweetscent": 25,
+   "synthesis": 39,
+   "tackle": 1,
+   "vinewhip": 10
+  }
+ },
+ "butterfree": {
+  "event_only": [
+   "morningsun"
+  ],
+  "levelup": {
+   "confusion": 1,
+   "gust": 28,
+   "poisonpowder": 13,
+   "psybeam": 34,
+   "safeguard": 40,
+   "silverwind": 47,
+   "sleeppowder": 15,
+   "stunspore": 14,
+   "supersonic": 18,
+   "whirlwind": 23
+  }
+ },
+ "cacnea": {
+  "event_only": [
+   "encore"
+  ],
+  "levelup": {
+   "absorb": 5,
+   "cottonspore": 41,
+   "destinybond": 49,
+   "feintattack": 29,
+   "growth": 9,
+   "ingrain": 25,
+   "leechseed": 13,
+   "leer": 1,
+   "needlearm": 37,
+   "pinmissile": 21,
+   "poisonsting": 1,
+   "sandattack": 17,
+   "sandstorm": 45,
+   "spikes": 33
+  }
+ },
+ "cacturne": {
+  "event_only": [],
+  "levelup": {
+   "absorb": 1,
+   "cottonspore": 47,
+   "destinybond": 59,
+   "feintattack": 29,
+   "growth": 1,
+   "ingrain": 25,
+   "leechseed": 13,
+   "leer": 1,
+   "needlearm": 41,
+   "pinmissile": 21,
+   "poisonsting": 1,
+   "revenge": 1,
+   "sandattack": 17,
+   "sandstorm": 53,
+   "spikes": 35
+  }
+ },
+ "camerupt": {
+  "event_only": [],
+  "levelup": {
+   "amnesia": 31,
+   "earthquake": 37,
+   "ember": 1,
+   "eruption": 45,
+   "fissure": 55,
+   "focusenergy": 25,
+   "growl": 1,
+   "magnitude": 1,
+   "rockslide": 33,
+   "tackle": 1,
+   "takedown": 29
+  }
+ },
+ "carvanha": {
+  "event_only": [
+   "refresh"
+  ],
+  "levelup": {
+   "agility": 43,
+   "bite": 1,
+   "crunch": 22,
+   "focusenergy": 13,
+   "leer": 1,
+   "rage": 7,
+   "scaryface": 16,
+   "screech": 28,
+   "swagger": 37,
+   "takedown": 31
+  }
+ },
+ "cascoon": {
+  "event_only": [],
+  "levelup": {
+   "harden": 1
+  }
+ },
+ "castform": {
+  "event_only": [],
+  "levelup": {
+   "ember": 10,
+   "hail": 20,
+   "powdersnow": 10,
+   "raindance": 20,
+   "sunnyday": 20,
+   "tackle": 1,
+   "watergun": 10,
+   "weatherball": 30
+  }
+ },
+ "caterpie": {
+  "event_only": [],
+  "levelup": {
+   "stringshot": 1,
+   "tackle": 1
+  }
+ },
+ "celebi": {
+  "event_only": [],
+  "levelup": {
+   "ancientpower": 20,
+   "batonpass": 40,
+   "confusion": 1,
+   "futuresight": 30,
+   "healbell": 1,
+   "leechseed": 1,
+   "perishsong": 50,
+   "recover": 1,
+   "safeguard": 10
+  }
+ },
+ "chansey": {
+  "event_only": [
+   "sweetkiss",
+   "sweetscent",
+   "wish"
+  ],
+  "levelup": {
+   "defensecurl": 41,
+   "doubleedge": 57,
+   "doubleslap": 17,
+   "eggbomb": 35,
+   "growl": 1,
+   "lightscreen": 49,
+   "minimize": 23,
+   "pound": 1,
+   "refresh": 9,
+   "sing": 29,
+   "softboiled": 13,
+   "tailwhip": 5
+  }
+ },
+ "charizard": {
+  "event_only": [],
+  "levelup": {
+   "dragonrage": 54,
+   "ember": 1,
+   "firespin": 64,
+   "flamethrower": 34,
+   "growl": 1,
+   "heatwave": 1,
+   "metalclaw": 1,
+   "rage": 20,
+   "scaryface": 27,
+   "scratch": 1,
+   "slash": 44,
+   "smokescreen": 1,
+   "wingattack": 36
+  }
+ },
+ "charmander": {
+  "event_only": [],
+  "levelup": {
+   "dragonrage": 43,
+   "ember": 7,
+   "firespin": 49,
+   "flamethrower": 31,
+   "growl": 1,
+   "metalclaw": 13,
+   "rage": 19,
+   "scaryface": 25,
+   "scratch": 1,
+   "slash": 37,
+   "smokescreen": 13
+  }
+ },
+ "charmeleon": {
+  "event_only": [],
+  "levelup": {
+   "dragonrage": 48,
+   "ember": 1,
+   "firespin": 55,
+   "flamethrower": 34,
+   "growl": 1,
+   "metalclaw": 13,
+   "rage": 20,
+   "scaryface": 27,
+   "scratch": 1,
+   "slash": 41,
+   "smokescreen": 13
+  }
+ },
+ "chikorita": {
+  "event_only": [
+   "frenzyplant"
+  ],
+  "levelup": {
+   "bodyslam": 29,
+   "growl": 1,
+   "lightscreen": 36,
+   "poisonpowder": 15,
+   "razorleaf": 8,
+   "reflect": 12,
+   "safeguard": 43,
+   "solarbeam": 50,
+   "synthesis": 22,
+   "tackle": 1
+  }
+ },
+ "chimecho": {
+  "event_only": [],
+  "levelup": {
+   "astonish": 9,
+   "confusion": 14,
+   "doubleedge": 33,
+   "growl": 6,
+   "healbell": 38,
+   "psychic": 46,
+   "psywave": 30,
+   "safeguard": 41,
+   "takedown": 17,
+   "uproar": 22,
+   "wrap": 1,
+   "yawn": 25
+  }
+ },
+ "chinchou": {
+  "event_only": [],
+  "levelup": {
+   "bubble": 1,
+   "charge": 49,
+   "confuseray": 29,
+   "flail": 13,
+   "hydropump": 41,
+   "spark": 25,
+   "supersonic": 5,
+   "takedown": 37,
+   "thunderwave": 1,
+   "watergun": 17
+  }
+ },
+ "clamperl": {
+  "event_only": [],
+  "levelup": {
+   "clamp": 1,
+   "irondefense": 1,
+   "watergun": 1,
+   "whirlpool": 1
+  }
+ },
+ "claydol": {
+  "event_only": [],
+  "levelup": {
+   "ancientpower": 25,
+   "confusion": 1,
+   "cosmicpower": 42,
+   "explosion": 55,
+   "harden": 1,
+   "hyperbeam": 36,
+   "mudslap": 7,
+   "psybeam": 11,
+   "rapidspin": 1,
+   "rocktomb": 15,
+   "sandstorm": 31,
+   "selfdestruct": 19,
+   "teleport": 1
+  }
+ },
+ "clefable": {
+  "event_only": [],
+  "levelup": {
+   "doubleslap": 1,
+   "metronome": 1,
+   "minimize": 1,
+   "sing": 1
+  }
+ },
+ "clefairy": {
+  "event_only": [],
+  "levelup": {
+   "cosmicpower": 33,
+   "defensecurl": 25,
+   "doubleslap": 13,
+   "encore": 5,
+   "followme": 17,
+   "growl": 1,
+   "lightscreen": 41,
+   "meteormash": 45,
+   "metronome": 29,
+   "minimize": 21,
+   "moonlight": 37,
+   "pound": 1,
+   "sing": 9
+  }
+ },
+ "cleffa": {
+  "event_only": [],
+  "levelup": {
+   "charm": 1,
+   "encore": 4,
+   "magicalleaf": 17,
+   "pound": 1,
+   "sing": 8,
+   "sweetkiss": 13
+  }
+ },
+ "cloyster": {
+  "event_only": [],
+  "levelup": {
+   "aurorabeam": 1,
+   "protect": 1,
+   "spikecannon": 41,
+   "spikes": 33,
+   "supersonic": 1,
+   "withdraw": 1
+  }
+ },
+ "combusken": {
+  "event_only": [],
+  "levelup": {
+   "bulkup": 28,
+   "doublekick": 16,
+   "ember": 1,
+   "focusenergy": 1,
+   "growl": 1,
+   "mirrormove": 43,
+   "peck": 17,
+   "quickattack": 32,
+   "sandattack": 21,
+   "scratch": 1,
+   "skyuppercut": 50,
+   "slash": 39
+  }
+ },
+ "corphish": {
+  "event_only": [
+   "watersport"
+  ],
+  "levelup": {
+   "bubble": 1,
+   "bubblebeam": 19,
+   "crabhammer": 34,
+   "crunch": 43,
+   "guillotine": 44,
+   "harden": 7,
+   "knockoff": 25,
+   "leer": 13,
+   "protect": 22,
+   "swordsdance": 37,
+   "taunt": 31,
+   "visegrip": 10
+  }
+ },
+ "corsola": {
+  "event_only": [
+   "mudsport"
+  ],
+  "levelup": {
+   "ancientpower": 45,
+   "bubble": 12,
+   "bubblebeam": 23,
+   "harden": 6,
+   "mirrorcoat": 39,
+   "recover": 17,
+   "refresh": 17,
+   "rockblast": 34,
+   "spikecannon": 28,
+   "tackle": 1
+  }
+ },
+ "cradily": {
+  "event_only": [],
+  "levelup": {
+   "acid": 1,
+   "amnesia": 36,
+   "ancientpower": 48,
+   "astonish": 1,
+   "confuseray": 29,
+   "constrict": 1,
+   "ingrain": 1,
+   "spitup": 60,
+   "stockpile": 60,
+   "swallow": 60
+  }
+ },
+ "crawdaunt": {
+  "event_only": [],
+  "levelup": {
+   "bubble": 1,
+   "bubblebeam": 19,
+   "crabhammer": 38,
+   "crunch": 51,
+   "guillotine": 52,
+   "harden": 1,
+   "knockoff": 25,
+   "leer": 1,
+   "protect": 22,
+   "swordsdance": 43,
+   "taunt": 33,
+   "visegrip": 1
+  }
+ },
+ "crobat": {
+  "event_only": [],
+  "levelup": {
+   "aircutter": 35,
+   "astonish": 1,
+   "bite": 16,
+   "confuseray": 28,
+   "haze": 56,
+   "leechlife": 1,
+   "meanlook": 42,
+   "poisonfang": 49,
+   "screech": 1,
+   "supersonic": 1,
+   "wingattack": 21
+  }
+ },
+ "croconaw": {
+  "event_only": [],
+  "levelup": {
+   "bite": 21,
+   "hydropump": 55,
+   "leer": 1,
+   "rage": 1,
+   "scaryface": 28,
+   "scratch": 1,
+   "screech": 45,
+   "slash": 37,
+   "watergun": 13
+  }
+ },
+ "cubone": {
+  "event_only": [],
+  "levelup": {
+   "boneclub": 9,
+   "bonemerang": 25,
+   "bonerush": 41,
+   "doubleedge": 45,
+   "falseswipe": 33,
+   "focusenergy": 21,
+   "growl": 1,
+   "headbutt": 13,
+   "leer": 17,
+   "rage": 29,
+   "tailwhip": 5,
+   "thrash": 37
+  }
+ },
+ "cyndaquil": {
+  "event_only": [
+   "blastburn"
+  ],
+  "levelup": {
+   "ember": 12,
+   "flamethrower": 46,
+   "flamewheel": 27,
+   "leer": 1,
+   "quickattack": 19,
+   "smokescreen": 6,
+   "swift": 36,
+   "tackle": 1
+  }
+ },
+ "delcatty": {
+  "event_only": [
+   "sweetkiss"
+  ],
+  "levelup": {
+   "attract": 1,
+   "doubleslap": 1,
+   "growl": 1,
+   "sing": 1
+  }
+ },
+ "delibird": {
+  "event_only": [],
+  "levelup": {
+   "present": 1
+  }
+ },
+ "deoxys": {
+  "event_only": [
+   "superpower"
+  ],
+  "levelup": {
+   "agility": 35,
+   "amnesia": 35,
+   "cosmicpower": 35,
+   "counter": 50,
+   "doubleteam": 10,
+   "extremespeed": 50,
+   "hyperbeam": 50,
+   "irondefense": 35,
+   "knockoff": 15,
+   "leer": 1,
+   "mirrorcoat": 50,
+   "nightshade": 5,
+   "psychic": 25,
+   "psychoboost": 45,
+   "pursuit": 20,
+   "recover": 40,
+   "snatch": 30,
+   "spikes": 20,
+   "swift": 30,
+   "taunt": 15,
+   "teleport": 10,
+   "wrap": 1,
+   "zapcannon": 40
+  }
+ },
+ "dewgong": {
+  "event_only": [],
+  "levelup": {
+   "aurorabeam": 1,
+   "growl": 1,
+   "headbutt": 1,
+   "icebeam": 51,
+   "icywind": 1,
+   "rest": 29,
+   "safeguard": 64,
+   "sheercold": 34,
+   "signalbeam": 1,
+   "takedown": 42
+  }
+ },
+ "diglett": {
+  "event_only": [],
+  "levelup": {
+   "dig": 17,
+   "earthquake": 41,
+   "fissure": 49,
+   "furyswipes": 21,
+   "growl": 5,
+   "magnitude": 9,
+   "mudslap": 25,
+   "sandattack": 1,
+   "scratch": 1,
+   "slash": 33
+  }
+ },
+ "ditto": {
+  "event_only": [],
+  "levelup": {
+   "transform": 1
+  }
+ },
+ "dodrio": {
+  "event_only": [
+   "batonpass"
+  ],
+  "levelup": {
+   "agility": 60,
+   "drillpeck": 47,
+   "furyattack": 1,
+   "growl": 1,
+   "peck": 1,
+   "pursuit": 1,
+   "rage": 25,
+   "triattack": 21,
+   "uproar": 38
+  }
+ },
+ "doduo": {
+  "event_only": [],
+  "levelup": {
+   "agility": 45,
+   "drillpeck": 37,
+   "furyattack": 13,
+   "growl": 1,
+   "peck": 1,
+   "pursuit": 9,
+   "rage": 25,
+   "triattack": 21,
+   "uproar": 33
+  }
+ },
+ "donphan": {
+  "event_only": [],
+  "levelup": {
+   "defensecurl": 9,
+   "earthquake": 49,
+   "flail": 17,
+   "furyattack": 25,
+   "growl": 1,
+   "hornattack": 1,
+   "odorsleuth": 1,
+   "rapidspin": 41,
+   "rollout": 33
+  }
+ },
+ "dragonair": {
+  "event_only": [],
+  "levelup": {
+   "agility": 38,
+   "dragonrage": 22,
+   "hyperbeam": 65,
+   "leer": 1,
+   "outrage": 56,
+   "safeguard": 47,
+   "slam": 29,
+   "thunderwave": 1,
+   "twister": 1,
+   "wrap": 1
+  }
+ },
+ "dragonite": {
+  "event_only": [
+   "dragondance",
+   "healbell"
+  ],
+  "levelup": {
+   "agility": 38,
+   "dragonrage": 22,
+   "hyperbeam": 75,
+   "leer": 1,
+   "outrage": 61,
+   "safeguard": 47,
+   "slam": 29,
+   "thunderwave": 1,
+   "twister": 1,
+   "wingattack": 55,
+   "wrap": 1
+  }
+ },
+ "dratini": {
+  "event_only": [],
+  "levelup": {
+   "agility": 36,
+   "dragonrage": 22,
+   "hyperbeam": 57,
+   "leer": 1,
+   "outrage": 50,
+   "safeguard": 43,
+   "slam": 29,
+   "thunderwave": 8,
+   "twister": 15,
+   "wrap": 1
+  }
+ },
+ "drowzee": {
+  "event_only": [
+   "bellydrum",
+   "wish"
+  ],
+  "levelup": {
+   "confusion": 11,
+   "disable": 7,
+   "futuresight": 45,
+   "headbutt": 17,
+   "hypnosis": 1,
+   "meditate": 27,
+   "poisongas": 21,
+   "pound": 1,
+   "psychic": 31,
+   "psychup": 37,
+   "swagger": 41
+  }
+ },
+ "dugtrio": {
+  "event_only": [
+   "charm",
+   "sandstorm"
+  ],
+  "levelup": {
+   "dig": 17,
+   "earthquake": 51,
+   "fissure": 64,
+   "furyswipes": 21,
+   "growl": 1,
+   "magnitude": 9,
+   "mudslap": 25,
+   "sandattack": 1,
+   "sandtomb": 26,
+   "scratch": 1,
+   "slash": 38,
+   "triattack": 1
+  }
+ },
+ "dunsparce": {
+  "event_only": [],
+  "levelup": {
+   "defensecurl": 4,
+   "endeavor": 41,
+   "flail": 44,
+   "glare": 14,
+   "pursuit": 24,
+   "rage": 1,
+   "rollout": 21,
+   "screech": 31,
+   "spite": 21,
+   "takedown": 34,
+   "yawn": 11
+  }
+ },
+ "dusclops": {
+  "event_only": [],
+  "levelup": {
+   "astonish": 16,
+   "bind": 1,
+   "confuseray": 23,
+   "curse": 34,
+   "disable": 1,
+   "foresight": 12,
+   "futuresight": 58,
+   "leer": 1,
+   "meanlook": 51,
+   "nightshade": 1,
+   "pursuit": 27,
+   "shadowpunch": 37,
+   "willowisp": 41
+  }
+ },
+ "duskull": {
+  "event_only": [
+   "helpinghand"
+  ],
+  "levelup": {
+   "astonish": 16,
+   "confuseray": 23,
+   "curse": 34,
+   "disable": 5,
+   "foresight": 12,
+   "futuresight": 49,
+   "leer": 1,
+   "meanlook": 45,
+   "nightshade": 1,
+   "pursuit": 27,
+   "willowisp": 38
+  }
+ },
+ "dustox": {
+  "event_only": [],
+  "levelup": {
+   "confusion": 1,
+   "gust": 13,
+   "lightscreen": 31,
+   "moonlight": 20,
+   "protect": 17,
+   "psybeam": 24,
+   "silverwind": 34,
+   "toxic": 38,
+   "whirlwind": 27
+  }
+ },
+ "eevee": {
+  "event_only": [],
+  "levelup": {
+   "batonpass": 36,
+   "bite": 30,
+   "growl": 16,
+   "helpinghand": 1,
+   "quickattack": 23,
+   "sandattack": 8,
+   "tackle": 1,
+   "tailwhip": 1,
+   "takedown": 42
+  }
+ },
+ "ekans": {
+  "event_only": [],
+  "levelup": {
+   "acid": 32,
+   "bite": 13,
+   "glare": 20,
+   "haze": 44,
+   "leer": 1,
+   "poisonsting": 8,
+   "screech": 25,
+   "spitup": 37,
+   "stockpile": 37,
+   "swallow": 37,
+   "wrap": 1
+  }
+ },
+ "electabuzz": {
+  "event_only": [
+   "crosschop",
+   "followme"
+  ],
+  "levelup": {
+   "leer": 1,
+   "lightscreen": 17,
+   "quickattack": 1,
+   "screech": 36,
+   "swift": 25,
+   "thunder": 58,
+   "thunderbolt": 47,
+   "thunderpunch": 1
+  }
+ },
+ "electrike": {
+  "event_only": [],
+  "levelup": {
+   "bite": 33,
+   "charge": 41,
+   "howl": 12,
+   "leer": 9,
+   "odorsleuth": 25,
+   "quickattack": 17,
+   "roar": 28,
+   "spark": 20,
+   "tackle": 1,
+   "thunder": 36,
+   "thunderwave": 4
+  }
+ },
+ "electrode": {
+  "event_only": [],
+  "levelup": {
+   "charge": 1,
+   "explosion": 54,
+   "lightscreen": 41,
+   "mirrorcoat": 59,
+   "rollout": 34,
+   "screech": 1,
+   "selfdestruct": 27,
+   "sonicboom": 1,
+   "spark": 21,
+   "swift": 48,
+   "tackle": 1
+  }
+ },
+ "elekid": {
+  "event_only": [],
+  "levelup": {
+   "leer": 1,
+   "lightscreen": 17,
+   "quickattack": 1,
+   "screech": 33,
+   "swift": 25,
+   "thunder": 49,
+   "thunderbolt": 41,
+   "thunderpunch": 9
+  }
+ },
+ "entei": {
+  "event_only": [],
+  "levelup": {
+   "bite": 1,
+   "calmmind": 81,
+   "ember": 11,
+   "fireblast": 71,
+   "firespin": 31,
+   "flamethrower": 51,
+   "leer": 1,
+   "roar": 21,
+   "stomp": 41,
+   "swagger": 61
+  }
+ },
+ "espeon": {
+  "event_only": [],
+  "levelup": {
+   "confusion": 16,
+   "helpinghand": 1,
+   "morningsun": 52,
+   "psybeam": 36,
+   "psychic": 47,
+   "psychup": 42,
+   "quickattack": 23,
+   "sandattack": 8,
+   "swift": 30,
+   "tackle": 1,
+   "tailwhip": 1
+  }
+ },
+ "exeggcute": {
+  "event_only": [
+   "sweetscent",
+   "wish"
+  ],
+  "levelup": {
+   "barrage": 1,
+   "confusion": 19,
+   "hypnosis": 1,
+   "leechseed": 13,
+   "poisonpowder": 31,
+   "reflect": 7,
+   "sleeppowder": 37,
+   "solarbeam": 43,
+   "stunspore": 25,
+   "uproar": 1
+  }
+ },
+ "exeggutor": {
+  "event_only": [
+   "ancientpower",
+   "refresh"
+  ],
+  "levelup": {
+   "barrage": 1,
+   "confusion": 1,
+   "eggbomb": 31,
+   "hypnosis": 1,
+   "stomp": 19
+  }
+ },
+ "exploud": {
+  "event_only": [],
+  "levelup": {
+   "astonish": 1,
+   "howl": 1,
+   "hyperbeam": 40,
+   "hypervoice": 63,
+   "pound": 1,
+   "rest": 55,
+   "roar": 45,
+   "screech": 37,
+   "sleeptalk": 55,
+   "stomp": 29,
+   "supersonic": 23,
+   "uproar": 1
+  }
+ },
+ "farfetchd": {
+  "event_only": [
+   "batonpass",
+   "wish",
+   "yawn"
+  ],
+  "levelup": {
+   "agility": 36,
+   "falseswipe": 46,
+   "furyattack": 16,
+   "furycutter": 26,
+   "knockoff": 21,
+   "leer": 11,
+   "peck": 1,
+   "sandattack": 6,
+   "slash": 41,
+   "swordsdance": 31
+  }
+ },
+ "fearow": {
+  "event_only": [],
+  "levelup": {
+   "agility": 47,
+   "drillpeck": 40,
+   "furyattack": 1,
+   "growl": 1,
+   "leer": 1,
+   "mirrormove": 32,
+   "peck": 1,
+   "pursuit": 26
+  }
+ },
+ "feebas": {
+  "event_only": [],
+  "levelup": {
+   "flail": 30,
+   "splash": 1,
+   "tackle": 15
+  }
+ },
+ "feraligatr": {
+  "event_only": [],
+  "levelup": {
+   "bite": 21,
+   "hydropump": 58,
+   "leer": 1,
+   "rage": 1,
+   "scaryface": 28,
+   "scratch": 1,
+   "screech": 47,
+   "slash": 38,
+   "watergun": 1
+  }
+ },
+ "flaaffy": {
+  "event_only": [],
+  "levelup": {
+   "cottonspore": 27,
+   "growl": 1,
+   "lightscreen": 36,
+   "tackle": 1,
+   "thunder": 45,
+   "thundershock": 1,
+   "thunderwave": 18
+  }
+ },
+ "flareon": {
+  "event_only": [],
+  "levelup": {
+   "bite": 30,
+   "ember": 16,
+   "firespin": 36,
+   "flamethrower": 52,
+   "helpinghand": 1,
+   "leer": 47,
+   "quickattack": 23,
+   "sandattack": 8,
+   "smog": 42,
+   "tackle": 1,
+   "tailwhip": 1
+  }
+ },
+ "flygon": {
+  "event_only": [],
+  "levelup": {
+   "bite": 1,
+   "crunch": 33,
+   "dragonbreath": 35,
+   "feintattack": 1,
+   "hyperbeam": 65,
+   "sandattack": 1,
+   "sandstorm": 53,
+   "sandtomb": 1,
+   "screech": 41
+  }
+ },
+ "forretress": {
+  "event_only": [],
+  "levelup": {
+   "bide": 29,
+   "doubleedge": 59,
+   "explosion": 39,
+   "protect": 1,
+   "rapidspin": 22,
+   "selfdestruct": 1,
+   "spikes": 49,
+   "tackle": 1,
+   "takedown": 15,
+   "zapcannon": 31
+  }
+ },
+ "furret": {
+  "event_only": [],
+  "levelup": {
+   "amnesia": 59,
+   "defensecurl": 1,
+   "followme": 37,
+   "furyswipes": 12,
+   "helpinghand": 19,
+   "quickattack": 1,
+   "rest": 48,
+   "scratch": 1,
+   "slam": 28
+  }
+ },
+ "gardevoir": {
+  "event_only": [],
+  "levelup": {
+   "calmmind": 21,
+   "confusion": 1,
+   "doubleteam": 1,
+   "dreameater": 60,
+   "futuresight": 42,
+   "growl": 1,
+   "hypnosis": 51,
+   "imprison": 33,
+   "psychic": 26,
+   "teleport": 1
+  }
+ },
+ "gastly": {
+  "event_only": [],
+  "levelup": {
+   "confuseray": 21,
+   "curse": 13,
+   "destinybond": 33,
+   "dreameater": 28,
+   "hypnosis": 1,
+   "lick": 1,
+   "meanlook": 13,
+   "nightmare": 41,
+   "nightshade": 16,
+   "shadowball": 36,
+   "spite": 8
+  }
+ },
+ "gengar": {
+  "event_only": [],
+  "levelup": {
+   "confuseray": 21,
+   "curse": 13,
+   "destinybond": 39,
+   "dreameater": 31,
+   "hypnosis": 1,
+   "lick": 1,
+   "meanlook": 13,
+   "nightmare": 53,
+   "nightshade": 16,
+   "shadowball": 45,
+   "shadowpunch": 25,
+   "spite": 1
+  }
+ },
+ "geodude": {
+  "event_only": [],
+  "levelup": {
+   "defensecurl": 1,
+   "doubleedge": 46,
+   "earthquake": 36,
+   "explosion": 41,
+   "magnitude": 16,
+   "mudsport": 6,
+   "rockblast": 31,
+   "rockthrow": 11,
+   "rollout": 26,
+   "selfdestruct": 21,
+   "tackle": 1
+  }
+ },
+ "girafarig": {
+  "event_only": [],
+  "levelup": {
+   "agility": 31,
+   "astonish": 7,
+   "batonpass": 37,
+   "confusion": 13,
+   "crunch": 49,
+   "growl": 1,
+   "odorsleuth": 25,
+   "psybeam": 43,
+   "stomp": 19,
+   "tackle": 1
+  }
+ },
+ "glalie": {
+  "event_only": [],
+  "levelup": {
+   "bite": 1,
+   "blizzard": 53,
+   "crunch": 28,
+   "doubleteam": 1,
+   "hail": 42,
+   "headbutt": 19,
+   "icebeam": 34,
+   "icywind": 16,
+   "leer": 1,
+   "powdersnow": 1,
+   "protect": 25,
+   "sheercold": 61
+  }
+ },
+ "gligar": {
+  "event_only": [],
+  "levelup": {
+   "feintattack": 28,
+   "guillotine": 52,
+   "harden": 13,
+   "poisonsting": 1,
+   "quickattack": 20,
+   "sandattack": 6,
+   "screech": 44,
+   "slash": 36
+  }
+ },
+ "gloom": {
+  "event_only": [],
+  "levelup": {
+   "absorb": 1,
+   "acid": 24,
+   "moonlight": 35,
+   "petaldance": 44,
+   "poisonpowder": 1,
+   "sleeppowder": 18,
+   "stunspore": 16,
+   "sweetscent": 1
+  }
+ },
+ "golbat": {
+  "event_only": [],
+  "levelup": {
+   "aircutter": 35,
+   "astonish": 1,
+   "bite": 16,
+   "confuseray": 28,
+   "haze": 56,
+   "leechlife": 1,
+   "meanlook": 42,
+   "poisonfang": 49,
+   "screech": 1,
+   "supersonic": 1,
+   "wingattack": 21
+  }
+ },
+ "goldeen": {
+  "event_only": [],
+  "levelup": {
+   "agility": 52,
+   "flail": 24,
+   "furyattack": 29,
+   "hornattack": 15,
+   "horndrill": 43,
+   "megahorn": 57,
+   "peck": 1,
+   "supersonic": 10,
+   "tailwhip": 1,
+   "waterfall": 38,
+   "watersport": 1
+  }
+ },
+ "golduck": {
+  "event_only": [
+   "charm"
+  ],
+  "levelup": {
+   "confusion": 16,
+   "disable": 1,
+   "furyswipes": 44,
+   "hydropump": 58,
+   "psychup": 31,
+   "scratch": 1,
+   "screech": 23,
+   "tailwhip": 1,
+   "watersport": 1
+  }
+ },
+ "golem": {
+  "event_only": [],
+  "levelup": {
+   "defensecurl": 1,
+   "doubleedge": 62,
+   "earthquake": 45,
+   "explosion": 53,
+   "magnitude": 16,
+   "mudsport": 1,
+   "rockblast": 37,
+   "rockthrow": 1,
+   "rollout": 29,
+   "selfdestruct": 21,
+   "tackle": 1
+  }
+ },
+ "gorebyss": {
+  "event_only": [],
+  "levelup": {
+   "agility": 15,
+   "amnesia": 29,
+   "batonpass": 43,
+   "confusion": 8,
+   "hydropump": 50,
+   "psychic": 36,
+   "waterpulse": 22,
+   "whirlpool": 1
+  }
+ },
+ "granbull": {
+  "event_only": [],
+  "levelup": {
+   "bite": 13,
+   "charm": 8,
+   "crunch": 61,
+   "lick": 19,
+   "rage": 38,
+   "roar": 28,
+   "scaryface": 1,
+   "tackle": 1,
+   "tailwhip": 4,
+   "takedown": 49
+  }
+ },
+ "graveler": {
+  "event_only": [],
+  "levelup": {
+   "defensecurl": 1,
+   "doubleedge": 62,
+   "earthquake": 45,
+   "explosion": 53,
+   "magnitude": 16,
+   "mudsport": 1,
+   "rockblast": 37,
+   "rockthrow": 1,
+   "rollout": 29,
+   "selfdestruct": 21,
+   "tackle": 1
+  }
+ },
+ "grimer": {
+  "event_only": [
+   "helpinghand"
+  ],
+  "levelup": {
+   "acidarmor": 34,
+   "disable": 8,
+   "harden": 4,
+   "memento": 53,
+   "minimize": 19,
+   "poisongas": 1,
+   "pound": 1,
+   "screech": 26,
+   "sludge": 13,
+   "sludgebomb": 43
+  }
+ },
+ "groudon": {
+  "event_only": [],
+  "levelup": {
+   "ancientpower": 15,
+   "bulkup": 30,
+   "earthquake": 35,
+   "eruption": 75,
+   "fireblast": 45,
+   "fissure": 60,
+   "mudshot": 1,
+   "rest": 50,
+   "scaryface": 5,
+   "slash": 20,
+   "solarbeam": 65
+  }
+ },
+ "grovyle": {
+  "event_only": [],
+  "levelup": {
+   "absorb": 1,
+   "agility": 35,
+   "detect": 47,
+   "falseswipe": 53,
+   "furycutter": 16,
+   "leafblade": 29,
+   "leer": 1,
+   "pound": 1,
+   "pursuit": 17,
+   "quickattack": 1,
+   "screech": 23,
+   "slam": 41
+  }
+ },
+ "growlithe": {
+  "event_only": [
+   "charm"
+  ],
+  "levelup": {
+   "agility": 43,
+   "bite": 1,
+   "ember": 7,
+   "flamethrower": 49,
+   "flamewheel": 31,
+   "helpinghand": 37,
+   "leer": 13,
+   "odorsleuth": 19,
+   "roar": 1,
+   "takedown": 25
+  }
+ },
+ "grumpig": {
+  "event_only": [],
+  "levelup": {
+   "bounce": 55,
+   "confuseray": 25,
+   "magiccoat": 28,
+   "odorsleuth": 1,
+   "psybeam": 1,
+   "psychic": 37,
+   "psychup": 19,
+   "psywave": 1,
+   "rest": 43,
+   "snore": 43,
+   "splash": 1
+  }
+ },
+ "gulpin": {
+  "event_only": [
+   "sing"
+  ],
+  "levelup": {
+   "amnesia": 17,
+   "encore": 23,
+   "poisongas": 9,
+   "pound": 1,
+   "sludge": 14,
+   "sludgebomb": 39,
+   "spitup": 34,
+   "stockpile": 34,
+   "swallow": 34,
+   "toxic": 28,
+   "yawn": 6
+  }
+ },
+ "gyarados": {
+  "event_only": [],
+  "levelup": {
+   "bite": 20,
+   "dragondance": 50,
+   "dragonrage": 25,
+   "hydropump": 40,
+   "hyperbeam": 55,
+   "leer": 30,
+   "raindance": 45,
+   "thrash": 1,
+   "twister": 35
+  }
+ },
+ "hariyama": {
+  "event_only": [],
+  "levelup": {
+   "armthrust": 1,
+   "bellydrum": 40,
+   "endure": 44,
+   "fakeout": 19,
+   "focusenergy": 1,
+   "knockoff": 29,
+   "reversal": 55,
+   "sandattack": 1,
+   "seismictoss": 51,
+   "smellingsalts": 33,
+   "tackle": 1,
+   "vitalthrow": 13,
+   "whirlwind": 22
+  }
+ },
+ "haunter": {
+  "event_only": [],
+  "levelup": {
+   "confuseray": 21,
+   "curse": 13,
+   "destinybond": 39,
+   "dreameater": 31,
+   "hypnosis": 1,
+   "lick": 1,
+   "meanlook": 13,
+   "nightmare": 53,
+   "nightshade": 16,
+   "shadowball": 45,
+   "shadowpunch": 25,
+   "spite": 1
+  }
+ },
+ "heracross": {
+  "event_only": [],
+  "levelup": {
+   "brickbreak": 23,
+   "counter": 30,
+   "endure": 11,
+   "furyattack": 17,
+   "hornattack": 6,
+   "leer": 1,
+   "megahorn": 53,
+   "reversal": 45,
+   "tackle": 1,
+   "takedown": 37
+  }
+ },
+ "hitmonchan": {
+  "event_only": [
+   "helpinghand",
+   "mindreader"
+  ],
+  "levelup": {
+   "agility": 7,
+   "cometpunch": 1,
+   "counter": 50,
+   "detect": 44,
+   "firepunch": 26,
+   "icepunch": 26,
+   "machpunch": 20,
+   "megapunch": 38,
+   "pursuit": 13,
+   "revenge": 1,
+   "skyuppercut": 32,
+   "thunderpunch": 26
+  }
+ },
+ "hitmonlee": {
+  "event_only": [
+   "refresh"
+  ],
+  "levelup": {
+   "brickbreak": 20,
+   "doublekick": 1,
+   "endure": 41,
+   "focusenergy": 21,
+   "foresight": 36,
+   "highjumpkick": 26,
+   "jumpkick": 16,
+   "meditate": 6,
+   "megakick": 46,
+   "mindreader": 31,
+   "revenge": 1,
+   "reversal": 51,
+   "rollingkick": 11
+  }
+ },
+ "hitmontop": {
+  "event_only": [],
+  "levelup": {
+   "agility": 37,
+   "counter": 31,
+   "detect": 43,
+   "endeavor": 49,
+   "focusenergy": 7,
+   "pursuit": 13,
+   "quickattack": 19,
+   "rapidspin": 25,
+   "revenge": 1,
+   "rollingkick": 1,
+   "triplekick": 20
+  }
+ },
+ "hooh": {
+  "event_only": [],
+  "levelup": {
+   "ancientpower": 88,
+   "fireblast": 44,
+   "futuresight": 99,
+   "gust": 22,
+   "recover": 33,
+   "sacredfire": 77,
+   "safeguard": 11,
+   "sunnyday": 55,
+   "swift": 66,
+   "whirlwind": 1
+  }
+ },
+ "hoothoot": {
+  "event_only": [],
+  "levelup": {
+   "confusion": 34,
+   "dreameater": 48,
+   "foresight": 6,
+   "growl": 1,
+   "hypnosis": 16,
+   "peck": 11,
+   "reflect": 22,
+   "tackle": 1,
+   "takedown": 28
+  }
+ },
+ "hoppip": {
+  "event_only": [],
+  "levelup": {
+   "cottonspore": 25,
+   "leechseed": 20,
+   "megadrain": 30,
+   "poisonpowder": 13,
+   "sleeppowder": 17,
+   "splash": 1,
+   "stunspore": 15,
+   "synthesis": 5,
+   "tackle": 10,
+   "tailwhip": 5
+  }
+ },
+ "horsea": {
+  "event_only": [],
+  "levelup": {
+   "agility": 36,
+   "bubble": 1,
+   "dragondance": 50,
+   "hydropump": 43,
+   "leer": 15,
+   "smokescreen": 8,
+   "twister": 29,
+   "watergun": 22
+  }
+ },
+ "houndoom": {
+  "event_only": [],
+  "levelup": {
+   "bite": 27,
+   "crunch": 59,
+   "ember": 1,
+   "feintattack": 43,
+   "flamethrower": 51,
+   "howl": 1,
+   "leer": 1,
+   "odorsleuth": 35,
+   "roar": 19,
+   "smog": 13
+  }
+ },
+ "houndour": {
+  "event_only": [
+   "charm"
+  ],
+  "levelup": {
+   "bite": 25,
+   "crunch": 49,
+   "ember": 1,
+   "feintattack": 37,
+   "flamethrower": 43,
+   "howl": 7,
+   "leer": 1,
+   "odorsleuth": 31,
+   "roar": 19,
+   "smog": 13
+  }
+ },
+ "huntail": {
+  "event_only": [],
+  "levelup": {
+   "batonpass": 43,
+   "bite": 8,
+   "crunch": 36,
+   "hydropump": 50,
+   "scaryface": 29,
+   "screech": 15,
+   "waterpulse": 22,
+   "whirlpool": 1
+  }
+ },
+ "hypno": {
+  "event_only": [
+   "batonpass"
+  ],
+  "levelup": {
+   "confusion": 1,
+   "disable": 1,
+   "futuresight": 57,
+   "headbutt": 17,
+   "hypnosis": 1,
+   "meditate": 29,
+   "nightmare": 1,
+   "poisongas": 21,
+   "pound": 1,
+   "psychic": 35,
+   "psychup": 43,
+   "swagger": 49
+  }
+ },
+ "igglybuff": {
+  "event_only": [
+   "tickle"
+  ],
+  "levelup": {
+   "charm": 1,
+   "defensecurl": 4,
+   "pound": 9,
+   "sing": 1,
+   "sweetkiss": 14
+  }
+ },
+ "illumise": {
+  "event_only": [],
+  "levelup": {
+   "charm": 9,
+   "covet": 37,
+   "encore": 25,
+   "flatter": 29,
+   "helpinghand": 33,
+   "moonlight": 13,
+   "quickattack": 17,
+   "sweetscent": 5,
+   "tackle": 1,
+   "wish": 21
+  }
+ },
+ "ivysaur": {
+  "event_only": [],
+  "levelup": {
+   "growl": 1,
+   "growth": 38,
+   "leechseed": 1,
+   "poisonpowder": 15,
+   "razorleaf": 22,
+   "sleeppowder": 15,
+   "solarbeam": 56,
+   "sweetscent": 29,
+   "synthesis": 47,
+   "tackle": 1,
+   "vinewhip": 10
+  }
+ },
+ "jigglypuff": {
+  "event_only": [],
+  "levelup": {
+   "bodyslam": 34,
+   "defensecurl": 4,
+   "disable": 14,
+   "doubleedge": 49,
+   "doubleslap": 24,
+   "hypervoice": 44,
+   "mimic": 39,
+   "pound": 9,
+   "rest": 29,
+   "rollout": 19,
+   "sing": 1
+  }
+ },
+ "jirachi": {
+  "event_only": [],
+  "levelup": {
+   "confusion": 1,
+   "cosmicpower": 45,
+   "doomdesire": 50,
+   "doubleedge": 35,
+   "futuresight": 40,
+   "helpinghand": 15,
+   "psychic": 20,
+   "refresh": 25,
+   "rest": 5,
+   "swift": 10,
+   "wish": 1
+  }
+ },
+ "jolteon": {
+  "event_only": [],
+  "levelup": {
+   "agility": 47,
+   "doublekick": 30,
+   "helpinghand": 1,
+   "pinmissile": 36,
+   "quickattack": 23,
+   "sandattack": 8,
+   "tackle": 1,
+   "tailwhip": 1,
+   "thunder": 52,
+   "thundershock": 16,
+   "thunderwave": 42
+  }
+ },
+ "jumpluff": {
+  "event_only": [],
+  "levelup": {
+   "cottonspore": 33,
+   "leechseed": 22,
+   "megadrain": 44,
+   "poisonpowder": 13,
+   "sleeppowder": 17,
+   "splash": 1,
+   "stunspore": 15,
+   "synthesis": 1,
+   "tackle": 1,
+   "tailwhip": 1
+  }
+ },
+ "jynx": {
+  "event_only": [],
+  "levelup": {
+   "blizzard": 67,
+   "bodyslam": 51,
+   "doubleslap": 21,
+   "faketears": 41,
+   "icepunch": 25,
+   "lick": 1,
+   "lovelykiss": 1,
+   "meanlook": 35,
+   "perishsong": 57,
+   "pound": 1,
+   "powdersnow": 1
+  }
+ },
+ "kabuto": {
+  "event_only": [],
+  "levelup": {
+   "absorb": 13,
+   "ancientpower": 55,
+   "endure": 37,
+   "harden": 1,
+   "leer": 19,
+   "megadrain": 49,
+   "metalsound": 43,
+   "mudshot": 25,
+   "sandattack": 31,
+   "scratch": 1
+  }
+ },
+ "kabutops": {
+  "event_only": [],
+  "levelup": {
+   "absorb": 1,
+   "ancientpower": 65,
+   "endure": 37,
+   "furycutter": 1,
+   "harden": 1,
+   "leer": 1,
+   "megadrain": 55,
+   "metalsound": 46,
+   "mudshot": 25,
+   "sandattack": 31,
+   "scratch": 1,
+   "slash": 40
+  }
+ },
+ "kadabra": {
+  "event_only": [],
+  "levelup": {
+   "confusion": 1,
+   "disable": 18,
+   "futuresight": 30,
+   "kinesis": 1,
+   "psybeam": 21,
+   "psychic": 36,
+   "recover": 25,
+   "reflect": 23,
+   "roleplay": 33,
+   "teleport": 1,
+   "trick": 43
+  }
+ },
+ "kakuna": {
+  "event_only": [],
+  "levelup": {
+   "harden": 1
+  }
+ },
+ "kangaskhan": {
+  "event_only": [
+   "sing",
+   "wish",
+   "yawn"
+  ],
+  "levelup": {
+   "bite": 7,
+   "cometpunch": 1,
+   "dizzypunch": 43,
+   "endure": 37,
+   "fakeout": 19,
+   "leer": 1,
+   "megapunch": 25,
+   "rage": 31,
+   "reversal": 49,
+   "tailwhip": 13
+  }
+ },
+ "kecleon": {
+  "event_only": [],
+  "levelup": {
+   "ancientpower": 49,
+   "astonish": 1,
+   "bind": 4,
+   "feintattack": 7,
+   "furyswipes": 12,
+   "lick": 1,
+   "psybeam": 17,
+   "scratch": 1,
+   "screech": 24,
+   "slash": 31,
+   "substitute": 40,
+   "tailwhip": 1,
+   "thief": 1
+  }
+ },
+ "kingdra": {
+  "event_only": [],
+  "levelup": {
+   "agility": 40,
+   "bubble": 1,
+   "dragondance": 62,
+   "hydropump": 51,
+   "leer": 1,
+   "smokescreen": 1,
+   "twister": 29,
+   "watergun": 1
+  }
+ },
+ "kingler": {
+  "event_only": [],
+  "levelup": {
+   "bubble": 1,
+   "crabhammer": 57,
+   "flail": 65,
+   "guillotine": 38,
+   "harden": 1,
+   "leer": 1,
+   "metalclaw": 1,
+   "mudshot": 23,
+   "protect": 42,
+   "stomp": 27,
+   "visegrip": 1
+  }
+ },
+ "kirlia": {
+  "event_only": [],
+  "levelup": {
+   "calmmind": 21,
+   "confusion": 1,
+   "doubleteam": 1,
+   "dreameater": 54,
+   "futuresight": 40,
+   "growl": 1,
+   "hypnosis": 47,
+   "imprison": 33,
+   "magicalleaf": 1,
+   "psychic": 26,
+   "teleport": 1
+  }
+ },
+ "koffing": {
+  "event_only": [],
+  "levelup": {
+   "destinybond": 45,
+   "explosion": 41,
+   "haze": 33,
+   "memento": 49,
+   "poisongas": 1,
+   "selfdestruct": 17,
+   "sludge": 21,
+   "smog": 9,
+   "smokescreen": 25,
+   "tackle": 1
+  }
+ },
+ "krabby": {
+  "event_only": [],
+  "levelup": {
+   "bubble": 1,
+   "crabhammer": 45,
+   "flail": 49,
+   "guillotine": 34,
+   "harden": 16,
+   "leer": 5,
+   "mudshot": 23,
+   "protect": 38,
+   "stomp": 27,
+   "visegrip": 12
+  }
+ },
+ "kyogre": {
+  "event_only": [],
+  "levelup": {
+   "ancientpower": 15,
+   "bodyslam": 20,
+   "calmmind": 30,
+   "doubleedge": 65,
+   "hydropump": 45,
+   "icebeam": 35,
+   "rest": 50,
+   "scaryface": 5,
+   "sheercold": 60,
+   "waterpulse": 1,
+   "waterspout": 75
+  }
+ },
+ "lairon": {
+  "event_only": [],
+  "levelup": {
+   "doubleedge": 53,
+   "harden": 1,
+   "headbutt": 1,
+   "irondefense": 17,
+   "irontail": 29,
+   "metalclaw": 13,
+   "metalsound": 45,
+   "mudslap": 1,
+   "protect": 37,
+   "roar": 21,
+   "tackle": 1,
+   "takedown": 25
+  }
+ },
+ "lanturn": {
+  "event_only": [],
+  "levelup": {
+   "bubble": 1,
+   "charge": 61,
+   "confuseray": 32,
+   "flail": 13,
+   "hydropump": 50,
+   "spark": 25,
+   "supersonic": 1,
+   "takedown": 43,
+   "thunderwave": 1,
+   "watergun": 17
+  }
+ },
+ "lapras": {
+  "event_only": [
+   "healbell"
+  ],
+  "levelup": {
+   "bodyslam": 13,
+   "confuseray": 19,
+   "growl": 1,
+   "hydropump": 49,
+   "icebeam": 31,
+   "mist": 7,
+   "perishsong": 25,
+   "raindance": 37,
+   "safeguard": 43,
+   "sheercold": 55,
+   "sing": 1,
+   "watergun": 1
+  }
+ },
+ "larvitar": {
+  "event_only": [],
+  "levelup": {
+   "bite": 1,
+   "crunch": 43,
+   "earthquake": 50,
+   "hyperbeam": 57,
+   "leer": 1,
+   "rockslide": 22,
+   "sandstorm": 8,
+   "scaryface": 36,
+   "screech": 15,
+   "thrash": 29
+  }
+ },
+ "latias": {
+  "event_only": [],
+  "levelup": {
+   "charm": 50,
+   "dragonbreath": 20,
+   "helpinghand": 10,
+   "mistball": 35,
+   "psychic": 40,
+   "psywave": 1,
+   "recover": 45,
+   "refresh": 30,
+   "safeguard": 15,
+   "watersport": 25,
+   "wish": 5
+  }
+ },
+ "latios": {
+  "event_only": [],
+  "levelup": {
+   "dragonbreath": 20,
+   "dragondance": 50,
+   "helpinghand": 10,
+   "lusterpurge": 35,
+   "memento": 5,
+   "protect": 25,
+   "psychic": 40,
+   "psywave": 1,
+   "recover": 45,
+   "refresh": 30,
+   "safeguard": 15
+  }
+ },
+ "ledian": {
+  "event_only": [],
+  "levelup": {
+   "agility": 51,
+   "batonpass": 33,
+   "cometpunch": 15,
+   "doubleedge": 60,
+   "lightscreen": 24,
+   "reflect": 24,
+   "safeguard": 24,
+   "supersonic": 1,
+   "swift": 42,
+   "tackle": 1
+  }
+ },
+ "ledyba": {
+  "event_only": [
+   "refresh"
+  ],
+  "levelup": {
+   "agility": 43,
+   "batonpass": 29,
+   "cometpunch": 15,
+   "doubleedge": 50,
+   "lightscreen": 22,
+   "reflect": 22,
+   "safeguard": 22,
+   "supersonic": 8,
+   "swift": 36,
+   "tackle": 1
+  }
+ },
+ "lickitung": {
+  "event_only": [
+   "healbell",
+   "helpinghand",
+   "wish"
+  ],
+  "levelup": {
+   "defensecurl": 12,
+   "disable": 34,
+   "knockoff": 18,
+   "lick": 1,
+   "refresh": 51,
+   "screech": 45,
+   "slam": 40,
+   "stomp": 23,
+   "supersonic": 7,
+   "wrap": 29
+  }
+ },
+ "lileep": {
+  "event_only": [],
+  "levelup": {
+   "acid": 15,
+   "amnesia": 36,
+   "ancientpower": 43,
+   "astonish": 1,
+   "confuseray": 29,
+   "constrict": 8,
+   "ingrain": 22,
+   "spitup": 50,
+   "stockpile": 50,
+   "swallow": 50
+  }
+ },
+ "linoone": {
+  "event_only": [],
+  "levelup": {
+   "bellydrum": 53,
+   "covet": 35,
+   "furyswipes": 29,
+   "growl": 1,
+   "headbutt": 1,
+   "mudsport": 23,
+   "odorsleuth": 17,
+   "rest": 47,
+   "sandattack": 13,
+   "slash": 41,
+   "tackle": 1,
+   "tailwhip": 1
+  }
+ },
+ "lombre": {
+  "event_only": [],
+  "levelup": {
+   "absorb": 7,
+   "astonish": 1,
+   "fakeout": 19,
+   "furyswipes": 25,
+   "growl": 3,
+   "hydropump": 49,
+   "naturepower": 13,
+   "thief": 37,
+   "uproar": 43,
+   "watersport": 31
+  }
+ },
+ "lotad": {
+  "event_only": [],
+  "levelup": {
+   "absorb": 7,
+   "astonish": 1,
+   "growl": 3,
+   "megadrain": 43,
+   "mist": 21,
+   "naturepower": 13,
+   "raindance": 31
+  }
+ },
+ "loudred": {
+  "event_only": [],
+  "levelup": {
+   "astonish": 1,
+   "howl": 1,
+   "hypervoice": 57,
+   "pound": 1,
+   "rest": 51,
+   "roar": 43,
+   "screech": 37,
+   "sleeptalk": 51,
+   "stomp": 29,
+   "supersonic": 23,
+   "uproar": 1
+  }
+ },
+ "ludicolo": {
+  "event_only": [],
+  "levelup": {
+   "absorb": 1,
+   "astonish": 1,
+   "growl": 1,
+   "naturepower": 1
+  }
+ },
+ "lugia": {
+  "event_only": [
+   "featherdance",
+   "psychoboost"
+  ],
+  "levelup": {
+   "aeroblast": 77,
+   "ancientpower": 88,
+   "futuresight": 99,
+   "gust": 22,
+   "hydropump": 44,
+   "raindance": 55,
+   "recover": 33,
+   "safeguard": 11,
+   "swift": 66,
+   "whirlwind": 1
+  }
+ },
+ "lunatone": {
+  "event_only": [
+   "batonpass"
+  ],
+  "levelup": {
+   "confusion": 7,
+   "cosmicpower": 31,
+   "explosion": 49,
+   "futuresight": 43,
+   "harden": 1,
+   "hypnosis": 19,
+   "psychic": 37,
+   "psywave": 25,
+   "rockthrow": 13,
+   "tackle": 1
+  }
+ },
+ "luvdisc": {
+  "event_only": [],
+  "levelup": {
+   "agility": 16,
+   "attract": 28,
+   "charm": 4,
+   "flail": 40,
+   "safeguard": 48,
+   "sweetkiss": 36,
+   "tackle": 1,
+   "takedown": 24,
+   "watergun": 12
+  }
+ },
+ "machamp": {
+  "event_only": [],
+  "levelup": {
+   "crosschop": 46,
+   "dynamicpunch": 59,
+   "focusenergy": 1,
+   "foresight": 22,
+   "karatechop": 13,
+   "leer": 1,
+   "lowkick": 1,
+   "revenge": 25,
+   "scaryface": 51,
+   "seismictoss": 19,
+   "submission": 41,
+   "vitalthrow": 33
+  }
+ },
+ "machoke": {
+  "event_only": [],
+  "levelup": {
+   "crosschop": 46,
+   "dynamicpunch": 59,
+   "focusenergy": 1,
+   "foresight": 22,
+   "karatechop": 13,
+   "leer": 1,
+   "lowkick": 1,
+   "revenge": 25,
+   "scaryface": 51,
+   "seismictoss": 19,
+   "submission": 41,
+   "vitalthrow": 33
+  }
+ },
+ "machop": {
+  "event_only": [],
+  "levelup": {
+   "crosschop": 40,
+   "dynamicpunch": 49,
+   "focusenergy": 7,
+   "foresight": 22,
+   "karatechop": 13,
+   "leer": 1,
+   "lowkick": 1,
+   "revenge": 25,
+   "scaryface": 43,
+   "seismictoss": 19,
+   "submission": 37,
+   "vitalthrow": 31
+  }
+ },
+ "magby": {
+  "event_only": [],
+  "levelup": {
+   "confuseray": 43,
+   "ember": 1,
+   "fireblast": 49,
+   "firepunch": 19,
+   "flamethrower": 37,
+   "leer": 7,
+   "smog": 13,
+   "smokescreen": 25,
+   "sunnyday": 31
+  }
+ },
+ "magcargo": {
+  "event_only": [
+   "heatwave",
+   "refresh"
+  ],
+  "levelup": {
+   "amnesia": 29,
+   "bodyslam": 60,
+   "ember": 1,
+   "flamethrower": 36,
+   "harden": 22,
+   "rockslide": 48,
+   "rockthrow": 1,
+   "smog": 1,
+   "yawn": 1
+  }
+ },
+ "magikarp": {
+  "event_only": [],
+  "levelup": {
+   "flail": 30,
+   "splash": 1,
+   "tackle": 15
+  }
+ },
+ "magmar": {
+  "event_only": [
+   "crosschop",
+   "followme"
+  ],
+  "levelup": {
+   "confuseray": 49,
+   "ember": 1,
+   "fireblast": 57,
+   "firepunch": 1,
+   "flamethrower": 41,
+   "leer": 1,
+   "smog": 1,
+   "smokescreen": 25,
+   "sunnyday": 33
+  }
+ },
+ "magnemite": {
+  "event_only": [],
+  "levelup": {
+   "lockon": 32,
+   "metalsound": 1,
+   "screech": 44,
+   "sonicboom": 16,
+   "spark": 26,
+   "supersonic": 11,
+   "swift": 38,
+   "tackle": 1,
+   "thundershock": 6,
+   "thunderwave": 21,
+   "zapcannon": 50
+  }
+ },
+ "magneton": {
+  "event_only": [
+   "refresh"
+  ],
+  "levelup": {
+   "lockon": 35,
+   "metalsound": 1,
+   "screech": 53,
+   "sonicboom": 16,
+   "spark": 26,
+   "supersonic": 1,
+   "tackle": 1,
+   "thundershock": 1,
+   "thunderwave": 21,
+   "triattack": 44,
+   "zapcannon": 62
+  }
+ },
+ "makuhita": {
+  "event_only": [
+   "refresh"
+  ],
+  "levelup": {
+   "armthrust": 10,
+   "bellydrum": 37,
+   "endure": 40,
+   "fakeout": 19,
+   "focusenergy": 1,
+   "knockoff": 28,
+   "reversal": 49,
+   "sandattack": 4,
+   "seismictoss": 46,
+   "smellingsalts": 31,
+   "tackle": 1,
+   "vitalthrow": 13,
+   "whirlwind": 22
+  }
+ },
+ "manectric": {
+  "event_only": [
+   "refresh"
+  ],
+  "levelup": {
+   "bite": 39,
+   "charge": 53,
+   "howl": 1,
+   "leer": 1,
+   "odorsleuth": 25,
+   "quickattack": 17,
+   "roar": 31,
+   "spark": 20,
+   "tackle": 1,
+   "thunder": 45,
+   "thunderwave": 1
+  }
+ },
+ "mankey": {
+  "event_only": [],
+  "levelup": {
+   "crosschop": 31,
+   "focusenergy": 21,
+   "furyswipes": 16,
+   "karatechop": 11,
+   "leer": 1,
+   "lowkick": 6,
+   "scratch": 1,
+   "screech": 41,
+   "seismictoss": 26,
+   "swagger": 36,
+   "thrash": 46
+  }
+ },
+ "mantine": {
+  "event_only": [],
+  "levelup": {
+   "agility": 29,
+   "bubble": 1,
+   "bubblebeam": 15,
+   "confuseray": 50,
+   "supersonic": 8,
+   "tackle": 1,
+   "takedown": 22,
+   "waterpulse": 43,
+   "wingattack": 36
+  }
+ },
+ "mareep": {
+  "event_only": [
+   "healbell"
+  ],
+  "levelup": {
+   "cottonspore": 23,
+   "growl": 1,
+   "lightscreen": 30,
+   "tackle": 1,
+   "thunder": 37,
+   "thundershock": 9,
+   "thunderwave": 16
+  }
+ },
+ "marill": {
+  "event_only": [],
+  "levelup": {
+   "bubblebeam": 21,
+   "defensecurl": 3,
+   "doubleedge": 28,
+   "hydropump": 45,
+   "raindance": 36,
+   "rollout": 15,
+   "tackle": 1,
+   "tailwhip": 6,
+   "watergun": 10
+  }
+ },
+ "marowak": {
+  "event_only": [
+   "sing"
+  ],
+  "levelup": {
+   "boneclub": 1,
+   "bonemerang": 25,
+   "bonerush": 53,
+   "doubleedge": 61,
+   "falseswipe": 39,
+   "focusenergy": 21,
+   "growl": 1,
+   "headbutt": 1,
+   "leer": 17,
+   "rage": 32,
+   "tailwhip": 1,
+   "thrash": 46
+  }
+ },
+ "marshtomp": {
+  "event_only": [],
+  "levelup": {
+   "bide": 15,
+   "earthquake": 46,
+   "endeavor": 53,
+   "foresight": 20,
+   "growl": 1,
+   "muddywater": 37,
+   "mudshot": 16,
+   "mudslap": 1,
+   "mudsport": 25,
+   "protect": 42,
+   "tackle": 1,
+   "takedown": 31,
+   "watergun": 1
+  }
+ },
+ "masquerain": {
+  "event_only": [],
+  "levelup": {
+   "bubble": 1,
+   "gust": 26,
+   "quickattack": 1,
+   "scaryface": 33,
+   "silverwind": 47,
+   "stunspore": 40,
+   "sweetscent": 1,
+   "watersport": 1,
+   "whirlwind": 53
+  }
+ },
+ "mawile": {
+  "event_only": [
+   "sing"
+  ],
+  "levelup": {
+   "astonish": 1,
+   "batonpass": 31,
+   "bite": 11,
+   "crunch": 36,
+   "faketears": 6,
+   "feintattack": 26,
+   "irondefense": 41,
+   "spitup": 46,
+   "stockpile": 46,
+   "swallow": 46,
+   "sweetscent": 16,
+   "visegrip": 21
+  }
+ },
+ "medicham": {
+  "event_only": [],
+  "levelup": {
+   "bide": 1,
+   "calmmind": 28,
+   "confusion": 1,
+   "detect": 1,
+   "firepunch": 1,
+   "hiddenpower": 17,
+   "highjumpkick": 32,
+   "icepunch": 1,
+   "meditate": 1,
+   "mindreader": 22,
+   "psychup": 36,
+   "recover": 54,
+   "reversal": 46,
+   "swagger": 20,
+   "thunderpunch": 1
+  }
+ },
+ "meditite": {
+  "event_only": [],
+  "levelup": {
+   "bide": 1,
+   "calmmind": 28,
+   "confusion": 9,
+   "detect": 12,
+   "hiddenpower": 17,
+   "highjumpkick": 32,
+   "meditate": 4,
+   "mindreader": 22,
+   "psychup": 36,
+   "recover": 44,
+   "reversal": 41,
+   "swagger": 20
+  }
+ },
+ "meganium": {
+  "event_only": [],
+  "levelup": {
+   "bodyslam": 31,
+   "growl": 1,
+   "lightscreen": 41,
+   "poisonpowder": 15,
+   "razorleaf": 1,
+   "reflect": 1,
+   "safeguard": 51,
+   "solarbeam": 61,
+   "synthesis": 23,
+   "tackle": 1
+  }
+ },
+ "meowth": {
+  "event_only": [
+   "petaldance",
+   "sing"
+  ],
+  "levelup": {
+   "bite": 10,
+   "fakeout": 43,
+   "feintattack": 25,
+   "furyswipes": 36,
+   "growl": 1,
+   "payday": 18,
+   "scratch": 1,
+   "screech": 31,
+   "slash": 40,
+   "swagger": 45
+  }
+ },
+ "metagross": {
+  "event_only": [],
+  "levelup": {
+   "agility": 66,
+   "confusion": 1,
+   "hyperbeam": 77,
+   "irondefense": 44,
+   "metalclaw": 1,
+   "meteormash": 55,
+   "psychic": 38,
+   "pursuit": 32,
+   "scaryface": 1,
+   "takedown": 1
+  }
+ },
+ "metang": {
+  "event_only": [
+   "refresh"
+  ],
+  "levelup": {
+   "agility": 56,
+   "confusion": 20,
+   "hyperbeam": 62,
+   "irondefense": 44,
+   "metalclaw": 20,
+   "meteormash": 50,
+   "psychic": 38,
+   "pursuit": 32,
+   "scaryface": 26,
+   "takedown": 1
+  }
+ },
+ "metapod": {
+  "event_only": [],
+  "levelup": {
+   "harden": 1
+  }
+ },
+ "mew": {
+  "event_only": [
+   "fakeout",
+   "feintattack",
+   "hypnosis",
+   "nightshade",
+   "roleplay",
+   "zapcannon"
+  ],
+  "levelup": {
+   "ancientpower": 50,
+   "megapunch": 20,
+   "metronome": 30,
+   "pound": 1,
+   "psychic": 40,
+   "transform": 10
+  }
+ },
+ "mewtwo": {
+  "event_only": [],
+  "levelup": {
+   "amnesia": 77,
+   "barrier": 11,
+   "confusion": 1,
+   "disable": 1,
+   "futuresight": 44,
+   "mist": 22,
+   "psychic": 66,
+   "psychup": 33,
+   "recover": 44,
+   "safeguard": 55,
+   "swift": 22
+  }
+ },
+ "mightyena": {
+  "event_only": [],
+  "levelup": {
+   "bite": 1,
+   "crunch": 47,
+   "howl": 1,
+   "odorsleuth": 17,
+   "roar": 22,
+   "sandattack": 1,
+   "scaryface": 32,
+   "swagger": 27,
+   "tackle": 1,
+   "takedown": 37,
+   "taunt": 42,
+   "thief": 52
+  }
+ },
+ "milotic": {
+  "event_only": [],
+  "levelup": {
+   "attract": 45,
+   "hydropump": 40,
+   "raindance": 35,
+   "recover": 30,
+   "refresh": 15,
+   "safeguard": 50,
+   "twister": 25,
+   "watergun": 1,
+   "waterpulse": 20,
+   "watersport": 10,
+   "wrap": 5
+  }
+ },
+ "miltank": {
+  "event_only": [],
+  "levelup": {
+   "bide": 26,
+   "bodyslam": 43,
+   "defensecurl": 8,
+   "growl": 4,
+   "healbell": 53,
+   "milkdrink": 19,
+   "rollout": 34,
+   "stomp": 13,
+   "tackle": 1
+  }
+ },
+ "minun": {
+  "event_only": [
+   "mudsport"
+  ],
+  "levelup": {
+   "agility": 47,
+   "batonpass": 40,
+   "charge": 31,
+   "charm": 28,
+   "encore": 22,
+   "growl": 1,
+   "helpinghand": 13,
+   "quickattack": 10,
+   "spark": 19,
+   "thunder": 37,
+   "thunderwave": 4
+  }
+ },
+ "misdreavus": {
+  "event_only": [],
+  "levelup": {
+   "astonish": 11,
+   "confuseray": 17,
+   "growl": 1,
+   "grudge": 53,
+   "meanlook": 23,
+   "painsplit": 37,
+   "perishsong": 45,
+   "psybeam": 30,
+   "psywave": 1,
+   "spite": 6
+  }
+ },
+ "missingno": {
+  "event_only": [],
+  "levelup": {
+   "blizzard": 1,
+   "bubblebeam": 1,
+   "cut": 1,
+   "doubleedge": 1,
+   "earthquake": 1,
+   "fissure": 1,
+   "fly": 1,
+   "icebeam": 1,
+   "megakick": 1,
+   "megapunch": 1,
+   "psychic": 1,
+   "rage": 1,
+   "razorwind": 1,
+   "rest": 1,
+   "seismictoss": 1,
+   "skyattack": 1,
+   "submission": 1,
+   "substitute": 1,
+   "swordsdance": 1,
+   "takedown": 1,
+   "teleport": 1,
+   "thunder": 1,
+   "thunderwave": 1,
+   "toxic": 1,
+   "triattack": 1,
+   "watergun": 1
+  }
+ },
+ "moltres": {
+  "event_only": [
+   "extrasensory",
+   "morningsun",
+   "willowisp"
+  ],
+  "levelup": {
+   "agility": 25,
+   "ember": 1,
+   "endure": 37,
+   "firespin": 13,
+   "flamethrower": 49,
+   "heatwave": 73,
+   "safeguard": 61,
+   "skyattack": 85,
+   "wingattack": 1
+  }
+ },
+ "mrmime": {
+  "event_only": [
+   "followme"
+  ],
+  "levelup": {
+   "barrier": 1,
+   "batonpass": 47,
+   "confusion": 5,
+   "doubleslap": 15,
+   "encore": 25,
+   "lightscreen": 19,
+   "magicalleaf": 22,
+   "meditate": 12,
+   "psybeam": 29,
+   "psychic": 43,
+   "recycle": 33,
+   "reflect": 19,
+   "roleplay": 40,
+   "safeguard": 50,
+   "substitute": 8,
+   "trick": 36
+  }
+ },
+ "mudkip": {
+  "event_only": [],
+  "levelup": {
+   "bide": 15,
+   "endeavor": 46,
+   "foresight": 19,
+   "growl": 1,
+   "hydropump": 42,
+   "mudslap": 6,
+   "mudsport": 24,
+   "protect": 37,
+   "tackle": 1,
+   "takedown": 28,
+   "watergun": 10,
+   "whirlpool": 33
+  }
+ },
+ "muk": {
+  "event_only": [],
+  "levelup": {
+   "acidarmor": 34,
+   "disable": 8,
+   "harden": 1,
+   "memento": 61,
+   "minimize": 19,
+   "poisongas": 1,
+   "pound": 1,
+   "screech": 26,
+   "sludge": 13,
+   "sludgebomb": 47
+  }
+ },
+ "murkrow": {
+  "event_only": [],
+  "levelup": {
+   "astonish": 9,
+   "feintattack": 35,
+   "haze": 22,
+   "meanlook": 48,
+   "nightshade": 27,
+   "peck": 1,
+   "pursuit": 14,
+   "taunt": 40
+  }
+ },
+ "natu": {
+  "event_only": [
+   "batonpass"
+  ],
+  "levelup": {
+   "confuseray": 40,
+   "futuresight": 30,
+   "leer": 1,
+   "nightshade": 10,
+   "peck": 1,
+   "psychic": 50,
+   "teleport": 20,
+   "wish": 30
+  }
+ },
+ "nidoking": {
+  "event_only": [],
+  "levelup": {
+   "doublekick": 1,
+   "focusenergy": 1,
+   "megahorn": 43,
+   "peck": 1,
+   "poisonsting": 1,
+   "thrash": 22
+  }
+ },
+ "nidoqueen": {
+  "event_only": [],
+  "levelup": {
+   "bodyslam": 22,
+   "doublekick": 1,
+   "poisonsting": 1,
+   "scratch": 1,
+   "superpower": 43,
+   "tailwhip": 1
+  }
+ },
+ "nidoranf": {
+  "event_only": [],
+  "levelup": {
+   "bite": 20,
+   "crunch": 47,
+   "doublekick": 12,
+   "flatter": 38,
+   "furyswipes": 30,
+   "growl": 1,
+   "helpinghand": 23,
+   "poisonsting": 17,
+   "scratch": 1,
+   "tailwhip": 8
+  }
+ },
+ "nidoranm": {
+  "event_only": [],
+  "levelup": {
+   "doublekick": 12,
+   "flatter": 38,
+   "focusenergy": 8,
+   "furyattack": 30,
+   "helpinghand": 23,
+   "hornattack": 20,
+   "horndrill": 47,
+   "leer": 1,
+   "peck": 1,
+   "poisonsting": 17
+  }
+ },
+ "nidorina": {
+  "event_only": [],
+  "levelup": {
+   "bite": 22,
+   "crunch": 53,
+   "doublekick": 12,
+   "flatter": 43,
+   "furyswipes": 34,
+   "growl": 1,
+   "helpinghand": 26,
+   "poisonsting": 18,
+   "scratch": 1,
+   "tailwhip": 8
+  }
+ },
+ "nidorino": {
+  "event_only": [],
+  "levelup": {
+   "doublekick": 12,
+   "flatter": 43,
+   "focusenergy": 8,
+   "furyattack": 34,
+   "helpinghand": 26,
+   "hornattack": 22,
+   "horndrill": 53,
+   "leer": 1,
+   "peck": 1,
+   "poisonsting": 18
+  }
+ },
+ "nincada": {
+  "event_only": [],
+  "levelup": {
+   "dig": 45,
+   "falseswipe": 25,
+   "furyswipes": 14,
+   "harden": 1,
+   "leechlife": 5,
+   "metalclaw": 38,
+   "mindreader": 19,
+   "mudslap": 31,
+   "sandattack": 9,
+   "scratch": 1
+  }
+ },
+ "ninetales": {
+  "event_only": [],
+  "levelup": {
+   "confuseray": 1,
+   "ember": 1,
+   "firespin": 45,
+   "quickattack": 1,
+   "safeguard": 1
+  }
+ },
+ "ninjask": {
+  "event_only": [],
+  "levelup": {
+   "agility": 38,
+   "batonpass": 45,
+   "doubleteam": 20,
+   "furycutter": 20,
+   "furyswipes": 14,
+   "harden": 1,
+   "leechlife": 1,
+   "mindreader": 19,
+   "sandattack": 1,
+   "scratch": 1,
+   "screech": 20,
+   "slash": 31,
+   "swordsdance": 25
+  }
+ },
+ "noctowl": {
+  "event_only": [],
+  "levelup": {
+   "confusion": 41,
+   "dreameater": 57,
+   "foresight": 1,
+   "growl": 1,
+   "hypnosis": 16,
+   "peck": 1,
+   "reflect": 25,
+   "tackle": 1,
+   "takedown": 33
+  }
+ },
+ "nosepass": {
+  "event_only": [
+   "helpinghand"
+  ],
+  "levelup": {
+   "block": 16,
+   "harden": 7,
+   "lockon": 46,
+   "rest": 37,
+   "rockslide": 28,
+   "rockthrow": 13,
+   "sandstorm": 31,
+   "tackle": 1,
+   "thunderwave": 22,
+   "zapcannon": 43
+  }
+ },
+ "numel": {
+  "event_only": [
+   "charm"
+  ],
+  "levelup": {
+   "amnesia": 31,
+   "doubleedge": 49,
+   "earthquake": 35,
+   "ember": 11,
+   "flamethrower": 41,
+   "focusenergy": 25,
+   "growl": 1,
+   "magnitude": 19,
+   "tackle": 1,
+   "takedown": 29
+  }
+ },
+ "nuzleaf": {
+  "event_only": [],
+  "levelup": {
+   "extrasensory": 49,
+   "fakeout": 19,
+   "feintattack": 31,
+   "growth": 7,
+   "harden": 3,
+   "naturepower": 13,
+   "pound": 1,
+   "razorwind": 37,
+   "swagger": 43,
+   "torment": 25
+  }
+ },
+ "octillery": {
+  "event_only": [],
+  "levelup": {
+   "aurorabeam": 22,
+   "bubblebeam": 22,
+   "constrict": 11,
+   "focusenergy": 38,
+   "hyperbeam": 70,
+   "icebeam": 54,
+   "octazooka": 25,
+   "psybeam": 22,
+   "watergun": 1
+  }
+ },
+ "oddish": {
+  "event_only": [
+   "leechseed"
+  ],
+  "levelup": {
+   "absorb": 1,
+   "acid": 23,
+   "moonlight": 32,
+   "petaldance": 39,
+   "poisonpowder": 14,
+   "sleeppowder": 18,
+   "stunspore": 16,
+   "sweetscent": 7
+  }
+ },
+ "omanyte": {
+  "event_only": [],
+  "levelup": {
+   "ancientpower": 49,
+   "bite": 13,
+   "constrict": 1,
+   "hydropump": 55,
+   "leer": 31,
+   "mudshot": 25,
+   "protect": 37,
+   "tickle": 43,
+   "watergun": 19,
+   "withdraw": 1
+  }
+ },
+ "omastar": {
+  "event_only": [],
+  "levelup": {
+   "ancientpower": 55,
+   "bite": 1,
+   "constrict": 1,
+   "hydropump": 65,
+   "leer": 31,
+   "mudshot": 25,
+   "protect": 37,
+   "spikecannon": 40,
+   "tickle": 46,
+   "watergun": 1,
+   "withdraw": 1
+  }
+ },
+ "onix": {
+  "event_only": [],
+  "levelup": {
+   "bind": 8,
+   "doubleedge": 56,
+   "dragonbreath": 30,
+   "harden": 19,
+   "irontail": 45,
+   "rage": 23,
+   "rockthrow": 12,
+   "sandstorm": 33,
+   "sandtomb": 49,
+   "screech": 1,
+   "slam": 37,
+   "tackle": 1
+  }
+ },
+ "paras": {
+  "event_only": [
+   "refresh"
+  ],
+  "levelup": {
+   "aromatherapy": 49,
+   "gigadrain": 43,
+   "growth": 37,
+   "leechlife": 19,
+   "poisonpowder": 13,
+   "scratch": 1,
+   "slash": 31,
+   "spore": 25,
+   "stunspore": 7
+  }
+ },
+ "parasect": {
+  "event_only": [],
+  "levelup": {
+   "aromatherapy": 59,
+   "gigadrain": 51,
+   "growth": 43,
+   "leechlife": 19,
+   "poisonpowder": 1,
+   "scratch": 1,
+   "slash": 35,
+   "spore": 27,
+   "stunspore": 1
+  }
+ },
+ "pelipper": {
+  "event_only": [],
+  "levelup": {
+   "growl": 1,
+   "hydropump": 61,
+   "mist": 21,
+   "protect": 25,
+   "spitup": 47,
+   "stockpile": 33,
+   "supersonic": 7,
+   "swallow": 33,
+   "watergun": 1,
+   "watersport": 1,
+   "wingattack": 1
+  }
+ },
+ "persian": {
+  "event_only": [],
+  "levelup": {
+   "bite": 1,
+   "fakeout": 55,
+   "feintattack": 25,
+   "furyswipes": 42,
+   "growl": 1,
+   "payday": 18,
+   "scratch": 1,
+   "screech": 34,
+   "slash": 49,
+   "swagger": 61
+  }
+ },
+ "phanpy": {
+  "event_only": [],
+  "levelup": {
+   "defensecurl": 9,
+   "doubleedge": 49,
+   "endure": 41,
+   "flail": 17,
+   "growl": 1,
+   "odorsleuth": 1,
+   "rollout": 33,
+   "tackle": 1,
+   "takedown": 25
+  }
+ },
+ "pichu": {
+  "event_only": [
+   "followme",
+   "surf",
+   "teeterdance"
+  ],
+  "levelup": {
+   "charm": 1,
+   "sweetkiss": 11,
+   "tailwhip": 6,
+   "thundershock": 1,
+   "thunderwave": 8
+  }
+ },
+ "pidgeot": {
+  "event_only": [],
+  "levelup": {
+   "agility": 48,
+   "featherdance": 34,
+   "gust": 1,
+   "mirrormove": 62,
+   "quickattack": 1,
+   "sandattack": 1,
+   "tackle": 1,
+   "whirlwind": 20,
+   "wingattack": 27
+  }
+ },
+ "pidgeotto": {
+  "event_only": [
+   "refresh"
+  ],
+  "levelup": {
+   "agility": 43,
+   "featherdance": 34,
+   "gust": 1,
+   "mirrormove": 52,
+   "quickattack": 13,
+   "sandattack": 1,
+   "tackle": 1,
+   "whirlwind": 20,
+   "wingattack": 27
+  }
+ },
+ "pidgey": {
+  "event_only": [],
+  "levelup": {
+   "agility": 39,
+   "featherdance": 31,
+   "gust": 9,
+   "mirrormove": 47,
+   "quickattack": 13,
+   "sandattack": 5,
+   "tackle": 1,
+   "whirlwind": 19,
+   "wingattack": 25
+  }
+ },
+ "pikachu": {
+  "event_only": [
+   "fly",
+   "surf"
+  ],
+  "levelup": {
+   "agility": 33,
+   "doubleteam": 15,
+   "growl": 1,
+   "lightscreen": 50,
+   "quickattack": 11,
+   "slam": 20,
+   "tailwhip": 6,
+   "thunder": 41,
+   "thunderbolt": 26,
+   "thundershock": 1,
+   "thunderwave": 8
+  }
+ },
+ "piloswine": {
+  "event_only": [],
+  "levelup": {
+   "amnesia": 70,
+   "blizzard": 56,
+   "endure": 1,
+   "furyattack": 33,
+   "hornattack": 1,
+   "mist": 42,
+   "odorsleuth": 1,
+   "powdersnow": 1,
+   "takedown": 28
+  }
+ },
+ "pineco": {
+  "event_only": [
+   "refresh"
+  ],
+  "levelup": {
+   "bide": 29,
+   "doubleedge": 50,
+   "explosion": 36,
+   "protect": 1,
+   "rapidspin": 22,
+   "selfdestruct": 8,
+   "spikes": 43,
+   "tackle": 1,
+   "takedown": 15
+  }
+ },
+ "pinsir": {
+  "event_only": [
+   "helpinghand"
+  ],
+  "levelup": {
+   "bind": 7,
+   "brickbreak": 31,
+   "focusenergy": 1,
+   "guillotine": 37,
+   "harden": 19,
+   "revenge": 25,
+   "seismictoss": 13,
+   "submission": 43,
+   "swordsdance": 49,
+   "visegrip": 1
+  }
+ },
+ "plusle": {
+  "event_only": [
+   "watersport"
+  ],
+  "levelup": {
+   "agility": 47,
+   "batonpass": 40,
+   "charge": 31,
+   "encore": 22,
+   "faketears": 28,
+   "growl": 1,
+   "helpinghand": 13,
+   "quickattack": 10,
+   "spark": 19,
+   "thunder": 37,
+   "thunderwave": 4
+  }
+ },
+ "politoed": {
+  "event_only": [],
+  "levelup": {
+   "doubleslap": 1,
+   "hypnosis": 1,
+   "perishsong": 1,
+   "swagger": 51,
+   "watergun": 1
+  }
+ },
+ "poliwag": {
+  "event_only": [
+   "sweetkiss"
+  ],
+  "levelup": {
+   "bellydrum": 37,
+   "bodyslam": 31,
+   "bubble": 1,
+   "doubleslap": 19,
+   "hydropump": 43,
+   "hypnosis": 7,
+   "raindance": 25,
+   "watergun": 13
+  }
+ },
+ "poliwhirl": {
+  "event_only": [],
+  "levelup": {
+   "bellydrum": 43,
+   "bodyslam": 35,
+   "bubble": 1,
+   "doubleslap": 19,
+   "hydropump": 51,
+   "hypnosis": 1,
+   "raindance": 27,
+   "watergun": 1
+  }
+ },
+ "poliwrath": {
+  "event_only": [
+   "helpinghand",
+   "hydropump"
+  ],
+  "levelup": {
+   "doubleslap": 1,
+   "hypnosis": 1,
+   "mindreader": 51,
+   "submission": 1,
+   "watergun": 1
+  }
+ },
+ "ponyta": {
+  "event_only": [],
+  "levelup": {
+   "agility": 38,
+   "bounce": 45,
+   "ember": 14,
+   "fireblast": 53,
+   "firespin": 25,
+   "growl": 5,
+   "quickattack": 1,
+   "stomp": 19,
+   "tackle": 1,
+   "tailwhip": 9,
+   "takedown": 31
+  }
+ },
+ "poochyena": {
+  "event_only": [
+   "healbell"
+  ],
+  "levelup": {
+   "bite": 13,
+   "crunch": 41,
+   "howl": 5,
+   "odorsleuth": 17,
+   "roar": 21,
+   "sandattack": 9,
+   "scaryface": 29,
+   "swagger": 25,
+   "tackle": 1,
+   "takedown": 33,
+   "taunt": 37,
+   "thief": 45
+  }
+ },
+ "porygon": {
+  "event_only": [],
+  "levelup": {
+   "agility": 9,
+   "conversion": 1,
+   "conversion2": 1,
+   "lockon": 32,
+   "psybeam": 12,
+   "recover": 20,
+   "recycle": 44,
+   "sharpen": 24,
+   "tackle": 1,
+   "triattack": 36,
+   "zapcannon": 48
+  }
+ },
+ "porygon2": {
+  "event_only": [],
+  "levelup": {
+   "agility": 9,
+   "conversion": 1,
+   "conversion2": 1,
+   "defensecurl": 24,
+   "lockon": 32,
+   "psybeam": 12,
+   "recover": 20,
+   "recycle": 44,
+   "tackle": 1,
+   "triattack": 36,
+   "zapcannon": 48
+  }
+ },
+ "primeape": {
+  "event_only": [
+   "helpinghand",
+   "reversal"
+  ],
+  "levelup": {
+   "crosschop": 35,
+   "focusenergy": 21,
+   "furyswipes": 16,
+   "karatechop": 11,
+   "leer": 1,
+   "lowkick": 1,
+   "rage": 1,
+   "scratch": 1,
+   "screech": 53,
+   "seismictoss": 26,
+   "swagger": 44,
+   "thrash": 62
+  }
+ },
+ "psyduck": {
+  "event_only": [
+   "mudsport"
+  ],
+  "levelup": {
+   "confusion": 16,
+   "disable": 10,
+   "furyswipes": 40,
+   "hydropump": 50,
+   "psychup": 31,
+   "scratch": 1,
+   "screech": 23,
+   "tailwhip": 5,
+   "watersport": 1
+  }
+ },
+ "pupitar": {
+  "event_only": [],
+  "levelup": {
+   "bite": 1,
+   "crunch": 47,
+   "earthquake": 56,
+   "hyperbeam": 65,
+   "leer": 1,
+   "rockslide": 22,
+   "sandstorm": 1,
+   "scaryface": 38,
+   "screech": 1,
+   "thrash": 29
+  }
+ },
+ "quagsire": {
+  "event_only": [],
+  "levelup": {
+   "amnesia": 23,
+   "earthquake": 42,
+   "haze": 61,
+   "mist": 61,
+   "mudshot": 16,
+   "raindance": 49,
+   "slam": 11,
+   "tailwhip": 1,
+   "watergun": 1,
+   "yawn": 35
+  }
+ },
+ "quilava": {
+  "event_only": [],
+  "levelup": {
+   "ember": 12,
+   "flamethrower": 54,
+   "flamewheel": 31,
+   "leer": 1,
+   "quickattack": 21,
+   "smokescreen": 1,
+   "swift": 42,
+   "tackle": 1
+  }
+ },
+ "qwilfish": {
+  "event_only": [],
+  "levelup": {
+   "destinybond": 45,
+   "harden": 9,
+   "hydropump": 37,
+   "minimize": 9,
+   "pinmissile": 21,
+   "poisonsting": 1,
+   "revenge": 25,
+   "spikes": 1,
+   "tackle": 1,
+   "takedown": 33,
+   "watergun": 13
+  }
+ },
+ "raichu": {
+  "event_only": [],
+  "levelup": {
+   "quickattack": 1,
+   "tailwhip": 1,
+   "thunderbolt": 1,
+   "thundershock": 1
+  }
+ },
+ "raikou": {
+  "event_only": [],
+  "levelup": {
+   "bite": 1,
+   "calmmind": 81,
+   "crunch": 61,
+   "leer": 1,
+   "quickattack": 31,
+   "reflect": 51,
+   "roar": 21,
+   "spark": 41,
+   "thunder": 71,
+   "thundershock": 11
+  }
+ },
+ "ralts": {
+  "event_only": [
+   "charm",
+   "sing",
+   "wish"
+  ],
+  "levelup": {
+   "calmmind": 21,
+   "confusion": 6,
+   "doubleteam": 11,
+   "dreameater": 46,
+   "futuresight": 36,
+   "growl": 1,
+   "hypnosis": 41,
+   "imprison": 31,
+   "psychic": 26,
+   "teleport": 16
+  }
+ },
+ "rapidash": {
+  "event_only": [
+   "batonpass"
+  ],
+  "levelup": {
+   "agility": 38,
+   "bounce": 50,
+   "ember": 1,
+   "fireblast": 63,
+   "firespin": 25,
+   "furyattack": 40,
+   "growl": 1,
+   "quickattack": 1,
+   "stomp": 19,
+   "tackle": 1,
+   "tailwhip": 1,
+   "takedown": 31
+  }
+ },
+ "raticate": {
+  "event_only": [
+   "refresh"
+  ],
+  "levelup": {
+   "endeavor": 50,
+   "hyperfang": 13,
+   "pursuit": 30,
+   "quickattack": 1,
+   "scaryface": 20,
+   "superfang": 40,
+   "tackle": 1,
+   "tailwhip": 1
+  }
+ },
+ "rattata": {
+  "event_only": [],
+  "levelup": {
+   "endeavor": 41,
+   "focusenergy": 20,
+   "hyperfang": 13,
+   "pursuit": 27,
+   "quickattack": 7,
+   "superfang": 34,
+   "tackle": 1,
+   "tailwhip": 1
+  }
+ },
+ "rayquaza": {
+  "event_only": [],
+  "levelup": {
+   "ancientpower": 15,
+   "crunch": 35,
+   "dragonclaw": 20,
+   "dragondance": 30,
+   "extremespeed": 60,
+   "fly": 45,
+   "hyperbeam": 75,
+   "outrage": 65,
+   "rest": 50,
+   "scaryface": 5,
+   "twister": 1
+  }
+ },
+ "regice": {
+  "event_only": [],
+  "levelup": {
+   "amnesia": 41,
+   "ancientpower": 33,
+   "curse": 17,
+   "explosion": 1,
+   "hyperbeam": 65,
+   "icywind": 9,
+   "lockon": 57,
+   "superpower": 25,
+   "zapcannon": 49
+  }
+ },
+ "regirock": {
+  "event_only": [],
+  "levelup": {
+   "ancientpower": 33,
+   "curse": 17,
+   "explosion": 1,
+   "hyperbeam": 65,
+   "irondefense": 41,
+   "lockon": 57,
+   "rockthrow": 9,
+   "superpower": 25,
+   "zapcannon": 49
+  }
+ },
+ "registeel": {
+  "event_only": [],
+  "levelup": {
+   "amnesia": 41,
+   "ancientpower": 33,
+   "curse": 17,
+   "explosion": 1,
+   "hyperbeam": 65,
+   "irondefense": 41,
+   "lockon": 57,
+   "metalclaw": 9,
+   "superpower": 25,
+   "zapcannon": 49
+  }
+ },
+ "relicanth": {
+  "event_only": [],
+  "levelup": {
+   "ancientpower": 43,
+   "doubleedge": 57,
+   "harden": 1,
+   "hydropump": 64,
+   "mudsport": 36,
+   "rest": 50,
+   "rocktomb": 15,
+   "tackle": 1,
+   "takedown": 29,
+   "watergun": 8,
+   "yawn": 22
+  }
+ },
+ "remoraid": {
+  "event_only": [],
+  "levelup": {
+   "aurorabeam": 22,
+   "bubblebeam": 22,
+   "focusenergy": 33,
+   "hyperbeam": 55,
+   "icebeam": 44,
+   "lockon": 11,
+   "psybeam": 22,
+   "watergun": 1
+  }
+ },
+ "rhydon": {
+  "event_only": [
+   "helpinghand"
+  ],
+  "levelup": {
+   "earthquake": 58,
+   "furyattack": 1,
+   "hornattack": 1,
+   "horndrill": 38,
+   "megahorn": 66,
+   "rockblast": 29,
+   "scaryface": 24,
+   "stomp": 1,
+   "tailwhip": 1,
+   "takedown": 46
+  }
+ },
+ "rhyhorn": {
+  "event_only": [],
+  "levelup": {
+   "earthquake": 52,
+   "furyattack": 15,
+   "hornattack": 1,
+   "horndrill": 38,
+   "megahorn": 57,
+   "rockblast": 29,
+   "scaryface": 24,
+   "stomp": 10,
+   "tailwhip": 1,
+   "takedown": 43
+  }
+ },
+ "roselia": {
+  "event_only": [
+   "sweetkiss"
+  ],
+  "levelup": {
+   "absorb": 1,
+   "aromatherapy": 53,
+   "gigadrain": 33,
+   "grasswhistle": 29,
+   "growth": 5,
+   "ingrain": 41,
+   "leechseed": 21,
+   "magicalleaf": 25,
+   "megadrain": 17,
+   "petaldance": 49,
+   "poisonsting": 9,
+   "stunspore": 13,
+   "sweetscent": 37,
+   "synthesis": 57,
+   "toxic": 45
+  }
+ },
+ "sableye": {
+  "event_only": [
+   "helpinghand"
+  ],
+  "levelup": {
+   "astonish": 13,
+   "confuseray": 37,
+   "detect": 25,
+   "fakeout": 21,
+   "feintattack": 29,
+   "foresight": 5,
+   "furyswipes": 17,
+   "knockoff": 33,
+   "leer": 1,
+   "meanlook": 45,
+   "nightshade": 9,
+   "scratch": 1,
+   "shadowball": 41
+  }
+ },
+ "salamence": {
+  "event_only": [
+   "dragondance",
+   "refresh"
+  ],
+  "levelup": {
+   "bite": 1,
+   "crunch": 61,
+   "doubleedge": 93,
+   "dragonbreath": 38,
+   "dragonclaw": 79,
+   "ember": 25,
+   "fly": 50,
+   "focusenergy": 21,
+   "headbutt": 1,
+   "leer": 1,
+   "protect": 30,
+   "rage": 1,
+   "scaryface": 47
+  }
+ },
+ "sandshrew": {
+  "event_only": [],
+  "levelup": {
+   "defensecurl": 6,
+   "furyswipes": 37,
+   "poisonsting": 17,
+   "sandattack": 11,
+   "sandstorm": 53,
+   "sandtomb": 45,
+   "scratch": 1,
+   "slash": 23,
+   "swift": 30
+  }
+ },
+ "sandslash": {
+  "event_only": [],
+  "levelup": {
+   "defensecurl": 1,
+   "furyswipes": 42,
+   "poisonsting": 17,
+   "sandattack": 1,
+   "sandstorm": 62,
+   "sandtomb": 52,
+   "scratch": 1,
+   "slash": 24,
+   "swift": 33
+  }
+ },
+ "sceptile": {
+  "event_only": [],
+  "levelup": {
+   "absorb": 1,
+   "agility": 35,
+   "detect": 51,
+   "falseswipe": 59,
+   "furycutter": 16,
+   "leafblade": 29,
+   "leer": 1,
+   "pound": 1,
+   "pursuit": 17,
+   "quickattack": 1,
+   "screech": 23,
+   "slam": 43
+  }
+ },
+ "scizor": {
+  "event_only": [],
+  "levelup": {
+   "agility": 21,
+   "doubleteam": 41,
+   "falseswipe": 16,
+   "focusenergy": 6,
+   "furycutter": 46,
+   "irondefense": 41,
+   "leer": 1,
+   "metalclaw": 26,
+   "pursuit": 11,
+   "quickattack": 1,
+   "slash": 31,
+   "swordsdance": 36
+  }
+ },
+ "scyther": {
+  "event_only": [
+   "morningsun"
+  ],
+  "levelup": {
+   "agility": 21,
+   "doubleteam": 41,
+   "falseswipe": 16,
+   "focusenergy": 6,
+   "furycutter": 46,
+   "leer": 1,
+   "pursuit": 11,
+   "quickattack": 1,
+   "slash": 31,
+   "swordsdance": 36,
+   "wingattack": 26
+  }
+ },
+ "seadra": {
+  "event_only": [],
+  "levelup": {
+   "agility": 40,
+   "bubble": 1,
+   "dragondance": 62,
+   "hydropump": 51,
+   "leer": 1,
+   "smokescreen": 1,
+   "twister": 29,
+   "watergun": 1
+  }
+ },
+ "seaking": {
+  "event_only": [],
+  "levelup": {
+   "agility": 61,
+   "flail": 24,
+   "furyattack": 29,
+   "hornattack": 15,
+   "horndrill": 49,
+   "megahorn": 69,
+   "peck": 1,
+   "supersonic": 1,
+   "tailwhip": 1,
+   "waterfall": 41,
+   "watersport": 1
+  }
+ },
+ "sealeo": {
+  "event_only": [],
+  "levelup": {
+   "aurorabeam": 25,
+   "blizzard": 47,
+   "bodyslam": 19,
+   "defensecurl": 1,
+   "encore": 1,
+   "growl": 1,
+   "hail": 31,
+   "iceball": 13,
+   "powdersnow": 1,
+   "rest": 39,
+   "sheercold": 55,
+   "snore": 39,
+   "watergun": 1
+  }
+ },
+ "seedot": {
+  "event_only": [
+   "refresh"
+  ],
+  "levelup": {
+   "bide": 1,
+   "explosion": 43,
+   "growth": 7,
+   "harden": 3,
+   "naturepower": 13,
+   "sunnyday": 31,
+   "synthesis": 21
+  }
+ },
+ "seel": {
+  "event_only": [
+   "helpinghand"
+  ],
+  "levelup": {
+   "aurorabeam": 21,
+   "growl": 9,
+   "headbutt": 1,
+   "icebeam": 41,
+   "icywind": 17,
+   "rest": 29,
+   "safeguard": 49,
+   "takedown": 37
+  }
+ },
+ "sentret": {
+  "event_only": [],
+  "levelup": {
+   "amnesia": 49,
+   "defensecurl": 4,
+   "followme": 31,
+   "furyswipes": 12,
+   "helpinghand": 17,
+   "quickattack": 7,
+   "rest": 40,
+   "scratch": 1,
+   "slam": 24
+  }
+ },
+ "seviper": {
+  "event_only": [],
+  "levelup": {
+   "bite": 10,
+   "crunch": 28,
+   "glare": 25,
+   "haze": 43,
+   "lick": 7,
+   "poisonfang": 34,
+   "poisontail": 16,
+   "screech": 19,
+   "swagger": 37,
+   "wrap": 1
+  }
+ },
+ "sharpedo": {
+  "event_only": [],
+  "levelup": {
+   "agility": 53,
+   "bite": 1,
+   "crunch": 22,
+   "focusenergy": 1,
+   "leer": 1,
+   "rage": 1,
+   "scaryface": 16,
+   "screech": 28,
+   "skullbash": 48,
+   "slash": 33,
+   "swagger": 43,
+   "taunt": 38
+  }
+ },
+ "shedinja": {
+  "event_only": [],
+  "levelup": {
+   "confuseray": 31,
+   "furyswipes": 14,
+   "grudge": 45,
+   "harden": 1,
+   "leechlife": 5,
+   "mindreader": 19,
+   "sandattack": 9,
+   "scratch": 1,
+   "shadowball": 38,
+   "spite": 25
+  }
+ },
+ "shelgon": {
+  "event_only": [],
+  "levelup": {
+   "bite": 1,
+   "crunch": 56,
+   "doubleedge": 78,
+   "dragonbreath": 38,
+   "dragonclaw": 69,
+   "ember": 25,
+   "focusenergy": 21,
+   "headbutt": 1,
+   "leer": 1,
+   "protect": 30,
+   "rage": 1,
+   "scaryface": 47
+  }
+ },
+ "shellder": {
+  "event_only": [
+   "refresh"
+  ],
+  "levelup": {
+   "aurorabeam": 17,
+   "clamp": 41,
+   "icebeam": 49,
+   "iciclespear": 8,
+   "leer": 33,
+   "protect": 25,
+   "supersonic": 9,
+   "tackle": 1,
+   "withdraw": 1
+  }
+ },
+ "shiftry": {
+  "event_only": [],
+  "levelup": {
+   "growth": 1,
+   "harden": 1,
+   "naturepower": 1,
+   "pound": 1
+  }
+ },
+ "shroomish": {
+  "event_only": [
+   "refresh"
+  ],
+  "levelup": {
+   "absorb": 1,
+   "gigadrain": 45,
+   "growth": 36,
+   "headbutt": 22,
+   "leechseed": 10,
+   "megadrain": 16,
+   "poisonpowder": 28,
+   "spore": 54,
+   "stunspore": 7,
+   "tackle": 4
+  }
+ },
+ "shuckle": {
+  "event_only": [],
+  "levelup": {
+   "bide": 28,
+   "constrict": 1,
+   "encore": 14,
+   "rest": 37,
+   "safeguard": 23,
+   "withdraw": 1,
+   "wrap": 9
+  }
+ },
+ "shuppet": {
+  "event_only": [],
+  "levelup": {
+   "curse": 20,
+   "feintattack": 37,
+   "grudge": 56,
+   "knockoff": 1,
+   "nightshade": 13,
+   "screech": 8,
+   "shadowball": 44,
+   "snatch": 49,
+   "spite": 25,
+   "willowisp": 32
+  }
+ },
+ "silcoon": {
+  "event_only": [],
+  "levelup": {
+   "harden": 1
+  }
+ },
+ "skarmory": {
+  "event_only": [],
+  "levelup": {
+   "agility": 16,
+   "aircutter": 29,
+   "furyattack": 26,
+   "leer": 1,
+   "metalsound": 45,
+   "peck": 1,
+   "sandattack": 10,
+   "spikes": 42,
+   "steelwing": 32,
+   "swift": 13
+  }
+ },
+ "skiploom": {
+  "event_only": [],
+  "levelup": {
+   "cottonspore": 29,
+   "leechseed": 22,
+   "megadrain": 36,
+   "poisonpowder": 13,
+   "sleeppowder": 17,
+   "splash": 1,
+   "stunspore": 15,
+   "synthesis": 1,
+   "tackle": 1,
+   "tailwhip": 1
+  }
+ },
+ "skitty": {
+  "event_only": [
+   "payday"
+  ],
+  "levelup": {
+   "assist": 19,
+   "attract": 7,
+   "charm": 25,
+   "covet": 31,
+   "doubleedge": 39,
+   "doubleslap": 15,
+   "feintattack": 27,
+   "growl": 1,
+   "healbell": 37,
+   "sing": 13,
+   "tackle": 1,
+   "tailwhip": 3
+  }
+ },
+ "slaking": {
+  "event_only": [],
+  "levelup": {
+   "amnesia": 25,
+   "counter": 37,
+   "covet": 31,
+   "encore": 1,
+   "feintattack": 19,
+   "flail": 43,
+   "scratch": 1,
+   "slackoff": 1,
+   "swagger": 36,
+   "yawn": 1
+  }
+ },
+ "slakoth": {
+  "event_only": [],
+  "levelup": {
+   "amnesia": 25,
+   "counter": 37,
+   "covet": 31,
+   "encore": 7,
+   "feintattack": 19,
+   "flail": 43,
+   "scratch": 1,
+   "slackoff": 13,
+   "yawn": 1
+  }
+ },
+ "slowbro": {
+  "event_only": [],
+  "levelup": {
+   "amnesia": 36,
+   "confusion": 17,
+   "curse": 1,
+   "disable": 24,
+   "growl": 1,
+   "headbutt": 29,
+   "psychic": 44,
+   "psychup": 55,
+   "tackle": 1,
+   "watergun": 13,
+   "withdraw": 37,
+   "yawn": 1
+  }
+ },
+ "slowking": {
+  "event_only": [],
+  "levelup": {
+   "confusion": 17,
+   "curse": 1,
+   "disable": 24,
+   "growl": 6,
+   "headbutt": 29,
+   "psychic": 40,
+   "psychup": 47,
+   "swagger": 36,
+   "tackle": 1,
+   "watergun": 13,
+   "yawn": 1
+  }
+ },
+ "slowpoke": {
+  "event_only": [],
+  "levelup": {
+   "amnesia": 36,
+   "confusion": 17,
+   "curse": 1,
+   "disable": 24,
+   "growl": 6,
+   "headbutt": 29,
+   "psychic": 40,
+   "psychup": 47,
+   "tackle": 1,
+   "watergun": 13,
+   "yawn": 1
+  }
+ },
+ "slugma": {
+  "event_only": [],
+  "levelup": {
+   "amnesia": 29,
+   "bodyslam": 50,
+   "ember": 8,
+   "flamethrower": 36,
+   "harden": 22,
+   "rockslide": 43,
+   "rockthrow": 15,
+   "smog": 1,
+   "yawn": 1
+  }
+ },
+ "smeargle": {
+  "event_only": [
+   "doubleslap",
+   "irontail",
+   "tailwhip"
+  ],
+  "levelup": {
+   "sketch": 1
+  }
+ },
+ "smoochum": {
+  "event_only": [],
+  "levelup": {
+   "blizzard": 57,
+   "confusion": 21,
+   "faketears": 37,
+   "lick": 1,
+   "meanlook": 33,
+   "perishsong": 49,
+   "pound": 1,
+   "powdersnow": 13,
+   "psychic": 45,
+   "sing": 25,
+   "sweetkiss": 9
+  }
+ },
+ "sneasel": {
+  "event_only": [],
+  "levelup": {
+   "agility": 36,
+   "beatup": 57,
+   "feintattack": 22,
+   "furyswipes": 29,
+   "icywind": 43,
+   "leer": 1,
+   "metalclaw": 64,
+   "quickattack": 8,
+   "scratch": 1,
+   "screech": 15,
+   "slash": 50,
+   "taunt": 1
+  }
+ },
+ "snorlax": {
+  "event_only": [
+   "refresh"
+  ],
+  "levelup": {
+   "amnesia": 5,
+   "bellydrum": 13,
+   "block": 37,
+   "bodyslam": 33,
+   "covet": 42,
+   "defensecurl": 9,
+   "headbutt": 17,
+   "hyperbeam": 51,
+   "rest": 25,
+   "rollout": 46,
+   "sleeptalk": 37,
+   "snore": 28,
+   "tackle": 1,
+   "yawn": 21
+  }
+ },
+ "snorunt": {
+  "event_only": [
+   "sing"
+  ],
+  "levelup": {
+   "bite": 10,
+   "blizzard": 43,
+   "crunch": 28,
+   "doubleteam": 7,
+   "hail": 37,
+   "headbutt": 19,
+   "icebeam": 34,
+   "icywind": 16,
+   "leer": 1,
+   "powdersnow": 1,
+   "protect": 25
+  }
+ },
+ "snubbull": {
+  "event_only": [],
+  "levelup": {
+   "bite": 13,
+   "charm": 8,
+   "crunch": 53,
+   "lick": 19,
+   "rage": 34,
+   "roar": 26,
+   "scaryface": 1,
+   "tackle": 1,
+   "tailwhip": 4,
+   "takedown": 43
+  }
+ },
+ "solrock": {
+  "event_only": [
+   "batonpass"
+  ],
+  "levelup": {
+   "confusion": 7,
+   "cosmicpower": 31,
+   "explosion": 49,
+   "firespin": 19,
+   "harden": 1,
+   "psywave": 25,
+   "rockslide": 37,
+   "rockthrow": 13,
+   "solarbeam": 43,
+   "tackle": 1
+  }
+ },
+ "spearow": {
+  "event_only": [
+   "batonpass"
+  ],
+  "levelup": {
+   "aerialace": 25,
+   "agility": 43,
+   "drillpeck": 37,
+   "furyattack": 13,
+   "growl": 1,
+   "leer": 7,
+   "mirrormove": 31,
+   "peck": 1,
+   "pursuit": 19
+  }
+ },
+ "spheal": {
+  "event_only": [
+   "charm"
+  ],
+  "levelup": {
+   "aurorabeam": 25,
+   "blizzard": 43,
+   "bodyslam": 19,
+   "defensecurl": 1,
+   "encore": 7,
+   "growl": 1,
+   "hail": 31,
+   "iceball": 13,
+   "powdersnow": 1,
+   "rest": 37,
+   "sheercold": 49,
+   "snore": 37,
+   "watergun": 1
+  }
+ },
+ "spinarak": {
+  "event_only": [
+   "refresh"
+  ],
+  "levelup": {
+   "agility": 45,
+   "constrict": 11,
+   "furyswipes": 30,
+   "leechlife": 23,
+   "nightshade": 17,
+   "poisonsting": 1,
+   "psychic": 53,
+   "scaryface": 6,
+   "spiderweb": 37,
+   "stringshot": 1
+  }
+ },
+ "spinda": {
+  "event_only": [
+   "sing"
+  ],
+  "levelup": {
+   "dizzypunch": 27,
+   "doubleedge": 45,
+   "feintattack": 12,
+   "flail": 49,
+   "hypnosis": 23,
+   "psybeam": 16,
+   "psychup": 38,
+   "tackle": 1,
+   "teeterdance": 34,
+   "thrash": 56,
+   "uproar": 5
+  }
+ },
+ "spoink": {
+  "event_only": [
+   "uproar"
+  ],
+  "levelup": {
+   "bounce": 43,
+   "confuseray": 25,
+   "magiccoat": 28,
+   "odorsleuth": 10,
+   "psybeam": 16,
+   "psychic": 34,
+   "psychup": 19,
+   "psywave": 7,
+   "rest": 37,
+   "snore": 37,
+   "splash": 1
+  }
+ },
+ "squirtle": {
+  "event_only": [],
+  "levelup": {
+   "bite": 18,
+   "bubble": 7,
+   "hydropump": 47,
+   "protect": 28,
+   "raindance": 33,
+   "rapidspin": 23,
+   "skullbash": 40,
+   "tackle": 1,
+   "tailwhip": 4,
+   "watergun": 13,
+   "withdraw": 10
+  }
+ },
+ "stantler": {
+  "event_only": [],
+  "levelup": {
+   "astonish": 11,
+   "calmmind": 47,
+   "confuseray": 41,
+   "hypnosis": 17,
+   "leer": 7,
+   "roleplay": 31,
+   "sandattack": 27,
+   "stomp": 21,
+   "tackle": 1,
+   "takedown": 37
+  }
+ },
+ "starmie": {
+  "event_only": [
+   "refresh"
+  ],
+  "levelup": {
+   "confuseray": 33,
+   "rapidspin": 1,
+   "recover": 1,
+   "swift": 1,
+   "watergun": 1
+  }
+ },
+ "staryu": {
+  "event_only": [],
+  "levelup": {
+   "bubblebeam": 28,
+   "camouflage": 19,
+   "cosmicpower": 42,
+   "harden": 1,
+   "hydropump": 46,
+   "lightscreen": 37,
+   "minimize": 33,
+   "rapidspin": 10,
+   "recover": 15,
+   "swift": 24,
+   "tackle": 1,
+   "watergun": 6
+  }
+ },
+ "steelix": {
+  "event_only": [],
+  "levelup": {
+   "bind": 8,
+   "crunch": 49,
+   "doubleedge": 56,
+   "dragonbreath": 30,
+   "harden": 19,
+   "irontail": 45,
+   "rage": 23,
+   "rockthrow": 12,
+   "sandstorm": 33,
+   "screech": 1,
+   "slam": 37,
+   "tackle": 1
+  }
+ },
+ "sudowoodo": {
+  "event_only": [],
+  "levelup": {
+   "block": 33,
+   "doubleedge": 57,
+   "feintattack": 41,
+   "flail": 9,
+   "lowkick": 17,
+   "mimic": 1,
+   "rockslide": 25,
+   "rockthrow": 1,
+   "slam": 49
+  }
+ },
+ "suicune": {
+  "event_only": [],
+  "levelup": {
+   "aurorabeam": 41,
+   "bite": 1,
+   "bubblebeam": 11,
+   "calmmind": 81,
+   "gust": 31,
+   "hydropump": 71,
+   "leer": 1,
+   "mirrorcoat": 61,
+   "mist": 51,
+   "raindance": 21
+  }
+ },
+ "sunflora": {
+  "event_only": [],
+  "levelup": {
+   "absorb": 1,
+   "bulletseed": 25,
+   "growth": 6,
+   "ingrain": 18,
+   "petaldance": 37,
+   "pound": 1,
+   "razorleaf": 13,
+   "solarbeam": 42,
+   "sunnyday": 30
+  }
+ },
+ "sunkern": {
+  "event_only": [],
+  "levelup": {
+   "absorb": 1,
+   "endeavor": 25,
+   "gigadrain": 42,
+   "growth": 6,
+   "ingrain": 18,
+   "megadrain": 13,
+   "sunnyday": 30,
+   "synthesis": 37
+  }
+ },
+ "surskit": {
+  "event_only": [
+   "mudsport"
+  ],
+  "levelup": {
+   "agility": 31,
+   "bubble": 1,
+   "bubblebeam": 25,
+   "haze": 37,
+   "mist": 37,
+   "quickattack": 7,
+   "sweetscent": 13,
+   "watersport": 19
+  }
+ },
+ "swablu": {
+  "event_only": [
+   "falseswipe"
+  ],
+  "levelup": {
+   "astonish": 8,
+   "furyattack": 18,
+   "growl": 1,
+   "mirrormove": 38,
+   "mist": 28,
+   "peck": 1,
+   "perishsong": 48,
+   "refresh": 41,
+   "safeguard": 21,
+   "sing": 11,
+   "takedown": 31
+  }
+ },
+ "swalot": {
+  "event_only": [],
+  "levelup": {
+   "amnesia": 17,
+   "bodyslam": 26,
+   "encore": 23,
+   "poisongas": 1,
+   "pound": 1,
+   "sludge": 1,
+   "sludgebomb": 48,
+   "spitup": 40,
+   "stockpile": 40,
+   "swallow": 40,
+   "toxic": 31,
+   "yawn": 1
+  }
+ },
+ "swampert": {
+  "event_only": [],
+  "levelup": {
+   "bide": 15,
+   "earthquake": 52,
+   "endeavor": 61,
+   "foresight": 20,
+   "growl": 1,
+   "muddywater": 39,
+   "mudshot": 16,
+   "mudslap": 1,
+   "mudsport": 25,
+   "protect": 46,
+   "tackle": 1,
+   "takedown": 31,
+   "watergun": 1
+  }
+ },
+ "swellow": {
+  "event_only": [
+   "batonpass"
+  ],
+  "levelup": {
+   "aerialace": 38,
+   "agility": 49,
+   "doubleteam": 19,
+   "endeavor": 28,
+   "focusenergy": 1,
+   "growl": 1,
+   "peck": 1,
+   "quickattack": 1,
+   "wingattack": 13
+  }
+ },
+ "swinub": {
+  "event_only": [
+   "charm"
+  ],
+  "levelup": {
+   "amnesia": 55,
+   "blizzard": 46,
+   "endure": 19,
+   "mist": 37,
+   "odorsleuth": 1,
+   "powdersnow": 10,
+   "tackle": 1,
+   "takedown": 28
+  }
+ },
+ "taillow": {
+  "event_only": [
+   "featherdance"
+  ],
+  "levelup": {
+   "aerialace": 34,
+   "agility": 43,
+   "doubleteam": 19,
+   "endeavor": 26,
+   "focusenergy": 4,
+   "growl": 1,
+   "peck": 1,
+   "quickattack": 8,
+   "wingattack": 13
+  }
+ },
+ "tangela": {
+  "event_only": [
+   "morningsun"
+  ],
+  "levelup": {
+   "absorb": 10,
+   "bind": 28,
+   "constrict": 1,
+   "growth": 13,
+   "ingrain": 1,
+   "megadrain": 31,
+   "poisonpowder": 19,
+   "slam": 40,
+   "sleeppowder": 4,
+   "stunspore": 37,
+   "tickle": 46,
+   "vinewhip": 22
+  }
+ },
+ "tauros": {
+  "event_only": [
+   "refresh"
+  ],
+  "levelup": {
+   "hornattack": 8,
+   "pursuit": 19,
+   "rage": 4,
+   "rest": 34,
+   "scaryface": 13,
+   "swagger": 26,
+   "tackle": 1,
+   "tailwhip": 1,
+   "takedown": 53,
+   "thrash": 43
+  }
+ },
+ "teddiursa": {
+  "event_only": [
+   "refresh"
+  ],
+  "levelup": {
+   "faketears": 19,
+   "feintattack": 25,
+   "furyswipes": 13,
+   "leer": 1,
+   "lick": 7,
+   "rest": 31,
+   "scratch": 1,
+   "slash": 37,
+   "snore": 43,
+   "thrash": 49
+  }
+ },
+ "tentacool": {
+  "event_only": [],
+  "levelup": {
+   "acid": 19,
+   "barrier": 36,
+   "bubblebeam": 25,
+   "constrict": 12,
+   "hydropump": 49,
+   "poisonsting": 1,
+   "screech": 43,
+   "supersonic": 6,
+   "wrap": 30
+  }
+ },
+ "tentacruel": {
+  "event_only": [],
+  "levelup": {
+   "acid": 19,
+   "barrier": 38,
+   "bubblebeam": 25,
+   "constrict": 1,
+   "hydropump": 55,
+   "poisonsting": 1,
+   "screech": 47,
+   "supersonic": 1,
+   "wrap": 30
+  }
+ },
+ "togepi": {
+  "event_only": [
+   "helpinghand",
+   "triattack"
+  ],
+  "levelup": {
+   "ancientpower": 21,
+   "batonpass": 41,
+   "charm": 1,
+   "doubleedge": 37,
+   "encore": 17,
+   "followme": 25,
+   "growl": 1,
+   "metronome": 4,
+   "safeguard": 33,
+   "sweetkiss": 9,
+   "wish": 29,
+   "yawn": 13
+  }
+ },
+ "togetic": {
+  "event_only": [],
+  "levelup": {
+   "ancientpower": 21,
+   "batonpass": 41,
+   "charm": 1,
+   "doubleedge": 37,
+   "encore": 17,
+   "followme": 25,
+   "growl": 1,
+   "magicalleaf": 1,
+   "metronome": 1,
+   "safeguard": 33,
+   "sweetkiss": 1,
+   "wish": 29,
+   "yawn": 13
+  }
+ },
+ "torchic": {
+  "event_only": [],
+  "levelup": {
+   "ember": 10,
+   "firespin": 25,
+   "flamethrower": 43,
+   "focusenergy": 7,
+   "growl": 1,
+   "mirrormove": 37,
+   "peck": 16,
+   "quickattack": 28,
+   "sandattack": 19,
+   "scratch": 1,
+   "slash": 34
+  }
+ },
+ "torkoal": {
+  "event_only": [],
+  "levelup": {
+   "amnesia": 40,
+   "bodyslam": 20,
+   "curse": 7,
+   "ember": 1,
+   "firespin": 17,
+   "flail": 43,
+   "flamethrower": 30,
+   "heatwave": 46,
+   "irondefense": 33,
+   "protect": 27,
+   "smog": 4,
+   "smokescreen": 14
+  }
+ },
+ "totodile": {
+  "event_only": [
+   "hydrocannon"
+  ],
+  "levelup": {
+   "bite": 20,
+   "hydropump": 52,
+   "leer": 1,
+   "rage": 7,
+   "scaryface": 27,
+   "scratch": 1,
+   "screech": 43,
+   "slash": 35,
+   "watergun": 13
+  }
+ },
+ "trapinch": {
+  "event_only": [],
+  "levelup": {
+   "bite": 1,
+   "crunch": 33,
+   "dig": 41,
+   "feintattack": 17,
+   "hyperbeam": 57,
+   "sandattack": 9,
+   "sandstorm": 49,
+   "sandtomb": 25
+  }
+ },
+ "treecko": {
+  "event_only": [],
+  "levelup": {
+   "absorb": 6,
+   "agility": 31,
+   "detect": 41,
+   "gigadrain": 46,
+   "leer": 1,
+   "megadrain": 26,
+   "pound": 1,
+   "pursuit": 16,
+   "quickattack": 11,
+   "screech": 21,
+   "slam": 36
+  }
+ },
+ "tropius": {
+  "event_only": [],
+  "levelup": {
+   "bodyslam": 37,
+   "growth": 7,
+   "gust": 1,
+   "leer": 1,
+   "magicalleaf": 31,
+   "razorleaf": 11,
+   "solarbeam": 41,
+   "stomp": 17,
+   "sweetscent": 21,
+   "synthesis": 47,
+   "whirlwind": 27
+  }
+ },
+ "typhlosion": {
+  "event_only": [],
+  "levelup": {
+   "ember": 1,
+   "flamethrower": 60,
+   "flamewheel": 31,
+   "leer": 1,
+   "quickattack": 21,
+   "smokescreen": 1,
+   "swift": 45,
+   "tackle": 1
+  }
+ },
+ "tyranitar": {
+  "event_only": [],
+  "levelup": {
+   "bite": 1,
+   "crunch": 47,
+   "earthquake": 61,
+   "hyperbeam": 75,
+   "leer": 1,
+   "rockslide": 22,
+   "sandstorm": 1,
+   "scaryface": 38,
+   "screech": 1,
+   "thrash": 29
+  }
+ },
+ "tyrogue": {
+  "event_only": [],
+  "levelup": {
+   "tackle": 1
+  }
+ },
+ "umbreon": {
+  "event_only": [],
+  "levelup": {
+   "confuseray": 30,
+   "feintattack": 36,
+   "helpinghand": 1,
+   "meanlook": 42,
+   "moonlight": 52,
+   "pursuit": 16,
+   "quickattack": 23,
+   "sandattack": 8,
+   "screech": 47,
+   "tackle": 1,
+   "tailwhip": 1
+  }
+ },
+ "unown": {
+  "event_only": [],
+  "levelup": {
+   "hiddenpower": 1
+  }
+ },
+ "ursaring": {
+  "event_only": [],
+  "levelup": {
+   "faketears": 19,
+   "feintattack": 25,
+   "furyswipes": 1,
+   "leer": 1,
+   "lick": 1,
+   "rest": 31,
+   "scratch": 1,
+   "slash": 37,
+   "snore": 43,
+   "thrash": 49
+  }
+ },
+ "vaporeon": {
+  "event_only": [],
+  "levelup": {
+   "acidarmor": 47,
+   "aurorabeam": 36,
+   "bite": 30,
+   "haze": 42,
+   "helpinghand": 1,
+   "hydropump": 52,
+   "quickattack": 23,
+   "sandattack": 8,
+   "tackle": 1,
+   "tailwhip": 1,
+   "watergun": 16
+  }
+ },
+ "venomoth": {
+  "event_only": [
+   "refresh"
+  ],
+  "levelup": {
+   "confusion": 17,
+   "disable": 1,
+   "foresight": 1,
+   "gust": 31,
+   "leechlife": 25,
+   "poisonpowder": 20,
+   "psybeam": 36,
+   "psychic": 52,
+   "silverwind": 1,
+   "sleeppowder": 42,
+   "stunspore": 28,
+   "supersonic": 1,
+   "tackle": 1
+  }
+ },
+ "venonat": {
+  "event_only": [],
+  "levelup": {
+   "confusion": 17,
+   "disable": 1,
+   "foresight": 1,
+   "leechlife": 25,
+   "poisonpowder": 20,
+   "psybeam": 33,
+   "psychic": 41,
+   "sleeppowder": 36,
+   "stunspore": 28,
+   "supersonic": 9,
+   "tackle": 1
+  }
+ },
+ "venusaur": {
+  "event_only": [],
+  "levelup": {
+   "growl": 1,
+   "growth": 41,
+   "leechseed": 1,
+   "poisonpowder": 15,
+   "razorleaf": 22,
+   "sleeppowder": 15,
+   "solarbeam": 65,
+   "sweetscent": 29,
+   "synthesis": 53,
+   "tackle": 1,
+   "vinewhip": 1
+  }
+ },
+ "vibrava": {
+  "event_only": [],
+  "levelup": {
+   "bite": 1,
+   "crunch": 33,
+   "dragonbreath": 35,
+   "feintattack": 1,
+   "hyperbeam": 57,
+   "sandattack": 1,
+   "sandstorm": 49,
+   "sandtomb": 1,
+   "screech": 41
+  }
+ },
+ "victreebel": {
+  "event_only": [],
+  "levelup": {
+   "razorleaf": 1,
+   "sleeppowder": 1,
+   "spitup": 1,
+   "stockpile": 1,
+   "swallow": 1,
+   "sweetscent": 1,
+   "vinewhip": 1
+  }
+ },
+ "vigoroth": {
+  "event_only": [],
+  "levelup": {
+   "counter": 37,
+   "encore": 1,
+   "endure": 25,
+   "focusenergy": 1,
+   "focuspunch": 43,
+   "furyswipes": 19,
+   "reversal": 49,
+   "scratch": 1,
+   "slash": 31,
+   "uproar": 1
+  }
+ },
+ "vileplume": {
+  "event_only": [],
+  "levelup": {
+   "absorb": 1,
+   "aromatherapy": 1,
+   "megadrain": 1,
+   "petaldance": 44,
+   "stunspore": 1
+  }
+ },
+ "volbeat": {
+  "event_only": [],
+  "levelup": {
+   "confuseray": 5,
+   "doubleedge": 37,
+   "doubleteam": 9,
+   "helpinghand": 33,
+   "moonlight": 13,
+   "protect": 29,
+   "quickattack": 17,
+   "signalbeam": 25,
+   "tackle": 1,
+   "tailglow": 21
+  }
+ },
+ "voltorb": {
+  "event_only": [
+   "refresh"
+  ],
+  "levelup": {
+   "charge": 1,
+   "explosion": 46,
+   "lightscreen": 37,
+   "mirrorcoat": 49,
+   "rollout": 32,
+   "screech": 8,
+   "selfdestruct": 27,
+   "sonicboom": 15,
+   "spark": 21,
+   "swift": 42,
+   "tackle": 1
+  }
+ },
+ "vulpix": {
+  "event_only": [
+   "charm"
+  ],
+  "levelup": {
+   "confuseray": 21,
+   "ember": 1,
+   "firespin": 41,
+   "flamethrower": 29,
+   "grudge": 37,
+   "imprison": 25,
+   "quickattack": 13,
+   "roar": 9,
+   "safeguard": 33,
+   "tailwhip": 5,
+   "willowisp": 17
+  }
+ },
+ "wailmer": {
+  "event_only": [],
+  "levelup": {
+   "amnesia": 46,
+   "astonish": 23,
+   "growl": 5,
+   "hydropump": 50,
+   "mist": 32,
+   "rest": 37,
+   "rollout": 14,
+   "splash": 1,
+   "watergun": 10,
+   "waterpulse": 28,
+   "waterspout": 41,
+   "whirlpool": 19
+  }
+ },
+ "wailord": {
+  "event_only": [],
+  "levelup": {
+   "amnesia": 52,
+   "astonish": 23,
+   "growl": 1,
+   "hydropump": 59,
+   "mist": 32,
+   "rest": 37,
+   "rollout": 1,
+   "splash": 1,
+   "watergun": 1,
+   "waterpulse": 28,
+   "waterspout": 44,
+   "whirlpool": 19
+  }
+ },
+ "walrein": {
+  "event_only": [],
+  "levelup": {
+   "aurorabeam": 25,
+   "blizzard": 50,
+   "bodyslam": 19,
+   "defensecurl": 1,
+   "encore": 1,
+   "growl": 1,
+   "hail": 31,
+   "iceball": 13,
+   "powdersnow": 1,
+   "rest": 39,
+   "sheercold": 61,
+   "snore": 39,
+   "watergun": 1
+  }
+ },
+ "wartortle": {
+  "event_only": [],
+  "levelup": {
+   "bite": 19,
+   "bubble": 1,
+   "hydropump": 53,
+   "protect": 31,
+   "raindance": 37,
+   "rapidspin": 25,
+   "skullbash": 45,
+   "tackle": 1,
+   "tailwhip": 1,
+   "watergun": 13,
+   "withdraw": 10
+  }
+ },
+ "weedle": {
+  "event_only": [],
+  "levelup": {
+   "poisonsting": 1,
+   "stringshot": 1
+  }
+ },
+ "weepinbell": {
+  "event_only": [
+   "magicalleaf",
+   "morningsun"
+  ],
+  "levelup": {
+   "acid": 24,
+   "growth": 1,
+   "poisonpowder": 17,
+   "razorleaf": 42,
+   "slam": 54,
+   "sleeppowder": 15,
+   "stunspore": 19,
+   "sweetscent": 33,
+   "vinewhip": 1,
+   "wrap": 1
+  }
+ },
+ "weezing": {
+  "event_only": [],
+  "levelup": {
+   "destinybond": 51,
+   "explosion": 44,
+   "haze": 33,
+   "memento": 58,
+   "poisongas": 1,
+   "selfdestruct": 1,
+   "sludge": 21,
+   "smog": 1,
+   "smokescreen": 25,
+   "tackle": 1
+  }
+ },
+ "whiscash": {
+  "event_only": [],
+  "levelup": {
+   "amnesia": 21,
+   "earthquake": 36,
+   "fissure": 56,
+   "futuresight": 46,
+   "magnitude": 16,
+   "mudslap": 1,
+   "mudsport": 1,
+   "rest": 26,
+   "snore": 26,
+   "tickle": 1,
+   "watergun": 11,
+   "watersport": 1
+  }
+ },
+ "whismur": {
+  "event_only": [
+   "teeterdance"
+  ],
+  "levelup": {
+   "astonish": 11,
+   "howl": 15,
+   "hypervoice": 45,
+   "pound": 1,
+   "rest": 41,
+   "roar": 35,
+   "screech": 31,
+   "sleeptalk": 41,
+   "stomp": 25,
+   "supersonic": 21,
+   "uproar": 5
+  }
+ },
+ "wigglytuff": {
+  "event_only": [],
+  "levelup": {
+   "defensecurl": 1,
+   "disable": 1,
+   "doubleslap": 1,
+   "sing": 1
+  }
+ },
+ "wingull": {
+  "event_only": [],
+  "levelup": {
+   "agility": 55,
+   "growl": 1,
+   "mist": 21,
+   "pursuit": 43,
+   "quickattack": 31,
+   "supersonic": 7,
+   "watergun": 1,
+   "wingattack": 13
+  }
+ },
+ "wobbuffet": {
+  "event_only": [],
+  "levelup": {
+   "counter": 1,
+   "destinybond": 1,
+   "mirrorcoat": 1,
+   "safeguard": 1
+  }
+ },
+ "wooper": {
+  "event_only": [],
+  "levelup": {
+   "amnesia": 21,
+   "earthquake": 36,
+   "haze": 51,
+   "mist": 51,
+   "mudshot": 16,
+   "raindance": 41,
+   "slam": 11,
+   "tailwhip": 1,
+   "watergun": 1,
+   "yawn": 31
+  }
+ },
+ "wurmple": {
+  "event_only": [],
+  "levelup": {
+   "poisonsting": 5,
+   "stringshot": 1,
+   "tackle": 1
+  }
+ },
+ "wynaut": {
+  "event_only": [
+   "tickle"
+  ],
+  "levelup": {
+   "charm": 1,
+   "counter": 15,
+   "destinybond": 15,
+   "encore": 1,
+   "mirrorcoat": 15,
+   "safeguard": 15,
+   "splash": 1
+  }
+ },
+ "xatu": {
+  "event_only": [],
+  "levelup": {
+   "confuseray": 50,
+   "futuresight": 35,
+   "leer": 1,
+   "nightshade": 10,
+   "peck": 1,
+   "psychic": 65,
+   "teleport": 20,
+   "wish": 35
+  }
+ },
+ "yanma": {
+  "event_only": [],
+  "levelup": {
+   "detect": 25,
+   "doubleteam": 12,
+   "foresight": 1,
+   "hypnosis": 23,
+   "quickattack": 6,
+   "screech": 49,
+   "sonicboom": 17,
+   "supersonic": 31,
+   "tackle": 1,
+   "uproar": 34,
+   "wingattack": 39
+  }
+ },
+ "zangoose": {
+  "event_only": [
+   "refresh"
+  ],
+  "levelup": {
+   "crushclaw": 31,
+   "detect": 46,
+   "falseswipe": 55,
+   "furycutter": 13,
+   "leer": 4,
+   "pursuit": 25,
+   "quickattack": 7,
+   "scratch": 1,
+   "slash": 19,
+   "swordsdance": 10,
+   "taunt": 37
+  }
+ },
+ "zapdos": {
+  "event_only": [
+   "batonpass",
+   "extrasensory",
+   "metalsound"
+  ],
+  "levelup": {
+   "agility": 25,
+   "charge": 61,
+   "detect": 37,
+   "drillpeck": 49,
+   "lightscreen": 73,
+   "peck": 1,
+   "thunder": 85,
+   "thundershock": 1,
+   "thunderwave": 13
+  }
+ },
+ "zigzagoon": {
+  "event_only": [
+   "extremespeed"
+  ],
+  "levelup": {
+   "bellydrum": 41,
+   "covet": 29,
+   "flail": 33,
+   "growl": 1,
+   "headbutt": 9,
+   "mudsport": 21,
+   "odorsleuth": 17,
+   "pinmissile": 25,
+   "rest": 37,
+   "sandattack": 13,
+   "tackle": 1,
+   "tailwhip": 5
+  }
+ },
+ "zubat": {
+  "event_only": [],
+  "levelup": {
+   "aircutter": 31,
+   "astonish": 6,
+   "bite": 16,
+   "confuseray": 26,
+   "haze": 46,
+   "leechlife": 1,
+   "meanlook": 36,
+   "poisonfang": 41,
+   "supersonic": 6,
+   "wingattack": 21
+  }
+ }
+}

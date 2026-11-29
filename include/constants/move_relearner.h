@@ -13,6 +13,7 @@ enum MoveRelearnerStates
     MOVE_RELEARNER_EGG_MOVES,
     MOVE_RELEARNER_TM_MOVES,
     MOVE_RELEARNER_TUTOR_MOVES,
+    MOVE_RELEARNER_EVENT_MOVES, // Plastic Ox: Gen 3 event-only moves, Move Compendium only
     MOVE_RELEARNER_COUNT,
 };
 

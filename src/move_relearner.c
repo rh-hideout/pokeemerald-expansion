@@ -268,6 +268,23 @@ static u32 GetRelearnerLevelUpMoves(struct BoxPokemon *mon, u16 *moves);
 static u32 GetRelearnerEggMoves(struct BoxPokemon *mon, u16 *moves);
 static u32 GetRelearnerTMMoves(struct BoxPokemon *mon, u16 *moves);
 static u32 GetRelearnerTutorMoves(struct BoxPokemon *mon, u16 *moves);
+static bool32 IsEventMoveRelearnerActive(void);
+static bool32 HasRelearnerEventMoves(struct BoxPokemon *boxMon);
+static u32 GetRelearnerEventMoves(struct BoxPokemon *mon, u16 *moves);
+static bool32 IsCompendiumSession(void);
+static void CompendiumSwitchTab(u8 taskId, s32 delta);
+
+// Plastic Ox: Generation III event-only moves, taught by the Move Compendium.
+#include "data/pokemon/plastic_ox_event_moves.h"
+
+// Tabs the Move Compendium cycles through with L/R (TMs are taught by TMs).
+static const u8 sCompendiumTabs[] =
+{
+    MOVE_RELEARNER_LEVEL_UP_MOVES,
+    MOVE_RELEARNER_EGG_MOVES,
+    MOVE_RELEARNER_TUTOR_MOVES,
+    MOVE_RELEARNER_EVENT_MOVES,
+};
 
 static void Task_MoveRelearner_HandleInput(u8 taskId);
 static void Task_MoveRelearner_LearnMove(u8 taskId);
@@ -300,6 +317,12 @@ static const struct RelearnType sRelearnTypes[MOVE_RELEARNER_COUNT] =
         .hasMoveToRelearn = HasRelearnerTutorMoves,
         .getMoves = GetRelearnerTutorMoves,
         .moveText = MoveRelearner_Text_TutorMoveLWR
+    },
+    [MOVE_RELEARNER_EVENT_MOVES] = {
+        .isActive = IsEventMoveRelearnerActive,
+        .hasMoveToRelearn = HasRelearnerEventMoves,
+        .getMoves = GetRelearnerEventMoves,
+        .moveText = MoveRelearner_Text_EventMoveLWR
     },
 };
 
@@ -517,7 +540,7 @@ static void UIEndTask(u8 taskId)
         if (!GetItemImportance(item))
             RemoveBagItem(item, 1);
     }
-    if (gRelearnMode == RELEARN_MODE_SCRIPT && gSpecialVar_Result == TRUE)
+    if (gRelearnMode == RELEARN_MODE_SCRIPT && gSpecialVar_Result == TRUE && !IsCompendiumSession())
     {
         gTasks[taskId].func = Task_MoveRelearner_Quit;
         BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
@@ -617,6 +640,12 @@ static void Task_MoveRelearner_HandleInput(u8 taskId)
     switch (itemId)
     {
     case LIST_NOTHING_CHOSEN:
+        // L/R switch tabs directly (GetLRKeysPressed needs the "LR" button mode option).
+        if (IsCompendiumSession() && JOY_NEW(L_BUTTON | R_BUTTON))
+        {
+            CompendiumSwitchTab(taskId, JOY_NEW(L_BUTTON) ? -1 : 1);
+            break;
+        }
         if (!(JOY_NEW(DPAD_LEFT | DPAD_RIGHT)) && !GetLRKeysPressed())
             break;
 
@@ -677,7 +706,15 @@ static s32 GetCurrentSelectedMove(void)
 
 static void ShowTeachMoveText(void)
 {
-    StringExpandPlaceholders(gStringVar4, gText_TeachWhichMoveToPkmn);
+    if (IsCompendiumSession())
+    {
+        ConvertIntToDecimalStringN(gStringVar2, sMoveRelearnerStruct->numMenuChoices - 1, STR_CONV_MODE_LEFT_ALIGN, 2);
+        StringExpandPlaceholders(gStringVar4, MoveRelearner_Text_CompendiumTeachWhich);
+    }
+    else
+    {
+        StringExpandPlaceholders(gStringVar4, gText_TeachWhichMoveToPkmn);
+    }
     FillWindowPixelBuffer(RELEARNERWIN_MSG, 0x11);
     AddTextPrinterParameterized(RELEARNERWIN_MSG, FONT_NORMAL, gStringVar4, 0, 1, 0, NULL);
 }
@@ -1128,4 +1165,110 @@ static bool32 IsTutorMoveRelearnerActive(void)
     return (CheckBagHasItem(ITEM_MOVE_COMPENDIUM, 1)
          || FlagGet(P_FLAG_TUTOR_MOVES)
          || P_ENABLE_MOVE_RELEARNERS);
+}
+
+static bool32 IsEventMoveRelearnerActive(void)
+{
+    return CheckBagHasItem(ITEM_MOVE_COMPENDIUM, 1);
+}
+
+static u32 GetRelearnerEventMoves(struct BoxPokemon *mon, u16 *moves)
+{
+    enum Species species = GetBoxMonData(mon, MON_DATA_SPECIES);
+    u32 numMoves = 0;
+
+    do
+    {
+        for (u32 i = 0; i < ARRAY_COUNT(sEventMoves); i++)
+        {
+            enum Move move = sEventMoves[i].move;
+            bool32 alreadyInList = FALSE;
+
+            if (sEventMoves[i].species != species || IsRemovedMove(move) || BoxMonKnowsMove(mon, move))
+                continue;
+            for (u32 j = 0; j < numMoves; j++)
+            {
+                if (moves[j] == move)
+                    alreadyInList = TRUE;
+            }
+            if (!alreadyInList)
+                moves[numMoves++] = move;
+        }
+        species = GetSpeciesPreEvolution(species);
+    } while (species != SPECIES_NONE);
+
+    return numMoves;
+}
+
+static bool32 HasRelearnerEventMoves(struct BoxPokemon *boxMon)
+{
+    u16 moves[ARRAY_COUNT(sEventMoves)];
+    return GetRelearnerEventMoves(boxMon, moves) != 0;
+}
+
+// The Move Compendium item script sets VAR_0x800B to 1 for its whole session.
+static bool32 IsCompendiumSession(void)
+{
+    return gRelearnMode == RELEARN_MODE_SCRIPT
+        && gSpecialVar_0x800B == 1
+        && CheckBagHasItem(ITEM_MOVE_COMPENDIUM, 1);
+}
+
+static s32 GetCompendiumTabIndex(void)
+{
+    for (u32 i = 0; i < ARRAY_COUNT(sCompendiumTabs); i++)
+    {
+        if (sCompendiumTabs[i] == gMoveRelearnerState)
+            return i;
+    }
+    return 0;
+}
+
+// Script arguments: the Pokémon is in VAR_0x8004.
+// Opens on the first tab with something to teach; VAR_RESULT is FALSE if every tab is empty.
+void Special_CompendiumPickFirstTab(void)
+{
+    struct BoxPokemon *boxmon = GetSelectedBoxMonFromPcOrParty();
+
+    gSpecialVar_Result = FALSE;
+    for (u32 i = 0; i < ARRAY_COUNT(sCompendiumTabs); i++)
+    {
+        if (HasMoveToRelearn(boxmon, sCompendiumTabs[i]))
+        {
+            gMoveRelearnerState = sCompendiumTabs[i];
+            gSpecialVar_Result = TRUE;
+            return;
+        }
+    }
+}
+
+// L/R: move to the previous/next tab that has a move to teach, wrapping around.
+static void CompendiumSwitchTab(u8 taskId, s32 delta)
+{
+    struct BoxPokemon *boxmon = GetSelectedBoxMonFromPcOrParty();
+    s32 count = ARRAY_COUNT(sCompendiumTabs);
+    s32 start = GetCompendiumTabIndex();
+
+    for (s32 step = 1; step < count; step++)
+    {
+        enum MoveRelearnerStates state = sCompendiumTabs[(start + delta * step + count * step) % count];
+        if (!HasMoveToRelearn(boxmon, state))
+            continue;
+
+        PlaySE(SE_SELECT);
+        gMoveRelearnerState = state;
+        RemoveScrollArrows();
+        DestroyListMenuTask(sMoveRelearnerStruct->moveListMenuTask, NULL, NULL);
+        sMoveRelearnerScrollState.listOffset = 0;
+        sMoveRelearnerScrollState.listRow = 0;
+        StoreMoveText();
+        CreateLearnableMovesList();
+        sMoveRelearnerStruct->moveListMenuTask = ListMenuInit(&gMultiuseListMenuTemplate, 0, 0);
+        ShowTeachMoveText();
+        CopyWindowToVram(RELEARNERWIN_MSG, COPYWIN_FULL);
+        MoveRelearnerShowHideHearts(GetCurrentSelectedMove());
+        AddScrollArrows();
+        return;
+    }
+    PlaySE(SE_FAILURE);
 }

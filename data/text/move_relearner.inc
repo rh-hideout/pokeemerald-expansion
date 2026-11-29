@@ -20,12 +20,6 @@ MoveRelearner_Text_SeeYa:
 MoveRelearner_Text_AnythingElse:
 	.string "Is there anything else I may do for you?$"
 
-MoveRelearner_Text_CompendiumPrompt:
-	.string "Which kind of move should your\nPokémon learn?$"
-
-MoveRelearner_Text_CloseCompendium:
-	.string "CLOSE$"
-
 MoveRelearner_Text_ChoosePkmn:
 	.string "Please choose your Pokémon.$"
 
@@ -52,6 +46,13 @@ MoveRelearner_Text_TMMoveLWR::
 
 MoveRelearner_Text_TutorMoveLWR::
 	.string "tutor move$"
+
+MoveRelearner_Text_EventMoveLWR::
+	.string "event move$"
+
+MoveRelearner_Text_CompendiumTeachWhich::
+	.string "{L_BUTTON}{R_BUTTON} {STR_VAR_3}s ({STR_VAR_2})\n"
+	.string "Teach which one to {STR_VAR_1}?$"
 
 MoveRelearner_Text_MoveLWR::
 	.string "move$"
