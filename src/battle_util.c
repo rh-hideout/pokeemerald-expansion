@@ -2036,9 +2036,15 @@ static bool32 TryChangeWeatherWithAbility(enum BattlerId battler, u32 battleWeat
     switch (TryChangeBattleWeather(battler, battleWeather, ability))
     {
     case WEATHER_FAILURE_SAME_WEATHER:
-        if (ability == ABILITY_ORICHALCUM_PULSE || ABILITY_SUPER_ORICHALCUM_PULSE)
+        if (ability == ABILITY_ORICHALCUM_PULSE)
         {
             BattleScriptCall(BattleScript_OrichalcumPulseActivatesInSun);
+            return TRUE;
+        }
+        else if (ability == ABILITY_SUPER_ORICHALCUM_PULSE)
+        {
+            gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_SWITCHIN_SUPERMON;
+            BattleScriptCall(BattleScript_SuperOrichalcumPulseActivatesInSun);
             return TRUE;
         }
         return FALSE;
@@ -2049,8 +2055,18 @@ static bool32 TryChangeWeatherWithAbility(enum BattlerId battler, u32 battleWeat
         BattleScriptCall(BattleScript_BlockedByPrimalWeather);
         return TRUE;
     case WEATHER_FAILURE_SUCCESS:
-        if (ability == ABILITY_ORICHALCUM_PULSE || ABILITY_SUPER_ORICHALCUM_PULSE)
+        if (ability == ABILITY_ORICHALCUM_PULSE)
             BattleScriptCall(BattleScript_OrichalcumPulseActivates);
+        else if (ability == ABILITY_SUPER_ORICHALCUM_PULSE)
+        {
+            gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_SWITCHIN_SUPERMON;
+            BattleScriptCall(BattleScript_SuperOrichalcumPulseActivates);
+        }
+        else if (ability == ABILITY_SUPER_SNOW_WARNING)
+        {
+            gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_SWITCHIN_SUPERMON;
+            BattleScriptCall(BattleScript_SuperWeatherAbilityActivates);
+        }
         else
             BattleScriptCall(BattleScript_WeatherAbilityActivates);
         return TRUE;
@@ -2294,7 +2310,7 @@ bool32 CanTargetBlockPranksterMove(struct DamageContext *ctx, s32 movePriority)
     if (movePriority <= 0
      || !IsBattleMoveStatus(ctx->move)
      || !BlocksPrankster(ctx->move, ctx->battlerAtk, ctx->battlerDef, TRUE)
-     || (IsBattleMoveStatus(ctx->move) && (ctx->abilities[ctx->battlerDef] == ABILITY_MAGIC_BOUNCE || gProtectStructs[ctx->battlerDef].bounceMove)))
+     || (IsBattleMoveStatus(ctx->move) && (ctx->abilities[ctx->battlerDef] == ABILITY_MAGIC_BOUNCE || ctx->abilities[ctx->battlerDef] == ABILITY_SUPER_MAGIC_BOUNCE || gProtectStructs[ctx->battlerDef].bounceMove)))
         return FALSE;
 
     if (ctx->runScript)
@@ -3181,6 +3197,16 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
                 effect++;
             }
             break;
+        case ABILITY_SUPER_ADAPTABILITY:
+        case ABILITY_SUPER_CONTRARY:
+        case ABILITY_SUPER_MAGIC_BOUNCE:
+            if (shouldAbilityTrigger)
+            {
+                gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_SWITCHIN_SUPERMON;
+                BattleScriptCall(BattleScript_SwitchInAbilityMsg);
+                effect++;
+            }
+            break;
         case ABILITY_SLOW_START:
             if (shouldAbilityTrigger)
             {
@@ -3357,9 +3383,23 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
                 effect++;
             break;
         case ABILITY_SNOW_WARNING:
-        case ABILITY_SUPER_SNOW_WARNING:
             if (shouldAbilityTrigger && TryChangeWeatherWithAbility(battler, GetConfig(B_SNOW_WARNING) >= GEN_9 ? BATTLE_WEATHER_SNOW : BATTLE_WEATHER_HAIL, gLastUsedAbility))
                 effect++;
+            break;
+        case ABILITY_SUPER_SNOW_WARNING:
+            if (shouldAbilityTrigger)
+            {
+                if(TryChangeWeatherWithAbility(battler, GetConfig(B_SNOW_WARNING) >= GEN_9 ? BATTLE_WEATHER_SNOW : BATTLE_WEATHER_HAIL, gLastUsedAbility))
+                {
+                    effect++;
+                }
+                else
+                {
+                    gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_SWITCHIN_SUPERMON;
+                    BattleScriptCall(BattleScript_SwitchInAbilityMsg);
+                    effect++;
+                }
+            }
             break;
         case ABILITY_ELECTRIC_SURGE:
             if (!shouldAbilityTrigger)
@@ -3371,7 +3411,6 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
             }
             break;
         case ABILITY_HADRON_ENGINE:
-        case ABILITY_SUPER_HADRON_ENGINE:
             if (!shouldAbilityTrigger)
                 break;
             if (gFieldTimers.terrain == B_TERRAIN_ELECTRIC)
@@ -3382,6 +3421,19 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
             else if (TryChangeBattleTerrain(battler, B_TERRAIN_ELECTRIC))
             {
                 BattleScriptCall(BattleScript_HadronEngineActivates);
+                effect++;
+            }
+            break;
+        case ABILITY_SUPER_HADRON_ENGINE:
+            gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_SWITCHIN_SUPERMON;
+            if (gFieldTimers.terrain == B_TERRAIN_ELECTRIC)
+            {
+                BattleScriptCall(BattleScript_SuperHadronEngineActivatesInTerrain);
+                effect++;
+            }
+            else if (TryChangeBattleTerrain(battler, B_TERRAIN_ELECTRIC))
+            {
+                BattleScriptCall(BattleScript_SuperHadronEngineActivates);
                 effect++;
             }
             break;
@@ -3533,12 +3585,21 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
             }
             break;
         case ABILITY_BEADS_OF_RUIN:
-        case ABILITY_SUPER_BEADS_OF_RUIN:
             if (shouldAbilityTrigger)
             {
                 gBattleMons[battler].volatiles.beadsOfRuin = TRUE;
                 PREPARE_STAT_BUFFER(gBattleTextBuff1, STAT_SPDEF);
                 BattleScriptCall(BattleScript_RuinAbilityActivates);
+                effect++;
+            }
+            break;
+        case ABILITY_SUPER_BEADS_OF_RUIN:
+            if (shouldAbilityTrigger)
+            {
+                gBattleMons[battler].volatiles.beadsOfRuin = TRUE;
+                gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_SWITCHIN_SUPERMON;
+                PREPARE_STAT_BUFFER(gBattleTextBuff1, STAT_SPDEF);
+                BattleScriptCall(BattleScript_SuperRuinAbilityActivates);
                 effect++;
             }
             break;

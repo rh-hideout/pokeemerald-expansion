@@ -5593,7 +5593,8 @@ bool32 AI_ShouldSetUpHazards(enum BattlerId battlerAtk, enum BattlerId battlerDe
             return FALSE;
         if (DoesBattlerIgnoreAbilityChecks(battlerAtk, aiData->abilities[battlerAtk], move))
             return TRUE;
-        if (aiData->abilities[battlerDef] == ABILITY_MAGIC_BOUNCE)
+        if (aiData->abilities[battlerDef] == ABILITY_MAGIC_BOUNCE
+          || aiData->abilities[battlerDef] == ABILITY_SUPER_MAGIC_BOUNCE)
             return FALSE;
     }
     else

@@ -5149,6 +5149,77 @@ const struct SpeciesInfo gSpeciesInfoGen6[] =
                                 ,{EVO_LEVEL, 40, SPECIES_SLIGGOO_HISUI, CONDITIONS({IF_REGION, REGION_HISUI})}
                             #endif
                             ),
+        .formSpeciesIdTable = sGoomyFormSpeciesIdTable,
+    },
+    
+    [SPECIES_SUPER_GOOMY] =
+    {
+        .baseHP        = 100,
+        .baseAttack    = 75,
+        .baseDefense   = 75,
+        .baseSpeed     = 80,
+        .baseSpAttack  = 120,
+        .baseSpDefense = 150,
+        .types = MON_TYPES(TYPE_DRAGON),
+        .catchRate = 45,
+        .expYield = 60,
+        .evYield_SpDefense = 1,
+        .itemRare = ITEM_SHED_SHELL,
+        .genderRatio = PERCENT_FEMALE(50),
+        .eggCycles = 40,
+        .friendship = 35,
+        .growthRate = GROWTH_SLOW,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_NO_EGGS_DISCOVERED),
+        .abilities = { ABILITY_SUPER_BEADS_OF_RUIN, ABILITY_NONE, ABILITY_NONE },
+        .bodyColor = BODY_COLOR_PURPLE,
+        .speciesName = _("Goomy"),
+        .cryId = CRY_GOOMY,
+        .natDexNum = NATIONAL_DEX_GOOMY,
+        .categoryName = _("Soft Tissue"),
+        .height = 3,
+        .weight = 28,
+        .description = COMPOUND_STRING(
+            "Its source of protection is its slimy,\n"
+            "germ-laden mucous membrane. Anyone\n"
+            "who touches it will need some thorough\n"
+            "hand-washing."),
+        .pokemonScale = 530,
+        .pokemonOffset = 13,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_Goomy,
+        .frontPicSize = MON_COORDS_SIZE(32, 40),
+        .frontPicYOffset = 13,
+        .frontAnimFrames = ANIM_FRAMES(
+            ANIMCMD_FRAME(0, 28),
+            ANIMCMD_FRAME(1, 32),
+            ANIMCMD_FRAME(0, 15),
+        ),
+        .frontAnimId = ANIM_V_SQUISH_AND_BOUNCE_SLOW,
+        .backPic = gMonBackPic_Goomy,
+        .backPicSize = MON_COORDS_SIZE(48, 56),
+        .backPicYOffset = 9,
+        .backAnimId = BACK_ANIM_H_SPRING,
+        .palette = gMonPalette_Goomy,
+        .shinyPalette = gMonShinyPalette_Goomy,
+        .iconSprite = gMonIcon_Goomy,
+        .iconPalIndex = 5,
+        .pokemonJumpType = PKMN_JUMP_TYPE_SLOW,
+        SHADOW(-1, -1, SHADOW_SIZE_S)
+        FOOTPRINT(Goomy)
+        OVERWORLD(
+            sPicTable_Goomy,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following,
+            gOverworldPalette_Goomy,
+            gShinyOverworldPalette_Goomy
+        )
+        .levelUpLearnset = sGoomyLevelUpLearnset,
+        .teachableLearnset = sGoomyTeachableLearnset,
+        .eggMoveLearnset = sGoomyEggMoveLearnset,
+        .formSpeciesIdTable = sGoomyFormSpeciesIdTable,
     },
 
     [SPECIES_SLIGGOO] =

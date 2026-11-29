@@ -92,6 +92,7 @@ static const u16 sRaticateFormSpeciesIdTable[] = {
 static const u16 sPichuFormSpeciesIdTable[] = {
     SPECIES_PICHU,
     SPECIES_PICHU_SPIKY_EARED,
+    SPECIES_SUPER_PICHU,
     FORM_SPECIES_END,
 };
 #endif //P_GEN_2_CROSS_EVOS
@@ -170,6 +171,7 @@ static const u16 sVulpixFormSpeciesIdTable[] = {
 #if P_ALOLAN_FORMS
     SPECIES_VULPIX_ALOLA,
 #endif
+    SPECIES_SUPER_VULPIX,
     FORM_SPECIES_END,
 };
 
@@ -636,6 +638,12 @@ static const u16 sMeganiumFormSpeciesIdTable[] = {
 #endif //P_FAMILY_CHIKORITA
 
 #if P_FAMILY_CYNDAQUIL
+static const u16 sCyndaquilFormSpeciesIdTable[] = {
+    SPECIES_CYNDAQUIL,
+    SPECIES_SUPER_CYNDAQUIL,
+    FORM_SPECIES_END,
+};
+
 static const u16 sTyphlosionFormSpeciesIdTable[] = {
     SPECIES_TYPHLOSION,
 #if P_HISUIAN_FORMS
@@ -656,6 +664,12 @@ static const u16 sFeraligatrFormSpeciesIdTable[] = {
 #endif //P_FAMILY_TOTODILE
 
 #if P_FAMILY_MAREEP
+static const u16 sFlaaffyFormSpeciesIdTable[] = {
+    SPECIES_FLAAFY,
+    SPECIES_SUPER_FLAAFFY,
+    FORM_SPECIES_END,
+};
+
 static const u16 sAmpharosFormSpeciesIdTable[] = {
     SPECIES_AMPHAROS,
 #if P_MEGA_EVOLUTIONS
@@ -764,6 +778,14 @@ static const u16 sCorsolaFormSpeciesIdTable[] = {
     FORM_SPECIES_END,
 };
 #endif //P_FAMILY_CORSOLA
+
+#if P_FAMILY_DELIBIRD
+static const u16 sDelibirdFormSpeciesIdTable[] = {
+    SPECIES_DELIBIRD,
+    SPECIES_SUPER_DELIBIRD,
+    FORM_SPECIES_END,
+};
+#endif //P_FAMILY_DELIBIRD
 
 #if P_FAMILY_SKARMORY
 static const u16 sSkarmoryFormSpeciesIdTable[] = {
@@ -1770,6 +1792,12 @@ static const u16 sHawluchaFormSpeciesIdTable[] = {
 #endif //P_FAMILY_HAWLUCHA
 
 #if P_FAMILY_GOOMY
+static const u16 sGoomyFormSpeciesIdTable[] = {
+    SPECIES_GOOMY,
+    SPECIES_SUPER_GOOMY,
+    FORM_SPECIES_END,
+};
+
 static const u16 sSliggooFormSpeciesIdTable[] = {
     SPECIES_SLIGGOO,
 #if P_HISUIAN_FORMS
@@ -1949,6 +1977,12 @@ static const u16 sLurantisFormSpeciesIdTable[] = {
 #endif //P_FAMILY_FOMANTIS
 
 #if P_FAMILY_SALANDIT
+static const u16 sSalanditFormSpeciesIdTable[] = {
+    SPECIES_SALANDIT,
+    SPECIES_SUPER_SALANDIT,
+    FORM_SPECIES_END,
+};
+
 static const u16 sSalazzleFormSpeciesIdTable[] = {
     SPECIES_SALAZZLE,
     SPECIES_SALAZZLE_TOTEM,

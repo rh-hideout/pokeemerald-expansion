@@ -6106,7 +6106,8 @@ static bool32 TryMagicBounce(struct BattleCalcValues *cv)
     if (gBattleStruct->bouncedMoveIsUsed)
         return FALSE;
 
-    if (cv->abilities[cv->battlerDef] != ABILITY_MAGIC_BOUNCE)
+    if (cv->abilities[cv->battlerDef] != ABILITY_MAGIC_BOUNCE
+      && cv->abilities[cv->battlerDef] != ABILITY_SUPER_MAGIC_BOUNCE)
         return FALSE;
 
     gBattleStruct->magicBouncePending |= 1u << cv->battlerDef;

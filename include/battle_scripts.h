@@ -745,4 +745,12 @@ extern const u8 BattleScript_Stockpile[];
 extern const u8 BattleScript_Memento[];
 extern const u8 BattleScript_TakeHeart[];
 
+extern const u8 BattleScript_SuperWeatherAbilityActivates[];
+extern const u8 BattleScript_SuperOrichalcumPulseActivates[];
+extern const u8 BattleScript_SuperOrichalcumPulseActivatesInSun[];
+extern const u8 BattleScript_SuperRuinAbilityActivates[];
+extern const u8 BattleScript_SuperHadronEngineActivates[];
+extern const u8 BattleScript_SuperHadronEngineActivatesInTerrain[];
+
+
 #endif // GUARD_BATTLE_SCRIPTS_H

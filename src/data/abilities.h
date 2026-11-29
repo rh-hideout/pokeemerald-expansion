@@ -2605,6 +2605,17 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .cantBeSuppressed = TRUE,
         .cantBeOverwritten = TRUE,
     },
+    [ABILITY_SUPER_MAGIC_BOUNCE] =
+    {
+        .name = _("Super Magic Bounce"),
+        .description = COMPOUND_STRING("More power. Reflects status moves."),
+        .aiRating = 10,
+        .cantBeCopied = TRUE,
+        .cantBeSwapped = TRUE,
+        .cantBeTraced = TRUE,
+        .cantBeSuppressed = TRUE,
+        .cantBeOverwritten = TRUE,
+    },
     [ABILITY_SUPER_SNOW_WARNING] =
     {
         .name = _("Super Snow Warning"),
