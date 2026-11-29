@@ -461,13 +461,6 @@ struct Illusion
     struct Pokemon *mon;
 };
 
-struct DynamaxData
-{
-    u16 dynamaxTurns[MAX_BATTLERS_COUNT];
-    u16 baseMoves[MAX_BATTLERS_COUNT]; // base move of Max Move
-    u16 lastUsedBaseMove;
-};
-
 struct BattleGimmickData
 {
     u8 usableGimmick[MAX_BATTLERS_COUNT];                // first usable gimmick that can be selected for each battler
@@ -594,6 +587,7 @@ struct BattleStruct
     struct EventStates eventState;
     struct FutureSight futureSight[MAX_BATTLERS_COUNT];
     struct Wish wish[MAX_BATTLERS_COUNT];
+    u16 dynamaxTurns[MAX_BATTLERS_COUNT];
     u16 moveTarget[MAX_BATTLERS_COUNT];
     u8 faintCounter[MAX_BATTLE_TRAINERS]; // Supreme Overload / Last Respects
     u32 expShareExpValue;
@@ -682,8 +676,9 @@ struct BattleStruct
     u8 savedAttackerCount:4;
     u8 savedBattlerOrderIndexCount;
     u8 abilityPopUpSpriteIds[MAX_BATTLERS_COUNT][NUM_BATTLE_SIDES];    // two per battler
+    enum Move baseMoves[MAX_BATTLERS_COUNT]; // base move of Max Move
     enum Move baseMove; // z-move / dynamax base move
-    struct DynamaxData dynamax;
+    enum Move lastUsedBaseMove;
     struct BattleGimmickData gimmick;
     const u8 *trainerSlideMsg;
     enum Ability tracedAbility[MAX_BATTLERS_COUNT];
