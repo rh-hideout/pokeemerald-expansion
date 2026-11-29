@@ -103,7 +103,8 @@ bool32 ShouldUseItem(enum BattlerId battler)
             }
             break;
         case EFFECT_ITEM_INCREASE_ALL_STATS:
-            if (gAiLogicData->abilities[battler] == ABILITY_CONTRARY)
+            if (gAiLogicData->abilities[battler] == ABILITY_CONTRARY
+              || gAiLogicData->abilities[battler] == ABILITY_SUPER_CONTRARY)
                 break;
             if (IsBattlersFirstTurn(battler) || !AI_OpponentCanFaintAiWithMod(battler, 0))
             {

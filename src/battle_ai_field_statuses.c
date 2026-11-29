@@ -182,6 +182,7 @@ static bool32 DoesAbilityBenefitFromWeather(enum Ability ability, u32 weather)
     case ABILITY_HARVEST:
     case ABILITY_LEAF_GUARD:
     case ABILITY_ORICHALCUM_PULSE:
+    case ABILITY_SUPER_ORICHALCUM_PULSE:
     case ABILITY_PROTOSYNTHESIS:
     case ABILITY_SOLAR_POWER:
         return (weather & B_WEATHER_SUN);
@@ -198,6 +199,7 @@ static bool32 DoesAbilityBenefitFromTerrain(enum Ability ability, enum BattleTer
     case ABILITY_MIMICRY:
         return terrain != B_TERRAIN_NONE;
     case ABILITY_HADRON_ENGINE:
+    case ABILITY_SUPER_HADRON_ENGINE:
     case ABILITY_QUARK_DRIVE:
     case ABILITY_SURGE_SURFER:
         return terrain == B_TERRAIN_ELECTRIC;

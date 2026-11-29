@@ -2767,7 +2767,8 @@ static void SetBattlerStatStagesForSwitchin(enum BattlerId battler, enum Battler
     case ABILITY_INTIMIDATE:
         if (CanLowerStat(battler, opposingBattler, gAiLogicData, STAT_ATK))
         {
-            if (gAiLogicData->abilities[opposingBattler] == ABILITY_CONTRARY)
+            if (gAiLogicData->abilities[opposingBattler] == ABILITY_CONTRARY
+              || gAiLogicData->abilities[opposingBattler] == ABILITY_SUPER_CONTRARY)
             {
                 gBattleMons[opposingBattler].statStages[STAT_ATK] += 1;
             }
@@ -2785,7 +2786,8 @@ static void SetBattlerStatStagesForSwitchin(enum BattlerId battler, enum Battler
     case ABILITY_SUPERSWEET_SYRUP:
         if (CanLowerStat(battler, opposingBattler, gAiLogicData, STAT_EVASION))
         {
-            if (gAiLogicData->abilities[opposingBattler] == ABILITY_CONTRARY)
+            if (gAiLogicData->abilities[opposingBattler] == ABILITY_CONTRARY
+              || gAiLogicData->abilities[opposingBattler] == ABILITY_SUPER_CONTRARY)
             {
                 gBattleMons[opposingBattler].statStages[STAT_EVASION] += 1;
             }
@@ -2813,6 +2815,7 @@ static void SetBattlerStatStagesForSwitchin(enum BattlerId battler, enum Battler
             gBattleMons[battler].statStages[STAT_SPATK] += 2;
         break;
     case ABILITY_CONTRARY:
+    case ABILITY_SUPER_CONTRARY:
         if (isStickyWebsAffected)
             gBattleMons[battler].statStages[STAT_SPEED] += 1;
     default:
@@ -2898,6 +2901,7 @@ static void SetBattlerVolatilesForSwitchin(enum BattlerId battler, u32 weather, 
         gBattleMons[battler].volatiles.tabletsOfRuin = TRUE;
         break;
     case ABILITY_BEADS_OF_RUIN:
+    case ABILITY_SUPER_BEADS_OF_RUIN:
         gBattleMons[battler].volatiles.beadsOfRuin = TRUE;
         break;
     case ABILITY_QUARK_DRIVE:

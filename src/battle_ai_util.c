@@ -1080,7 +1080,7 @@ static bool32 AI_IsMoveEffectInPlus(enum BattlerId battlerAtk, enum BattlerId ba
                     if (additionalEffect->moveEffect == MOVE_EFFECT_STAT_MINUS)
                         stage = -1 * stage;
 
-                    if (abilityAtk == ABILITY_CONTRARY)
+                    if (abilityAtk == ABILITY_CONTRARY || abilityAtk == ABILITY_SUPER_CONTRARY)
                         stage = -1 * stage;
 
                     if (stage < 0)
@@ -1139,7 +1139,7 @@ static bool32 AI_IsMoveEffectInPlus(enum BattlerId battlerAtk, enum BattlerId ba
                     if (additionalEffect->moveEffect == MOVE_EFFECT_STAT_MINUS)
                         stage = -1 * stage;
 
-                    if (abilityDef == ABILITY_CONTRARY && !DoesBattlerIgnoreAbilityChecks(battlerAtk, abilityAtk, move))
+                    if ((abilityDef == ABILITY_CONTRARY || abilityDef == ABILITY_SUPER_CONTRARY) && !DoesBattlerIgnoreAbilityChecks(battlerAtk, abilityAtk, move))
                         stage = -1 * stage;
 
                     if (stage > 0)
@@ -1229,7 +1229,7 @@ static bool32 AI_IsMoveEffectInMinus(enum BattlerId battlerAtk, enum BattlerId b
                     if (additionalEffect->moveEffect == MOVE_EFFECT_STAT_MINUS)
                         stage = -1 * stage;
 
-                    if (ability == ABILITY_CONTRARY)
+                    if (ability == ABILITY_CONTRARY || ability == ABILITY_SUPER_CONTRARY)
                         stage = -1 * stage;
 
                     if (additionalEffect->self)
@@ -1892,10 +1892,12 @@ u32 AI_GetSwitchinWeather(enum BattlerId battler)
         return B_WEATHER_RAIN_NORMAL;
     case ABILITY_DROUGHT:
     case ABILITY_ORICHALCUM_PULSE:
+    case ABILITY_SUPER_ORICHALCUM_PULSE:
         return B_WEATHER_SUN_NORMAL;
     case ABILITY_SAND_STREAM:
         return B_WEATHER_SANDSTORM;
     case ABILITY_SNOW_WARNING:
+    case ABILITY_SUPER_SNOW_WARNING:
         return GetConfig(B_SNOW_WARNING) >= GEN_9 ? B_WEATHER_SNOW : B_WEATHER_HAIL;
     default:
         return gBattleWeather;
@@ -1914,6 +1916,7 @@ u32 AI_GetSwitchinTerrain(enum BattlerId battler)
     {
     case ABILITY_ELECTRIC_SURGE:
     case ABILITY_HADRON_ENGINE:
+    case ABILITY_SUPER_HADRON_ENGINE:
         newTerrain = B_TERRAIN_ELECTRIC;
         break;
     case ABILITY_GRASSY_SURGE:
@@ -2389,6 +2392,7 @@ bool32 CanLowerStat(enum BattlerId battlerAtk, enum BattlerId battlerDef, struct
                 return FALSE;
             break;
         case ABILITY_CONTRARY:
+        case ABILITY_SUPER_CONTRARY:
         case ABILITY_CLEAR_BODY:
         case ABILITY_WHITE_SMOKE:
         case ABILITY_FULL_METAL_BODY:
@@ -2493,8 +2497,8 @@ enum AIScore IncreaseStatDownScore(enum BattlerId battlerAtk, enum BattlerId bat
 
 bool32 BattlerStatCanRise(enum BattlerId battler, enum Ability battlerAbility, enum Stat stat)
 {
-    if ((gBattleMons[battler].statStages[stat] < MAX_STAT_STAGE && battlerAbility != ABILITY_CONTRARY)
-      || (battlerAbility == ABILITY_CONTRARY && gBattleMons[battler].statStages[stat] > MIN_STAT_STAGE))
+    if ((gBattleMons[battler].statStages[stat] < MAX_STAT_STAGE && battlerAbility != ABILITY_CONTRARY && battlerAbility != ABILITY_SUPER_CONTRARY)
+      || ((battlerAbility == ABILITY_CONTRARY || battlerAbility == ABILITY_SUPER_CONTRARY) && gBattleMons[battler].statStages[stat] > MIN_STAT_STAGE))
         return TRUE;
     return FALSE;
 }
@@ -4698,7 +4702,7 @@ static enum AIScore IncreaseStatUpScoreInternal(enum BattlerId battlerAtk, enum 
     bool32 shouldSetUp = ((noOfHitsToFaint >= 2 && aiIsFaster) || (noOfHitsToFaint >= 3 && !aiIsFaster) || noOfHitsToFaint == UNKNOWN_NO_OF_HITS);
 
     // This should be now redundant
-    if (considerContrary && gAiLogicData->abilities[battlerAtk] == ABILITY_CONTRARY)
+    if (considerContrary && (gAiLogicData->abilities[battlerAtk] == ABILITY_CONTRARY || gAiLogicData->abilities[battlerAtk] == ABILITY_SUPER_CONTRARY))
         return NO_INCREASE;
 
     if (!ShouldRaiseAnyStat(battlerAtk, battlerDef))
@@ -5221,7 +5225,7 @@ bool32 ShouldUseZMove(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum
         }
         else if (GetMoveEffect(zMove) == EFFECT_EXTREME_EVOBOOST)
         {
-            return gAiLogicData->abilities[battlerAtk] != ABILITY_CONTRARY && ShouldRaiseAnyStat(battlerAtk, battlerDef);
+            return (gAiLogicData->abilities[battlerAtk] != ABILITY_CONTRARY && gAiLogicData->abilities[battlerAtk] != ABILITY_SUPER_CONTRARY) && ShouldRaiseAnyStat(battlerAtk, battlerDef);
         }
         else if (!IsBattleMoveStatus(chosenMove) && IsBattleMoveStatus(zMove))
         {
@@ -5707,6 +5711,7 @@ bool32 DoesAbilityRaiseStatsWhenLowered(enum Ability ability)
     switch (ability)
     {
     case ABILITY_CONTRARY:
+    case ABILITY_SUPER_CONTRARY:
     case ABILITY_COMPETITIVE:
     case ABILITY_DEFIANT:
         return TRUE;
@@ -5721,6 +5726,7 @@ bool32 DoesIntimidateRaiseStats(enum Ability ability)
     {
     case ABILITY_COMPETITIVE:
     case ABILITY_CONTRARY:
+    case ABILITY_SUPER_CONTRARY:
     case ABILITY_DEFIANT:
     case ABILITY_GUARD_DOG:
         return TRUE;
@@ -5757,6 +5763,7 @@ bool32 ShouldTriggerAbility(enum BattlerId battlerAtk, enum BattlerId battlerDef
 
         // TODO: logic for when to trigger Contrary
         case ABILITY_CONTRARY:
+        case ABILITY_SUPER_CONTRARY:
             return TRUE;
 
         case ABILITY_DRY_SKIN:
@@ -6016,6 +6023,7 @@ enum AIScore BattlerBenefitsFromAbilityScore(enum BattlerId battler, enum Abilit
             return GOOD_EFFECT;
         break;
     case ABILITY_CONTRARY:
+    case ABILITY_SUPER_CONTRARY:
         if (HasMoveThatLowersOwnStats(battler))
             return BEST_EFFECT;
         if (HasMoveThatRaisesOwnStats(battler))
@@ -6092,6 +6100,7 @@ enum AIScore BattlerBenefitsFromAbilityScore(enum BattlerId battler, enum Abilit
             return GOOD_EFFECT;
         return NO_INCREASE;
     case ABILITY_BEADS_OF_RUIN:
+    case ABILITY_SUPER_BEADS_OF_RUIN:
     case ABILITY_SWORD_OF_RUIN:
     case ABILITY_TABLETS_OF_RUIN:
     case ABILITY_VESSEL_OF_RUIN:
@@ -6289,6 +6298,7 @@ s32 AI_GetAdjustedStatStage(enum BattlerId battler, enum Move move, s32 stage)
     switch (gAiLogicData->abilities[battler])
     {
     case ABILITY_CONTRARY:
+    case ABILITY_SUPER_CONTRARY:
         return (stage * -1);
         break;
     case ABILITY_SIMPLE:

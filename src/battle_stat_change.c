@@ -787,6 +787,7 @@ static void AdjustStatStage(struct BattleCalcValues *cv, struct StatChange *st)
     switch (cv->abilities[cv->battlerDef])
     {
     case ABILITY_CONTRARY:
+    case ABILITY_SUPER_CONTRARY:
         st->stage = -1 * st->stage;
         if (!st->onlyChecking)
             RecordAbilityBattle(cv->battlerDef, cv->abilities[cv->battlerDef]);
@@ -954,7 +955,7 @@ bool32 CompareStat(enum BattlerId battler, enum Stat statId, u32 cmpTo, u32 cmpK
 
     // Because this command is used as a way of checking if a stat can be lowered/raised,
     // we need to do some modification at run-time.
-    if (ability == ABILITY_CONTRARY)
+    if (ability == ABILITY_CONTRARY || ability == ABILITY_SUPER_CONTRARY)
     {
         if (cmpKind == CMP_GREATER_THAN)
             cmpKind = CMP_LESS_THAN;
