@@ -138,6 +138,15 @@ TRAINER_HEADERS = {
     # BRUNO keeps the Leader class (his Dojo is the League's seventh Gym) but
     # fights under his own FRLG portrait (2026-11-27 Saffron pass).
     'Bruno': dict(pic='Elite Four Bruno Frlg', music='Intense'),
+    # Each leader fights under their own portrait; the old default
+    # (Leader Roxanne) put a woman's sprite on BLAINE and MORTY. MORTY and CLAIR use
+    # HNS portraits (imported 2026-11-29) for the Johto leaders.
+    'Roxanne': dict(gender='Female', music='Female'),
+    'Morty': dict(pic='Leader Morty Hns'),
+    'Winona': dict(pic='Leader Winona', gender='Female', music='Female'),
+    'Blaine': dict(pic='Leader Blaine Frlg'),
+    'TateLiza': dict(pic='Leader Tate And Liza'),
+    'Clair': dict(pic='Leader Clair Hns', gender='Female', music='Female'),
     # GIOVANNI is the Rocket Boss at Silph, not a Gym Leader (class added 2026-11-27).
     'Giovanni': dict(cls='Rocket Boss'),
     'KimonoVaporeon': dict(gender='Female', music='Female'),

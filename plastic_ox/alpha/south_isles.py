@@ -829,6 +829,58 @@ def sea_trainer_scripts():
     return '\n'.join(out)
 
 
+# Kanto trainers that FRLG's map scripts still called by FRLG trainer ids.
+# This build loads the Emerald trainer table, so TRAINER_BURGLAR_ARNIE (118)
+# fought LADY BRIANNA. Each gets its own Plastic Ox id (975+, win flag in the
+# POX_KANTO_TRAINER_FLAGS block, see include/constants/flags.h) with its FRLG
+# name, class and portrait; parties belong to apply_trainer_teams_v2.py.
+# (Plastic Ox id suffix, FRLG id it replaces, script file, name, class, pic)
+KANTO_TRAINER_ID_START = 975
+KANTO_TRAINERS = [
+    ('CINNABAR_QUINN', 'TRAINER_BURGLAR_QUINN', 'CinnabarIsland_Gym_Frlg', 'QUINN', 'Burglar Frlg', 'Burglar Frlg'),
+    ('CINNABAR_ERIK', 'TRAINER_SUPER_NERD_ERIK', 'CinnabarIsland_Gym_Frlg', 'ERIK', 'Super Nerd Frlg', 'Super Nerd Frlg'),
+    ('CINNABAR_AVERY', 'TRAINER_SUPER_NERD_AVERY', 'CinnabarIsland_Gym_Frlg', 'AVERY', 'Super Nerd Frlg', 'Super Nerd Frlg'),
+    ('CINNABAR_RAMON', 'TRAINER_BURGLAR_RAMON', 'CinnabarIsland_Gym_Frlg', 'RAMON', 'Burglar Frlg', 'Burglar Frlg'),
+    ('CINNABAR_DEREK', 'TRAINER_SUPER_NERD_DEREK', 'CinnabarIsland_Gym_Frlg', 'DEREK', 'Super Nerd Frlg', 'Super Nerd Frlg'),
+    ('CINNABAR_DUSTY', 'TRAINER_BURGLAR_DUSTY', 'CinnabarIsland_Gym_Frlg', 'DUSTY', 'Burglar Frlg', 'Burglar Frlg'),
+    ('CINNABAR_ZAC', 'TRAINER_SUPER_NERD_ZAC', 'CinnabarIsland_Gym_Frlg', 'ZAC', 'Super Nerd Frlg', 'Super Nerd Frlg'),
+    ('MANSION_ARNIE', 'TRAINER_BURGLAR_ARNIE', 'PokemonMansion_2F_Frlg', 'ARNIE', 'Burglar Frlg', 'Burglar Frlg'),
+    ('MANSION_SIMON', 'TRAINER_BURGLAR_SIMON', 'PokemonMansion_3F_Frlg', 'SIMON', 'Burglar Frlg', 'Burglar Frlg'),
+    ('MANSION_BRAYDON', 'TRAINER_SCIENTIST_BRAYDON', 'PokemonMansion_3F_Frlg', 'BRAYDON', 'Scientist Frlg', 'Scientist Frlg'),
+    ('MANSION_LEWIS', 'TRAINER_BURGLAR_LEWIS', 'PokemonMansion_B1F_Frlg', 'LEWIS', 'Burglar Frlg', 'Burglar Frlg'),
+    ('MANSION_IVAN', 'TRAINER_SCIENTIST_IVAN', 'PokemonMansion_B1F_Frlg', 'IVAN', 'Scientist Frlg', 'Scientist Frlg'),
+]
+
+
+def install_kanto_trainers(read, put):
+    path = 'include/constants/opponents.h'
+    s = read(path)
+    for i, (suffix, *_rest) in enumerate(KANTO_TRAINERS, KANTO_TRAINER_ID_START):
+        define = f'#define TRAINER_PLASTIC_OX_{suffix} {i}\n'
+        if define not in s:
+            s = s.replace('// End Plastic Ox story trainers.', define + '// End Plastic Ox story trainers.')
+    last = KANTO_TRAINER_ID_START + len(KANTO_TRAINERS)
+    for c in ['TRAINERS_COUNT_EMERALD', 'MAX_TRAINERS_COUNT_EMERALD']:
+        s = re.sub(r'(#define ' + c + r'\s+)(\d+)', lambda m: m[1] + str(max(last, int(m[2]))), s)
+    put(path, s)
+
+    party = read('src/data/trainers.party')
+    for suffix, _frlg, _map, name, cls, pic in KANTO_TRAINERS:
+        tid = 'TRAINER_PLASTIC_OX_' + suffix
+        if f'=== {tid} ===' in party:
+            continue
+        party = party.rstrip('\n') + (f'\n\n=== {tid} ===\nName: {name}\nClass: {cls}\nPic: {pic}\n'
+                                       'Gender: Male\nMusic: Suspicious\nDouble Battle: No\nAI: Check Bad Move\n\n'
+                                       'Magnemite\nLevel: 40\n')
+    put('src/data/trainers.party', party)
+
+    for suffix, frlg, mapname, *_rest in KANTO_TRAINERS:
+        path = f'data/maps/{mapname}/scripts.inc'
+        s = read(path)
+        s = re.sub(r'\b' + frlg + r'\b', 'TRAINER_PLASTIC_OX_' + suffix, s)
+        put(path, s)
+
+
 def install(read, put):
     def load(name):
         return json.loads(read(f'data/maps/{name}/map.json'))
@@ -938,6 +990,7 @@ def install(read, put):
         put(path, src)
     for path, start, end, subs in BLOCKS:
         put(path, patch_block(read(path), start, end, subs, path))
+    install_kanto_trainers(read, put)
 
     put('data/scripts/plastic_ox_south_isles.inc', scripts())
     path = 'data/event_scripts.s'

@@ -305,6 +305,34 @@ ROSTERS: dict[str, tuple[str, list[tuple[str, int]]]] = {
     "TRAINER_DARRIN": ("mossdeep", [
         ("SPECIES_GOLDUCK", 44), ("SPECIES_TENTACRUEL", 45)]),
 
+    # ---- Kanto trainers moved off FRLG ids (south_isles.KANTO_TRAINERS) --
+    # BLAINE's quiz-door staff: UU, under his Lv 42 six.
+    "TRAINER_PLASTIC_OX_CINNABAR_QUINN": ("cinnabar", [
+        ("SPECIES_NINETALES", 38), ("SPECIES_MAGMAR", 38)]),
+    "TRAINER_PLASTIC_OX_CINNABAR_ERIK": ("cinnabar", [
+        ("SPECIES_ELECTRODE", 38), ("SPECIES_RAPIDASH", 38)]),
+    "TRAINER_PLASTIC_OX_CINNABAR_AVERY": ("cinnabar", [
+        ("SPECIES_KINGLER", 39), ("SPECIES_GOLDUCK", 39), ("SPECIES_TORKOAL", 39)]),
+    "TRAINER_PLASTIC_OX_CINNABAR_RAMON": ("cinnabar", [
+        ("SPECIES_PERSIAN", 39), ("SPECIES_MUK", 39)]),
+    "TRAINER_PLASTIC_OX_CINNABAR_DEREK": ("cinnabar", [
+        ("SPECIES_MAGMAR", 40), ("SPECIES_HYPNO", 40), ("SPECIES_CAMERUPT", 40)]),
+    "TRAINER_PLASTIC_OX_CINNABAR_DUSTY": ("cinnabar", [
+        ("SPECIES_NINETALES", 40), ("SPECIES_ARBOK", 40)]),
+    "TRAINER_PLASTIC_OX_CINNABAR_ZAC": ("cinnabar", [
+        ("SPECIES_RAPIDASH", 41), ("SPECIES_ELECTRODE", 41), ("SPECIES_MAGCARGO", 41)]),
+    # The Mansion's burglars and scientists: UUBL, from the floors' own tables.
+    "TRAINER_PLASTIC_OX_MANSION_ARNIE": ("mossdeep", [
+        ("SPECIES_MUK", 44), ("SPECIES_WEEZING", 44), ("SPECIES_RATICATE", 44)]),
+    "TRAINER_PLASTIC_OX_MANSION_SIMON": ("mossdeep", [
+        ("SPECIES_MAGMAR", 45), ("SPECIES_NINETALES", 45)]),
+    "TRAINER_PLASTIC_OX_MANSION_BRAYDON": ("mossdeep", [
+        ("SPECIES_ELECTABUZZ", 45), ("SPECIES_ELECTRODE", 45), ("SPECIES_HYPNO", 46)]),
+    "TRAINER_PLASTIC_OX_MANSION_LEWIS": ("mossdeep", [
+        ("SPECIES_HOUNDOOM", 46), ("SPECIES_MAROWAK", 46)]),
+    "TRAINER_PLASTIC_OX_MANSION_IVAN": ("mossdeep", [
+        ("SPECIES_DUSCLOPS", 46), ("SPECIES_DITTO", 46), ("SPECIES_ELECTABUZZ", 47)]),
+
     # ---- Gym 6, Mossdeep, UUBL cap 50 ------------------------------------
     "TRAINER_PLASTIC_OX_TATELIZA": ("mossdeep", [
         ("SPECIES_ALAKAZAM", 46), ("SPECIES_SLOWBRO", 46), ("SPECIES_MACHAMP", 45),
@@ -1042,6 +1070,11 @@ LATE_SALTS.update({name: 3024 + 3 * i for i, name in enumerate([
     "TRAINER_CLAUDE", "TRAINER_NOLAN", "TRAINER_JACK", "TRAINER_JEROME", "TRAINER_ROLAND",
     "TRAINER_DEAN", "TRAINER_TARA", "TRAINER_MISSY", "TRAINER_ALICE",
     "TRAINER_BARRY", "TRAINER_KATIE", "TRAINER_DARRIN"])})
+# Kanto trainers moved off FRLG ids, in south_isles.KANTO_TRAINERS order.
+LATE_SALTS.update({"TRAINER_PLASTIC_OX_" + name: 3072 + 3 * i for i, name in enumerate([
+    "CINNABAR_QUINN", "CINNABAR_ERIK", "CINNABAR_AVERY", "CINNABAR_RAMON", "CINNABAR_DEREK",
+    "CINNABAR_DUSTY", "CINNABAR_ZAC", "MANSION_ARNIE", "MANSION_SIMON", "MANSION_BRAYDON",
+    "MANSION_LEWIS", "MANSION_IVAN"])})
 # Retired trainers keep their place in the salt order, so dropping them from
 # ROSTERS never reshuffles the trainers sorted after them.
 RETIRED_SALT_SLOTS = {f"TRAINER_PLASTIC_OX_KIMONO{s}"

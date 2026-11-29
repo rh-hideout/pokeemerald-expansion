@@ -28,6 +28,7 @@ run "$PY" plastic_ox/tools/check_generated.py
 run "$PY" plastic_ox/town_map/build_fly_map.py --check
 run "$PY" plastic_ox/tools/build_frontier_teams.py --check
 run "$PY" plastic_ox/tools/audit_flags.py --check
+run "$PY" plastic_ox/tools/audit_trainer_refs.py --check
 run "$PY" plastic_ox/tools/audit_berry_trees.py
 run "$PY" plastic_ox/tools/gen3_learnsets.py --check
 run "$PY" plastic_ox/tools/inherit_prevo_moves.py --check
