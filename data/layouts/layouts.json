@@ -4474,12 +4474,32 @@
     {
       "id": "LAYOUT_FABAS_FOREST",
       "name": "FabasForest_Layout",
-      "width": 20,
-      "height": 20,
+      "width": 37,
+      "height": 35,
       "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Rustboro",
+      "secondary_tileset": "gTileset_Fortree",
       "border_filepath": "data/layouts/FabasForest/border.bin",
       "blockdata_filepath": "data/layouts/FabasForest/map.bin"
+    },
+    {
+      "id": "LAYOUT_SCYTHERS_LAIR_1F",
+      "name": "ScythersLair_1F_Layout",
+      "width": 9,
+      "height": 9,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Cave",
+      "border_filepath": "data/layouts/ScythersLair_1F/border.bin",
+      "blockdata_filepath": "data/layouts/ScythersLair_1F/map.bin"
+    },
+    {
+      "id": "LAYOUT_FABAS_FOREST_HOUSE",
+      "name": "FabasForest_House_Layout",
+      "width": 3,
+      "height": 5,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_GenericBuilding",
+      "border_filepath": "data/layouts/FabasForest_House/border.bin",
+      "blockdata_filepath": "data/layouts/FabasForest_House/map.bin"
     }
   ]
 }

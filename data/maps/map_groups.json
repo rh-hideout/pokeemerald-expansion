@@ -34,7 +34,8 @@
     "gMapGroup_IndoorRoute123",
     "gMapGroup_IndoorRoute119",
     "gMapGroup_IndoorRoute124",
-    "gMapGroup_IndoorMamaIsland"
+    "gMapGroup_IndoorMamaIsland",
+    "gMapGroup_IndoorFabasForest"
   ],
   "gMapGroup_TownsAndRoutes": [
     "PetalburgCity",
@@ -98,7 +99,8 @@
     "MamaCave_1F",
     "MamaDeepCave_1F",
     "MamaHole_1F",
-    "FabasForest"
+    "FabasForest",
+    "ScythersLair_1F"
   ],
   "gMapGroup_IndoorLittleroot": [
     "LittlerootTown_BrendansHouse_1F",
@@ -630,5 +632,8 @@
   "gMapGroup_IndoorMamaIsland": [
     "MamaIsland_GoblinStore_1F",
     "MamaIsland_GoblinStore_2F"
+  ],
+  "gMapGroup_IndoorFabasForest": [
+    "FabasForest_House"
   ]
 }
