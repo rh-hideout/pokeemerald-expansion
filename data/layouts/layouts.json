@@ -5753,7 +5753,10 @@
       "secondary_tileset": "gTileset_CinnabarIsland",
       "border_filepath": "data/layouts/Route20_Frlg/border.bin",
       "blockdata_filepath": "data/layouts/Route20_Frlg/map.bin",
-      "layout_version": "frlg"
+      "layout_version": "frlg",
+      "include_in_versions": [
+        "emerald"
+      ]
     },
     {
       "id": "LAYOUT_ROUTE21_NORTH",

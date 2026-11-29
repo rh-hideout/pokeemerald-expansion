@@ -176,7 +176,7 @@ PoxIsles_ReportBusy::
 	releaseall
 	end
 
-@ Route 20 West: the warden at the Seafoam west door. No STRENGTH, no entry.
+@ Route 20: the warden at the Seafoam door on the Cinnabar side. No STRENGTH, no entry.
 PoxIsles_SeafoamDoorCheck::
 	checkitem ITEM_STRENGTH_KEY
 	goto_if_eq VAR_RESULT, TRUE, PoxIsles_SeafoamDoorOpen

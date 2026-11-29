@@ -90,10 +90,12 @@ static const struct BorderZone sBorderZones[] =
 // plastic_ox/alpha/south_isles.py SEAMS documents the connections.
 static const struct BorderZone sSeamZones[] =
 {
-    // Cinnabar Island, east, toward Route 20 West: column 23 is the quay's
+    // Cinnabar Island, east, toward Route 20: column 23 is the quay's
     // piling edge, which striped the whole sea when repeated.
     {LAYOUT_CINNABAR_ISLAND, 24, HI, LO, HI, ONE(0x12B)},
-    // Mossdeep City, west, toward Route 20 East: open water rather than the
+    // Route 20, east, toward Mossdeep: open water past the last column.
+    {LAYOUT_ROUTE20, 120, HI, LO, HI, ONE(0x12B)},
+    // Mossdeep City, west, toward Route 20: open water rather than the
     // west beach's shallows stretched out.
     {LAYOUT_MOSSDEEP_CITY, LO, -1, LO, HI, ONE(0x170)},
 };

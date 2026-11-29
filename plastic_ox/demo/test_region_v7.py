@@ -184,7 +184,7 @@ def native_warps(g,ids,out,only):
     selected={'Route2_Frlg','IlexForest_hns','Route46_hns','DarkCave_SouthSide_hns',
               'Route2_ViridianForest_NorthEntrance_Frlg','Route2_ViridianForest_SouthEntrance_Frlg',
               'Route2_House_Frlg','Route2_EastBuilding_Frlg','Route25_hns','Route25_BillsHouse_hns',
-              'Route115','Route8_Frlg','Route7_hns','PlasticOx_Route20West','PlasticOx_Route20East'}
+              'Route115','Route8_Frlg','Route7_hns','Route20_Frlg'}
     selected.update(n for n in maps if n.startswith(('SeafoamIslands_','UndergroundPath_','MeteorFalls_','VictoryRoad_')) and maps[n].get('region','REGION_HOENN') == 'REGION_HOENN')
     # Isolate traversal from native puzzle state. Boulder mechanics are tested
     # separately; this mode must not pretend to solve them by walking ladders.

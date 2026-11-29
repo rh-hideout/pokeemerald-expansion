@@ -164,9 +164,9 @@ REWRITES = {
         'Pox_Text_Blaine': "BLAINE: Hah! Six doors and you're still standing. Good.|I fought fires on this island before I ever kept a GYM on it. I don't pick POKéMON to match the wallpaper. I pick the ones that hold.|Come on, then. Show me what you do with a locked door.",
         'Pox_Text_Blaine_Defeat': raw("BLAINE: Out. Clean out.\nNot an ember left."),
         'Pox_Text_MansionKey': "BLAINE: FUJI sent you. He wouldn't, unless it mattered. That is the only reason you're getting this.|The SECRET KEY opens the old research house up the hill. What's left of the records is inside, and I'm not the man to explain them.|Read them. All of them. Then lock up behind you.|Take these machines too: STRENGTH and ROCK SMASH. Outside a battle they do nothing until you hold the key for each. One of my old staff in the house still has the first.",
-        'Pox_Text_Archive1': "ARCHIVE, FILE 1. Typed, with corrections in ink.|We are agreed on first principles. A stored POKéMON is not a picture of one. It is the living state, held.|If the state is not kept whole, what we return is not what was given to us. We have proved this once and will not prove it again.",
-        'Pox_Text_Archive2': "ARCHIVE, FILE 2.|A state recorded in one place can be reconciled with a state recorded in another. We did not expect this to work.|What comes back resembles an earlier state. It is not a copy.|We stored them as states, not specimens. That distinction cost us a year, and it is the only part of this work I would defend.",
-        'Pox_Text_Archive3': "ARCHIVE, FILE 3. The last page.|Recommendation, unanimous: the controls that rebuild a habitat must never be joined to a transfer network without limits.|We have seen what one room does. We decline to imagine a region.|Pencilled in the margin, in newer handwriting: ECRUTEAK. The BURNED TOWER. The same, and so much larger.|Clipped behind the page is a shipping slip. Remaining instruments sent east by sea, via SEAFOAM, to the observatory at MOSSDEEP.",
+        'Pox_Text_Archive1': "ARCHIVE, FILE 1. CINNABAR RESEARCH HOUSE. Typed, signed FUJI, corrected in ink.|Our storage machine does not hold a photograph of a POKéMON. It holds the whole POKéMON: body, health, memory, all of it at once.|Our first trial kept only part. The RATTATA that came back did not know its trainer.|Rule one: store everything, or store nothing.",
+        'Pox_Text_Archive2': "ARCHIVE, FILE 2. FUJI's hand.|We sent one POKéMON from this house to the lab across the street and back again. It worked. None of us expected it to.|The same method can rebuild a FOSSIL into a living POKéMON. What comes back is close to what lived, but it is not a copy.|We are keeping living POKéMON, not specimens. That cost us a year to learn. It is the one part of this work I would defend.",
+        'Pox_Text_Archive3': "ARCHIVE, FILE 3. The last page.|We can also rebuild a room's heat, water and plants to suit its POKéMON.|Never connect that machine to a network that sends POKéMON between places.|Pencilled in the margin: ECRUTEAK. The BURNED TOWER. The same, only far bigger.|Clipped behind the page is a shipping slip. Remaining instruments sent east by sea, via SEAFOAM, to the observatory at MOSSDEEP.",
         'Pox_Text_TateLiza': raw("TATE: You came across the water.\nLIZA: And through the cave.", "TATE: There are two of us.\nLIZA: There are two of yours.", "TATE: Everything after that…\nLIZA: …is just manners."),
         'Pox_Text_Space': "This EEVEE rode along on our observations for two years. It adapts to wherever it is put, which is what we were measuring.|The study is closed. It shouldn't spend its days in a lab because our paperwork did.|It could use a road. You seem to have one.",
         'Pox_Text_Space_GiftDone': "How is EEVEE taking to the road? Don't write it down for us. We've stopped keeping that log.",
@@ -426,7 +426,7 @@ def scripts():
             texts.append(f'{P}Text_{label}::\n' + string(body))
     for label, body in TEXTS.items():
         texts.append(f'{P}Text_{label}::\n' + string(body))
-    out.append(f'''@ Route 20 West: the warden at the Seafoam west door. No STRENGTH, no entry.
+    out.append(f'''@ Route 20: the warden at the Seafoam door on the Cinnabar side. No STRENGTH, no entry.
 {P}SeafoamDoorCheck::
 	checkitem ITEM_STRENGTH_KEY
 	goto_if_eq VAR_RESULT, TRUE, {P}SeafoamDoorOpen
@@ -519,10 +519,12 @@ ADDED = {
         npc('OBJ_EVENT_GFX_HIKER', 4, 18, 'IceCutter', movement='MOVEMENT_TYPE_FACE_RIGHT'),
         npc('OBJ_EVENT_GFX_SWIMMER_M', 34, 18, 'Swimmer', movement='MOVEMENT_TYPE_FACE_LEFT'),
     ],
-    'PlasticOx_Route20West': [
-        npc('OBJ_EVENT_GFX_FISHERMAN', 58, 11, 'Angler'),
-        # Beside the west door; the coord event on (60,9) is his block.
-        npc('OBJ_EVENT_GFX_HIKER', 61, 9, 'SeafoamWarden', movement='MOVEMENT_TYPE_FACE_LEFT'),
+    # ROUTE 20 (the whole FRLG map): the rock strip below the door at (72,14),
+    # the one a swimmer from CINNABAR reaches.
+    'Route20_Frlg': [
+        npc('OBJ_EVENT_GFX_FISHERMAN', 69, 15, 'Angler', movement='MOVEMENT_TYPE_FACE_RIGHT'),
+        # Beside the door; the coord event on its approach (72,15) is his block.
+        npc('OBJ_EVENT_GFX_HIKER', 73, 15, 'SeafoamWarden', movement='MOVEMENT_TYPE_FACE_LEFT'),
     ],
     'MossdeepCity': [
         npc('OBJ_EVENT_GFX_SAILOR', 4, 21, 'DockClerk', movement='MOVEMENT_TYPE_FACE_LEFT'),
@@ -546,6 +548,9 @@ REPOINT = {
 REMOVED = {
     'CinnabarIsland_Frlg': lambda o: o.get('local_id') in ('LOCALID_CINNABAR_BILL', 'LOCALID_CINNABAR_SEAGALLOP')
     or o['script'] in ('Pox_MossdeepRoad', 'Pox_WhirlGuide'),
+    # FRLG trainers with no Emerald trainer id, and the Fame Checker camper.
+    'Route20_Frlg': lambda o: o['script'] in ('Route20_EventScript_Missy', 'Route20_EventScript_Roger',
+                                              'Route20_EventScript_Irene', 'Route20_EventScript_Camper'),
 }
 
 
@@ -615,10 +620,10 @@ def _mons(rows):
 
 
 SEA = {
-    'MAP_PLASTIC_OX_ROUTE20_WEST': ('gPoxUURoute20West', 4, [
+    'MAP_ROUTE20': ('gPoxUURoute20', 4, [
         ('TENTACRUEL', 37, 40), ('PELIPPER', 37, 40), ('TENTACRUEL', 38, 41), ('LANTURN', 38, 41), ('PELIPPER', 39, 41)]),
 }
-BARREN = ('MAP_PLASTIC_OX_ROUTE20_EAST',)
+BARREN = ('MAP_PLASTIC_OX_ROUTE20_WEST', 'MAP_PLASTIC_OX_ROUTE20_EAST')
 SEA_FISHING = [('MAGIKARP', 36, 38), ('SEAKING', 36, 39), ('KINGLER', 37, 40), ('SEAKING', 37, 40), ('OCTILLERY', 38, 40),
                ('KINGLER', 38, 41), ('SEADRA', 38, 41), ('OCTILLERY', 38, 41), ('SEADRA', 39, 41), ('LANTURN', 39, 41)]
 
@@ -726,13 +731,17 @@ def install_sea_encounters(read, put):
 # own sea border past the edge (src/fieldmap.c AreConnectionTilesetsCompatible).
 # (map, direction, neighbour map id, offset)
 SEAMS = [
-    # Same 20 rows: ROUTE 20 WEST is the FRLG ROUTE 20's first 66 columns.
-    ('CinnabarIsland_Frlg', 'right', 'MAP_PLASTIC_OX_ROUTE20_WEST', 0),
-    ('PlasticOx_Route20West', 'left', 'MAP_CINNABAR_ISLAND', 0),
-    # ROUTE 20 EAST rows 0..19 meet MOSSDEEP rows 10..29, the open water of
-    # its west beach (the old landing was MOSSDEEP row 20 = ROUTE 20 row 10).
-    ('PlasticOx_Route20East', 'right', 'MAP_MOSSDEEP_CITY', -10),
-    ('MossdeepCity', 'left', 'MAP_PLASTIC_OX_ROUTE20_EAST', 10),
+    # The FRLG ROUTE 20 (120x20) is the whole passage, as in FireRed. Its own
+    # rocks split the water: the west edge reaches only the door at (72,14)
+    # (SEAFOAM 1F's east entrance), the east edge only the door at (60,8)
+    # (its west exit), so the cave is the only way across and runs in its
+    # intended east-to-west direction.
+    ('CinnabarIsland_Frlg', 'right', 'MAP_ROUTE20', 0),
+    ('Route20_Frlg', 'left', 'MAP_CINNABAR_ISLAND', 0),
+    # ROUTE 20 rows 0..19 meet MOSSDEEP rows 10..29, the open water of its
+    # west beach.
+    ('Route20_Frlg', 'right', 'MAP_MOSSDEEP_CITY', -10),
+    ('MossdeepCity', 'left', 'MAP_ROUTE20', 10),
 ]
 RETIRED_PORTALS = ('PoxRegion_cinnabar_sea', 'PoxRegion_sea_mossdeep')
 
@@ -740,7 +749,8 @@ RETIRED_PORTALS = ('PoxRegion_cinnabar_sea', 'PoxRegion_sea_mossdeep')
 def install_seams(load, save):
     for name, direction, other, offset in SEAMS:
         d = load(name)
-        d['connections'] = [c for c in d.get('connections') or [] if c['map'] != other]
+        # One neighbour per edge: drops the retired Route 20 halves / ROUTE 19.
+        d['connections'] = [c for c in d.get('connections') or [] if c['map'] != other and c['direction'] != direction]
         d['connections'].append(dict(map=other, offset=offset, direction=direction))
         for field in ('coord_events', 'object_events', 'bg_events'):
             d[field] = [e for e in d.get(field, []) if not e.get('script', '').startswith(RETIRED_PORTALS)]
@@ -777,13 +787,11 @@ SEA_TRAINERS = {
         ('TRAINER_JEROME', 'Route21_South_Text_Jerome'),
         ('TRAINER_ROLAND', 'Route21_South_Text_Roland'),
     ]),
-    'PlasticOx_Route20West': ('Route20_Frlg', 0, [
+    'Route20_Frlg': ('Route20_Frlg', 0, [
         ('TRAINER_TARA', 'Route20_Text_Melissa'),
         ('TRAINER_DEAN', 'Route20_Text_Dean'),
         ('TRAINER_MISSY', 'Route20_Text_Nora'),
         ('TRAINER_ALICE', 'Route20_Text_Tiffany'),
-    ]),
-    'PlasticOx_Route20East': ('Route20_Frlg', 66, [
         ('TRAINER_KATIE', 'Route20_Text_Shirley'),
         ('TRAINER_DARRIN', 'Route20_Text_Darrin'),
         ('TRAINER_BARRY', 'Route20_Text_Barry'),
@@ -836,7 +844,9 @@ def install(read, put):
         for o in d['object_events']:
             # Everything this module adds is re-added below, so a person who is
             # moved or dropped in a later edit does not linger at the old tile.
-            if (o['script'].startswith(P) and o['script'] not in kept) or REMOVED.get(name, lambda o: False)(o):
+            # Sea trainers stay: install_sea_trainers finds them by label.
+            if (o['script'].startswith(P) and o['script'] not in kept
+                    and not o['script'].startswith(P + 'Trainer')) or REMOVED.get(name, lambda o: False)(o):
                 continue
             if o['script'] in REPOINT.get(name, {}):
                 o['script'] = P + REPOINT[name][o['script']]
@@ -844,19 +854,34 @@ def install(read, put):
         d['object_events'] = keep + [dict(o) for o in ADDED.get(name, [])]
         save(name, d)
 
-    # The landing's signpost is already drawn into the Route 20 West layout at
-    # (64,8); it only lacked words.
-    d = load('PlasticOx_Route20West')
-    d['bg_events'] = [b for b in d.get('bg_events', []) if b.get('script') != P + 'CaveSign']
-    d['bg_events'].append(dict(type='sign', x=64, y=8, elevation=0,
+    # The signpost drawn beside the CINNABAR-side door at (68,14) takes the
+    # landing's words; the one at (64,8) keeps FRLG's.
+    d = load('Route20_Frlg')
+    # mapjson drops a non-Hoenn map (and an un-flagged FRLG layout) from the
+    # Emerald build; the donor ROUTE 20 was neither, so it never loaded.
+    d['region'] = 'REGION_HOENN'
+    layouts = json.loads(read('data/layouts/layouts.json'))
+    for layout in layouts['layouts']:
+        if layout.get('id') == 'LAYOUT_ROUTE20':
+            layout['include_in_versions'] = sorted(set(layout.get('include_in_versions', [])) | {'emerald'})
+    put('data/layouts/layouts.json', json.dumps(layouts, indent=2) + '\n')
+    d['bg_events'] = [b for b in d.get('bg_events', []) if b.get('script') != P + 'CaveSign'
+                      and (b['x'], b['y']) != (68, 14)]
+    d['bg_events'].append(dict(type='sign', x=68, y=14, elevation=0,
                                player_facing_dir='BG_EVENT_PLAYER_FACING_ANY', script=P + 'CaveSign'))
-    # The step in front of the west door: without STRENGTH (key or a party
+    # The step in front of that door: without STRENGTH (key or a party
     # Pokemon), the warden turns the player back. VAR_TEMP_0 is 0 on every load,
     # so the trigger always runs; with STRENGTH it ends at once.
     d['coord_events'] = [c for c in d.get('coord_events', []) if c.get('script') != P + 'SeafoamDoorCheck']
-    d['coord_events'].append(dict(type='trigger', x=60, y=9, elevation=3, var='VAR_TEMP_0',
+    d['coord_events'].append(dict(type='trigger', x=72, y=15, elevation=3, var='VAR_TEMP_0',
                                   var_value='0', script=P + 'SeafoamDoorCheck'))
-    save('PlasticOx_Route20West', d)
+    save('Route20_Frlg', d)
+    # The two retired halves keep no live people.
+    for name in ('PlasticOx_Route20West', 'PlasticOx_Route20East'):
+        d = load(name)
+        d['connections'], d['coord_events'], d['bg_events'] = [], [], []
+        d['object_events'] = [o for o in d['object_events'] if not o['script'].startswith(P)]
+        save(name, d)
 
     # Cinnabar Pokemon Center: FRLG's One Island BILL and the two journal props
     # hang on FRLG-only flags (0 here), so they were always on screen and BILL's

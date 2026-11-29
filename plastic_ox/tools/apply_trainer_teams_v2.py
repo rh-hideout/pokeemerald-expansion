@@ -1088,8 +1088,10 @@ ROUTE_GROUPS = {
     "Route21_North_Frlg": ["TRAINER_WADE", "TRAINER_CARTER", "TRAINER_SPENCER", "TRAINER_BETH"],
     "Route21_South_Frlg": ["TRAINER_CLAUDE", "TRAINER_NOLAN", "TRAINER_JACK", "TRAINER_JEROME",
                            "TRAINER_ROLAND"],
-    "PlasticOx_Route20West": ["TRAINER_DEAN", "TRAINER_TARA", "TRAINER_MISSY", "TRAINER_ALICE"],
-    "PlasticOx_Route20East": ["TRAINER_BARRY", "TRAINER_KATIE", "TRAINER_DARRIN"],
+    # Route 20 is one map, two legs: Cinnabar to Seafoam (cinnabar checkpoint)
+    # and Seafoam to Mossdeep (mossdeep checkpoint), each with its own boss.
+    "Route20_Frlg": ["TRAINER_DEAN", "TRAINER_TARA", "TRAINER_MISSY", "TRAINER_ALICE"],
+    "Route20_Frlg_East": ["TRAINER_BARRY", "TRAINER_KATIE", "TRAINER_DARRIN"],
 }
 ROUTE_GROUPS = {area: [name if name.startswith("TRAINER_") else "TRAINER_PLASTIC_OX_" + name
                        for name in names]

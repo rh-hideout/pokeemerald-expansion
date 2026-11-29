@@ -406,11 +406,11 @@ def apply_region(read, put):
         d=load(name);d['region']='REGION_HOENN';d['coord_events']=[]
         save(name,d)
 
-    # External Seafoam exits lead to distinct coastal maps: there is no
-    # overworld edge joining the two sea halves around the dungeon.
+    # Seafoam's doors lead back onto the FRLG ROUTE 20, as in FireRed: the
+    # route's own rocks keep its two sides apart (south_isles.SEAMS).
     sea=load('SeafoamIslands_1F_Frlg')
-    sea['warp_events'][3].update(dest_map=mid('PlasticOx_Route20West'),dest_warp_id='0')
-    sea['warp_events'][4].update(dest_map=mid('PlasticOx_Route20East'),dest_warp_id='0')
+    sea['warp_events'][3].update(dest_map=mid('Route20_Frlg'),dest_warp_id='0')
+    sea['warp_events'][4].update(dest_map=mid('Route20_Frlg'),dest_warp_id='1')
     save('SeafoamIslands_1F_Frlg',sea)
 
     # Select ports once. Pinning coordinates keeps actor/flag edits from moving roads.
