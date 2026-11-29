@@ -275,11 +275,11 @@ def route44_surf_to_grass():
 
 
 def route20_surf():
-    """Route 20 West (the open sea between CINNABAR and SEAFOAM): walk the
+    """Route 20 (the open sea between CINNABAR and SEAFOAM): walk the
     landing, Surf from its shore for real, swim back and forth until a wild
-    battle starts, and check it against gPoxUURoute20West's five Surf slots."""
+    battle starts, and check it against gPoxUURoute20's five Surf slots."""
     from test_warps_v1 import make_playtest
-    name, symbol, spawn = 'PlasticOx_Route20West', 'gPoxUURoute20West_WaterMons', (58, 10)
+    name, symbol, spawn = 'Route20_Frlg', 'gPoxUURoute20_WaterMons', (71, 16)
     g = make_playtest()
     g.flag('FLAG_POX_TRIGGERS_ENABLED', True)
     g.test_water = False

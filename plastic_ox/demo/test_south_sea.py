@@ -9,10 +9,14 @@ its map once, as a sight trainer whose party is in trainers.party.
 
 Emulator part (mGBA, needs pokeemerald.gba), with BLAINE unbeaten and the
 Mansion unread, so nothing is story-gated:
-  * Surf off CINNABAR's east quay for real and swim straight onto ROUTE 20
-    WEST's west edge (no warp, no refusal), then swim back;
-  * swim ROUTE 20 EAST <-> MOSSDEEP's west beach both ways;
-  * one trainer on each of ROUTE 21 North / South and ROUTE 20 West / East
+  * ROUTE 20's live grid: the CINNABAR and MOSSDEEP sides never meet, so
+    SEAFOAM cannot be surfed around;
+  * the whole trip for real: Surf off CINNABAR's quay across the seam, swim to
+    the (72,14) door, get turned back by the warden without STRENGTH, enter
+    with the STRENGTH KEY at SEAFOAM 1F's east entrance, leave by its west
+    entrance at (60,8), swim to the east edge and across into MOSSDEEP;
+  * the MOSSDEEP seam on three lanes both ways, and the trip back;
+  * one trainer on each of ROUTE 21 North / South and two on ROUTE 20
     starts a battle under its own trainer id.
 
     plastic_ox/bin/pox-mgba-python plastic_ox/demo/test_south_sea.py [--static]
@@ -32,8 +36,7 @@ sys.path.insert(0, str(ROOT / 'plastic_ox/tools'))
 
 import south_isles as S  # noqa: E402
 
-MAP_DIR = {'MAP_CINNABAR_ISLAND': 'CinnabarIsland_Frlg', 'MAP_PLASTIC_OX_ROUTE20_WEST': 'PlasticOx_Route20West',
-           'MAP_PLASTIC_OX_ROUTE20_EAST': 'PlasticOx_Route20East', 'MAP_MOSSDEEP_CITY': 'MossdeepCity'}
+MAP_DIR = {'MAP_CINNABAR_ISLAND': 'CinnabarIsland_Frlg', 'MAP_ROUTE20': 'Route20_Frlg', 'MAP_MOSSDEEP_CITY': 'MossdeepCity'}
 TIERS = ['LC', 'PU', 'NU', 'RU', 'UU', 'UUBL']
 
 
@@ -56,7 +59,7 @@ def static_checks():
         assert mine, (name, other)
     for path in list((ROOT / 'data/maps').glob('*/map.json')) + list((ROOT / 'data/scripts').glob('*.inc')):
         assert not re.search(r'PoxRegion_(cinnabar_sea|sea_mossdeep)', path.read_text()), path
-    print('  ok  Cinnabar <-> Route 20 West and Route 20 East <-> Mossdeep are map connections; the old portals are gone')
+    print('  ok  Cinnabar <-> Route 20 <-> Mossdeep are map connections; the old portals are gone')
 
     enc = json.loads((ROOT / 'src/data/wild_encounters.json').read_text())['wild_encounter_groups'][0]['encounters']
     chansey = set()
@@ -135,7 +138,137 @@ def emulator_checks():
         assert g.u32(g.syms['gBattleTypeFlags']) == 0, 'a battle started on the crossing'
 
     beaten(all_trainers)
-    # Cinnabar's quay, a real Surf mount, then one stroke east across the seam.
+    strength_key = int(re.search(r'ITEM_STRENGTH_KEY = (\d+)', (ROOT / 'include/constants/items.h').read_text())[1])
+
+    def swim(tx, ty, what):
+        """Surf (already mounted) along open water only, real steps, then
+        take the last step onto (tx,ty) (land dismounts, water stays on).
+        A wandering swimmer in the way is routed around."""
+        assert g.surfing(), (what, 'not surfing')
+        goal, avoid = (tx, ty), set()
+        w, h = g.live_size()
+        names = {(1, 0): 'RIGHT', (-1, 0): 'LEFT', (0, 1): 'DOWN', (0, -1): 'UP'}
+        for _attempt in range(40):
+            st = g.state()
+            start = (st['x'], st['y'])
+            if start == goal:
+                return
+            prev, todo = {start: None}, [start]
+            while todo and goal not in prev:
+                nxt = []
+                for x, y in todo:
+                    for dx, dy in names:
+                        n = (x + dx, y + dy)
+                        if n in prev or n in avoid or not (0 <= n[0] < w and 0 <= n[1] < h):
+                            continue
+                        if n != goal and not (g.live_behavior(*n) in T.SURFACE_BEHAVIORS and g.grid_walkable(*n)[0]):
+                            continue
+                        prev[n] = (x, y)
+                        nxt.append(n)
+                todo = nxt
+            assert goal in prev, (what, 'no open-water route', start, goal)
+            path, node = [], goal
+            while prev[node] is not None:
+                path.append(node)
+                node = prev[node]
+            avoid = set()
+            for x, y in reversed(path):
+                here = g.state()
+                g.step_one_tile(names[(x - here['x'], y - here['y'])])
+                g.frame(8)
+                assert g.u32(g.syms['gBattleTypeFlags']) == 0, ('a battle started', what, g.state())
+                st = g.state()
+                if (st['x'], st['y']) != (x, y):
+                    avoid = {(x, y)}
+                    g.frame(60)
+                    break
+        st = g.state()
+        if (st['x'], st['y']) != goal:
+            g.shot('south_sea_stuck')
+        assert (st['x'], st['y']) == goal, (what, 'stuck', st)
+
+    dirs = {(1, 0): 'RIGHT', (-1, 0): 'LEFT', (0, 1): 'DOWN', (0, -1): 'UP'}
+
+    def walk(tx, ty, what):
+        """Walk on land (real steps) to (tx,ty)."""
+        assert not g.surfing(), (what, 'surfing')
+        st = g.state()
+        start, goal = (st['x'], st['y']), (tx, ty)
+        w, h = g.live_size()
+        prev, todo = {start: None}, [start]
+        while todo and goal not in prev:
+            nxt = []
+            for x, y in todo:
+                for dx, dy in dirs:
+                    n = (x + dx, y + dy)
+                    if n in prev or not (0 <= n[0] < w and 0 <= n[1] < h):
+                        continue
+                    if g.live_passable(n[0], n[1], False, g.grid_walkable(x, y)[1]):
+                        prev[n] = (x, y)
+                        nxt.append(n)
+            todo = nxt
+        assert goal in prev, (what, 'no land route', start, goal)
+        path, node = [], goal
+        while prev[node] is not None:
+            path.append(node)
+            node = prev[node]
+        for x, y in reversed(path):
+            here = g.state()
+            g.step_one_tile(dirs[(x - here['x'], y - here['y'])])
+            g.frame(8)
+            st = g.state()
+            assert (st['x'], st['y']) == (x, y), (what, 'stuck', st)
+
+    def to_sea(shore, facing, what):
+        walk(*shore, what)
+        ok, note = g.mount_surf(facing)
+        assert ok and g.surfing(), (what, note, g.state())
+
+    def enter(direction, want_map, want_xy, what):
+        outcome, landed, _facing, _rest = g.step_into(direction, expect_key=key_of[want_map])
+        g.frame(60)
+        assert outcome == 'warped' and map_key() == key_of[want_map], (what, outcome, landed, g.state())
+        assert (landed['x'], landed['y']) == want_xy if isinstance(landed, dict) else tuple(landed[:2]) == want_xy, \
+            (what, landed)
+
+    # 1. The live grid of ROUTE 20: from the CINNABAR edge, no swim and no walk
+    # reaches the MOSSDEEP edge, and each side reaches exactly one Seafoam door.
+    # Moves allowed: same elevation, a 0/15 tile, or water (1) <-> ground (3),
+    # a superset of what the engine allows, so "unreachable" is a proof.
+    ok, note = g.goto('Route20_Frlg', 71, 16)
+    assert ok, note
+    w, h = g.live_size()
+    cells = {}
+    for y in range(h):
+        for x in range(w):
+            if g.live_passable(x, y, True):
+                cells[(x, y)] = g.grid_walkable(x, y)[1]
+
+    def link(a, b):
+        ea, eb = cells[a], cells[b]
+        return ea == eb or ea in (0, 15) or eb in (0, 15) or {ea, eb} == {1, 3}
+
+    def flood(start):
+        seen, todo = {start}, [start]
+        while todo:
+            x, y = todo.pop()
+            for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                n = (x + dx, y + dy)
+                if n in cells and n not in seen and link((x, y), n):
+                    seen.add(n)
+                    todo.append(n)
+        return seen
+
+    m = 0  # live-grid helpers take map coordinates
+    west = flood((m + 0, m + 10))
+    east = flood((m + 119, m + 10))
+    assert not west & east, 'ROUTE 20: the two edges meet: Seafoam can be surfed around'
+    assert (m + 72, m + 15) in west and (m + 60, m + 9) not in west, 'west side must reach only the (72,14) door'
+    assert (m + 60, m + 9) in east and (m + 72, m + 15) not in east, 'east side must reach only the (60,8) door'
+    print('  ok  ROUTE 20 live grid: the CINNABAR and MOSSDEEP sides never meet; each reaches one Seafoam door')
+
+    # 2. The trip for real: CINNABAR's quay, a real Surf mount, across the seam,
+    # swim to the door's rock and walk up to it.
     ok, note = g.goto('CinnabarIsland_Frlg', 22, 10)
     assert ok, note
     g.grant_surf_kit()
@@ -143,49 +276,95 @@ def emulator_checks():
     assert ok and g.surfing(), note
     st = g.state()
     assert (st['x'], st['y']) == (23, 10), st
-    stroke('RIGHT', 'PlasticOx_Route20West', (0, 10))
-    g.shot('south_sea_route20west_edge')
+    stroke('RIGHT', 'Route20_Frlg', (0, 10))
+    g.shot('south_sea_route20_west_edge')
     stroke('LEFT', 'CinnabarIsland_Frlg', (23, 10))
     g.shot('south_sea_cinnabar_edge')
-    print('  ok  CINNABAR -> ROUTE 20 WEST -> CINNABAR by Surf across the seam, BLAINE unbeaten')
+    stroke('RIGHT', 'Route20_Frlg', (0, 10))
+    print('  ok  CINNABAR <-> ROUTE 20 by Surf across the seam, BLAINE unbeaten')
 
-    for row in (3, 10, 17):
-        surf_at('PlasticOx_Route20East', 52, row)
-        stroke('RIGHT', 'PlasticOx_Route20East', (53, row))
-        stroke('RIGHT', 'MossdeepCity', (0, row + 10))
-        g.shot(f'south_sea_mossdeep_edge_{row + 10}')
-        stroke('LEFT', 'PlasticOx_Route20East', (53, row))
-    g.shot('south_sea_route20east_edge')
-    surf_at('MossdeepCity', 1, 15)
-    stroke('LEFT', 'MossdeepCity', (0, 15))
-    stroke('LEFT', 'PlasticOx_Route20East', (53, 5))
-    g.shot('south_sea_mossdeep_edge')
-    print('  ok  ROUTE 20 EAST <-> MOSSDEEP by Surf across the seam, three lanes, both ways')
-
-    # Seafoam's west door: the warden turns the player back without STRENGTH
-    # (no key, no party move), and lets them walk in once the key is in the bag.
-    strength_key = int(re.search(r'ITEM_STRENGTH_KEY = (\d+)', (ROOT / 'include/constants/items.h').read_text())[1])
+    # The warden: no STRENGTH (no key, no party move) and he turns the player back.
     g.release_scripts()
     g.run_bytecode(bytes([g.script_opcode('ScrCmd_removeitem')]) + struct.pack('<HH', strength_key, 99))
-    assert g.fieldmove_holder(3)  # FIELD_MOVE_STRENGTH is None, 'fixture party knows STRENGTH'
-    ok, note = g.goto('PlasticOx_Route20West', 60, 10)
-    assert ok, note
+    holder = g.fieldmove_holder(3)  # FIELD_MOVE_STRENGTH
+    assert holder == 6, ('fixture party knows STRENGTH', holder)  # PARTY_SIZE: nobody
+    swim(72, 16, 'Cinnabar edge -> the rock below the Seafoam door')
+    assert not g.surfing(), 'still surfing on the rock'
+    g.shot('south_sea_route20_door_rock')
     g.step_one_tile('UP')
+    # B closes the warden's message; A would accept the Surf prompt facing
+    # the water once he has walked the player back down.
     for _ in range(40):
-        g.tap(K.KEY_A, hold=2, wait=10)
+        g.tap(K.KEY_B, hold=2, wait=10)
     g.frame(120)
     st = g.state()
-    assert map_key() == key_of['PlasticOx_Route20West'] and (st['x'], st['y']) == (60, 10), \
+    assert map_key() == key_of['Route20_Frlg'] and (st['x'], st['y']) == (72, 16), \
         ('warden did not turn the player back', st)
     g.shot('south_sea_seafoam_warden_blocks')
+    print('  ok  ROUTE 20 Seafoam door: the warden turns the player back without STRENGTH')
     g.release_scripts()
     g.run_bytecode(bytes([g.script_opcode('ScrCmd_additem')]) + struct.pack('<HH', strength_key, 1))
     g.step_one_tile('UP')
     g.frame(30)
-    g.step_one_tile('UP')
-    g.frame(180)
-    assert map_key() == key_of['SeafoamIslands_1F_Frlg'], ('STRENGTH KEY did not open the west door', g.state())
-    print('  ok  SEAFOAM west door: warden blocks without STRENGTH, the STRENGTH KEY lets the player in')
+    st = g.state()
+    assert (st['x'], st['y']) == (72, 15), ('warden blocked with the STRENGTH KEY', st)
+    enter('UP', 'SeafoamIslands_1F_Frlg', (32, 21), 'Route 20 (72,14) door')
+    g.shot('south_sea_seafoam_east_entrance')
+    print("  ok  ROUTE 20 (72,14) -> SEAFOAM 1F's east entrance (32,21): the cave runs east to west")
+
+    # 3. Out of the cave's west entrance onto the MOSSDEEP side, then swim on.
+    ok, note = g.goto('SeafoamIslands_1F_Frlg', 6, 20)
+    assert ok, note
+    enter('DOWN', 'Route20_Frlg', (60, 8), "Seafoam 1F west entrance")
+    g.frame(60)
+    g.shot('south_sea_route20_east_side')
+    # The door's rock joins SEAFOAM's north island; its far shore (76,4)
+    # faces the MOSSDEEP-side water. The pond below the door is a dead end.
+    to_sea((76, 4), 'RIGHT', 'over the north island')
+    swim(119, 10, 'Seafoam (60,8) -> the Mossdeep edge')
+    g.shot('south_sea_route20_mossdeep_edge')
+    stroke('RIGHT', 'MossdeepCity', (0, 20))
+    g.shot('south_sea_mossdeep_landing')
+    print('  ok  SEAFOAM 1F west entrance -> ROUTE 20 (60,8) -> swim east -> MOSSDEEP')
+
+    # 4. The seam on every lane, both ways.
+    for row in (3, 10, 17):
+        surf_at('Route20_Frlg', 118, row)
+        stroke('RIGHT', 'Route20_Frlg', (119, row))
+        stroke('RIGHT', 'MossdeepCity', (0, row + 10))
+        g.shot(f'south_sea_mossdeep_edge_{row + 10}')
+        stroke('LEFT', 'Route20_Frlg', (119, row))
+    surf_at('MossdeepCity', 1, 15)
+    stroke('LEFT', 'MossdeepCity', (0, 15))
+    stroke('LEFT', 'Route20_Frlg', (119, 5))
+    print('  ok  ROUTE 20 <-> MOSSDEEP by Surf across the seam, three lanes, both ways')
+
+    # 5. And back: from MOSSDEEP the only door is (60,8), into the cave's west
+    # entrance; the cave's east entrance returns to the CINNABAR side.
+    # A real launch from MOSSDEEP's west beach (the seam loop above only set
+    # the Surf flag), across the seam and back to SEAFOAM's north island.
+    g.reboot()
+    g.core.set_keys(0)
+    g.flag('FLAG_POX_TRIGGERS_ENABLED', True)
+    g.write(g.syms['sWildEncountersDisabled'], 1)
+    beaten(all_trainers)
+    g.release_scripts()
+    g.run_bytecode(bytes([g.script_opcode('ScrCmd_additem')]) + struct.pack('<HH', strength_key, 1))
+    ok, note = g.goto('MossdeepCity', 2, 19)  # the beach's shallows
+    assert ok, note
+    g.grant_surf_kit()
+    ok, note = g.mount_surf('UP')
+    assert ok and g.surfing(), ('Mossdeep beach launch', note, g.state())
+    swim(0, 18, 'Mossdeep beach -> its west edge')
+    stroke('LEFT', 'Route20_Frlg', (119, 8))
+    swim(76, 4, 'Mossdeep edge -> the north island')
+    assert not g.surfing(), 'still surfing on the north island'
+    walk(60, 9, 'north island -> the (60,8) door')
+    enter('UP', 'SeafoamIslands_1F_Frlg', (6, 21), 'Route 20 (60,8) door')
+    ok, note = g.goto('SeafoamIslands_1F_Frlg', 32, 20)
+    assert ok, note
+    enter('DOWN', 'Route20_Frlg', (72, 14), 'Seafoam 1F east entrance')
+    print('  ok  MOSSDEEP side -> (60,8) -> SEAFOAM west entrance; SEAFOAM east entrance -> (72,14)')
 
     # A real wild battle on a Mansion floor and on Seafoam B4F, checked against
     # the new table's twelve land slots.
@@ -248,8 +427,8 @@ def emulator_checks():
     picks = [
         ('Route21_North_Frlg', 'TRAINER_WADE', (16, 25), 'DOWN', False),   # on his sand bar
         ('Route21_South_Frlg', 'TRAINER_JEROME', (14, 38), 'RIGHT', True),
-        ('PlasticOx_Route20West', 'TRAINER_MISSY', (34, 8), 'UP', True),
-        ('PlasticOx_Route20East', 'TRAINER_KATIE', (27, 11), 'UP', True),
+        ('Route20_Frlg', 'TRAINER_MISSY', (34, 8), 'UP', True),
+        ('Route20_Frlg', 'TRAINER_KATIE', (93, 11), 'UP', True),
     ]
     for name, trainer, (x, y), key, wet in picks:
         g.release_scripts()

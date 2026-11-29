@@ -63,7 +63,7 @@ def static_checks() -> None:
         d = json.loads((ROOT / f'data/maps/{name}/map.json').read_text())
         assert not [o for o in d['object_events'] if o['graphics_id'] in s.MAGMA_GFX], name
         assert not re.search(r'LOCALID_\w*(GRUNT|MAXIE|TABITHA)', (ROOT / f'data/maps/{name}/scripts.inc').read_text()), name
-    print('  ok  Route 20 West carries a UU sea table (cap 42), East stays barren; no Magma people or scripts in Mossdeep')
+    print('  ok  Route 20 carries a UU sea table (cap 42); no Magma people or scripts in Mossdeep')
 
     r = subprocess.run([sys.executable, 'plastic_ox/tools/check_generated.py'], cwd=ROOT, capture_output=True, text=True)
     assert r.returncode == 0, r.stdout[-1500:]
@@ -197,8 +197,8 @@ def emulator_checks() -> None:
     print('  ok  Cinnabar Pokemon Center: the quiz pool reaches the lobby, and no One Island BILL')
 
     # --- Seafoam passage ---
-    said('PlasticOx_Route20West', 58, 10, K.KEY_DOWN, 'wind turned', 'at the door', shot='route20_landing')
-    said('PlasticOx_Route20West', 64, 9, K.KEY_UP, 'WEST DOOR', 'Watch the swell', shot='route20_sign')
+    said('Route20_Frlg', 70, 15, K.KEY_LEFT, 'wind turned', 'at the door', shot='route20_landing')
+    said('Route20_Frlg', 68, 15, K.KEY_UP, 'WEST DOOR', 'Watch the swell', shot='route20_sign')
     said('SeafoamIslands_1F_Frlg', 5, 18, K.KEY_LEFT, 'cut ice', 'takes the rocks back', shot='seafoam_west')
     said('SeafoamIslands_1F_Frlg', 33, 18, K.KEY_RIGHT, 'MOSSDEEP side', 'launch tower')
     flags(FLAG_POX_STOPPED_SEAFOAM_B4F_CURRENT=True)

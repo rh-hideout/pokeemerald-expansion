@@ -14,6 +14,15 @@ status: drafted
 
 # Route 20East
 
+> **2026-11-29: superseded by the FRLG Route 20.** The live sea passage is now the whole
+> donor map `Route20_Frlg` (`MAP_ROUTE20`, 120×20): Cinnabar ↔ its west edge (offset 0),
+> its east edge ↔ Mossdeep (offset −10), all in `south_isles.SEAMS`. Its own rocks keep the
+> two sides apart (no surf-around): from Cinnabar the only door is `(72,14)` →
+> Seafoam 1F's east entrance, so the cave runs east to west as designed; the cave's west
+> entrance returns to `(60,8)`, on the Mossdeep side. The warden, angler, sign and
+> trainers moved onto `Route20_Frlg`; `PlasticOx_Route20West` / `East` are unreachable.
+> Harness: `plastic_ox/demo/test_south_sea.py`.
+
 ## Snapshot
 
 The eastern half of the Seafoam passage: open water from the cave's east mouth to
