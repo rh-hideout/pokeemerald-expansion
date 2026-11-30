@@ -83,7 +83,8 @@ def static_checks():
     for label in ('Pox_BrunoGuide', 'Pox_SilphGuide', 'Pox_BrunoGymExit', 'Pox_SilphExit', 'SaffronCity_EventScript_Npc'):
         assert label not in story + inc + (ROOT / f'data/maps/{CITY}/scripts.inc').read_text(), label
     warps = [(w['x'], w['y'], w['dest_map']) for w in city['warp_events']]
-    assert warps[3:] == [(45, 12, 'MAP_SAFFRON_CITY_DOJO'), (33, 30, 'MAP_SILPH_CO_1F'),
+    # Warps 8.. are the gatehouse doors region_v7.py appends (GATE_ROOMS).
+    assert warps[3:8] == [(45, 12, 'MAP_SAFFRON_CITY_DOJO'), (33, 30, 'MAP_SILPH_CO_1F'),
                          (18, 38, 'MAP_POKEMON_CENTER_KANTO_HNS'), (21, 21, 'MAP_SAFFRON_CITY_HOUSE'),
                          (47, 38, 'MAP_SAFFRON_CITY_MR_PSYCHICS_HOUSE')], warps
     assert city['layout'] == 'LAYOUT_SAFFRON_CITY_HNS'
@@ -93,15 +94,19 @@ def static_checks():
     block = lambda t: party.split(f'=== TRAINER_PLASTIC_OX_{t} ===', 1)[1].split('\n=== ', 1)[0]
     assert 'Pic: Elite Four Bruno Frlg' in block('BRUNO') and 'Class: Leader' in block('BRUNO')
     team = re.findall(r'^(\w+) @', block('BRUNO'), re.M)
-    assert team == ['Zapdos', 'Ludicolo', 'Blaziken', 'Heracross', 'Regirock', 'Celebi'], team
+    assert team == ['Breloom', 'Zapdos', 'Snorlax', 'Metagross', 'Suicune', 'Heracross'], team  # PR #77
     assert 'Rain Dance' in block('BRUNO') and 'Class: Rocket Boss' in block('GIOVANNI')
-    for n in (1, 2, 3):
-        assert 'Class: Team Rocket Frlg' in block(f'SILPHGRUNT{n}') and 'Aqua' not in block(f'SILPHGRUNT{n}')
+    assert 'Class: Team Rocket Frlg' in block('SILPHGRUNT1') and 'Aqua' not in block('SILPHGRUNT1')
+    for n, who in ((2, 'JESSIE'), (3, 'JAMES')):
+        assert f'Name: {who}' in block(f'SILPHGRUNT{n}') and 'Class: Rocket Executive Hns' in block(f'SILPHGRUNT{n}')
+        assert f'Pic: {who.title()}' in block(f'SILPHGRUNT{n}')
+    board = json.loads((ROOT / 'data/maps/SilphCo_11F_Frlg/map.json').read_text())['object_events']
+    assert [o['graphics_id'] for o in board[:2]] == ['OBJ_EVENT_GFX_JESSIE', 'OBJ_EVENT_GFX_JAMES']
     special = (ROOT / 'src/field_specials.c').read_text()
     body = special.split('static u16 CheckADVTierGymRules(enum EvolutionTier maxTier)', 1)[1].split('\n}\n', 1)[0]
     assert 'CheckRustboroGymLittleCupRules' not in body, 'the OU check must not apply the Little Cup bans'
     assert 'CheckSaffronGymOURules(void)    { return CheckADVTierGymRules(EVO_TIER_OU); }' in special
-    print('ok  BRUNO has his requested six; GIOVANNI is the ROCKET BOSS; grunts are Team Rocket; OU check is OU', flush=True)
+    print('ok  BRUNO has his requested six; GIOVANNI is the ROCKET BOSS; lift grunt, then JESSIE and JAMES; OU check is OU', flush=True)
 
 
 def clean(text):
@@ -159,6 +164,18 @@ def say(g, stand, key, **kw):
     r = talk(g, KEYS[key], **kw)
     r['text'] = [clean(t) for t in r['text']]
     return ' '.join(r['text']), r
+
+
+def object_at(g, tile):
+    """True when a live, visible object event other than the player stands on tile."""
+    stride = g.sizes['gObjectEvents'] // 16
+    for i in range(16):
+        a = g.syms['gObjectEvents'] + i * stride
+        if not g.u8(a) & 1 or g.u8(a + 1) & 0x20 or g.u8(a + 8) == 0xFF:
+            continue
+        if (g.s16(a + 0x10) - 7, g.s16(a + 0x12) - 7) == tuple(tile):
+            return True
+    return False
 
 
 def bump(g, stand, key, fragment, avoid=frozenset()):
@@ -306,6 +323,9 @@ def silph(g):
     assert 'first-aid cabinet' in text and 'standing in front of it' in text, text
     assert hp(g)[0] == top, 'the receptionist did not heal the party'
     print('ok  receptionist heals', flush=True)
+    text, _ = say(g, (12, 5), 'LEFT')
+    assert 'exact change' in text, text
+    print('ok  a stranded worker is living on the vending machine', flush=True)
 
     navigate(g, (20, 7), LIFT)             # the fountain fills the tiles south of (22,7)
     texts, where = walk_until_spotted(g, 'RIGHT')
@@ -314,6 +334,7 @@ def silph(g):
     assert not g.flag('FLAG_POX_HIDE_SILPH_GRUNT_1')
     win(g)
     assert g.flag('FLAG_POX_HIDE_SILPH_GRUNT_1') and at(g, LOBBY)
+    assert not object_at(g, (22, 4)), 'the lift grunt should have walked off'
     bump(g, (31, 3), 'UP', 'chained from the other side')
     assert at(g, LOBBY) and pos(g) == (31, 3), g.describe()
     walk_in(g, (22, 4), 'UP', BOARD, 'lobby lift -> 11F')
@@ -321,12 +342,16 @@ def silph(g):
     print('ok  Rocket 1 guards the lift; the stairs are closed; the lift goes to 11F', flush=True)
 
     bump(g, (7, 3), 'UP', 'wedged a chair')
+    text, _ = say(g, (10, 5), 'LEFT', max_taps=400)
+    assert 'WEATHER INSTITUTE' in text and 'not one we built' in text, text
+    print('ok  VALE is held in the 11F lift lobby', flush=True)
     navigate(g, (15, 9))
     texts, where = walk_until_spotted(g, 'DOWN')
-    assert where == (15, 12) and 'server room' in ' '.join(texts), (where, texts)
+    assert where == (15, 12) and 'server room' in ' '.join(texts) and 'LAVENDER' in ' '.join(texts), (where, texts)
     assert battle_id(g) == g.const('TRAINER_PLASTIC_OX_SILPHGRUNT2')
     win(g)
     assert g.flag('FLAG_POX_HIDE_SILPH_GRUNT_2')
+    assert not object_at(g, (16, 12)), 'JESSIE should have run for the pad'
     navigate(g, (16, 18))
     step_toward(g, (16, 18), (16, 19))
     for _ in range(240):
@@ -335,14 +360,15 @@ def silph(g):
         g.frame(2)
     g.frame(90)
     assert at(g, BOARD) and pos(g) == (2, 5), ('east pad', g.describe())
-    print('ok  Rocket 2 holds the east corridor; the pad crosses to the boardroom side', flush=True)
+    print('ok  JESSIE holds the east corridor and runs for the pad; the pad crosses to the boardroom side', flush=True)
 
     navigate(g, (1, 9))
     texts, where = walk_until_spotted(g, 'DOWN')
-    assert where == (1, 12) and 'read the logs' in ' '.join(texts), (where, texts)
+    assert where == (1, 12) and 'read the logs' in ' '.join(texts) and 'MT. MOON' in ' '.join(texts), (where, texts)
     assert battle_id(g) == g.const('TRAINER_PLASTIC_OX_SILPHGRUNT3')
     win(g)
     assert g.flag('FLAG_POX_HIDE_SILPH_GRUNT_3')
+    assert not object_at(g, (0, 12)) and not object_at(g, (1, 12)), 'JAMES should have run off'
 
     navigate(g, (5, 15))
     texts, _where = walk_until_spotted(g, 'UP')
@@ -356,7 +382,7 @@ def silph(g):
     navigate(g, (6, 14))                    # the trigger is spent
     navigate(g, (6, 12))
     assert not in_battle(g)
-    print('ok  Rocket 3, then GIOVANNI on stepping into the boardroom', flush=True)
+    print('ok  JAMES, then GIOVANNI on stepping into the boardroom', flush=True)
 
     assert not g.flag('FLAG_POX_STORY_SILPH')
     text, _ = say(g, (5, 8), 'UP', max_taps=600)
@@ -373,7 +399,9 @@ def silph(g):
     assert 'maintenance' in text, text
     text, _ = say(g, (11, 10), 'UP')
     assert 'STILL LOCKED IN' in text, text
-    print('ok  terminal sets FLAG_POX_STORY_SILPH; PRESIDENT hands over the MASTER BALL once', flush=True)
+    text, _ = say(g, (6, 9), 'UP')
+    assert 'stopped moving' in text, text
+    print('ok  terminal sets FLAG_POX_STORY_SILPH; PRESIDENT hands over the MASTER BALL once; VALE reads along', flush=True)
 
     navigate(g, (2, 6))
     step_toward(g, (2, 6), (2, 5))
@@ -386,6 +414,8 @@ def silph(g):
     walk_in(g, (13, 4), 'UP', LOBBY, '11F lift -> lobby')
     text, _ = say(g, (3, 9), 'UP', max_taps=400)
     assert 'reopens on Monday' in text, text
+    text, _ = say(g, (12, 5), 'LEFT')
+    assert 'printer paper' in text, text
     walk_in(g, (8, 20), 'DOWN', CITY, 'silph -> city, resolved')
     text, _ = say(g, (35, 32), 'UP')
     assert 'went green' in text, text
@@ -423,7 +453,7 @@ def dormant_and_retired():
     navigate(g, (15, 17))
     assert not in_battle(g), 'Rocket 2 battled before Rocket 1 was beaten'
     text, r = say(g, (15, 12), 'RIGHT')
-    assert 'Not my floor' in text and not r['battle'], r
+    assert 'guest list' in text and not r['battle'], r
     g.warp(BOARD, 5, 18)
     g.frame(90)
     navigate(g, (5, 15))

@@ -98,9 +98,10 @@ LINES = {
     'T6Channeler2': "...They asked the ghosts how to bring a POKéMON back... The ghosts laughed...",
     'T6Channeler3': "...The top floor is very cold now... colder than the dead like it...",
     # --- Rocket grunts 1-2 are build_story.py's TowerGrunt1/2 ---
-    # --- Rocket Executive PROTON: the last Rocket before FUJI (TOWERGRUNT3 id) ---
-    'Grunt3Intro': "So you got past both of my grunts. I'm PROTON, an EXECUTIVE of TEAM ROCKET.|You've seen the roads that weren't there last year. We'll know who moved them before anyone else does.",
-    'Grunt3Defeat': "Go on, then. But whatever's moving the roads, it isn't going to stop for you.",
+    # --- Rocket Executive JESSIE: the last Rocket before FUJI (TOWERGRUNT3 id).
+    #     She is back on Silph 11F (saffron.py / build_story.py SilphGrunt2). ---
+    'Grunt3Intro': "So you got past both of my grunts. The name is JESSIE, EXECUTIVE of TEAM ROCKET, and you're standing on my stage.|You've seen the roads that weren't there last year. We'll know who moved them before anyone else does.",
+    'Grunt3Defeat': "Fine, take your bow. But whatever's moving the roads isn't going to stop for you, either.",
     # --- FUJI ---
     'TowerFujiWaiting': "FUJI: Please, be careful. Those men are not cruel. They are frightened, and that is worse.",
     'TowerFujiRescued': "FUJI: Thank you. They kept me here three days, reading my own old notes back to me.|I am too tired to talk here. Come to my house, please. It is just below the hill.",
@@ -369,11 +370,13 @@ def install(read, put):
                  'LOCALID_POKEMON_TOWER_GRUNT3': 3}.get(o.get('local_id'))
             if n:
                 # Line-of-sight trainers. 7F is one corridor (x 9..13): GRUNT1
-                # (9,10) and PROTON (9,6) face east and GRUNT2 (13,8) faces
+                # (9,10) and JESSIE (9,6) face east and GRUNT2 (13,8) faces
                 # west, so a sight of 4 covers every tile of rows 10, 8 and 6
                 # and nobody reaches FUJI unseen, in that order.
                 o.update(script=f'{P}TowerGrunt{n}Sight', flag=f'FLAG_POX_HIDE_LAVENDER_GRUNT_{n}',
                          trainer_type='TRAINER_TYPE_NORMAL', trainer_sight_or_berry_tree_id='4')
+                if n == 3:
+                    o['graphics_id'] = 'OBJ_EVENT_GFX_JESSIE'
             if s in ('PokemonTower_1F_EventScript_Woman1', P + 'T1Woman1'):
                 # She has visited her GROWLITHE for fifty years: an old woman.
                 o['graphics_id'] = 'OBJ_EVENT_GFX_OLD_WOMAN_FRLG'
@@ -415,8 +418,8 @@ def install(read, put):
     put(path, s)
     path = 'src/data/trainers.party'
     s = read(path)
-    head = ('=== TRAINER_PLASTIC_OX_TOWERGRUNT3 ===\nName: PROTON\nClass: Rocket Executive Hns\nPic: Proton Hns\n'
-            'Gender: Male\nMusic: Male\nDouble Battle: No\nAI: Basic Trainer / Smart Switching / PP Stall Prevention\n\n')
+    head = ('=== TRAINER_PLASTIC_OX_TOWERGRUNT3 ===\nName: JESSIE\nClass: Rocket Executive Hns\nPic: Jessie\n'
+            'Gender: Female\nMusic: Female\nDouble Battle: No\nAI: Basic Trainer / Smart Switching / PP Stall Prevention\n\n')
     m = re.search(r'^=== TRAINER_PLASTIC_OX_TOWERGRUNT3 ===\n.*?\n\n', s, flags=re.M | re.S)
     if m:  # party body belongs to plastic_ox/tools/apply_trainer_teams_v2.py
         s = s[:m.start()] + head + s[m.end():]

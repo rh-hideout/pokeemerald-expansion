@@ -414,6 +414,8 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PicnickerHn
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CooltrainerFHns;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_WhitneyHns;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SageHns;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Jessie;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_James;
 
 
 const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM_OBJ_EVENT_GFX] = {
@@ -820,6 +822,8 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_COOLTRAINER_F_HNS         ] = &gObjectEventGraphicsInfo_CooltrainerFHns,
     [OBJ_EVENT_GFX_WHITNEY_HNS               ] = &gObjectEventGraphicsInfo_WhitneyHns,
     [OBJ_EVENT_GFX_SAGE_HNS               ] = &gObjectEventGraphicsInfo_SageHns,
+    [OBJ_EVENT_GFX_JESSIE] = &gObjectEventGraphicsInfo_Jessie,
+    [OBJ_EVENT_GFX_JAMES] = &gObjectEventGraphicsInfo_James,
 };
 
 const struct ObjectEventGraphicsInfo *const gMauvilleOldManGraphicsInfoPointers[] = {

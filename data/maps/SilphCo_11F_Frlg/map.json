@@ -20,7 +20,7 @@
   "connections": null,
   "object_events": [
     {
-      "graphics_id": "OBJ_EVENT_GFX_ROCKET_M",
+      "graphics_id": "OBJ_EVENT_GFX_JESSIE",
       "x": 16,
       "y": 12,
       "elevation": 3,
@@ -33,7 +33,7 @@
       "flag": "FLAG_POX_HIDE_SILPH_GRUNT_2"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_ROCKET_M",
+      "graphics_id": "OBJ_EVENT_GFX_JAMES",
       "x": 0,
       "y": 12,
       "elevation": 3,
@@ -85,6 +85,33 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "PoxSaffron_Secretary",
+      "flag": "FLAG_POX_HIDE_SILPH_STAFF"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_SCIENTIST",
+      "x": 9,
+      "y": 5,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PoxSaffron_ValeHeld",
+      "flag": "FLAG_POX_STORY_SILPH"
+    },
+    {
+      "local_id": "LOCALID_POX_SILPH_VALE",
+      "graphics_id": "OBJ_EVENT_GFX_SCIENTIST",
+      "x": 6,
+      "y": 8,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "PoxSaffron_ValeAfter",
       "flag": "FLAG_POX_HIDE_SILPH_STAFF"
     }
   ],

@@ -133,6 +133,10 @@ const u16 gTrainerPalette_LeaderWhitneyHns[] = INCGFX_U16("graphics/trainers/pal
 const u16 gTrainerPalette_SageHns[] = INCGFX_U16("graphics/trainers/palettes/sage_hns.pal", ".gbapal");
 const u32 gTrainerFrontPic_ProtonHns[] = INCGFX_U32("graphics/trainers/front_pics/proton_hns.png", ".4bpp.smol");
 const u16 gTrainerPalette_ProtonHns[] = INCGFX_U16("graphics/trainers/palettes/proton_hns.pal", ".gbapal");
+const u32 gTrainerFrontPic_Jessie[] = INCGFX_U32("graphics/trainers/front_pics/jessie.png", ".4bpp.smol");
+const u16 gTrainerPalette_Jessie[] = INCGFX_U16("graphics/trainers/palettes/jessie.pal", ".gbapal");
+const u32 gTrainerFrontPic_James[] = INCGFX_U32("graphics/trainers/front_pics/james.png", ".4bpp.smol");
+const u16 gTrainerPalette_James[] = INCGFX_U16("graphics/trainers/palettes/james.pal", ".gbapal");
 const u32 gTrainerFrontPic_LeaderMortyHns[] = INCGFX_U32("graphics/trainers/front_pics/leader_morty_hns.png", ".4bpp.smol");
 const u16 gTrainerPalette_LeaderMortyHns[] = INCGFX_U16("graphics/trainers/palettes/leader_morty_hns.pal", ".gbapal");
 const u32 gTrainerFrontPic_LeaderClairHns[] = INCGFX_U32("graphics/trainers/front_pics/leader_clair_hns.png", ".4bpp.smol");
@@ -1256,5 +1260,13 @@ const struct TrainerPicInfo gTrainerPicInfo[TRAINER_PIC_COUNT] =
     [TRAINER_PIC_LEADER_CLAIR_HNS] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_LeaderClairHns, gTrainerPalette_LeaderClairHns),
+    },
+    [TRAINER_PIC_JESSIE] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Jessie, gTrainerPalette_Jessie),
+    },
+    [TRAINER_PIC_JAMES] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_James, gTrainerPalette_James),
     },
 };

@@ -18877,11 +18877,11 @@ Timid Nature
 - Toxic
 
 === TRAINER_PLASTIC_OX_SILPHGRUNT2 ===
-Name: GRUNT
-Class: Team Rocket Frlg
-Pic: Rocket Grunt M Frlg
-Gender: Male
-Music: Male
+Name: JESSIE
+Class: Rocket Executive Hns
+Pic: Jessie
+Gender: Female
+Music: Female
 Double Battle: No
 AI: Basic Trainer / Smart Switching / PP Stall Prevention
 
@@ -18946,9 +18946,9 @@ Timid Nature
 - Hidden Power
 
 === TRAINER_PLASTIC_OX_SILPHGRUNT3 ===
-Name: GRUNT
-Class: Team Rocket Frlg
-Pic: Rocket Grunt M Frlg
+Name: JAMES
+Class: Rocket Executive Hns
+Pic: James
 Gender: Male
 Music: Male
 Double Battle: No
@@ -21182,11 +21182,11 @@ Adamant Nature
 - Toxic
 
 === TRAINER_PLASTIC_OX_MOON_TEAM_ROCKET_GRUNT_4 ===
-Name: GRUNT
-Class: Team Rocket Frlg
-Pic: Rocket Grunt M Frlg
+Name: JAMES
+Class: Rocket Executive Hns
+Pic: James
 Gender: Male
-Music: Aqua
+Music: Male
 Double Battle: No
 AI: Check Bad Move
 
@@ -22901,11 +22901,11 @@ Careful Nature
 - Explosion
 
 === TRAINER_PLASTIC_OX_TOWERGRUNT3 ===
-Name: PROTON
+Name: JESSIE
 Class: Rocket Executive Hns
-Pic: Proton Hns
-Gender: Male
-Music: Male
+Pic: Jessie
+Gender: Female
+Music: Female
 Double Battle: No
 AI: Basic Trainer / Smart Switching / PP Stall Prevention
 

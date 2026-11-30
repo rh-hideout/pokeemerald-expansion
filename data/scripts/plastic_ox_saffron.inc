@@ -52,6 +52,18 @@ PoxSaffron_Secretary::
 	msgbox PoxSaffron_Text_Secretary, MSGBOX_NPC
 	end
 
+PoxSaffron_LobbyLookout::
+	msgbox PoxSaffron_Text_LobbyLookout, MSGBOX_NPC
+	end
+
+PoxSaffron_ValeHeld::
+	msgbox PoxSaffron_Text_ValeHeld, MSGBOX_NPC
+	end
+
+PoxSaffron_ValeAfter::
+	msgbox PoxSaffron_Text_ValeAfter, MSGBOX_NPC
+	end
+
 PoxSaffron_Clerk::
 	lock
 	faceplayer
@@ -61,6 +73,30 @@ PoxSaffron_Clerk::
 	end
 PoxSaffron_Clerk_After::
 	msgbox PoxSaffron_Text_Clerk_After, MSGBOX_DEFAULT
+	release
+	end
+
+PoxSaffron_LobbyWorker::
+	lock
+	faceplayer
+	goto_if_set FLAG_POX_STORY_SILPH, PoxSaffron_LobbyWorker_After
+	msgbox PoxSaffron_Text_LobbyWorker, MSGBOX_DEFAULT
+	release
+	end
+PoxSaffron_LobbyWorker_After::
+	msgbox PoxSaffron_Text_LobbyWorker_After, MSGBOX_DEFAULT
+	release
+	end
+
+PoxSaffron_LobbyTech::
+	lock
+	faceplayer
+	goto_if_set FLAG_POX_STORY_SILPH, PoxSaffron_LobbyTech_After
+	msgbox PoxSaffron_Text_LobbyTech, MSGBOX_DEFAULT
+	release
+	end
+PoxSaffron_LobbyTech_After::
+	msgbox PoxSaffron_Text_LobbyTech_After, MSGBOX_DEFAULT
 	release
 	end
 
@@ -306,6 +342,67 @@ PoxSaffron_GruntNotYet3::
 	releaseall
 	end
 
+@ build_story.py's Pox_SilphGrunt<n>_Won sets the hide flag, then jumps here.
+@ VAR_LAST_TALKED is the Rocket whether they spotted the player or were
+@ talked to. The lift grunt steps off the lift tile and leaves down the
+@ east side of the lobby. JESSIE runs down her corridor to the warp pad
+@ (16,19). JAMES runs north up his to the other pad (2,5). The player is
+@ always beside them on the corridor's inner column, never on these paths.
+PoxSaffron_SilphGrunt1Leaves::
+	msgbox PoxSaffron_Text_Grunt1Leaves, MSGBOX_DEFAULT
+	closemessage
+	applymovement VAR_LAST_TALKED, PoxSaffron_Move_Grunt1Leaves
+	waitmovement 0
+	removeobject VAR_LAST_TALKED
+	releaseall
+	end
+PoxSaffron_SilphGrunt2Leaves::
+	msgbox PoxSaffron_Text_JessieLeaves, MSGBOX_DEFAULT
+	closemessage
+	applymovement VAR_LAST_TALKED, PoxSaffron_Move_JessieLeaves
+	waitmovement 0
+	playse SE_WARP_IN
+	removeobject VAR_LAST_TALKED
+	waitse
+	releaseall
+	end
+PoxSaffron_SilphGrunt3Leaves::
+	msgbox PoxSaffron_Text_JamesLeaves, MSGBOX_DEFAULT
+	closemessage
+	applymovement VAR_LAST_TALKED, PoxSaffron_Move_JamesLeaves
+	waitmovement 0
+	playse SE_WARP_IN
+	removeobject VAR_LAST_TALKED
+	waitse
+	releaseall
+	end
+PoxSaffron_Move_Grunt1Leaves:
+	walk_fast_right
+	walk_fast_right
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	step_end
+PoxSaffron_Move_JessieLeaves:
+	face_down
+	delay_8
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	step_end
+PoxSaffron_Move_JamesLeaves:
+	jump_in_place_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	step_end
+
 PoxSaffron_ArmGrunt1::
 	settrainerflag TRAINER_PLASTIC_OX_SILPHGRUNT1
 	goto_if_unset FLAG_POX_TRIGGERS_ENABLED, PoxSaffron_Return
@@ -425,6 +522,14 @@ PoxSaffron_Move_GiovanniRight:
 	walk_up
 	walk_up
 	step_end
+@ GIOVANNI (6,11) turns his back and walks to the window, (6,9), before the fade.
+PoxSaffron_Move_GiovanniTurnsAway:
+	face_up
+	delay_16
+	walk_slow_up
+	walk_slow_up
+	delay_16
+	step_end
 PoxSaffron_GiovanniNotReady::
 	msgbox PoxSaffron_Text_GiovanniNotReady, MSGBOX_DEFAULT
 	releaseall
@@ -433,6 +538,8 @@ PoxSaffron_GiovanniNotReady::
 PoxSaffron_GiovanniLeaves::
 	msgbox PoxSaffron_Text_GiovanniLeaves, MSGBOX_DEFAULT
 	closemessage
+	applymovement LOCALID_POX_SILPH_GIOVANNI, PoxSaffron_Move_GiovanniTurnsAway
+	waitmovement 0
 	fadescreen FADE_TO_BLACK
 	removeobject LOCALID_POX_SILPH_GIOVANNI
 	fadescreen FADE_FROM_BLACK
@@ -457,6 +564,7 @@ Pox_SilphCore::
 	clearflag FLAG_POX_HIDE_SILPH_STAFF
 	addobject LOCALID_POX_SILPH_PRESIDENT
 	addobject LOCALID_POX_SILPH_SECRETARY
+	addobject LOCALID_POX_SILPH_VALE
 	fadescreen FADE_FROM_BLACK
 	msgbox PoxSaffron_Text_CoreStaff, MSGBOX_DEFAULT
 	releaseall
@@ -686,10 +794,40 @@ PoxSaffron_Text_GruntNotYet1::
 	.string "Lift's not for visitors. Come\nback when somebody upstairs has\pheard of you.$"
 
 PoxSaffron_Text_GruntNotYet2::
-	.string "Not my floor, not my problem.\nTake it up with whoever let you\ppast.$"
+	.string "JESSIE: You're not on the guest\nlist, twerp, and I don't perform\pfor people who aren't on the\nlist.$"
 
 PoxSaffron_Text_GruntNotYet3::
-	.string "I'm reading. If the others had\nstopped you, nobody would have\pto tell you that.$"
+	.string "JAMES: JESSIE has the east hall.\nIf you haven't been through her,\pyou haven't been anywhere yet.$"
+
+PoxSaffron_Text_Grunt1Leaves::
+	.string "Lift's yours. I'm going\ndownstairs to argue about my\pbonus.$"
+
+PoxSaffron_Text_JessieLeaves::
+	.string "JESSIE: JAMES! The west hall is\nyours. Don't you dare lose to\pthe same kid twice!$"
+
+PoxSaffron_Text_JamesLeaves::
+	.string "JAMES: Twice. It's twice now,\nisn't it? JESSIE, wait for me!$"
+
+PoxSaffron_Text_LobbyLookout::
+	.string "I'm on lobby watch. The lady at\nthe desk keeps patching up\panyone who walks in, and nobody\ntold me to stop her.\pBetween you and me, I've been in\nthe queue twice.$"
+
+PoxSaffron_Text_LobbyWorker::
+	.string "I came down for a parcel on\nTuesday and the lift stopped\panswering. I've been living on\nthe vending machine.\pIt only takes exact change, so\nmostly I've been living on exact\pchange.$"
+
+PoxSaffron_Text_LobbyWorker_After::
+	.string "They finally let my parcel\nthrough. It was printer paper.\pNine days for printer paper.$"
+
+PoxSaffron_Text_LobbyTech::
+	.string "Every terminal in the building\nlogged off at once on Tuesday,\pthen logged back in under a user\nname none of us had made.\pI'm a hardware man. Hardware\ndoesn't do that.$"
+
+PoxSaffron_Text_LobbyTech_After::
+	.string "The terminals are back to our\nown user names. I've unplugged\pmine twice anyway, just to watch\nit come up normal.$"
+
+PoxSaffron_Text_ValeHeld::
+	.string "VALE, SILPH CO. We met at the\nWEATHER INSTITUTE.\pThey brought me up from the\nsupply room on nine to explain\pthe logs. I told them the truth:\nthe model on this floor is not\pone we built.\pOurs forecast where TRAINERS\nwould battle. This one decides\pit. Mind the woman in the east\nhall.$"
+
+PoxSaffron_Text_ValeAfter::
+	.string "VALE: I read the terminal over\nyour shoulder. Environmental\pcontrols isolated. It still\nwatches battles, but the roads\phave stopped moving.\pI'll send the INSTITUTE\ntonight's readings. For once I\pexpect them to be dull.$"
 
 PoxSaffron_Text_BoardStairs::
 	.string "The stairs down are chained\nshut. Somebody has wedged a\pchair under the handle as well.$"

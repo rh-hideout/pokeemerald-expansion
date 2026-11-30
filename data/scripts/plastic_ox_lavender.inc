@@ -415,10 +415,10 @@ PoxLavender_Text_T6Channeler3::
 	.string "...The top floor is very cold\nnow... colder than the dead like\pit...$"
 
 PoxLavender_Text_Grunt3Intro::
-	.string "So you got past both of my\ngrunts. I'm PROTON, an EXECUTIVE\pof TEAM ROCKET.\pYou've seen the roads that\nweren't there last year. We'll\pknow who moved them before\nanyone else does.$"
+	.string "So you got past both of my\ngrunts. The name is JESSIE,\pEXECUTIVE of TEAM ROCKET, and\nyou're standing on my stage.\pYou've seen the roads that\nweren't there last year. We'll\pknow who moved them before\nanyone else does.$"
 
 PoxLavender_Text_Grunt3Defeat::
-	.string "Go on, then. But whatever's\nmoving the roads, it isn't going\pto stop for you.$"
+	.string "Fine, take your bow. But\nwhatever's moving the roads\pisn't going to stop for you,\neither.$"
 
 PoxLavender_Text_TowerFujiWaiting::
 	.string "FUJI: Please, be careful. Those\nmen are not cruel. They are\pfrightened, and that is worse.$"

@@ -67,7 +67,7 @@ relate to the region's geography.
 | Miguel talk | `(13,11)` `LOCALID_MIGUEL` | state 0 / 1 / 2 | battle if undefeated; "pick one"; at 2 the REGI explanation | seals only once he holds his own tablet |
 | Ice tablet | `(13,7)` `LOCALID_DOME_FOSSIL` | state 1 | yes/no → `ITEM_ANCIENT_ICE_TABLET`, hides both balls, sets the flag | keep; prompt as reaching, not a menu |
 | Rock tablet | `(14,7)` `LOCALID_HELIX_FOSSIL` | state 1 | yes/no → `ITEM_ANCIENT_ROCK_TABLET`, same | keep |
-| Grunt 4 | `(37,21)` | undefeated | `TRAINER_PLASTIC_OX_MOON_TEAM_ROCKET_GRUNT_4`; "POKéMON lived here long before people came" | the one who is awed; he seeds the receiver beat |
+| JAMES | `(37,21)` | undefeated | `TRAINER_PLASTIC_OX_MOON_TEAM_ROCKET_GRUNT_4`, now EXECUTIVE JAMES (`OBJ_EVENT_GFX_JAMES`, `Pic: James`); awed by the ceiling, mentions JESSIE, "POKéMON lived here long before people came" | the one who is awed; he returns at Silph 11F. Named by user direction (2026-11-30), the one exception to "no boss or speech" |
 | Grunt 1 | `(12,20)` | undefeated | six Lv.16 mons, hardest fight; vanilla threats | keep the fight; threat about work, not a slogan |
 | Grunt 2 | `(18,27)` | undefeated | Magnemite/Drowzee/Gastly; "my associates won't stand for this" | let him mention the receiver without understanding it |
 | Receiver (proposed) | camp near `(35,12)` | new flag required, one-shot | nothing exists | static burst and a denial; no battle, no gift |
