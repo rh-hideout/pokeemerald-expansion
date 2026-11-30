@@ -412,6 +412,10 @@ static u8 GetNumLevelsGainedFromSteps(struct DaycareMon *daycareMon)
     levelAfter = GetLevelAfterDaycareSteps(&daycareMon->mon, daycareMon->steps);
     if (levelAfter > GetCurrentLevelCap())
         levelAfter = GetCurrentLevelCap();
+    // Plastic Ox: a Pokémon already above the level cap gains nothing; without
+    // this the u8 subtraction wraps and the lady quotes 249 levels and ¥25000.
+    if (levelAfter < levelBefore)
+        levelAfter = levelBefore;
     return levelAfter - levelBefore;
 }
 
