@@ -7944,10 +7944,10 @@ static inline u32 CalcAttackStat(struct DamageContext *ctx)
 
     // Ruin field effects
     if (IsBattleMoveSpecial(move) && !gBattleMons[ctx->battlerAtk].volatiles.vesselOfRuin && IsRuinStatusActive(VOLATILE_VESSEL_OF_RUIN))
-        modifier = uq4_12_multiply_half_down(modifier, UQ_4_12(0.75));
+        modifier = uq4_12_multiply_half_down(modifier, UQ_4_12(0.90));
 
     if (IsBattleMovePhysical(move) && !gBattleMons[ctx->battlerAtk].volatiles.tabletsOfRuin && IsRuinStatusActive(VOLATILE_TABLETS_OF_RUIN))
-        modifier = uq4_12_multiply_half_down(modifier, UQ_4_12(0.75));
+        modifier = uq4_12_multiply_half_down(modifier, UQ_4_12(0.90));
 
     // attacker's hold effect
     switch (ctx->holdEffectAtk)
@@ -8133,10 +8133,10 @@ static inline u32 CalcDefenseStat(struct DamageContext *ctx)
 
     // Ruin field effects
     if (usesDefStat && !gBattleMons[ctx->battlerDef].volatiles.swordOfRuin && IsRuinStatusActive(VOLATILE_SWORD_OF_RUIN))
-        modifier = uq4_12_multiply_half_down(modifier, UQ_4_12(0.75));
+        modifier = uq4_12_multiply_half_down(modifier, UQ_4_12(0.90));
 
     if (!usesDefStat && !gBattleMons[ctx->battlerDef].volatiles.beadsOfRuin && IsRuinStatusActive(VOLATILE_BEADS_OF_RUIN))
-        modifier = uq4_12_multiply_half_down(modifier, UQ_4_12(0.75));
+        modifier = uq4_12_multiply_half_down(modifier, UQ_4_12(0.90));
 
     // target's hold effects
     switch (ctx->holdEffectDef)
