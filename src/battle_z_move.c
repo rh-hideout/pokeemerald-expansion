@@ -172,7 +172,7 @@ bool32 IsViableZMove(enum BattlerId battler, enum Move move)
 
     item = gBattleMons[battler].item;
 
-    if (gBattleStruct->gimmick.usableGimmick[battler] != GIMMICK_Z_MOVE)
+    if (GetUsableGimmick(battler) != GIMMICK_Z_MOVE)
         return FALSE;
 
     for (moveSlotIndex = 0; moveSlotIndex < MAX_MON_MOVES; moveSlotIndex++)

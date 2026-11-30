@@ -5202,7 +5202,12 @@ bool32 IsConsideringZMove(enum BattlerId battlerAtk, enum BattlerId battlerDef, 
     if (GetMovePower(move) == 0 && GetMoveZEffect(move) == Z_EFFECT_NONE)
         return FALSE;
 
-    return gBattleStruct->gimmick.usableGimmick[battlerAtk] == GIMMICK_Z_MOVE && ShouldUseZMove(battlerAtk, battlerDef, move);
+    // Edge case for Last Restort since the gimmick is active for ai calcs
+    if (GetActiveGimmick(battlerAtk) == GIMMICK_Z_MOVE)
+        return TRUE;
+
+    // DebugPrintf("gimmick %d", GetUsableGimmick(battlerAtk));
+    return GetUsableGimmick(battlerAtk) == GIMMICK_Z_MOVE && ShouldUseZMove(battlerAtk, battlerDef, move);
 }
 
 //TODO - this could use some more sophisticated logic
@@ -5406,7 +5411,7 @@ enum AIConsiderGimmick ShouldTeraFromCalcs(enum BattlerId battler, enum BattlerI
 
 void DecideTerastal(enum BattlerId battler)
 {
-    if (gBattleStruct->gimmick.usableGimmick[battler] != GIMMICK_TERA)
+    if (GetUsableGimmick(battler) != GIMMICK_TERA)
         return;
 
     if (!(gAiThinkingStruct->aiFlags[battler] & AI_FLAG_SMART_TERA))
@@ -5441,8 +5446,8 @@ void DecideTerastal(enum BattlerId battler)
     };
 
     struct AiCalcValues aiCalcWithTera = {
-        .gimmickAtk = gBattleStruct->gimmick.usableGimmick[opposingBattler],
-        .gimmickDef = gBattleStruct->gimmick.usableGimmick[battler],
+        .gimmickAtk = GetUsableGimmick(opposingBattler),
+        .gimmickDef = GetUsableGimmick(battler),
         .weather = weather,
         .terrain = gFieldTimers.terrain,
     };

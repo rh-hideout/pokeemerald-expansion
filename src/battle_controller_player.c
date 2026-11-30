@@ -490,7 +490,7 @@ void HandleInputChooseTarget(enum BattlerId battler)
         PlaySE(SE_SELECT);
         gSprites[gBattlerSpriteIds[gMultiUsePlayerCursor]].callback = SpriteCB_HideAsMoveTarget;
         gBattlerControllerFuncs[battler] = HandleInputChooseMove;
-        if (gBattleStruct->gimmick.playerSelect == 1 && gBattleStruct->gimmick.usableGimmick[battler] == GIMMICK_Z_MOVE)
+        if (gBattleStruct->gimmick.playerSelect == 1 && GetUsableGimmick(battler) == GIMMICK_Z_MOVE)
         {
             gBattleStruct->gimmick.playerSelect = 0;
             gBattleStruct->zMoveViewing = TRUE;
@@ -944,9 +944,10 @@ void HandleInputChooseMove(enum BattlerId battler)
     }
     else if (JOY_NEW(START_BUTTON))
     {
-        if (gBattleStruct->gimmick.usableGimmick[battler] != GIMMICK_NONE
-            && !HasTrainerUsedGimmick(battler, gBattleStruct->gimmick.usableGimmick[battler])
-            && !(gBattleStruct->gimmick.usableGimmick[battler] == GIMMICK_Z_MOVE
+        enum Gimmick usableGimmick = GetUsableGimmick(battler);
+        if (usableGimmick != GIMMICK_NONE
+            && !HasTrainerUsedGimmick(battler, usableGimmick)
+            && !(usableGimmick == GIMMICK_Z_MOVE
                  && GetUsableZMove(battler, moveInfo->moves[gMoveSelectionCursor[battler]]) == MOVE_NONE))
         {
             gBattleStruct->gimmick.playerSelect ^= 1;
@@ -2163,7 +2164,7 @@ void PlayerHandleChooseMove(enum BattlerId battler)
             gBattleStruct->gimmick.triggerSpriteId = 0xFF;
         else if (!IsGimmickTriggerSpriteMatchingBattler(battler))
             DestroyGimmickTriggerSprite();
-        if (!(gBattleStruct->gimmick.usableGimmick[battler] == GIMMICK_Z_MOVE && !gBattleStruct->zMoveViable))
+        if (!(GetUsableGimmick(battler) == GIMMICK_Z_MOVE && !gBattleStruct->zMoveViable))
             CreateGimmickTriggerSprite(battler);
 
         gBattlerControllerFuncs[battler] = HandleChooseMoveAfterDma3;
