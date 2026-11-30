@@ -638,7 +638,7 @@ bool32 IsDamageMoveUnusable(struct DamageContext *ctx)
             return TRUE;
         break;
     case EFFECT_BELCH:
-        if (!GetBattlerPartyState(ctx->battlerAtk)->ateBerry)
+        if (!GetBattlerPartyState(ctx->battlerAtk)->belchActive)
             return TRUE;
         break;
     case EFFECT_LAST_RESORT:
@@ -5412,6 +5412,9 @@ enum AIConsiderGimmick ShouldTeraFromCalcs(enum BattlerId battler, enum BattlerI
 void DecideTerastal(enum BattlerId battler)
 {
     if (GetUsableGimmick(battler) != GIMMICK_TERA)
+        return;
+
+    if (!CanTerastallize(battler))
         return;
 
     if (!(gAiThinkingStruct->aiFlags[battler] & AI_FLAG_SMART_TERA))
