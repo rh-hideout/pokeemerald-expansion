@@ -137,7 +137,7 @@ struct SpecialStatus
     u8 multiHitOn:1;
     u8 teraShellAbilityDone:1;
     u8 backUpTarget:3;
-    u8 padding1:1;
+    u8 ateBerry:1;
     // End of byte
     enum QueuedSwitch queuedSwitch;
     struct StatStages statStageQueue[NUM_BATTLE_STATS];
@@ -200,7 +200,7 @@ struct AiPartyMon
 {
     enum Species species;
     enum Item item;
-    enum HoldEffect heldEffect;
+    enum HoldEffect holdEffect;
     enum Ability ability;
     u16 level;
     enum Move moves[MAX_MON_MOVES];
@@ -549,7 +549,7 @@ struct PartyState
 {
     u32 intrepidSwordBoost:1;
     u32 dauntlessShieldBoost:1;
-    u32 ateBerry:1;
+    u32 belchActive:1;
     u32 battleBondBoost:1;
     u32 transformZeroToHero:1;
     u32 supersweetSyrup:1;
@@ -1181,6 +1181,11 @@ static inline bool32 IsBattlerAlly(enum BattlerId battlerAtk, enum BattlerId bat
 static inline bool32 IsDoubleBattle(void)
 {
     return !!(gBattleTypeFlags & BATTLE_TYPE_MORE_THAN_TWO_BATTLERS);
+}
+
+static inline bool32 IsMoveValid(enum Move move)
+{
+    return move != MOVE_NONE && move != MOVE_UNAVAILABLE;
 }
 
 static inline bool32 IsSpreadMove(enum MoveTarget moveTarget)
