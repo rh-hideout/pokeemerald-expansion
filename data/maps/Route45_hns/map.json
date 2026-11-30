@@ -12,7 +12,13 @@
   "allow_running": true,
   "show_map_name": true,
   "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
-  "connections": [],
+  "connections": [
+    {
+      "map": "MAP_BLACKTHORN_CITY_HNS",
+      "offset": 6,
+      "direction": "up"
+    }
+  ],
   "object_events": [
     {
       "graphics_id": "OBJ_EVENT_GFX_HIKER",
@@ -120,19 +126,6 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_SIGN",
-      "x": 25,
-      "y": 2,
-      "elevation": 0,
-      "movement_type": "MOVEMENT_TYPE_NONE",
-      "movement_range_x": 0,
-      "movement_range_y": 0,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "0",
-      "script": "PoxRegion_blackthorn_route45_b_Sign",
-      "flag": "0"
-    },
-    {
-      "graphics_id": "OBJ_EVENT_GFX_SIGN",
       "x": 15,
       "y": 88,
       "elevation": 0,
@@ -157,15 +150,6 @@
   "coord_events": [
     {
       "type": "trigger",
-      "x": 25,
-      "y": 0,
-      "elevation": 0,
-      "var": "VAR_POX_PORTAL_TRIGGER",
-      "var_value": 0,
-      "script": "PoxRegion_blackthorn_route45_b"
-    },
-    {
-      "type": "trigger",
       "x": 15,
       "y": 90,
       "elevation": 0,
@@ -182,14 +166,6 @@
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "PoxRegion_TrailHint"
-    },
-    {
-      "type": "sign",
-      "x": 25,
-      "y": 2,
-      "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "PoxRegion_blackthorn_route45_b_Sign"
     },
     {
       "type": "sign",

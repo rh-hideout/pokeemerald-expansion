@@ -73,6 +73,8 @@ SEAM_TRAILS = {
     # Route 34's north path (x 25..28) runs on as tall grass into Route 115's
     # south strip (x 19..22); mossdeep_north_road.py lays the grass.
     'route34_route115': ('up', 'down', 6),
+    # Blackthorn's south road runs straight onto Route 45 (HNS native join).
+    'blackthorn_route45': ('down', 'up', -6),
 }
 
 # Seam and edge ports pinned to the map edge. Geometry.port() otherwise picks
@@ -85,6 +87,8 @@ PINNED_PORTS = {
     # (9..11) follow it, and src/plastic_ox_borders.c draws it past the edge.
     'route7_route103_b': {'tile': [79, 10], 'approach': [78, 10], 'direction': 'E'},
     'route34_route115_a': {'tile': [27, 0], 'approach': [27, 1], 'direction': 'N'},
+    # Blackthorn's south road (x 20..23) runs onto Route 45's sand (x 26..29).
+    'blackthorn_route45_a': {'tile': [21, 59], 'approach': [21, 58], 'direction': 'S'},
 }
 
 # Saffron's gatehouses. East and west, as in FRLG: an arrow doorway on each
@@ -162,7 +166,8 @@ TRAILS = [
     # Route 19 -> Saffron -> Route 34 are gatehouses (GATE_ROOMS). Route 34
     # replaced the empty Route 5 as Saffron's north road to Meteor Falls.
     ('route34_route115','Route34_hns','N','Route115','S',SPACE),
-    ('meteor_blackthorn','MeteorFalls_1F_1R',(26,18),'BlackthornCity_hns',(30,10),SPACE),
+    # Meteor Falls' east stair and Blackthorn's old Ice Path mouth are a plain
+    # warp pair (blackthorn.py); the north is already behind the Saffron gates.
     ('blackthorn_route45','BlackthornCity_hns','S','Route45_hns','N',SPACE),
     ('route45_route46','Route45_hns','S','Route46_hns','N',SPACE),
     ('ecruteak_league','EcruteakCity_hns','W','VictoryRoad_1F',(15,39),BADGES),

@@ -2040,6 +2040,10 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/maps/RuinsOfAlph_WordsRoom3_hns/scripts.inc"
 
 	.include "data/maps/RuinsOfAlph_WordsRoom4_hns/scripts.inc"
+	.include "data/maps/BlackthornCity_House1_hns/scripts.inc"
+	.include "data/maps/BlackthornCity_House2_hns/scripts.inc"
+	.include "data/maps/BlackthornCity_House3_hns/scripts.inc"
+	.include "data/maps/BlackthornCity_Mart_hns/scripts.inc"
 
 	.include "data/scripts/plastic_ox_saffron.inc"
 	.include "data/scripts/plastic_ox_frontier.inc"

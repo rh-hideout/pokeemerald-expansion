@@ -19,7 +19,7 @@ A 46 × 100 southward descent off Blackthorn's plateau, entered at `(25,1)` from
 
 ## Plot points
 
-1. **One direction, by construction.** The north portal `(25,0)` runs `PoxRegion_blackthorn_route45_b` back to Blackthorn `(24,59)`; the south portal `(15,90)` runs `PoxRegion_route45_route46_a` to `Route46_hns` `(12,10)`. `Route46_hns` has **no** matching trigger, so the chain is a chute: a player who descends before beating Clair must climb back through Meteor Falls.
+1. **One direction, by construction.** The north edge is a walk-across map connection with Blackthorn's south road (Route 45 x 26–29 = Blackthorn x 20–23); the south portal `(15,90)` runs `PoxRegion_route45_route46_a` to `Route46_hns` `(12,10)`. `Route46_hns` has **no** matching trigger, so the chain is a chute: a player who descends before beating Clair must climb back through Meteor Falls.
 2. **The gate is the wrong predicate for the promise.** Both portals check `FLAG_POX_STORY_SPACE_CENTER`, so the road opens with the northern region — before badge 8. `plastic_ox_map_v7.md`'s gating matrix gives the unlock as *reach Blackthorn*, and the player has that on arrival. Decide which sentence is true; today the player can drop into the early world holding seven badges.
 3. **Eight hikers, one script, no facing.** Every body runs `PoxRegion_TrailHint`, which is `msgbox PoxRegion_TrailText, MSGBOX_SIGN` — the hikers do not lock, do not turn, and all say "Follow the marked trails to the next town."
 4. **The signs read like debug output.** `(25,2)` prints "BlackthornCity / Marked passage ahead." and `(15,88)` prints "Route46 / Marked passage ahead." Both sit within two tiles of a portal, so the first and last thing the player reads is a directory name.
@@ -33,9 +33,8 @@ A 46 × 100 southward descent off Blackthorn's plateau, entered at `(25,1)` from
 | Interaction | Where | Trigger / state | Current behavior | Target behavior |
 | --- | --- | --- | --- | --- |
 | Eight identical hikers | `(8,10)`, `(37,25)`, `(25,28)`, `(30,14)`, `(28,45)`, `(33,64)`, `(29,61)`, `(12,73)` all `PoxRegion_TrailHint` | always | one sign-style line, no lock, no facing | three jobs: trail crew at the top, shepherd mid-slope, kid near the bottom; delete the other five or give each a one-liner |
-| North sign | `(25,2)` `PoxRegion_blackthorn_route45_b_Sign` | always | "BlackthornCity / Marked passage ahead." | "BLACKTHORN CITY — north. The pass closes in weather." |
 | South sign | `(15,88)` `PoxRegion_route45_route46_a_Sign` | always | "Route46 / Marked passage ahead." | "ROUTE 46 — south. Steep. Mind your knees." |
-| North portal | `(25,0)` `PoxRegion_blackthorn_route45_b` | `FLAG_POX_STORY_SPACE_CENTER` | warps to Blackthorn `(24,59)`; closed arm returns to `(25,1)` | keep; if the gate is re-keyed to `FLAG_BADGE08_GET`, rewrite the refusal to name the pass |
+| North seam | north edge, x 26–29 | none on this side (Blackthorn's edge holds the gate) | walk-across map connection into Blackthorn | keep |
 | South portal | `(15,90)` `PoxRegion_route45_route46_a` | `FLAG_POX_STORY_SPACE_CENTER` | warps to `Route46_hns` `(12,10)` | keep; add the missing return trigger on Route 46's side or state plainly that the descent is one-way |
 
 ## Dialogue guidance
@@ -65,7 +64,7 @@ A 46 × 100 southward descent off Blackthorn's plateau, entered at `(25,1)` from
 ## Implementation hooks
 
 - Wiki page: `route45-hns.html`; maps `Route45_hns` (`MAP_ROUTE45_HNS`, group `gMapGroup_PlasticOxV7`), neighbour `Route46_hns` (`MAP_ROUTE46_HNS`).
-- Scripts: `data/maps/Route45_hns/scripts.inc` (map scripts only, empty `PoxRegion_Arrival_Route45_hns`); `data/scripts/plastic_ox_region.inc` (`PoxRegion_TrailHint`, `PoxRegion_blackthorn_route45_a/_b`, `PoxRegion_route45_route46_a`).
+- Scripts: `data/maps/Route45_hns/scripts.inc` (map scripts only, empty `PoxRegion_Arrival_Route45_hns`); `data/scripts/plastic_ox_region.inc` (`PoxRegion_TrailHint`, `PoxRegion_blackthorn_route45_a` (Blackthorn side), `PoxRegion_route45_route46_a`).
 - Known gaps: no wild encounters registered for this map, no trainers, no items; eight NPCs share one sign-style string and never face the player; both signs print internal map names; the pair is one-way because `Route46_hns` has no return coord event; music is `MUS_RG_ROUTE3` rather than a Johto route theme.
 
 ## Open questions

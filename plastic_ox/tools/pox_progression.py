@@ -128,7 +128,8 @@ CHECKPOINTS = [
     ("cinnabar",    "UU",   42, ["gPoxUUPokemonTower#", "gPoxUURoute#", "gPoxRoute44Hns:land_mons",
                                 "gPoxUURuinsOfAlph#"], []),  # Lavender tower, Routes 8/7/21, Cinnabar, Ruins of Alph dig
     ("mossdeep",    "UUBL", 50, ["gPoxUUBLPokemonMansion#", "gPoxUUBLSeafoamIslands#"], []),  # Mansion, Seafoam, Mossdeep gym
-    ("saffron",     "OU",   55, ["gPoxOURoute34Hns", "gPoxOURoute115"],
+    ("saffron",     "OU",   55, ["gPoxOURoute34Hns", "gPoxOURoute115",
+                                 "gPoxOUMeteorFalls#"],
                                 ["MAP_ROUTE34_HNS", "MAP_ROUTE115"]),  # Silph; Saffron -> Route 34 -> Route 115
     ("blackthorn",  "OU",   60, ["gPoxUUDarkCaveNorthSideHns#"], []),  # Clair; Dark Cave north half (UU Lv 33-37)
     ("victoryroad", "OU",   60, [], []),

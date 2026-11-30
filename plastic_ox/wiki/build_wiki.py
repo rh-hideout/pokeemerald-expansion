@@ -24,8 +24,9 @@ import story_render  # noqa: E402
 import triggers  # noqa: E402
 SITE = WIKI / "site"
 # Also maps joined only by a south_isles.py sea seam and a gatehouse door,
-# which neither the region transitions nor its native seams list.
-EXTRA_PAGES = {"NewMauville_Inside", "Route19_Frlg"}
+# which neither the region transitions nor its native seams list. Meteor
+# Falls reaches Blackthorn through a plain warp pair (alpha/blackthorn.py).
+EXTRA_PAGES = {"NewMauville_Inside", "Route19_Frlg", "MeteorFalls_1F_1R"}
 MAP_TYPES = {"MAP_TYPE_ROUTE": "Route", "MAP_TYPE_TOWN": "Town", "MAP_TYPE_CITY": "City", "MAP_TYPE_UNDERGROUND": "Cave"}
 ENCOUNTER_FIELDS = ("land_mons", "water_mons", "rock_smash_mons", "fishing_mons", "hidden_mons")
 FIELD_NAMES = {"land_mons": "Walking", "water_mons": "Surfing", "rock_smash_mons": "Rock Smash", "fishing_mons": "Fishing", "hidden_mons": "Hidden"}

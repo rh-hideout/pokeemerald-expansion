@@ -18,16 +18,16 @@ status: drafted
 
 ## Snapshot
 
-A 59 × 60 valley city that is the last stop on the northern road: arrived through `MeteorFalls_1F_1R` at `(30,26)`, left downhill through `Route45_hns` at `(25,59)`. Gym 8 is here, and it is the only appointment in town — Clair, six OU Pokémon at Lv.58–59, and then nothing: no villain, no machine, no reveal. The emotional note is *closing time at altitude*: a working mountain town that will finish its day whether or not the player wins.
+A 59 × 60 valley city that is the last stop on the northern road: arrived from `MeteorFalls_1F_1R` through the old Ice Path mouth at `(42,22)`, left downhill by walking off the south road (x 20–23) onto `Route45_hns`. Gym 8 is here, and it is the only appointment in town — Clair, six OU Pokémon at Lv.58–59, and then nothing: no villain, no machine, no reveal. The emotional note is *closing time at altitude*: a working mountain town that will finish its day whether or not the player wins.
 
 ## Plot points
 
-1. **Arrival is a portal, not a road.** `(30,26)` runs `PoxRegion_meteor_blackthorn_b` into `MAP_BLACKTHORN_CITY_HNS` from Meteor Falls; the closed arm pushes the player to `(29,26)` rather than trapping them on the trigger. There is no cutscene and no gate dialogue — the city simply starts.
-2. **The Gym door is a person.** A young trainer at `(16,28)` runs `Pox_ClairGuide`, which requires `FLAG_POX_STORY_SPACE_CENTER` and otherwise falls through to `Pox_NotReady` — "There is still something to do before you can continue. Ask the local guide." He *is* the local guide. Rewrite that refusal as a doorman with a schedule, and the joke lands as bureaucracy instead of a broken predicate.
+1. **Arrival is a cave mouth.** Meteor Falls' east stair `(27,18)` comes out of the HNS Ice Path mouth at `(42,22)` (warp 7), a plain warp pair owned by `plastic_ox/alpha/blackthorn.py`. The north is already behind the Saffron gates, so it has no gate of its own. There is no cutscene and no gate dialogue — the city simply starts.
+2. **The Gym has a real door and a doorman.** The Gym's own front door `(24,26)` is warp 2. A young trainer beside it at `(23,27)` runs `Pox_ClairGuide`, which requires `FLAG_POX_STORY_SPACE_CENTER` and otherwise falls through to `Pox_NotReady` — "There is still something to do before you can continue. Ask the local guide." He *is* the local guide. Rewrite that refusal as a doorman with a schedule, and the joke lands as bureaucracy instead of a broken predicate.
 3. **Badge 8: Clair.** `PlasticOx_ClairGym` `(5,2)` `Pox_Clair` fights `TRAINER_PLASTIC_OX_CLAIR` (Gyarados, Jolteon, Swampert, Tyranitar, Medicham, Flygon; Leftovers across the team, Lum Berry on Tyranitar), then sets `FLAG_BADGE08_GET` and prints the shared gym line `Pox_Text_Badge`. **Reveal-ladder step 15.** Nothing is explained here on purpose.
 4. **Badge 8 does not finish the gate.** The League gate at Ecruteak west checks all eight badge flags, and Clair's may be earned before badge 7. If the player wins here holding seven, the doorman's revisit line (`Pox_Done`: "You've taken care of things here. Good luck on the next road!") is actively wrong — the town must send them back to Saffron's Fighting Dojo, not onward.
 5. **The one line that must change state.** `Pox_LeagueRoad` at `(25,27)` tells every visitor "The LEAGUE gate is west of ECRUTEAK. Bring all eight BADGES." — including the player who just collected the eighth. Branch it on `FLAG_BADGE08_GET` (and on the seventh badge flag) so the town acknowledges the ending it is standing next to.
-6. **The downhill exit.** `(25,59)` `PoxRegion_blackthorn_route45_a` warps to `Route45_hns` `(25,1)` behind the same Space Center check. This is the fast return into the early world and the only exit that is not Meteor Falls.
+6. **The downhill exit.** The south road (x 20–23) runs straight onto Route 45 through its native HNS map connection (`region_v7.SEAM_TRAILS['blackthorn_route45']`, offset −6). The bottom row carries `PoxRegion_blackthorn_route45_a` triggers that step the player back before the Space Center flag and fall through after it. This is the fast return into the early world and the only exit that is not Meteor Falls.
 
 **Must not:** stage a Rocket appearance, a reactivated machine, or a post-Silph recap; require Bruno before Clair or assume Silph is finished; name Bill or the adaptive system; say "convergence"; tell the player the League gate is Clair's reward rather than the eighth badge's.
 
@@ -35,16 +35,16 @@ A 59 × 60 valley city that is the last stop on the northern road: arrived throu
 
 | Interaction | Where | Trigger / state | Current behavior | Target behavior |
 | --- | --- | --- | --- | --- |
-| Gym doorman | town `(16,28)` `Pox_ClairGuide` | needs `FLAG_POX_STORY_SPACE_CENTER` | "CLAIR's challenge is this way." then warps to `MAP_PLASTIC_OX_CLAIR_GYM` `(5,17)`; otherwise the generic `Pox_NotReady` | keep the warp, replace the refusal: the door opens when the northern road does, and he says so in hours |
+| Gym doorman | town `(23,27)` `Pox_ClairGuide` | needs `FLAG_POX_STORY_SPACE_CENTER` | "CLAIR's challenge is this way." then warps to `MAP_PLASTIC_OX_CLAIR_GYM` `(5,17)`; otherwise the generic `Pox_NotReady` | keep the warp, replace the refusal: the door opens when the northern road does, and he says so in hours |
 | League-road boy | town `(25,27)` `Pox_LeagueRoad` | always | one static line about Ecruteak and eight badges | three states: under eight, seven-with-Clair-beaten, eight |
 | Four bodies, two strings | town `(27,39)`, `(44,31)`, `(12,40)`, `(33,44)` `BlackthornCity_EventScript_Npc3`–`Npc6` | always | "Dragon training takes patience…" and "The mountain air makes every morning sharp…" alternating | four people: feed merchant, guesthouse laundress, a tamer, a baker's black belt |
-| Meteor Falls sign | town `(29,27)` `PoxRegion_meteor_blackthorn_b_Sign` | always | player-facing text is the map directory name, "MeteorFalls_1F_1R / Marked passage ahead." | "METEOR FALLS — north road. Closed in bad weather." |
-| Meteor Falls portal | town `(30,26)` `PoxRegion_meteor_blackthorn_b` | `FLAG_POX_STORY_SPACE_CENTER` | warps to `MAP_METEOR_FALLS_1F_1R` `(25,18)`, or bumps east | keep; add nothing to it |
-| Route 45 portal | town `(25,59)` `PoxRegion_blackthorn_route45_a` | `FLAG_POX_STORY_SPACE_CENTER` | warps to `Route45_hns` `(25,1)` | keep; the tile should read as a road, not a trapdoor |
+| Ice Path mouth | town `(42,22)` warp 7 | always | warps to `MeteorFalls_1F_1R` `(27,18)` | keep; add nothing to it |
+| Route 45 seam | town south edge `(19–25,59)` `PoxRegion_blackthorn_route45_a` | `FLAG_POX_STORY_SPACE_CENTER` | walk-across map connection; closed arm steps the player back up | keep |
+| Houses | `(21,39)` House 1, `(36,41)` House 2, `(10,49)` House 3 | always | grandmother and DRATINI; the laundress; move deleter and move tutor | keep |
 | Clair | `PlasticOx_ClairGym` `(5,2)` `Pox_Clair` | `FLAG_POX_STORY_SPACE_CENTER`, then `FLAG_BADGE08_GET` | "Show me what you and your POKéMON have learned!" then `trainerbattle_single`; on win the generic badge box | give her a pre-battle line about the team she is testing, and a badge-8 specific post line |
 | Gym exit | `PlasticOx_ClairGym` `(4,17)` `Pox_ClairGymExit` | always | "I'll show you back outside." warps to town `(16,29)` | keep — the only way out of a map with zero warps |
 | Den elder | town `(26,13)` `BlackthornCity_EventScript_DenElder` | hidden by `FLAG_SYS_GAME_CLEAR` | stands in the Dragon's Den door `(26,12)` across the lake and says the POKéMON inside are far too powerful | keep; post-game content lives in `dragonsden-entrance-hns` |
-| City services | town `(27,48)` → `MAP_POKEMON_CENTER_JOHTO_HNS`; `(16,48)` → `MAP_MART_JOHTO_HNS` | always | the shared Johto Center and Mart interiors | keep; give the clerk one Blackthorn-specific complaint |
+| City services | town `(27,48)` → `MAP_POKEMON_CENTER_JOHTO_HNS`; `(16,48)` → `MAP_BLACKTHORN_CITY_MART_HNS` | always | the shared Johto Center; Blackthorn's own Mart (Ultra Balls, Max Potions, Full Restores, Max Repels) | keep |
 
 ## Dialogue guidance
 
@@ -76,9 +76,9 @@ A 59 × 60 valley city that is the last stop on the northern road: arrived throu
 ## Implementation hooks
 
 - Wiki page: `blackthorncity-hns.html`; maps `BlackthornCity_hns` (`MAP_BLACKTHORN_CITY_HNS`) and `PlasticOx_ClairGym` (`MAP_PLASTIC_OX_CLAIR_GYM`).
-- Scripts: `data/maps/BlackthornCity_hns/scripts.inc` (`BlackthornCity_EventScript_Npc1`–`Npc6`); `data/scripts/plastic_ox_story.inc` (`Pox_Clair`, `Pox_ClairGuide`, `Pox_ClairGymExit`, `Pox_LeagueRoad`, `Pox_NotReady`, `Pox_Done`, `Pox_Text_Badge`); `data/scripts/plastic_ox_region.inc` (`PoxRegion_meteor_blackthorn_b`, `PoxRegion_blackthorn_route45_a`, empty `PoxRegion_Arrival_BlackthornCity_hns`).
+- Scripts: `data/maps/BlackthornCity_hns/scripts.inc` (`BlackthornCity_EventScript_Npc3`–`Npc6`); `data/maps/BlackthornCity_{House1,House2,House3,Mart}_hns/scripts.inc`; `data/scripts/plastic_ox_story.inc` (`Pox_Clair`, `Pox_ClairGuide`, `Pox_ClairGymExit`, `Pox_LeagueRoad`, `Pox_NotReady`, `Pox_Done`, `Pox_Text_Badge`); `data/scripts/plastic_ox_region.inc` (`PoxRegion_blackthorn_route45_a`, empty `PoxRegion_Arrival_BlackthornCity_hns`).
 - Gates: `Pox_ClairGuide` requires `FLAG_POX_STORY_SPACE_CENTER`; the badge is `FLAG_BADGE08_GET`; the League checkpoint is elsewhere and checks all eight.
-- Known gaps: a 59 × 60 city with **two** building warps (plus the Den door) — every other building entrance, the Gym's included, is not a warp event, and the Gym is entered only by talking to `(16,28)`. Six NPC objects share two strings, while `BlackthornCity_EventScript_Npc1` and `Npc2` exist with no object placed. Two player-facing signs and portals are labelled with raw map directory names (`Route45_hns` still shows "BlackthornCity / Marked passage ahead." at `(25,2)`). The Gym interior is `LAYOUT_RUSTBORO_CITY_GYM`, 11 × 20, with zero warps, zero Gym trainers, and an exit you must talk to. `Pox_Text_Badge` is one shared string for all eight Gyms. The map plays `MUS_RG_ROUTE11`, a Kanto route theme, rather than a Johto city theme.
+- Known gaps: The Gym interior is `LAYOUT_RUSTBORO_CITY_GYM`, 11 × 20, with zero warps, zero Gym trainers, and an exit you must talk to. `Pox_Text_Badge` is one shared string for all eight Gyms. The map plays `MUS_RG_ROUTE11`, a Kanto route theme, rather than a Johto city theme.
 
 ## Open questions
 

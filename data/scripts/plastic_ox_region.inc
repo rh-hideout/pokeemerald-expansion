@@ -431,87 +431,21 @@ PoxRegion_route34_route115_a_StepBack:
 	walk_down
 	step_end
 
-PoxRegion_meteor_blackthorn_a::
-	lockall
-	goto_if_unset FLAG_POX_TRIGGERS_ENABLED, PoxRegion_meteor_blackthorn_a_Open
-	goto_if_unset FLAG_POX_STORY_SPACE_CENTER, PoxRegion_meteor_blackthorn_a_Closed
-PoxRegion_meteor_blackthorn_a_Open::
-	warp MAP_BLACKTHORN_CITY_HNS, 29, 26
-	waitstate
-	releaseall
-	end
-PoxRegion_meteor_blackthorn_a_Closed::
-	msgbox PoxRegion_ClosedText, MSGBOX_DEFAULT
-	warp MAP_METEOR_FALLS_1F_1R, 25, 18
-	waitstate
-	releaseall
-	end
-
-PoxRegion_meteor_blackthorn_a_Sign::
-	msgbox PoxRegion_meteor_blackthorn_a_Text, MSGBOX_SIGN
-	end
-PoxRegion_meteor_blackthorn_a_Text::
-	.string "BlackthornCity\nMarked passage ahead.\pYou are leaving METEOR FALLS 1F 1R.$"
-
-PoxRegion_meteor_blackthorn_b::
-	lockall
-	goto_if_unset FLAG_POX_TRIGGERS_ENABLED, PoxRegion_meteor_blackthorn_b_Open
-	goto_if_unset FLAG_POX_STORY_SPACE_CENTER, PoxRegion_meteor_blackthorn_b_Closed
-PoxRegion_meteor_blackthorn_b_Open::
-	warp MAP_METEOR_FALLS_1F_1R, 25, 18
-	waitstate
-	releaseall
-	end
-PoxRegion_meteor_blackthorn_b_Closed::
-	msgbox PoxRegion_ClosedText, MSGBOX_DEFAULT
-	warp MAP_BLACKTHORN_CITY_HNS, 29, 26
-	waitstate
-	releaseall
-	end
-
-PoxRegion_meteor_blackthorn_b_Sign::
-	msgbox PoxRegion_meteor_blackthorn_b_Text, MSGBOX_SIGN
-	end
-PoxRegion_meteor_blackthorn_b_Text::
-	.string "MeteorFalls_1F_1R\nMarked passage ahead.\pYou are leaving BLACKTHORN CITY.$"
-
 PoxRegion_blackthorn_route45_a::
-	lockall
 	goto_if_unset FLAG_POX_TRIGGERS_ENABLED, PoxRegion_blackthorn_route45_a_Open
 	goto_if_unset FLAG_POX_STORY_SPACE_CENTER, PoxRegion_blackthorn_route45_a_Closed
 PoxRegion_blackthorn_route45_a_Open::
-	warp MAP_ROUTE45_HNS, 25, 1
-	waitstate
-	releaseall
 	end
 PoxRegion_blackthorn_route45_a_Closed::
-	msgbox PoxRegion_ClosedText, MSGBOX_DEFAULT
-	warp MAP_BLACKTHORN_CITY_HNS, 24, 59
-	waitstate
-	releaseall
-	end
-
-PoxRegion_blackthorn_route45_b::
 	lockall
-	goto_if_unset FLAG_POX_TRIGGERS_ENABLED, PoxRegion_blackthorn_route45_b_Open
-	goto_if_unset FLAG_POX_STORY_SPACE_CENTER, PoxRegion_blackthorn_route45_b_Closed
-PoxRegion_blackthorn_route45_b_Open::
-	warp MAP_BLACKTHORN_CITY_HNS, 24, 59
-	waitstate
-	releaseall
-	end
-PoxRegion_blackthorn_route45_b_Closed::
 	msgbox PoxRegion_ClosedText, MSGBOX_DEFAULT
-	warp MAP_ROUTE45_HNS, 25, 1
-	waitstate
+	applymovement OBJ_EVENT_ID_PLAYER, PoxRegion_blackthorn_route45_a_StepBack
+	waitmovement 0
 	releaseall
 	end
-
-PoxRegion_blackthorn_route45_b_Sign::
-	msgbox PoxRegion_blackthorn_route45_b_Text, MSGBOX_SIGN
-	end
-PoxRegion_blackthorn_route45_b_Text::
-	.string "BlackthornCity\nMarked passage ahead.\pYou are leaving ROUTE 45.$"
+PoxRegion_blackthorn_route45_a_StepBack:
+	walk_up
+	step_end
 
 PoxRegion_route45_route46_a::
 	lockall
