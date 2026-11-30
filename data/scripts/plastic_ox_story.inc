@@ -1640,7 +1640,7 @@ goto Pox_SilphGrunt1_Won
 Pox_SilphGrunt1_Won::
 	setflag FLAG_POX_HIDE_SILPH_GRUNT_1
 
-removeobject VAR_LAST_TALKED
+goto PoxSaffron_SilphGrunt1Leaves
 
 releaseall
 	end
@@ -1667,16 +1667,16 @@ goto Pox_SilphGrunt2_Won
 Pox_SilphGrunt2_Won::
 	setflag FLAG_POX_HIDE_SILPH_GRUNT_2
 
-removeobject VAR_LAST_TALKED
+goto PoxSaffron_SilphGrunt2Leaves
 
 releaseall
 	end
 
 Pox_Text_SilphGrunt2::
-	.string "Don't touch anything! They told\nus it was a server room. Nobody\psaid the lights would follow you\ndown the corridor.\pI'm not guarding this hall. I'm\njust not walking back through it\pon my own.$"
+	.string "Prepare for trouble! You again,\nfrom the tower in LAVENDER? I\phad a whole speech ready for\nwhoever came out of that lift.\pThey told us this floor was a\nserver room. Nobody said the\plights would follow you down the\ncorridor.\pI'm not guarding this hall. I'm\njust not walking back through it\pon my own.$"
 
 Pox_Text_SilphGrunt2_Defeat::
-	.string "Fine. Go. If it starts talking,\nI was never here.$"
+	.string "Fine. Go. If it starts talking,\ntell it JESSIE was never here.$"
 
 Pox_SilphGrunt3::
 	goto_if_unset FLAG_POX_TRIGGERS_ENABLED, Pox_End
@@ -1694,13 +1694,13 @@ goto Pox_SilphGrunt3_Won
 Pox_SilphGrunt3_Won::
 	setflag FLAG_POX_HIDE_SILPH_GRUNT_3
 
-removeobject VAR_LAST_TALKED
+goto PoxSaffron_SilphGrunt3Leaves
 
 releaseall
 	end
 
 Pox_Text_SilphGrunt3::
-	.string "I've read the logs. Nobody at\nSILPH wrote the thing on this\pfloor. Nobody at TEAM ROCKET did\neither.\pThe BOSS thinks he's here to\ntake it. I've seen what it\pkeeps, and I'd like to be right\nabout it before he is.$"
+	.string "...And make it double. JESSIE\nlost? Then it's you and me\pagain, just like MT. MOON.\pI've read the logs. Nobody at\nSILPH wrote the thing on this\pfloor. Nobody at TEAM ROCKET did\neither.\pThe BOSS thinks he's here to\ntake it. I've seen what it\pkeeps, and I'd like to be right\nabout it before he is.$"
 
 Pox_Text_SilphGrunt3_Defeat::
 	.string "Then go and read it yourself.\nTell me if I was right.$"

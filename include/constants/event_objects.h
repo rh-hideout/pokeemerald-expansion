@@ -427,6 +427,9 @@ enum
     OBJ_EVENT_GFX_COOLTRAINER_F_HNS,
     OBJ_EVENT_GFX_WHITNEY_HNS,
     OBJ_EVENT_GFX_SAGE_HNS,
+    // Plastic Ox: Team Rocket's JESSIE and JAMES (donor art, see plastic_ox/CREDITS.md)
+    OBJ_EVENT_GFX_JESSIE,
+    OBJ_EVENT_GFX_JAMES,
 // end Plastic Ox HnS object graphics
     NUM_OBJ_EVENT_GFX,
 };
@@ -588,6 +591,8 @@ enum
 #define OBJ_EVENT_PAL_TAG_POX_SILVER              0x1135
 #define OBJ_EVENT_PAL_TAG_POX_WHITNEY             0x1136
 #define OBJ_EVENT_PAL_TAG_POX_SAGE                0x1137
+#define OBJ_EVENT_PAL_TAG_POX_JESSIE              0x1138
+#define OBJ_EVENT_PAL_TAG_POX_JAMES               0x1139
 
 #if OW_FOLLOWERS_POKEBALLS
 // Vanilla

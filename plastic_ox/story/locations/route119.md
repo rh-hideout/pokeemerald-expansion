@@ -58,7 +58,7 @@ Authored in `src/data/trainers.party` and listed in `KEEP_AS_IS` in `plastic_ox/
 
 ## Future threads (not implemented)
 
-- **VALE** is the recurring Silph researcher: quiet, curious, never alarmed. Reuse the Silph FRLG scientist sprite (`OBJ_EVENT_GFX_SCIENTIST`) and the name VALE. Mossdeep Space Center is **implemented** (`Pox_SC_Vale`, the two-beat `Pox_SpaceReport`, file 007, and the Director's post-Mossdeep line `Pox_Text_WI_DirectorMossdeep`). Still to do: Silph Co. (VALE is among the staff trapped by Rocket and is the first to admit the model was never theirs — lead-in to step 14). VALE must never name Bill.
+- **VALE** is the recurring Silph researcher: quiet, curious, never alarmed. Reuse the Silph FRLG scientist sprite (`OBJ_EVENT_GFX_SCIENTIST`) and the name VALE. Mossdeep Space Center is **implemented** (`Pox_SC_Vale`, the two-beat `Pox_SpaceReport`, file 007, and the Director's post-Mossdeep line `Pox_Text_WI_DirectorMossdeep`). Silph Co. is **implemented** too: VALE is held in the 11F lift lobby (`PoxSaffron_ValeHeld`) and is the first to admit the model was never Silph's, the lead-in to step 14; after the terminal he stands beside it with the staff (`PoxSaffron_ValeAfter`). VALE must never name Bill.
 - **LINDEN** can return in Rustboro's Devon office as the field researcher back from Route 119.
 - **New Mauville:** research file 003 (data-like signals during storms) is the hook; an engineer there could cite the Institute's log.
 - **Mossdeep Space Center:** done; the report opens with the Institute's survey.

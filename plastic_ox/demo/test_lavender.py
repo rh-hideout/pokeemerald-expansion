@@ -14,7 +14,7 @@ Proves, with the D-pad wherever a transition is under test:
 * the Soul House door (22,19) walks in and back out;
 * the tower's encounter tables include the UU MISDREAVUS (static check);
 * Routes 8, 7 and 21 carry UU-capped gPoxUU tables (static check);
-* the third 7F Rocket is Executive PROTON; the 1F GROWLITHE mourner is an old woman.
+* the third 7F Rocket is Executive JESSIE; the 1F GROWLITHE mourner is an old woman.
 """
 import json
 import re
@@ -94,8 +94,8 @@ def static_checks():
 
     party = (ROOT / 'src/data/trainers.party').read_text()
     block = party.split('=== TRAINER_PLASTIC_OX_TOWERGRUNT3 ===', 1)[1].split('\n\n', 1)[0]
-    assert 'Name: PROTON' in block and 'Class: Rocket Executive Hns' in block and 'Pic: Proton Hns' in block, block
-    print('ok  the last tower Rocket (TOWERGRUNT3) is Executive PROTON', flush=True)
+    assert 'Name: JESSIE' in block and 'Class: Rocket Executive Hns' in block and 'Pic: Jessie' in block, block
+    print('ok  the last tower Rocket (TOWERGRUNT3) is Executive JESSIE', flush=True)
 
 
 def gfx_id(name):
@@ -226,7 +226,7 @@ def main():
     # line of sight in turn. Re-entering the floor between battles proves a
     # beaten Rocket never spots the player again.
     g.flag('FLAG_BADGE04_GET', True)
-    intros = ['come any closer', None, 'PROTON']
+    intros = ['come any closer', None, 'JESSIE']
     for n, row in enumerate((10, 8, 6), 1):
         g.warp('PokemonTower_7F_Frlg', 11, 14)
         g.frame(90)
@@ -247,7 +247,7 @@ def main():
     g.frame(90)
     navigate(g, (11, 5))
     assert not in_battle(g), 'a beaten Rocket re-triggered'
-    print('ok  beat two Rocket grunts and Executive PROTON on sight; none re-trigger', flush=True)
+    print('ok  beat two Rocket grunts and Executive JESSIE on sight; none re-trigger', flush=True)
 
     navigate(g, (11, 5))
     talk(g, K.KEY_UP)

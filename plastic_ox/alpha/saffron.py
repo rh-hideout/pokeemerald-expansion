@@ -14,10 +14,15 @@ Installed last by region_v7.apply_region, so it owns the final shape of:
   whoever walks into their half of the mat, and after the badge BRUNO offers
   one of two prize fighters (HITMONLEE / HITMONCHAN).
 * SilphCo_1F_Frlg and SilphCo_11F_Frlg: the lobby, the lift, and the executive
-  floor. Three Rocket grunts stand in the way in order (lift, east corridor,
-  west corridor), GIOVANNI waits in the boardroom, and the PRESIDENT's terminal
-  is the adaptive Trainer system (Pox_SilphCore sets FLAG_POX_STORY_SILPH).
-  The lift only stops at 11F; a warp pad joins the floor's two halves.
+  floor. Three Rockets stand in the way in order: a grunt at the lift, then
+  the EXECUTIVES JESSIE (east corridor; Lavender's tower) and JAMES (west
+  corridor; Mt. Moon). Each one walks off when beaten instead of blinking out.
+  GIOVANNI waits in the boardroom, and the PRESIDENT's terminal is the adaptive
+  Trainer system (Pox_SilphCore sets FLAG_POX_STORY_SILPH). VALE, the Silph
+  researcher from the WEATHER INSTITUTE, is held on 11F until then and reads
+  the terminal with the player afterwards. A lobby lookout and two stranded
+  staff fill out 1F. The lift only stops at 11F; a warp pad joins the floor's
+  two halves.
 * PlasticOx_BrunoGym and PlasticOx_Silph, the old teleport rooms: empty
   placeholders that keep their map numbers, with a door back to the street for
   a save made inside one.
@@ -137,8 +142,21 @@ LINES = {
     'LobbyStairs': "The stairwell door is chained from the other side.",
     'LobbySign': "SILPH CO. HEAD OFFICE\n1F  RECEPTION",
     'GruntNotYet1': "Lift's not for visitors. Come back when somebody upstairs has heard of you.",
-    'GruntNotYet2': "Not my floor, not my problem. Take it up with whoever let you past.",
-    'GruntNotYet3': "I'm reading. If the others had stopped you, nobody would have to tell you that.",
+    'GruntNotYet2': "JESSIE: You're not on the guest list, twerp, and I don't perform for people who aren't on the list.",
+    'GruntNotYet3': "JAMES: JESSIE has the east hall. If you haven't been through her, you haven't been anywhere yet.",
+    # --- the three Rockets walk off when beaten (after build_story's _Won) ---
+    'Grunt1Leaves': "Lift's yours. I'm going downstairs to argue about my bonus.",
+    'JessieLeaves': "JESSIE: JAMES! The west hall is yours. Don't you dare lose to the same kid twice!",
+    'JamesLeaves': "JAMES: Twice. It's twice now, isn't it? JESSIE, wait for me!",
+    # --- the people on 1F while ROCKET holds the building ---
+    'LobbyLookout': "I'm on lobby watch. The lady at the desk keeps patching up anyone who walks in, and nobody told me to stop her.|Between you and me, I've been in the queue twice.",
+    'LobbyWorker': ("I came down for a parcel on Tuesday and the lift stopped answering. I've been living on the vending machine.|It only takes exact change, so mostly I've been living on exact change.",
+                    "They finally let my parcel through. It was printer paper. Nine days for printer paper."),
+    'LobbyTech': ("Every terminal in the building logged off at once on Tuesday, then logged back in under a user name none of us had made.|I'm a hardware man. Hardware doesn't do that.",
+                  "The terminals are back to our own user names. I've unplugged mine twice anyway, just to watch it come up normal."),
+    # --- VALE (weather_institute.py): held on 11F, then at the terminal ---
+    'ValeHeld': "VALE, SILPH CO. We met at the WEATHER INSTITUTE.|They brought me up from the supply room on nine to explain the logs. I told them the truth: the model on this floor is not one we built.|Ours forecast where TRAINERS would battle. This one decides it. Mind the woman in the east hall.",
+    'ValeAfter': "VALE: I read the terminal over your shoulder. Environmental controls isolated. It still watches battles, but the roads have stopped moving.|I'll send the INSTITUTE tonight's readings. For once I expect them to be dull.",
     # --- Silph 11F ---
     'BoardStairs': "The stairs down are chained shut. Somebody has wedged a chair under the handle as well.",
     'BoardSign': "SILPH CO. HEAD OFFICE\n11F  BOARDROOM",
@@ -161,8 +179,9 @@ LINES = {
 # FLAG_POX_STORY_SILPH; 'sign' is a MSGBOX_SIGN; everything else is text only.
 SIMPLE = {
     'npc': ['Queue', 'Grocer', 'Courier', 'Schoolkid', 'TrainKid', 'Overtime', 'OldHall',
-            'HouseSister', 'HouseBrother', 'Pianist', 'StudentLeft', 'StudentRight', 'Secretary'],
-    'silph': ['Clerk'],
+            'HouseSister', 'HouseBrother', 'Pianist', 'StudentLeft', 'StudentRight', 'Secretary',
+            'LobbyLookout', 'ValeHeld', 'ValeAfter'],
+    'silph': ['Clerk', 'LobbyWorker', 'LobbyTech'],
     'sign': ['DojoSign', 'OldHallSign', 'SilphSign', 'StationSign', 'OldHallDoor', 'StationDoor',
              'HouseLetter', 'StatueLeft', 'StatueRight', 'ScrollLeft', 'ScrollRight',
              'LobbySign', 'BoardSign'],
@@ -378,6 +397,67 @@ def scripts():
 	releaseall
 	end
 
+@ build_story.py's Pox_SilphGrunt<n>_Won sets the hide flag, then jumps here.
+@ VAR_LAST_TALKED is the Rocket whether they spotted the player or were
+@ talked to. The lift grunt steps off the lift tile and leaves down the
+@ east side of the lobby. JESSIE runs down her corridor to the warp pad
+@ (16,19). JAMES runs north up his to the other pad (2,5). The player is
+@ always beside them on the corridor's inner column, never on these paths.
+{P}SilphGrunt1Leaves::
+	msgbox {P}Text_Grunt1Leaves, MSGBOX_DEFAULT
+	closemessage
+	applymovement VAR_LAST_TALKED, {P}Move_Grunt1Leaves
+	waitmovement 0
+	removeobject VAR_LAST_TALKED
+	releaseall
+	end
+{P}SilphGrunt2Leaves::
+	msgbox {P}Text_JessieLeaves, MSGBOX_DEFAULT
+	closemessage
+	applymovement VAR_LAST_TALKED, {P}Move_JessieLeaves
+	waitmovement 0
+	playse SE_WARP_IN
+	removeobject VAR_LAST_TALKED
+	waitse
+	releaseall
+	end
+{P}SilphGrunt3Leaves::
+	msgbox {P}Text_JamesLeaves, MSGBOX_DEFAULT
+	closemessage
+	applymovement VAR_LAST_TALKED, {P}Move_JamesLeaves
+	waitmovement 0
+	playse SE_WARP_IN
+	removeobject VAR_LAST_TALKED
+	waitse
+	releaseall
+	end
+{P}Move_Grunt1Leaves:
+	walk_fast_right
+	walk_fast_right
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	step_end
+{P}Move_JessieLeaves:
+	face_down
+	delay_8
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	step_end
+{P}Move_JamesLeaves:
+	jump_in_place_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	step_end
+
 {sight(1, 'FLAG_POX_STORY_SPACE_CENTER')}{sight(2, 'FLAG_POX_HIDE_SILPH_GRUNT_1')}{sight(3, 'FLAG_POX_HIDE_SILPH_GRUNT_2')}
 {P}LobbyOnTransition::
 	call {P}ArmGrunt1
@@ -476,6 +556,14 @@ def scripts():
 	walk_up
 	walk_up
 	step_end
+@ GIOVANNI (6,11) turns his back and walks to the window, (6,9), before the fade.
+{P}Move_GiovanniTurnsAway:
+	face_up
+	delay_16
+	walk_slow_up
+	walk_slow_up
+	delay_16
+	step_end
 {P}GiovanniNotReady::
 	msgbox {P}Text_GiovanniNotReady, MSGBOX_DEFAULT
 	releaseall
@@ -484,6 +572,8 @@ def scripts():
 {P}GiovanniLeaves::
 	msgbox {P}Text_GiovanniLeaves, MSGBOX_DEFAULT
 	closemessage
+	applymovement LOCALID_POX_SILPH_GIOVANNI, {P}Move_GiovanniTurnsAway
+	waitmovement 0
 	fadescreen FADE_TO_BLACK
 	removeobject LOCALID_POX_SILPH_GIOVANNI
 	fadescreen FADE_FROM_BLACK
@@ -508,6 +598,7 @@ Pox_SilphCore::
 	clearflag FLAG_POX_HIDE_SILPH_STAFF
 	addobject LOCALID_POX_SILPH_PRESIDENT
 	addobject LOCALID_POX_SILPH_SECRETARY
+	addobject LOCALID_POX_SILPH_VALE
 	fadescreen FADE_FROM_BLACK
 	msgbox {P}Text_CoreStaff, MSGBOX_DEFAULT
 	releaseall
@@ -673,6 +764,13 @@ def install(read, put):
                  npc('OBJ_EVENT_GFX_WORKER_F', 3, 7, P + 'LobbyDesk'),
                  # The lift door is only reachable from (22,4): he is the gate.
                  npc('OBJ_EVENT_GFX_ROCKET_M', 22, 4, P + 'SilphGrunt1Sight', flag='FLAG_POX_HIDE_SILPH_GRUNT_1', sight=3),
+                 # A lookout drifts around the middle of the floor until Silph
+                 # is resolved; two staff who never made it upstairs stay put.
+                 dict(npc('OBJ_EVENT_GFX_ROCKET_M', 18, 17, P + 'LobbyLookout', flag='FLAG_POX_STORY_SILPH',
+                          movement='MOVEMENT_TYPE_WANDER_AROUND'), movement_range_x=2, movement_range_y=1),
+                 npc('OBJ_EVENT_GFX_WORKER_M', 11, 5, P + 'LobbyWorker', movement='MOVEMENT_TYPE_LOOK_AROUND'),
+                 dict(npc('OBJ_EVENT_GFX_SCIENTIST_1', 27, 12, P + 'LobbyTech', movement='MOVEMENT_TYPE_WANDER_UP_AND_DOWN'),
+                      movement_range_y=1),
              ],
              warp_events=[door(7, 21, CITY_ID, WARP_SILPH), door(8, 20, CITY_ID, WARP_SILPH),
                           door(9, 20, CITY_ID, WARP_SILPH), door(22, 3, 'MAP_SILPH_CO_11F', '0')],
@@ -681,14 +779,14 @@ def install(read, put):
     save(LOBBY, d)
     map_scripts(LOBBY, ('MAP_SCRIPT_ON_TRANSITION', 'LobbyOnTransition'))
 
-    # --- Silph 11F: two grunts, GIOVANNI, the terminal, then the staff ---
+    # --- Silph 11F: JESSIE and JAMES, GIOVANNI, the terminal, then the staff ---
     d = load(BOARD)
     d.update(object_events=[
-                 # Both corridors are two or three tiles wide and each grunt's
-                 # sight covers the tiles he does not stand on.
-                 npc('OBJ_EVENT_GFX_ROCKET_M', 16, 12, P + 'SilphGrunt2Sight', flag='FLAG_POX_HIDE_SILPH_GRUNT_2',
+                 # Both corridors are two or three tiles wide and each
+                 # EXECUTIVE's sight covers the tiles they do not stand on.
+                 npc('OBJ_EVENT_GFX_JESSIE', 16, 12, P + 'SilphGrunt2Sight', flag='FLAG_POX_HIDE_SILPH_GRUNT_2',
                      movement='MOVEMENT_TYPE_FACE_LEFT', sight=2),
-                 npc('OBJ_EVENT_GFX_ROCKET_M', 0, 12, P + 'SilphGrunt3Sight', flag='FLAG_POX_HIDE_SILPH_GRUNT_3',
+                 npc('OBJ_EVENT_GFX_JAMES', 0, 12, P + 'SilphGrunt3Sight', flag='FLAG_POX_HIDE_SILPH_GRUNT_3',
                      movement='MOVEMENT_TYPE_FACE_RIGHT', sight=2),
                  npc('OBJ_EVENT_GFX_GIOVANNI', 6, 11, 'Pox_Giovanni', flag='FLAG_POX_HIDE_SILPH_GIOVANNI',
                      local_id='LOCALID_POX_SILPH_GIOVANNI'),
@@ -696,6 +794,12 @@ def install(read, put):
                      local_id='LOCALID_POX_SILPH_PRESIDENT'),
                  npc('OBJ_EVENT_GFX_WORKER_F', 11, 9, P + 'Secretary', flag='FLAG_POX_HIDE_SILPH_STAFF',
                      local_id='LOCALID_POX_SILPH_SECRETARY'),
+                 # VALE: held in the lift lobby (east half) until the terminal is
+                 # read, then beside it with the staff (the same sprite as on 119).
+                 npc('OBJ_EVENT_GFX_SCIENTIST', 9, 5, P + 'ValeHeld', flag='FLAG_POX_STORY_SILPH',
+                     movement='MOVEMENT_TYPE_LOOK_AROUND'),
+                 npc('OBJ_EVENT_GFX_SCIENTIST', 6, 8, P + 'ValeAfter', flag='FLAG_POX_HIDE_SILPH_STAFF',
+                     movement='MOVEMENT_TYPE_FACE_LEFT', local_id='LOCALID_POX_SILPH_VALE'),
              ],
              warp_events=[door(13, 3, 'MAP_SILPH_CO_1F', '3'),   # warp 0: lift
                           door(2, 5, 'MAP_SILPH_CO_11F', '2'),    # warp 1: west pad -> east pad

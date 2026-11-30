@@ -134,6 +134,10 @@ def gift(name, text, prerequisites=()):
 # The Kimono troupe (2026-11-11 fix pass) gives each dancer her own class, pic,
 # music and AI; WHITNEY uses her HNS front pic.
 TRAINER_HEADERS = {
+    # Silph's two corridor Rockets are the EXECUTIVES met earlier: JESSIE
+    # (Lavender's tower, lavender.py) and JAMES (Mt. Moon, mt_moon/).
+    'SilphGrunt2': dict(pic='Jessie', cls='Rocket Executive Hns', gender='Female', music='Female'),
+    'SilphGrunt3': dict(pic='James', cls='Rocket Executive Hns'),
     'Whitney': dict(pic='Leader Whitney Hns', gender='Female', music='Female'),
     # BRUNO keeps the Leader class (his Dojo is the League's seventh Gym) but
     # fights under his own FRLG portrait (2026-11-27 Saffron pass).
@@ -209,7 +213,7 @@ DEFEAT_LINES = {
     'TowerGrunt1': "Fine. Ask him yourself. Maybe he'll answer you.",
     'TowerGrunt2': "Paper. It was all just paper. Why are we even fighting over it?",
     'SilphGrunt1': "That's my bonus gone. You know they dock us for the POTIONS, too?",
-    'SilphGrunt2': "Fine. Go. If it starts talking, I was never here.",
+    'SilphGrunt2': "Fine. Go. If it starts talking, tell it JESSIE was never here.",
     'SilphGrunt3': "Then go and read it yourself. Tell me if I was right.",
     'Giovanni': "GIOVANNI: Hmph. You have no idea what you have just interrupted.",
     'Wallace': "WALLACE: Such elegance. You've earned the next door.",
@@ -1012,20 +1016,21 @@ add_npc('MossdeepCity_SpaceCenter_1F','Space',5,7,'OBJ_EVENT_GFX_SCIENTIST')
 # Silph Co. (Team Rocket III). plastic_ox/alpha/saffron.py places the three
 # grunts and GIOVANNI in the FRLG tower (1F lobby and 11F), makes the grunts
 # line-of-sight trainers and owns the terminal (Pox_SilphCore). The battles
-# stay here so their trainer ids keep their numbering. Three technicians who
-# expected a server room: one wants to be paid, one to be safe, one to be right.
+# stay here so their trainer ids keep their numbering. Three Rockets who
+# expected a server room: the lift grunt wants to be paid, JESSIE to be safe,
+# JAMES to be right. Each walks off through saffron.py's SilphGrunt<n>Leaves.
 silph_grunt_lines=[
     "Lift's reserved. I'm on double time until the BOSS comes back down, so do me a favour and make this take a while.",
-    "Don't touch anything! They told us it was a server room. Nobody said the lights would follow you down the corridor.|I'm not guarding this hall. I'm just not walking back through it on my own.",
-    "I've read the logs. Nobody at SILPH wrote the thing on this floor. Nobody at TEAM ROCKET did either.|The BOSS thinks he's here to take it. I've seen what it keeps, and I'd like to be right about it before he is.",
+    "Prepare for trouble! You again, from the tower in LAVENDER? I had a whole speech ready for whoever came out of that lift.|They told us this floor was a server room. Nobody said the lights would follow you down the corridor.|I'm not guarding this hall. I'm just not walking back through it on my own.",
+    "...And make it double. JESSIE lost? Then it's you and me again, just like MT. MOON.|I've read the logs. Nobody at SILPH wrote the thing on this floor. Nobody at TEAM ROCKET did either.|The BOSS thinks he's here to take it. I've seen what it keeps, and I'd like to be right about it before he is.",
 ]
 silphgrunts=[]
 for n in range(1,4):
     f='FLAG_POX_HIDE_SILPH_GRUNT_'+str(n)
     req=[space] if n==1 else [silphgrunts[-1]]
     silphgrunts.append(f)
-    battle('SilphGrunt'+str(n),'GRUNT',silph_grunt_lines[n-1],[('Muk',['Sludge Bomb','Minimize','Body Slam']),('Golbat',['Bite','Confuse Ray','Wing Attack'])],48,f,req,
-           extra='\tremoveobject VAR_LAST_TALKED',pic='Rocket Grunt M Frlg',cls='Team Rocket Frlg',
+    battle('SilphGrunt'+str(n),['GRUNT','JESSIE','JAMES'][n-1],silph_grunt_lines[n-1],[('Muk',['Sludge Bomb','Minimize','Body Slam']),('Golbat',['Bite','Confuse Ray','Wing Attack'])],48,f,req,
+           extra=f'\tgoto PoxSaffron_SilphGrunt{n}Leaves',pic='Rocket Grunt M Frlg',cls='Team Rocket Frlg',
            repeat='Pox_Release',notready={req[0]:'PoxSaffron_GruntNotYet'+str(n)})
 gio='FLAG_POX_HIDE_SILPH_GIOVANNI'
 # Reveal-ladder step 13: Rocket followed the signal and MR. FUJI's notes (the

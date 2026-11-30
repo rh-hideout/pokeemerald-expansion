@@ -551,6 +551,8 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_SilverHns,             OBJ_EVENT_PAL_TAG_POX_SILVER},
     {gObjectEventPal_WhitneyHns,            OBJ_EVENT_PAL_TAG_POX_WHITNEY},
     {gObjectEventPal_SageHns,            OBJ_EVENT_PAL_TAG_POX_SAGE},
+    {gObjectEventPal_Jessie,             OBJ_EVENT_PAL_TAG_POX_JESSIE},
+    {gObjectEventPal_James,              OBJ_EVENT_PAL_TAG_POX_JAMES},
 // end Plastic Ox FRLG graphics
 #if OW_FOLLOWERS_POKEBALLS
     {gObjectEventPal_MasterBall,            OBJ_EVENT_PAL_TAG_BALL_MASTER},

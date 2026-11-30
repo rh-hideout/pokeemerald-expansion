@@ -195,16 +195,24 @@ MtMoon_B2F_Text_Grunt3PostBattle::
 	.string "and scram!$"
 
 MtMoon_B2F_Text_Grunt4Intro::
-	.string "Little kids shouldn't be messing\n"
-	.string "around with grown-ups!\p"
-	.string "It could be bad news!$"
+	.string "Ah, an audience! I'm JAMES, of\n"
+	.string "TEAM ROCKET.\p"
+	.string "Do you feel that? This ceiling\n"
+	.string "is older than the town you came\l"
+	.string "from.\p"
+	.string "It seems a shame to fight under\n"
+	.string "it, but here we are.$"
 
 MtMoon_B2F_Text_Grunt4Defeat::
-	.string "I'm steamed!$"
+	.string "Beaten in a cave, by a child.\n"
+	.string "JESSIE will never let me\l"
+	.string "forget it.$"
 
 MtMoon_B2F_Text_Grunt4PostBattle::
-	.string "POKéMON lived here long before\n"
-	.string "people came.$"
+	.string "JAMES: POKéMON lived here long\n"
+	.string "before people came.\p"
+	.string "I find that rather comforting,\n"
+	.string "frankly.$"
 
 MtMoon_B2F_Text_YouWantDomeFossil::
 	.string "Take the ANCIENT ICE TABLET?$"
