@@ -494,7 +494,9 @@ bool8 CheckForTrainersWantingBattle(void)
             return TRUE;
         }
 
-        if (numTrainers == 2)
+        // A doubles trainer fights alone unless a second trainer spots the
+        // player on the same step; then both join one two-opponent battle.
+        if (numTrainers == 2 && gNoOfApproachingTrainers > 1)
             break;
 
         if (numTrainers == 0)

@@ -18,6 +18,7 @@ from walklib import K  # noqa: E402
 
 BATTLE_DOUBLE = 1
 BATTLE_TRAINER = 8
+BATTLE_TWO_OPPONENTS = 1 << 15
 
 
 def fresh():
@@ -72,6 +73,25 @@ def main():
     assert flags & BATTLE_TRAINER and flags & BATTLE_DOUBLE, hex(flags)
     assert trainer_id(g) == g.const('TRAINER_PRESTON'), trainer_id(g)
     print('  ok  PRESTON battles doubles with two POKéMON')
+
+    # CLIFFORD (22,25, facing up) and KATHLEEN (22,23, facing down) both see
+    # (22,24): stepping there starts one doubles battle against the pair.
+    g = fresh()
+    g.run('Pox_Family')
+    g.warp('MossdeepCity_Gym', 21, 24)
+    g.frame(60)
+    settle(g)
+    g.walk('RIGHT', target=(22, 24), timeout=600)
+    flags = 0
+    for _ in range(120):
+        g.tap(K.KEY_A, hold=2, wait=10)
+        flags = battle_flags(g)
+        if flags & BATTLE_TRAINER:
+            break
+    assert flags & BATTLE_TRAINER, ('the pair never battled', hex(flags))
+    assert flags & BATTLE_DOUBLE and flags & BATTLE_TWO_OPPONENTS, hex(flags)
+    assert trainer_id(g) in (g.const('TRAINER_CLIFFORD'), g.const('TRAINER_KATHLEEN')), trainer_id(g)
+    print('  ok  CLIFFORD and KATHLEEN spot the player together: one two-trainer doubles battle')
 
     # TATE & LIZA: singles, even with a single POKéMON.
     g = fresh()
