@@ -76,43 +76,6 @@ MamaIsland_GoblinStore_1F_Text_Fridge:
 	.string "Do they have my favorite drink?$"
 
 
-@ ---------- BATALHA CONTRA FABAS ----------
-
-MamaIsland_GoblinStore_1F_EventScript_Fabas::
-	trainerbattle_single TRAINER_GOBLIN_STORE_FABAS, MamaIsland_GoblinStore_1F_Text_FabasIntro, MamaIsland_GoblinStore_1F_Text_FabasDefeat, MamaIsland_GoblinStore_1F_EventScript_FabasPostBattle
-	goto_if_set FLAG_RECEIVED_ITEM_FROM_FABAS, MamaIsland_GoblinStore_1F_EventScript_FabasAlreadyRewarded
-	end
-
-MamaIsland_GoblinStore_1F_Text_FabasIntro:
-	.string "Where is my Guarana with Ginseng?\p"
-	.string "Hey you!\n"
-	.string "Do you dare challenge me?\p"
-	.string "Don't scream!!$"
-
-MamaIsland_GoblinStore_1F_Text_FabasDefeat:
-	.string "Ops...$"
-
-MamaIsland_GoblinStore_1F_EventScript_FabasPostBattle::
-	msgbox MamaIsland_GoblinStore_1F_Text_FabasDefeated, MSGBOX_DEFAULT
-	giveitem ITEM_HEART_SCALE, 12
-	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
-	setflag FLAG_RECEIVED_ITEM_FROM_FABAS
-	release
-	end
-
-MamaIsland_GoblinStore_1F_Text_FabasDefeated:
-	.string "Oh man, I thought I was going to win.\p"
-	.string "Well, take this, you deserverd!$"
-
-MamaIsland_GoblinStore_1F_EventScript_FabasAlreadyRewarded::
-	msgbox MamaIsland_GoblinStore_1F_Text_FabasAlreadyRewarded, MSGBOX_AUTOCLOSE
-	end
-
-MamaIsland_GoblinStore_1F_Text_FabasAlreadyRewarded:
-	.string "You only beat me because I was nerfed\n"
-	.string "by the nature.$"
-
-
 @ ---------- BATALHA CONTRA MAMA ----------
 
 MamaIsland_GoblinStore_1F_EventScript_Mama::
