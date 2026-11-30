@@ -605,13 +605,16 @@ def install(read, put):
         street('OBJ_EVENT_GFX_WOMAN_1', 20, 39, P + 'Overtime'),
         street('OBJ_EVENT_GFX_BUG_CATCHER_HNS', 50, 13, P + 'OldHall'),
     ] + [o for o in city['object_events'] if region_owned(o)]
+    # Warps 8.. are the north and south gatehouse doors that region_v7.py
+    # (GATE_ROOMS) appends; their gate rooms point back at those indices.
+    gate_doors = [w for w in city['warp_events'][8:] if w['dest_map'].startswith('MAP_GATE_SAFFRON_CITY_')]
     city['warp_events'] = city['warp_events'][:3] + [
         door(45, 12, 'MAP_SAFFRON_CITY_DOJO', '1'),       # warp 3: the Dojo's open doorway
         door(33, 30, 'MAP_SILPH_CO_1F', '1'),              # warp 4
         door(18, 38, 'MAP_POKEMON_CENTER_KANTO_HNS', '0'),  # warp 5: shared interior, dynamic exit
         door(21, 21, 'MAP_SAFFRON_CITY_HOUSE', '1'),               # warp 6
         door(47, 38, 'MAP_SAFFRON_CITY_MR_PSYCHICS_HOUSE', '1'),   # warp 7
-    ]
+    ] + gate_doors
     city['bg_events'] = [b for b in city['bg_events'] if region_owned(b)] + [
         sign(47, 14, 'DojoSign'), sign(54, 14, 'OldHallSign'), sign(30, 31, 'SilphSign'),
         sign(20, 15, 'StationSign'), sign(52, 12, 'OldHallDoor'), sign(17, 14, 'StationDoor')]

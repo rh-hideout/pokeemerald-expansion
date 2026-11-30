@@ -50,8 +50,7 @@ LANE_PORTALS = {
     'route119_fortree','route36_shortcut',
     'route110_lavender','lavender_route8',
     'route7_route103','oldale_route103','route103_cinnabar',
-    'mossdeep_route19','mossdeep_route127','route19_saffron','saffron_route34',
-    'route34_route115','blackthorn_route45','route45_route46',
+    'mossdeep_route127','route34_route115','blackthorn_route45','route45_route46',
     'lavender_harbor','harbor_frontier',
 }
 
@@ -71,6 +70,9 @@ SEAM_TRAILS = {
     # Lavender's west road and Route 8's east meadow share three rows
     # (Lavender 9..11 = Route 8 19..21); both use the HNS Kanto tilesets.
     'lavender_route8': ('left', 'right', -10),
+    # Route 34's north path (x 25..28) runs on as tall grass into Route 115's
+    # south strip (x 19..22); mossdeep_north_road.py lays the grass.
+    'route34_route115': ('up', 'down', 6),
 }
 
 # Seam and edge ports pinned to the map edge. Geometry.port() otherwise picks
@@ -82,24 +84,31 @@ PINNED_PORTS = {
     # Route 103's sand road leaves the east edge on rows 9..10; the lanes
     # (9..11) follow it, and src/plastic_ox_borders.c draws it past the edge.
     'route7_route103_b': {'tile': [79, 10], 'approach': [78, 10], 'direction': 'E'},
-    # Route 34's walkable body runs from the old Goldenrod gatehouse throat
-    # (x 30-33, y 65-66) to the north gap (x 25-28). The strip below the
-    # gatehouse is cut off by water, so the Saffron road enters at the throat.
-    'saffron_route34_b': {'tile': [31, 66], 'approach': [31, 65], 'direction': 'S'},
     'route34_route115_a': {'tile': [27, 0], 'approach': [27, 1], 'direction': 'N'},
 }
 
-# Saffron's east and west gatehouses, as in FRLG: an arrow doorway on each
+# Saffron's gatehouses. East and west, as in FRLG: an arrow doorway on each
 # outdoor map leads into the FRLG gate room, whose guard holds the counter
-# line until the requirement is met.
-# key, outdoor A, A arrow, room, room warps to A, outdoor B, B arrow,
-# room warps to B, requirement, step back for a player refused from A.
+# line until the requirement is met. North and south use the HNS gate rooms
+# behind Saffron's own gatehouse doors: the south room opens onto the
+# gatehouse at the top of Route 19 (mossdeep_north_road.py), the north room
+# onto Route 34's old Ilex gatehouse at the bottom of that route.
+# key, outdoor A, A door tile(s), room, room warps to A, outdoor B, B door
+# tile(s), room warps to B, requirement, step back for a player refused from A.
 GATE_ROOMS = [
     ('route8_saffron', 'Route8_Frlg', (3, 21), 'Route8_WestEntrance_Frlg', (2, 3),
      'SaffronCity_hns', (62, 27), (0, 1), SPACE, 'walk_right'),
     ('route7_saffron', 'Route7_hns', (15, 12), 'Route7_EastEntrance_Frlg', (0, 1),
      'SaffronCity_hns', (2, 27), (2, 3), SPACE, 'walk_left'),
+    ('route19_saffron', 'Route19_Frlg', [(11, 5), (12, 5)], 'Gate_SaffronCity_Route6_hns', (1,),
+     'SaffronCity_hns', [(28, 46), (29, 46)], (0,), SPACE, 'walk_down'),
+    ('saffron_route34', 'SaffronCity_hns', [(28, 5), (29, 5)], 'Gate_SaffronCity_Route5_hns', (1,),
+     'Route34_hns', [(30, 67), (31, 67), (32, 67), (33, 67)], (0,), SPACE, 'walk_down'),
 ]
+# HNS gate rooms come with no warps: a door at the top (warp 0, north side) and
+# the bottom (warp 1, south side). Their guard stands behind the west counter;
+# the trigger line spans the hall between the doors.
+HNS_GATE_ROOMS = {'Gate_SaffronCity_Route6_hns', 'Gate_SaffronCity_Route5_hns'}
 GATE_TEXT = {
     'route8_saffron': (
         'Sorry, SAFFRON CITY is closed.\\nNobody goes in until we hear otherwise.$',
@@ -110,6 +119,16 @@ GATE_TEXT = {
         'Hold it. SAFFRON CITY is closed\\nfrom this side as well.$',
         'Orders came down this morning.\\nSame as yesterday. Same as the day\\lbefore that.$',
         'The gate\'s open now. Mind the\\ncrowds on the other side.$'),
+    'route19_saffron': (
+        'Stop there. SAFFRON CITY is sealed\\nuntil the city lifts the order.$',
+        'Folks from MOSSDEEP keep rowing up\\nhere hoping I\'ll bend. I won\'t.\\p'
+        'Word is the SPACE CENTER has the\\ncity\'s ear. Try asking over there.$',
+        'SAFFRON\'s gates are open. Straight\\nup and you\'re in the city.$'),
+    'saffron_route34': (
+        'ROUTE 34 is closed from this side\\nuntil SAFFRON opens.$',
+        'North of here it\'s ROUTE 34, then\\nROUTE 115 and METEOR FALLS.\\p'
+        'Past the falls, BLACKTHORN. Bring\\nsomething for the climb.$',
+        'Road\'s clear to ROUTE 34. Mind the\\ntall grass where it meets 115.$'),
 }
 
 # These transitions are visually self-explanatory roads.  Extra object signs
@@ -137,12 +156,11 @@ TRAILS = [
     ('route103_cinnabar','Route103',(10,15),'CinnabarIsland_Frlg',(12,12),FUJI),
     # Cinnabar -> Route 20 West and Route 20 East -> Mossdeep are open sea
     # connections, not portals: south_isles.py (SEAMS) owns them.
-    ('mossdeep_route19','MossdeepCity','N','Route19_Frlg','S',[]),
     # Open sea south of Mossdeep: the three Regi caves, each sealed by its tablet.
     ('mossdeep_route127','MossdeepCity','S','Route127','N',[]),
-    ('route19_saffron','Route19_Frlg','N','SaffronCity_hns','S',SPACE),
-    # Route 34 replaced the empty Route 5 as Saffron's north road to Meteor Falls.
-    ('saffron_route34','SaffronCity_hns','N','Route34_hns','S',SPACE),
+    # Mossdeep -> Route 19 is an open sea connection (south_isles.py SEAMS);
+    # Route 19 -> Saffron -> Route 34 are gatehouses (GATE_ROOMS). Route 34
+    # replaced the empty Route 5 as Saffron's north road to Meteor Falls.
     ('route34_route115','Route34_hns','N','Route115','S',SPACE),
     ('meteor_blackthorn','MeteorFalls_1F_1R',(26,18),'BlackthornCity_hns',(30,10),SPACE),
     ('blackthorn_route45','BlackthornCity_hns','S','Route45_hns','N',SPACE),
@@ -444,8 +462,6 @@ def apply_region(read, put):
     sign_text = {
         'route7_route103_b': 'ROUTE 7\\nKeep to the marked passage.$',
         'route103_cinnabar_a': 'CINNABAR ISLAND\\nFollow the passage south.$',
-        'route19_saffron_b': 'SAFFRON CITY - SOUTH GATE\\nROUTE 19 and the MOSSDEEP road$',
-        'saffron_route34_a': 'SAFFRON CITY - NORTH GATE\\nROUTE 34 to BLACKTHORN$'
     }
     # Route 34 is Saffron's north road now, so its old Act I door off
     # Route 116 (an up-connection with no return and a dangling warp) is shut.
@@ -737,27 +753,33 @@ def apply_region(read, put):
     # Saffron's gatehouses: native arrow doorways and FRLG gate rooms.
     for key,a,a_xy,room,a_warps,b,b_xy,b_warps,requirements,back in GATE_ROOMS:
         ids={}
-        for name,xy,warps in [(a,a_xy,a_warps),(b,b_xy,b_warps)]:
+        for name,doors,warps in [(a,a_xy,a_warps),(b,b_xy,b_warps)]:
             d=load(name)
-            warp=dict(x=xy[0],y=xy[1],elevation=3,dest_map=mid(room),dest_warp_id=str(warps[0]))
-            at=[i for i,w in enumerate(d['warp_events']) if (w['x'],w['y'])==tuple(xy)]
-            if at:
-                d['warp_events'][at[0]]=warp
-            else:
-                d['warp_events'].append(warp)
-            ids[name]=at[0] if at else len(d['warp_events'])-1
+            for xy in ([doors] if isinstance(doors,tuple) else doors):
+                warp=dict(x=xy[0],y=xy[1],elevation=3,dest_map=mid(room),dest_warp_id=str(warps[0]))
+                at=[i for i,w in enumerate(d['warp_events']) if (w['x'],w['y'])==tuple(xy)]
+                if at:
+                    d['warp_events'][at[0]]=warp
+                else:
+                    d['warp_events'].append(warp)
+                ids.setdefault(name,at[0] if at else len(d['warp_events'])-1)
             save(name,d)
         r=load(room)
         r['region']='REGION_HOENN'
+        hns=room in HNS_GATE_ROOMS
+        if hns and len(r['warp_events'])<2:
+            r['warp_events']=[dict(x=7,y=1,elevation=3,dest_map='',dest_warp_id='0'),
+                              dict(x=7,y=9,elevation=3,dest_map='',dest_warp_id='0')]
         for i in a_warps:
             r['warp_events'][i].update(dest_map=mid(a),dest_warp_id=str(ids[a]))
         for i in b_warps:
             r['warp_events'][i].update(dest_map=mid(b),dest_warp_id=str(ids[b]))
         guard='PoxRegion_'+key+'_Guard'
-        r['object_events'][0].update(script=guard+'Talk',movement_type='MOVEMENT_TYPE_FACE_DOWN',
+        r['object_events'][0].update(script=guard+'Talk',movement_type='MOVEMENT_TYPE_FACE_RIGHT' if hns else 'MOVEMENT_TYPE_FACE_DOWN',
                                      movement_range_x=0,movement_range_y=0)
-        r['coord_events']=[dict(type='trigger',x=6,y=y,elevation=3,var='VAR_POX_PORTAL_TRIGGER',var_value=0,script=guard)
-                           for y in (4,5,6)]
+        line=[(x,5) for x in range(5,10)] if hns else [(6,y) for y in (4,5,6)]
+        r['coord_events']=[dict(type='trigger',x=x,y=y,elevation=3,var='VAR_POX_PORTAL_TRIGGER',var_value=0,script=guard)
+                           for x,y in line]
         save(room,r)
         closed,talk,opened=GATE_TEXT[key]
         body=f'{guard}::\n\tgoto_if_unset FLAG_POX_TRIGGERS_ENABLED, {guard}_Open\n'

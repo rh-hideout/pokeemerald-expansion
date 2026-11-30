@@ -9,7 +9,6 @@ data/maps/GoldenrodCity_BillsHouse_hns/map.json
 data/maps/GoldenrodCity_hns/map.json
 data/maps/IlexForest_hns/map.json
 data/maps/LavenderTown_hns/map.json
-data/maps/MossdeepCity/map.json
 data/maps/MossdeepCity_SpaceCenter_1F/map.json
 data/maps/MtMoon_1F_Frlg/scripts.inc
 data/maps/MtMoon_B2F_Frlg/scripts.inc
@@ -19,17 +18,14 @@ data/maps/PlasticOx_Harbor/map.json
 data/maps/PlasticOx_WhitneyGym/map.json
 data/maps/PlasticOx_WhitneyGym/scripts.inc
 data/maps/Route103/map.json
-data/maps/Route115/map.json
 data/maps/Route119/map.json
 data/maps/Route119_WeatherInstitute_1F/scripts.inc
 data/maps/Route119_WeatherInstitute_2F/map.json
-data/maps/Route19_Frlg/map.json
 data/maps/Route33_hns/map.json
 data/maps/Route35_hns/map.json
 data/maps/Route36_hns/map.json
 data/maps/Route36_hns/scripts.inc
 data/maps/Route45_hns/map.json
-data/maps/SaffronCity_hns/map.json
 data/scripts/plastic_ox_region.inc
 data/scripts/plastic_ox_story.inc
 plastic_ox/alpha/story_manifest.json

@@ -186,39 +186,6 @@
     ],
     "direction": "N"
   },
-  "mossdeep_route19_a": {
-    "tile": [
-      40,
-      0
-    ],
-    "approach": [
-      39,
-      0
-    ],
-    "direction": "E"
-  },
-  "route19_saffron_a": {
-    "tile": [
-      12,
-      0
-    ],
-    "approach": [
-      11,
-      0
-    ],
-    "direction": "E"
-  },
-  "route19_saffron_b": {
-    "tile": [
-      32,
-      44
-    ],
-    "approach": [
-      31,
-      44
-    ],
-    "direction": "E"
-  },
   "saffron_route5_b": {
     "tile": [
       32,
@@ -527,17 +494,6 @@
     ],
     "direction": "N"
   },
-  "mossdeep_route19_b": {
-    "tile": [
-      12,
-      13
-    ],
-    "approach": [
-      11,
-      13
-    ],
-    "direction": "E"
-  },
   "route103_cinnabar_b": {
     "tile": [
       12,
@@ -593,17 +549,6 @@
     ],
     "direction": "E"
   },
-  "saffron_route34_b": {
-    "tile": [
-      31,
-      66
-    ],
-    "approach": [
-      31,
-      65
-    ],
-    "direction": "S"
-  },
   "route34_route115_a": {
     "tile": [
       27,
@@ -614,17 +559,6 @@
       1
     ],
     "direction": "N"
-  },
-  "saffron_route34_a": {
-    "tile": [
-      30,
-      6
-    ],
-    "approach": [
-      29,
-      6
-    ],
-    "direction": "E"
   },
   "route34_route115_b": {
     "tile": [

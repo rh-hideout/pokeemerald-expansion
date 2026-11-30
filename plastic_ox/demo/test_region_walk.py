@@ -46,7 +46,10 @@ LEGS={
  'underground':('LavenderTown_hns',(9,7),[('seam','W','Route8_Frlg'),('warp',0),('warp',3),('warp',1),('warp',0),'route7_route103_a','route103_cinnabar_a']),
  'coast':('PalletTown_Frlg',(12,18),[('seam','S','Route21_North_Frlg'),('seam','S','Route21_South_Frlg'),
      ('seam','S','CinnabarIsland_Frlg')]),
- 'north':('MossdeepCity',(28,17),['mossdeep_route19_a','route19_saffron_a','saffron_route34_a','route34_route115_a',('warp',0),'meteor_blackthorn_a','blackthorn_route45_a','route45_route46_a',('warp',2),('warp',0)]),
+ # Mossdeep surfs north over the seam to Route 19, whose gatehouse (warp 0)
+ # opens on Saffron's south door; Saffron's north door (warp 10) and its gate
+ # room come out at Route 34's bottom gatehouse; Route 34's grass runs on into 115.
+ 'north':('MossdeepCity',(28,17),[('seam','N','Route19_Frlg'),('warp',0),('warp',0),('warp',10),('warp',0),('seam','N','Route115'),('warp',0),'meteor_blackthorn_a','blackthorn_route45_a','route45_route46_a',('warp',2),('warp',0)]),
  'postgame':('LavenderTown_hns',(9,7),['lavender_harbor_a','harbor_frontier_a','harbor_frontier_b','lavender_harbor_b']),
 }
 
@@ -93,7 +96,9 @@ def pathfind(g,goal,avoid):
 def navigate(g,goal):
     name=current(g); d=MAPS[name]
     warps=[w for i,w in enumerate(d['warp_events']) if not (name=='IlexForest_hns' and i==1)]
-    avoid={(p['x'],p['y']) for p in d['coord_events']+warps if p.get('script') != 'Pox_StarterGate'}
+    # A gate room's guard line (region_v7 GATE_ROOMS) falls through once its
+    # requirement is met, so it never blocks a walk.
+    avoid={(p['x'],p['y']) for p in d['coord_events']+warps if p.get('script') != 'Pox_StarterGate' and not p.get('script','').endswith('_Guard')}
     for _ in range(1500):
         s=g.state()
         assert current(g)==name,('unexpected transition',name,current(g))
