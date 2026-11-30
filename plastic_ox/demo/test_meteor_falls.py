@@ -94,8 +94,48 @@ def test_caught_hides_and_comes_home():
     print('PASS: caught JIRACHI hides the chamber pair; its sage is home and the keeper counts 1', flush=True)
 
 
+
+def test_wild_tables():
+    """Cave floor rolls the OU tables from apply_meteor_falls_v1.py (Lv 46-52, Bagon 28-32)."""
+    import sys
+    sys.path.insert(0, str(ROOT / 'plastic_ox/encounter_tables'))
+    import apply_meteor_falls_v1 as A
+    from test_sudowoodo_v1 import const as c
+    from test_region_walk import BEHAVIORS
+    rooms = {m: land for m, _label, land, _w in A.ROOMS}
+    for name, spawn in (('MeteorFalls_1F_1R', (6, 37)), (CHAMBER, (6, 5))):
+        land = rooms[{'MeteorFalls_1F_1R': 'MAP_METEOR_FALLS_1F_1R', CHAMBER: 'MAP_METEOR_FALLS_B1F_2R'}[name]]
+        table = {(c('SPECIES_' + sp, 'species.h'), lo, hi) for _w, sp, lo, hi in A.rows(land)}
+        g = game()
+        g.flag('FLAG_POX_CAUGHT_JIRACHI', True)
+        g.warp(name, *spawn)
+        g.frame(120)
+        s = g.state()
+        ok = lambda x, y: g.collision_at(x, y)[0] == 0 and 'WATER' not in BEHAVIORS[g.behavior_at(x, y)[0]]
+        moves = [(k, (dx, dy)) for k, (dx, dy) in (('UP', (0, -1)), ('DOWN', (0, 1)), ('LEFT', (-1, 0)), ('RIGHT', (1, 0)))
+                 if ok(s['x'] + dx, s['y'] + dy)]
+        assert moves, (name, s)
+        key = {'UP': K.KEY_UP, 'DOWN': K.KEY_DOWN, 'LEFT': K.KEY_LEFT, 'RIGHT': K.KEY_RIGHT}
+        back = {'UP': 'DOWN', 'DOWN': 'UP', 'LEFT': 'RIGHT', 'RIGHT': 'LEFT'}
+        d = moves[0][0]
+        g.write(g.syms['sWildEncountersDisabled'], 0)
+        for step in range(600):
+            g.tap(key[d if step % 2 == 0 else back[d]], hold=10, wait=20)
+            if g.u32(g.syms['gBattleTypeFlags']):
+                break
+        else:
+            raise AssertionError((name, 'no wild encounter in 600 steps'))
+        g.frame(120)
+        mon = g.syms['gParties'] + g.sizes['gParties'] // 4
+        species, level = g.box_species(mon), g.u8(mon + 0x54)
+        assert any(sp == species and lo <= level <= hi for sp, lo, hi in table), (name, species, level, table)
+        shot(g, 'wild_' + name)
+        print(f'PASS: {name} wild encounter species {species} Lv{level} is an OU table slot', flush=True)
+
+
 if __name__ == '__main__':
     test_chamber_reachable()
     test_sage_battle()
+    test_wild_tables()
     test_caught_hides_and_comes_home()
     print('Meteor Falls: PASS', flush=True)

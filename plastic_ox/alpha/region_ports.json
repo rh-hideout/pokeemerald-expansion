@@ -219,38 +219,16 @@
     ],
     "direction": "E"
   },
-  "meteor_blackthorn_a": {
-    "tile": [
-      26,
-      18
-    ],
-    "approach": [
-      25,
-      18
-    ],
-    "direction": "E"
-  },
-  "meteor_blackthorn_b": {
-    "tile": [
-      30,
-      26
-    ],
-    "approach": [
-      29,
-      26
-    ],
-    "direction": "E"
-  },
   "blackthorn_route45_a": {
     "tile": [
-      25,
+      21,
       59
     ],
     "approach": [
-      24,
-      59
+      21,
+      58
     ],
-    "direction": "E"
+    "direction": "S"
   },
   "blackthorn_route45_b": {
     "tile": [

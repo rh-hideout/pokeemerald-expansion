@@ -11259,6 +11259,62 @@
       "include_in_versions": [
         "emerald"
       ]
+    },
+    {
+      "id": "LAYOUT_BLACKTHORN_CITY_HOUSE1_HNS",
+      "name": "BlackthornCity_House1_hns_Layout",
+      "width": 13,
+      "height": 10,
+      "primary_tileset": "gTileset_Johto_Building_Hns",
+      "secondary_tileset": "gTileset_House_Lab_Hns",
+      "border_filepath": "data/layouts/BlackthornCity_House1_hns/border.bin",
+      "blockdata_filepath": "data/layouts/BlackthornCity_House1_hns/map.bin",
+      "layout_version": "hns",
+      "include_in_versions": [
+        "emerald"
+      ]
+    },
+    {
+      "id": "LAYOUT_BLACKTHORN_CITY_HOUSE2_HNS",
+      "name": "BlackthornCity_House2_hns_Layout",
+      "width": 13,
+      "height": 10,
+      "primary_tileset": "gTileset_Johto_Building_Hns",
+      "secondary_tileset": "gTileset_House_Lab_Hns",
+      "border_filepath": "data/layouts/BlackthornCity_House2_hns/border.bin",
+      "blockdata_filepath": "data/layouts/BlackthornCity_House2_hns/map.bin",
+      "layout_version": "hns",
+      "include_in_versions": [
+        "emerald"
+      ]
+    },
+    {
+      "id": "LAYOUT_BLACKTHORN_CITY_HOUSE3_HNS",
+      "name": "BlackthornCity_House3_hns_Layout",
+      "width": 13,
+      "height": 10,
+      "primary_tileset": "gTileset_Johto_Building_Hns",
+      "secondary_tileset": "gTileset_House_Lab_Hns",
+      "border_filepath": "data/layouts/BlackthornCity_House3_hns/border.bin",
+      "blockdata_filepath": "data/layouts/BlackthornCity_House3_hns/map.bin",
+      "layout_version": "hns",
+      "include_in_versions": [
+        "emerald"
+      ]
+    },
+    {
+      "id": "LAYOUT_BLACKTHORN_CITY_MART_HNS",
+      "name": "BlackthornCity_Mart_hns_Layout",
+      "width": 14,
+      "height": 9,
+      "primary_tileset": "gTileset_Johto_Building_Hns",
+      "secondary_tileset": "gTileset_JohtoMart_Hns",
+      "border_filepath": "data/layouts/BlackthornCity_Mart_hns/border.bin",
+      "blockdata_filepath": "data/layouts/BlackthornCity_Mart_hns/map.bin",
+      "layout_version": "hns",
+      "include_in_versions": [
+        "emerald"
+      ]
     }
   ]
 }

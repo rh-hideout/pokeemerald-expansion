@@ -394,62 +394,18 @@
       "seam": true
     },
     {
-      "id": "meteor_blackthorn_a",
-      "source": "MeteorFalls_1F_1R",
-      "destination": "BlackthornCity_hns",
-      "tile": [
-        26,
-        18
-      ],
-      "approach": [
-        25,
-        18
-      ],
-      "direction": "E",
-      "landing": [
-        29,
-        26
-      ],
-      "requires": [
-        "FLAG_POX_STORY_SPACE_CENTER"
-      ],
-      "label": "BlackthornCity"
-    },
-    {
-      "id": "meteor_blackthorn_b",
-      "source": "BlackthornCity_hns",
-      "destination": "MeteorFalls_1F_1R",
-      "tile": [
-        30,
-        26
-      ],
-      "approach": [
-        29,
-        26
-      ],
-      "direction": "E",
-      "landing": [
-        25,
-        18
-      ],
-      "requires": [
-        "FLAG_POX_STORY_SPACE_CENTER"
-      ],
-      "label": "MeteorFalls_1F_1R"
-    },
-    {
       "id": "blackthorn_route45_a",
       "source": "BlackthornCity_hns",
       "destination": "Route45_hns",
       "tile": [
-        25,
+        21,
         59
       ],
       "approach": [
-        24,
-        59
+        21,
+        58
       ],
-      "direction": "E",
+      "direction": "S",
       "landing": [
         25,
         1
@@ -457,29 +413,8 @@
       "requires": [
         "FLAG_POX_STORY_SPACE_CENTER"
       ],
-      "label": "Route45"
-    },
-    {
-      "id": "blackthorn_route45_b",
-      "source": "Route45_hns",
-      "destination": "BlackthornCity_hns",
-      "tile": [
-        25,
-        0
-      ],
-      "approach": [
-        25,
-        1
-      ],
-      "direction": "N",
-      "landing": [
-        24,
-        59
-      ],
-      "requires": [
-        "FLAG_POX_STORY_SPACE_CENTER"
-      ],
-      "label": "BlackthornCity"
+      "label": "Route45",
+      "seam": true
     },
     {
       "id": "route45_route46_a",

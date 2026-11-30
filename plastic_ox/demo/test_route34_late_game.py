@@ -69,8 +69,12 @@ def walk():
         g.tap(key, hold=24, wait=200)
     assert W.current(g) == 'MeteorFalls_1F_1R', W.current(g)
     print('PASS entered Meteor Falls', flush=True)
-    port(g, 'meteor_blackthorn_a')
+    w = W.MAPS['MeteorFalls_1F_1R']['warp_events'][0]   # east stair -> Ice Path mouth
+    W.navigate(g, lambda x, y: (x, y) == (w['x'], w['y'] - 1))
+    W.cross(g, 'S', 'BlackthornCity_hns')
     assert W.current(g) == 'BlackthornCity_hns'
+    s = g.state()
+    assert (s['x'], s['y']) in ((42, 22), (42, 23)), s
 
 
 if __name__ == '__main__':

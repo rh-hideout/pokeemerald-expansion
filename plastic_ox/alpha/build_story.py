@@ -1323,6 +1323,8 @@ put('plastic_ox/alpha/story_manifest.json',json.dumps(dict(events=[dict(map=m,x=
 # entrances, callbacks, or travel bypasses.
 from region_v7 import apply_region
 apply_region(read, put)
+import blackthorn
+blackthorn.install(read, put)
 
 
 def keep_stable_trainer_layout():

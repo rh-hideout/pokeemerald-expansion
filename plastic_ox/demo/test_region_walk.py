@@ -49,7 +49,9 @@ LEGS={
  # Mossdeep surfs north over the seam to Route 19, whose gatehouse (warp 0)
  # opens on Saffron's south door; Saffron's north door (warp 10) and its gate
  # room come out at Route 34's bottom gatehouse; Route 34's grass runs on into 115.
- 'north':('MossdeepCity',(28,17),[('seam','N','Route19_Frlg'),('warp',0),('warp',0),('warp',10),('warp',0),('seam','N','Route115'),('warp',0),'meteor_blackthorn_a','blackthorn_route45_a','route45_route46_a',('warp',2),('warp',0)]),
+# Meteor Falls' east stair (warp 0) comes out of Blackthorn's old Ice Path
+# mouth, and Blackthorn's south road runs straight onto Route 45.
+ 'north':('MossdeepCity',(28,17),[('seam','N','Route19_Frlg'),('warp',0),('warp',0),('warp',10),('warp',0),('seam','N','Route115'),('warp',0),('warp',0),('seam','S','Route45_hns'),'route45_route46_a',('warp',2),('warp',0)]),
  'postgame':('LavenderTown_hns',(9,7),['lavender_harbor_a','harbor_frontier_a','harbor_frontier_b','lavender_harbor_b']),
 }
 
@@ -222,6 +224,11 @@ def main():
                 if 'STAIR_WARP' in behavior:
                     dx=1 if 'LEFT' in behavior else -1
                     navigate(g,lambda x,y:(x,y)==(w['x']+dx,w['y']))
+                elif '_ARROW_WARP' in behavior:
+                    # An arrow warp fires on a press in its own direction:
+                    # approach from behind so the crossing presses that way.
+                    ax,ay=DELTAS[behavior.split('_')[1][0]]
+                    navigate(g,lambda x,y:(x,y)==(w['x']-ax,w['y']-ay))
                 else:
                     navigate(g,lambda x,y:abs(x-w['x'])+abs(y-w['y'])==1)
                 s=g.state();direction=next(k for k,(dx,dy) in DELTAS.items() if (s['x']+dx,s['y']+dy)==(w['x'],w['y']))

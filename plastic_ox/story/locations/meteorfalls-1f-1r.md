@@ -23,7 +23,7 @@ The wet first hall of the final mountain, entered from Route 115 at `(6,39)`: a 
 ## Plot points
 
 1. **A threshold, not a lesson.** Enter at `(6,39)`; 1F 1R is a junction with `(10,3)` to 1F 2R, `(5,4)` and `(26,28)` to B1F 1R, and `(4,2)` to `MeteorFalls_StevensCave`. Nothing here explains the mountain, and nothing should.
-2. **The north passage is the stage gate.** Coord `(26,18)` runs `PoxRegion_meteor_blackthorn_a`, gated on `FLAG_POX_STORY_SPACE_CENTER`; the sign at `(25,17)` is the generator's "BlackthornCity / Marked passage ahead.", and the closed branch warps back to `(25,18)` with generic text. This is the real Act V handoff, redundant with Saffron but visible.
+2. **The east stair is the way out.** The arrow stair at `(27,18)` (warp 0) comes out of Blackthorn's old Ice Path mouth `(42,22)`; `plastic_ox/alpha/blackthorn.py` owns the pair. It has no gate: the Saffron gates already hold the whole north until the Space Center.
 3. **Cozmo is a legacy scene.** `MeteorFalls_1F_1R_EventScript_ProfCozmo` at `(13,23)` is still Emerald's Magma/Meteorite/Aqua exposition, and `FLAG_MET_PROF_COZMO` is defined as `0` in `flags_frlg.h`, so his second branch can never fire. In v7 there is no Magma and no meteorite plot: rewrite him as a field geologist who has been here too long, or retire him.
 4. **The standoff is already dead.** Magma grunts `(12,20)`/`(14,21)`, Archie `(6,20)`, Aqua grunts `(6,20)`/`(6,21)` all have script `0x0`; Archie and one Aqua grunt share `(6,20)`. Nothing triggers, and the sprites are the only thing left of the cutscene. Delete them.
 5. **Nothing new is revealed here.** Reveal-ladder step 15 is Blackthorn's Gym; Act V must not assume Silph is resolved and must not open a new mystery. The falls are a place, never an explanation.
@@ -37,11 +37,9 @@ The wet first hall of the final mountain, entered from Route 115 at `(6,39)`: a 
 | --- | --- | --- | --- | --- |
 | Cozmo | 1F `(13,23)` `MeteorFalls_1F_1R_EventScript_ProfCozmo` | `FLAG_MET_PROF_COZMO` is `0` | vanilla Magma/Meteorite/Aqua speech; second branch unreachable | rewrite as one exchange about water and stone, no villains; or retire the object |
 | Dead standoff | 1F `(12,20)`, `(14,21)`, `(6,20)`, `(6,21)` | script `0x0` | five silent objects; Archie and an Aqua grunt overlap at `(6,20)` | delete all five |
-| North passage | 1F `(26,18)` `PoxRegion_meteor_blackthorn_a` | `FLAG_POX_STORY_SPACE_CENTER` unset | generic closed text, warp to `(25,18)` | keep; the closed line should name the pass, not "your next objective" |
-| Passage sign | 1F `(25,17)` `PoxRegion_meteor_blackthorn_a_Sign` | always | "BlackthornCity / Marked passage ahead." | rewrite: distance, the last water, the cold |
+| East stair | 1F `(27,18)` warp 0 | always | warps to Blackthorn `(42,22)` | keep |
 | Item balls | 1F `(2,4)`, `(2,14)`, `(27,5)`, `(26,32)` | item flags | `ITEM_NUGGET` under the TM Iron Tail flag; Moon Stone, Full Heal, PP Up | fix the TM mismatch; set the Moon Stone in the rockfall, not on a path |
 | Steven's Cave | 1F `(4,2)` → `MeteorFalls_StevensCave` | none | optional Lv 75–77 `TRAINER_STEVEN` fight, Emerald's "Sootopolis Space Center" text | gate to postgame or retire; it must not sit on the Act V path |
-| Self-warp | 1F `(27,18)` | always | warps to its own tile | delete |
 | 1F 2R trainers | `(13,2)` Nicolas; `(6,12)`, `(7,12)` John & Jay | always | vanilla RS text, mons Lv 37–39 | rewrite; keep the double battle and the marriage; rescale |
 | B1F 1R | whole map | none | 0 NPCs, 0 items, 6 warps | keep as traversal, or retire; no beat belongs here |
 
@@ -78,12 +76,12 @@ The wet first hall of the final mountain, entered from Route 115 at `(6,39)`: a 
 - Scripts: `data/maps/MeteorFalls_1F_1R/scripts.inc`, `data/maps/MeteorFalls_1F_2R/scripts.inc`, `data/scripts/plastic_ox_region.inc`
 - Flags: `FLAG_POX_STORY_SPACE_CENTER`; `FLAG_MET_PROF_COZMO`, `FLAG_DEFEATED_METEOR_FALLS_STEVEN` (both `0` in `flags_frlg.h`, so their branches are dead)
 - Trainers / items: `TRAINER_NICOLAS_1`, `TRAINER_JOHN_AND_JAY_1`, `TRAINER_STEVEN` (Lv 75–77, four Full Restores); `ITEM_NUGGET`, `ITEM_MOON_STONE`, `ITEM_FULL_HEAL`, `ITEM_PP_UP`
-- Known gaps: five dead villain objects with an overlapping pair at `(6,20)`; Cozmo's Emerald script with a zeroed flag; two item balls whose flags and contents disagree (Nugget under TM Iron Tail); self-warp `(27,18)`; `MeteorFalls_B1F_1R` empty with six warps; wild encounters Lv 14–18 and a surfing table of Zubat/Solrock rather than fish; 1F 2R trainers Lv 37–39; the unclaimed Steven side cave.
+- Known gaps: five dead villain objects with an overlapping pair at `(6,20)`; Cozmo's Emerald script with a zeroed flag; two item balls whose flags and contents disagree (Nugget under TM Iron Tail); `MeteorFalls_B1F_1R` empty with six warps; 1F 2R trainers Lv 37–39; the unclaimed Steven side cave.
 
 ## Open questions
 
 - Rewrite Cozmo or remove him? Recommend rewrite — he is the only speaking NPC on 1F, and the cave needs one human voice.
 - Delete the Magma/Aqua cluster outright, or re-skin the sprites as researchers? Recommend delete; two objects on one tile is not a scene.
 - Is `MeteorFalls_StevensCave` intended for Act V? Recommend a postgame gate: a Lv 77 team with four Full Restores and a zeroed defeat flag reads as unfinished Emerald content.
-- Rescale encounters (Lv 14–18) and 1F 2R trainers (Lv 37–39) into the OU band, or keep the cave easy and let Blackthorn carry the difficulty?
+- Rescale the 1F 2R trainers (Lv 37–39) into the OU band? The wild tables already are (`plastic_ox/encounter_tables/apply_meteor_falls_v1.py`: Lv 46–52, Bagon chamber Bagon 28–32 and Shelgon 40–44, river Surf and rod tables).
 - Should `MeteorFalls_B1F_1R` stay empty as pure traversal, or earn one item or trainer to justify its six warps?

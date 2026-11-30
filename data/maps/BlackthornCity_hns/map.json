@@ -12,12 +12,18 @@
   "allow_running": true,
   "show_map_name": true,
   "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
-  "connections": [],
+  "connections": [
+    {
+      "map": "MAP_ROUTE45_HNS",
+      "offset": -6,
+      "direction": "down"
+    }
+  ],
   "object_events": [
     {
       "graphics_id": "OBJ_EVENT_GFX_YOUNGSTER_HNS",
-      "x": 15,
-      "y": 28,
+      "x": 23,
+      "y": 27,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 0,
@@ -94,19 +100,6 @@
       "flag": "0"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_SIGN",
-      "x": 29,
-      "y": 27,
-      "elevation": 0,
-      "movement_type": "MOVEMENT_TYPE_NONE",
-      "movement_range_x": 0,
-      "movement_range_y": 0,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "0",
-      "script": "PoxRegion_meteor_blackthorn_b_Sign",
-      "flag": "0"
-    },
-    {
       "local_id": "LOCALID_BLACKTHORN_DEN_ELDER",
       "graphics_id": "OBJ_EVENT_GFX_OLD_MAN_HNS",
       "x": 26,
@@ -133,13 +126,13 @@
       "x": 16,
       "y": 48,
       "elevation": 3,
-      "dest_map": "MAP_MART_JOHTO_HNS",
+      "dest_map": "MAP_BLACKTHORN_CITY_MART_HNS",
       "dest_warp_id": "0"
     },
     {
-      "x": 16,
-      "y": 28,
-      "elevation": 3,
+      "x": 24,
+      "y": 26,
+      "elevation": 0,
       "dest_map": "MAP_PLASTIC_OX_CLAIR_GYM",
       "dest_warp_id": "0"
     },
@@ -149,26 +142,90 @@
       "elevation": 0,
       "dest_map": "MAP_DRAGONS_DEN_ENTRANCE_HNS",
       "dest_warp_id": "0"
+    },
+    {
+      "x": 21,
+      "y": 39,
+      "elevation": 3,
+      "dest_map": "MAP_BLACKTHORN_CITY_HOUSE1_HNS",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 36,
+      "y": 41,
+      "elevation": 3,
+      "dest_map": "MAP_BLACKTHORN_CITY_HOUSE2_HNS",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 10,
+      "y": 49,
+      "elevation": 3,
+      "dest_map": "MAP_BLACKTHORN_CITY_HOUSE3_HNS",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 42,
+      "y": 22,
+      "elevation": 0,
+      "dest_map": "MAP_METEOR_FALLS_1F_1R",
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [
     {
       "type": "trigger",
-      "x": 16,
-      "y": 28,
+      "x": 21,
+      "y": 59,
       "elevation": 0,
       "var": "VAR_POX_PORTAL_TRIGGER",
       "var_value": 0,
-      "script": "BlackthornCity_EventScript_GymDoor"
+      "script": "PoxRegion_blackthorn_route45_a"
     },
     {
       "type": "trigger",
-      "x": 30,
-      "y": 26,
+      "x": 20,
+      "y": 59,
       "elevation": 0,
       "var": "VAR_POX_PORTAL_TRIGGER",
       "var_value": 0,
-      "script": "PoxRegion_meteor_blackthorn_b"
+      "script": "PoxRegion_blackthorn_route45_a"
+    },
+    {
+      "type": "trigger",
+      "x": 22,
+      "y": 59,
+      "elevation": 0,
+      "var": "VAR_POX_PORTAL_TRIGGER",
+      "var_value": 0,
+      "script": "PoxRegion_blackthorn_route45_a"
+    },
+    {
+      "type": "trigger",
+      "x": 19,
+      "y": 59,
+      "elevation": 0,
+      "var": "VAR_POX_PORTAL_TRIGGER",
+      "var_value": 0,
+      "script": "PoxRegion_blackthorn_route45_a"
+    },
+    {
+      "type": "trigger",
+      "x": 23,
+      "y": 59,
+      "elevation": 0,
+      "var": "VAR_POX_PORTAL_TRIGGER",
+      "var_value": 0,
+      "script": "PoxRegion_blackthorn_route45_a"
+    },
+    {
+      "type": "trigger",
+      "x": 24,
+      "y": 59,
+      "elevation": 0,
+      "var": "VAR_POX_PORTAL_TRIGGER",
+      "var_value": 0,
+      "script": "PoxRegion_blackthorn_route45_a"
     },
     {
       "type": "trigger",
@@ -180,15 +237,6 @@
       "script": "PoxRegion_blackthorn_route45_a"
     }
   ],
-  "bg_events": [
-    {
-      "type": "sign",
-      "x": 29,
-      "y": 27,
-      "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "PoxRegion_meteor_blackthorn_b_Sign"
-    }
-  ],
+  "bg_events": [],
   "region": "REGION_HOENN"
 }

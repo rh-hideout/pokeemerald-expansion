@@ -1,7 +1,6 @@
 # Files where checked-in text differs from plastic_ox/alpha/build_story.py output.
 # Known drift: do NOT regenerate these blindly. Maintained by plastic_ox/tools/check_generated.py --update.
 data/maps/BattleFrontier_OutsideWest/map.json
-data/maps/BlackthornCity_hns/map.json
 data/maps/EcruteakCity_hns/map.json
 data/maps/FortreeCity/map.json
 data/maps/Gate_EcruteakCity_Route38_hns/map.json
