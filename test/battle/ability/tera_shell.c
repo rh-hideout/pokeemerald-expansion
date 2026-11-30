@@ -139,9 +139,42 @@ SINGLE_BATTLE_TEST("Tera Shell applies only once to Flying Press", s16 damage)
     } WHEN {
         TURN { MOVE(player, MOVE_FLYING_PRESS); }
     } SCENE {
+        if (hp == 100)
+            ABILITY_POPUP(opponent, ABILITY_TERA_SHELL);
+        else
+            NOT ABILITY_POPUP(opponent, ABILITY_TERA_SHELL);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_FLYING_PRESS, player);
         HP_BAR(opponent, captureDamage: &results[i].damage);
     } FINALLY {
         EXPECT_MUL_EQ(results[0].damage, UQ_4_12(0.25), results[1].damage);
+    }
+}
+
+SINGLE_BATTLE_TEST("Tera Shell overrides Tar Shot's increased Fire-type effectiveness", s16 damage)
+{
+    bool32 tarShot;
+
+    PARAMETRIZE { tarShot = FALSE; }
+    PARAMETRIZE { tarShot = TRUE; }
+
+    GIVEN {
+        ASSUME(GetMoveEffect(MOVE_TAR_SHOT) == EFFECT_TAR_SHOT);
+        ASSUME(GetMoveType(MOVE_EMBER) == TYPE_FIRE);
+        PLAYER(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_TERAPAGOS_TERASTAL) { Ability(ABILITY_TERA_SHELL); HP(100); MaxHP(100); }
+    } WHEN {
+        TURN {
+            if (tarShot)
+                MOVE(player, MOVE_TAR_SHOT);
+        }
+        TURN { MOVE(player, MOVE_EMBER); }
+    } SCENE {
+        if (tarShot)
+            ANIMATION(ANIM_TYPE_MOVE, MOVE_TAR_SHOT, player);
+        ABILITY_POPUP(opponent, ABILITY_TERA_SHELL);
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_EMBER, player);
+        HP_BAR(opponent, captureDamage: &results[i].damage);
+    } FINALLY {
+        EXPECT_EQ(results[0].damage, results[1].damage);
     }
 }
