@@ -531,7 +531,7 @@ static void FieldGuideDrawContents(u8 windowId)
     static const u8 statSpd[] = _("SPD");
     static const u8 statSpe[] = _("SPE");
     static const u8 statAcc[] = _("ACC");
-    static const u8 statCrt[] = _("CRT");
+    static const u8 statEva[] = _("EVA");
     static const u8 *const statNames[] =
     {
         statAtk,
@@ -540,11 +540,11 @@ static void FieldGuideDrawContents(u8 windowId)
         statSpd,
         statSpe,
         statAcc,
-        statCrt,
+        statEva,
     };
     static const u8 statIds[] =
     {
-        STAT_ATK, STAT_DEF, STAT_SPATK, STAT_SPDEF, STAT_SPEED, STAT_ACC,
+        STAT_ATK, STAT_DEF, STAT_SPATK, STAT_SPDEF, STAT_SPEED, STAT_ACC, STAT_EVASION,
     };
     u8 effectNames[3][20];
     static const u8 positions[] =
