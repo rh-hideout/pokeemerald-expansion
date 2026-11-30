@@ -363,8 +363,16 @@ def lc_block_exceptions() -> set[str]:
 
 def legal_for(checkpoint: str) -> dict[str, str]:
     """The pool a trainer at `checkpoint` may draw from, with the v5.5 LC
-    block's own PU species admitted during the Gym 1 segment."""
+    block's own PU species admitted during the Gym 1 segment.
+
+    Once the OU tier is unlocked every tiered species is available to the
+    player, so any of them is fair game. Ubers carry no tier in
+    evolution_tier_gates.h and stay out: they are gated behind the Elite Four.
+    """
     out = legal_at(checkpoint)
+    if tier_at(checkpoint) == "OU":
+        for s in load_tiers():
+            out.setdefault(s, "OU tier unlocked")
     if checkpoint in LC_BLOCK:
         for s in lc_block_exceptions():
             if s in obtainable_at(checkpoint):
@@ -601,11 +609,30 @@ def move_legal(species: str, move: str, level: int, gen3_only: bool = False) -> 
     return True, "level-up"
 
 
-# Gen 3 moves a species only has from an event or from Pokemon XD, which the
-# ROM's learnset tables do not list. Legal in ADV OU.
+# Gen 3 moves the ROM's (modern-generation) learnset tables do not list:
+# event and Pokemon XD moves, and Gen 3-only tutor or level-up moves later
+# generations dropped. Legal in ADV OU. Moves in a species' ADV dex sets
+# (plastic_ox/gen3_movesets.json) are accepted automatically; list here only
+# what those sets don't cover.
 GEN3_EVENT_MOVES = {
     "SPECIES_ZAPDOS": {"MOVE_BATON_PASS"},   # XD purification move
+    "SPECIES_CLAYDOL": {"MOVE_REFRESH"},
 }
+
+
+def adv_dex_moves(species: str) -> set[str]:
+    """Every move any ADV dex set gives `species`."""
+    key = "adv_dex_moves"
+    if key not in _CACHE:
+        _CACHE[key] = {}
+    cache = _CACHE[key]
+    if species not in cache:
+        moves: set[str] = set()
+        for _name, s in sets_for(dex_for_tier("OU"), species):
+            for slot in s["moves"]:
+                moves.update(resolve_set_moves(slot if isinstance(slot, list) else [slot]))
+        cache[species] = moves
+    return cache[species]
 
 
 def move_legal_adv(species: str, move: str, level: int) -> tuple[bool, str]:
@@ -619,6 +646,8 @@ def move_legal_adv(species: str, move: str, level: int) -> tuple[bool, str]:
         return True, "egg move"
     if move in GEN3_EVENT_MOVES.get(species, ()):
         return True, "Gen 3 event/XD move"
+    if move in adv_dex_moves(species):
+        return True, "ADV dex set move"
     return ok, why
 
 
