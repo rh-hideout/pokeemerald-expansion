@@ -345,6 +345,8 @@
 // the end of the 256-entry vars array and corrupts the save block.
 // Supplemental unused Emerald var; retained within the existing save array.
 #define VAR_POX_DELIBIRD_IDENTITY   0x40DC
+// Blackthorn Gym: how many of its four lava bridges are down (plastic_ox/alpha/blackthorn.py).
+#define VAR_POX_BLACKTHORN_GYM_STATE 0x4091
 #define POX_VARS_END               0x40FF
 // No slot remains in the primary reserved run. Supplemental variables must
 // repurpose audited unused Emerald slots and extend audit_alpha.py.

@@ -106,10 +106,10 @@ def main() -> int:
     expect(g, "MtMoon_1F_Frlg", "Route 44 with Stone Badge")
 
     # 4. Blackthorn Gym door and return.
-    go(g, "BlackthornCity_hns", 16, 29)
+    go(g, "BlackthornCity_hns", 24, 27)
     step(g, "UP", 16)
     expect(g, "PlasticOx_ClairGym", "Blackthorn Gym door")
-    go(g, "PlasticOx_ClairGym", 5, 18)
+    go(g, "PlasticOx_ClairGym", 20, 57)
     step(g, "DOWN", 26)
     expect(g, "BlackthornCity_hns", "Blackthorn Gym exit")
 

@@ -148,7 +148,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "MeteorFalls_1F_1R_EventScript_ProfCozmo",
-      "flag": "FLAG_POX_HIDE_UNUSED_ACTOR"
+      "flag": "0"
     }
   ],
   "warp_events": [

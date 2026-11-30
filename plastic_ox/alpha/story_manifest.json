@@ -98,15 +98,9 @@
     },
     {
       "map": "PlasticOx_ClairGym",
-      "x": 5,
-      "y": 2,
+      "x": 20,
+      "y": 5,
       "script": "Pox_Clair"
-    },
-    {
-      "map": "PlasticOx_ClairGym",
-      "x": 4,
-      "y": 17,
-      "script": "Pox_ClairGymExit"
     },
     {
       "map": "BlackthornCity_hns",

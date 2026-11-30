@@ -2,7 +2,7 @@
   "id": "MAP_BLACKTHORN_CITY_HNS",
   "name": "BlackthornCity_hns",
   "layout": "LAYOUT_BLACKTHORN_CITY_HNS",
-  "music": "MUS_RG_ROUTE11",
+  "music": "MUS_RG_FUCHSIA",
   "region_map_section": "MAPSEC_BLACKTHORN_CITY",
   "requires_flash": false,
   "weather": "WEATHER_NONE",

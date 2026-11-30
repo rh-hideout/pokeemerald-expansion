@@ -12038,6 +12038,583 @@
      "flagged": false
     }
    ]
+  },
+  "TRAINER_JOHN_AND_JAY_1": {
+   "checkpoint": "saffron",
+   "cap": 55,
+   "tier": "OU",
+   "monsters": [
+    {
+     "species": "SPECIES_MEDICHAM",
+     "level": 54,
+     "moves": [
+      "MOVE_BRICK_BREAK",
+      "MOVE_SHADOW_BALL",
+      "MOVE_ROCK_SLIDE",
+      "MOVE_HYPER_BEAM"
+     ],
+     "ability": "Pure Power",
+     "item": "Choice Band",
+     "nature": "Adamant",
+     "evs": {
+      "hp": 4,
+      "atk": 252,
+      "spe": 252
+     },
+     "set_name": "Choice Band",
+     "set_source": "gen3_movesets.json",
+     "notes": [
+      "Fake Out -> Hyper Beam (egg or special-case only)"
+     ],
+     "ivs": null,
+     "hp_type": null,
+     "why_available": "evolves from Meditite at Lv37",
+     "tier": "OU",
+     "flagged": false
+    },
+    {
+     "species": "SPECIES_HARIYAMA",
+     "level": 54,
+     "moves": [
+      "MOVE_HYPER_BEAM",
+      "MOVE_BRICK_BREAK",
+      "MOVE_KNOCK_OFF",
+      "MOVE_HIDDEN_POWER"
+     ],
+     "ability": "Guts",
+     "item": "Leftovers",
+     "nature": "Adamant",
+     "evs": {
+      "atk": 252,
+      "def": 228,
+      "spe": 28
+     },
+     "set_name": "Offensive",
+     "set_source": "gen3_movesets.json",
+     "notes": [
+      "Cross Chop -> Hyper Beam (egg or special-case only)",
+      "Hidden Power type Bug dropped: trainerproc has no HP-type field in the .party format"
+     ],
+     "ivs": null,
+     "hp_type": "Bug",
+     "why_available": "wild / special acquisition",
+     "tier": "UUBL",
+     "flagged": false
+    },
+    {
+     "species": "SPECIES_PELIPPER",
+     "level": 53,
+     "moves": [
+      "MOVE_SURF",
+      "MOVE_ICE_BEAM",
+      "MOVE_REST",
+      "MOVE_SLEEP_TALK"
+     ],
+     "ability": "Keen Eye",
+     "item": "Leftovers",
+     "nature": "Bold",
+     "evs": {
+      "hp": 252,
+      "def": 252,
+      "spe": 4
+     },
+     "set_name": "Defensive",
+     "set_source": "gen3_movesets.json",
+     "notes": [],
+     "ivs": null,
+     "hp_type": null,
+     "why_available": "wild / special acquisition",
+     "tier": "NU",
+     "flagged": false
+    }
+   ]
+  },
+  "TRAINER_NICOLAS_1": {
+   "checkpoint": "saffron",
+   "cap": 55,
+   "tier": "OU",
+   "monsters": [
+    {
+     "species": "SPECIES_ALTARIA",
+     "level": 53,
+     "moves": [
+      "MOVE_TOXIC",
+      "MOVE_FIRE_BLAST",
+      "MOVE_HYPER_BEAM",
+      "MOVE_REST"
+     ],
+     "ability": "Natural Cure",
+     "item": "Leftovers",
+     "nature": "Calm",
+     "evs": {
+      "hp": 248,
+      "def": 44,
+      "spd": 216
+     },
+     "set_name": "Staller",
+     "set_source": "gen3_movesets.json",
+     "notes": [
+      "Haze -> Hyper Beam (egg or special-case only)"
+     ],
+     "ivs": null,
+     "hp_type": null,
+     "why_available": "wild / special acquisition",
+     "tier": "UU",
+     "flagged": false
+    },
+    {
+     "species": "SPECIES_FLYGON",
+     "level": 53,
+     "moves": [
+      "MOVE_EARTHQUAKE",
+      "MOVE_ROCK_SLIDE",
+      "MOVE_HIDDEN_POWER",
+      "MOVE_HYPER_BEAM"
+     ],
+     "ability": "Levitate",
+     "item": "Choice Band",
+     "nature": "Jolly",
+     "evs": {
+      "atk": 252,
+      "spa": 4,
+      "spe": 252
+     },
+     "set_name": "Choice Band",
+     "set_source": "gen3_movesets.json",
+     "notes": [
+      "Gust -> Hyper Beam (egg or special-case only)",
+      "Hidden Power type Bug dropped: trainerproc has no HP-type field in the .party format"
+     ],
+     "ivs": null,
+     "hp_type": "Bug",
+     "why_available": "evolves from Vibrava at Lv45",
+     "tier": "OU",
+     "flagged": false
+    },
+    {
+     "species": "SPECIES_GLALIE",
+     "level": 52,
+     "moves": [
+      "MOVE_EXPLOSION",
+      "MOVE_EARTHQUAKE",
+      "MOVE_HIDDEN_POWER",
+      "MOVE_TOXIC"
+     ],
+     "ability": "Inner Focus",
+     "item": "Leftovers",
+     "nature": "Jolly",
+     "evs": {
+      "hp": 252,
+      "atk": 4,
+      "spe": 252
+     },
+     "set_name": "Spikes",
+     "set_source": "gen3_movesets.json",
+     "notes": [
+      "Spikes -> Explosion (egg or special-case only)",
+      "Hidden Power type Grass dropped: trainerproc has no HP-type field in the .party format"
+     ],
+     "ivs": null,
+     "hp_type": "Grass",
+     "why_available": "wild / special acquisition",
+     "tier": "RU",
+     "flagged": false
+    }
+   ]
+  },
+  "TRAINER_PLASTIC_OX_BLACKTHORN_ANSEL": {
+   "checkpoint": "blackthorn",
+   "cap": 60,
+   "tier": "OU",
+   "monsters": [
+    {
+     "species": "SPECIES_DRAGONITE",
+     "level": 56,
+     "moves": [
+      "MOVE_FLAMETHROWER",
+      "MOVE_FOCUS_PUNCH",
+      "MOVE_THUNDERBOLT",
+      "MOVE_ICE_BEAM"
+     ],
+     "ability": "Inner Focus",
+     "item": "Leftovers",
+     "nature": "Brave",
+     "evs": {
+      "hp": 120,
+      "atk": 64,
+      "spa": 252,
+      "spd": 68,
+      "spe": 4
+     },
+     "set_name": "SubPunch",
+     "set_source": "gen3_movesets.json",
+     "notes": [],
+     "ivs": null,
+     "hp_type": null,
+     "why_available": "evolves from Dragonair at Lv50",
+     "tier": "UUBL",
+     "flagged": false
+    },
+    {
+     "species": "SPECIES_SKARMORY",
+     "level": 56,
+     "moves": [
+      "MOVE_SPIKES",
+      "MOVE_DOUBLE_EDGE",
+      "MOVE_HIDDEN_POWER",
+      "MOVE_TAUNT"
+     ],
+     "ability": "Keen Eye",
+     "item": "Leftovers",
+     "nature": "Adamant",
+     "evs": {
+      "hp": 4,
+      "atk": 252,
+      "spe": 252
+     },
+     "set_name": "Offensive Spikes",
+     "set_source": "gen3_movesets.json",
+     "notes": [
+      "Drill Peck -> Double Edge (egg or special-case only)",
+      "Hidden Power type Ground dropped: trainerproc has no HP-type field in the .party format"
+     ],
+     "ivs": null,
+     "hp_type": "Ground",
+     "why_available": "signature exception",
+     "tier": "OU",
+     "flagged": false
+    }
+   ]
+  },
+  "TRAINER_PLASTIC_OX_BLACKTHORN_KEIRAN": {
+   "checkpoint": "blackthorn",
+   "cap": 60,
+   "tier": "OU",
+   "monsters": [
+    {
+     "species": "SPECIES_FLYGON",
+     "level": 55,
+     "moves": [
+      "MOVE_EARTHQUAKE",
+      "MOVE_ROCK_SLIDE",
+      "MOVE_HIDDEN_POWER",
+      "MOVE_DRAGON_CLAW"
+     ],
+     "ability": "Levitate",
+     "item": "Leftovers",
+     "nature": "Jolly",
+     "evs": {
+      "hp": 4,
+      "atk": 252,
+      "spe": 252
+     },
+     "set_name": "Offensive",
+     "set_source": "gen3_movesets.json",
+     "notes": [
+      "Hidden Power type Bug dropped: trainerproc has no HP-type field in the .party format"
+     ],
+     "ivs": null,
+     "hp_type": "Bug",
+     "why_available": "evolves from Vibrava at Lv45",
+     "tier": "OU",
+     "flagged": false
+    },
+    {
+     "species": "SPECIES_AERODACTYL",
+     "level": 55,
+     "moves": [
+      "MOVE_ROCK_SLIDE",
+      "MOVE_DOUBLE_EDGE",
+      "MOVE_EARTHQUAKE",
+      "MOVE_HIDDEN_POWER"
+     ],
+     "ability": "Rock Head",
+     "item": "Choice Band",
+     "nature": "Jolly",
+     "evs": {
+      "hp": 4,
+      "atk": 252,
+      "spe": 252
+     },
+     "set_name": "Choice Band",
+     "set_source": "gen3_movesets.json",
+     "notes": [
+      "Hidden Power type Flying dropped: trainerproc has no HP-type field in the .party format"
+     ],
+     "ivs": null,
+     "hp_type": "Flying",
+     "why_available": "signature exception",
+     "tier": "OU",
+     "flagged": false
+    },
+    {
+     "species": "SPECIES_ARCANINE",
+     "level": 55,
+     "moves": [
+      "MOVE_EXTREME_SPEED",
+      "MOVE_IRON_TAIL",
+      "MOVE_HIDDEN_POWER",
+      "MOVE_OVERHEAT"
+     ],
+     "ability": "Intimidate",
+     "item": "Choice Band",
+     "nature": "Adamant",
+     "evs": {
+      "hp": 184,
+      "atk": 252,
+      "spe": 72
+     },
+     "set_name": "Choice Band",
+     "set_source": "gen3_movesets.json",
+     "notes": [
+      "Hidden Power type Ghost dropped: trainerproc has no HP-type field in the .party format"
+     ],
+     "ivs": null,
+     "hp_type": "Ghost",
+     "why_available": "wild / special acquisition",
+     "tier": "UU",
+     "flagged": false
+    }
+   ]
+  },
+  "TRAINER_PLASTIC_OX_BLACKTHORN_MAREN": {
+   "checkpoint": "blackthorn",
+   "cap": 60,
+   "tier": "OU",
+   "monsters": [
+    {
+     "species": "SPECIES_MILOTIC",
+     "level": 55,
+     "moves": [
+      "MOVE_SURF",
+      "MOVE_RECOVER",
+      "MOVE_TOXIC",
+      "MOVE_REFRESH"
+     ],
+     "ability": "Marvel Scale",
+     "item": "Leftovers",
+     "nature": "Bold",
+     "evs": {
+      "hp": 252,
+      "def": 252,
+      "spa": 4
+     },
+     "set_name": "Standard",
+     "set_source": "gen3_movesets.json",
+     "notes": [],
+     "ivs": null,
+     "hp_type": null,
+     "why_available": "signature exception",
+     "tier": "OU",
+     "flagged": false
+    },
+    {
+     "species": "SPECIES_SHARPEDO",
+     "level": 54,
+     "moves": [
+      "MOVE_SURF",
+      "MOVE_ICE_BEAM",
+      "MOVE_CRUNCH",
+      "MOVE_ENDURE"
+     ],
+     "ability": "Rough Skin",
+     "item": "Salac Berry",
+     "nature": "Timid",
+     "evs": {
+      "hp": 4,
+      "spa": 252,
+      "spe": 252
+     },
+     "set_name": "Sharknado",
+     "set_source": "gen3_movesets.json",
+     "notes": [
+      "Hydro Pump -> Surf (egg or special-case only)"
+     ],
+     "ivs": null,
+     "hp_type": null,
+     "why_available": "wild / special acquisition",
+     "tier": "RU",
+     "flagged": false
+    },
+    {
+     "species": "SPECIES_WHISCASH",
+     "level": 54,
+     "moves": [
+      "MOVE_EARTHQUAKE",
+      "MOVE_HIDDEN_POWER",
+      "MOVE_ICE_BEAM",
+      "MOVE_TOXIC"
+     ],
+     "ability": "Oblivious",
+     "item": "Leftovers",
+     "nature": "Naughty",
+     "evs": {
+      "hp": 172,
+      "atk": 160,
+      "spe": 176
+     },
+     "set_name": "Substitute",
+     "set_source": "gen3_movesets.json",
+     "notes": [],
+     "ivs": null,
+     "hp_type": null,
+     "why_available": "wild / special acquisition",
+     "tier": "NU",
+     "flagged": false
+    }
+   ]
+  },
+  "TRAINER_PLASTIC_OX_BLACKTHORN_SERA": {
+   "checkpoint": "blackthorn",
+   "cap": 60,
+   "tier": "OU",
+   "monsters": [
+    {
+     "species": "SPECIES_KINGDRA",
+     "level": 57,
+     "moves": [
+      "MOVE_RAIN_DANCE",
+      "MOVE_SURF",
+      "MOVE_ICE_BEAM",
+      "MOVE_HIDDEN_POWER"
+     ],
+     "ability": "Swift Swim",
+     "item": "Lum Berry",
+     "nature": "Modest",
+     "evs": {
+      "hp": 104,
+      "spa": 252,
+      "spe": 152
+     },
+     "set_name": "Rain Dance Sweeper",
+     "set_source": "gen3_movesets.json",
+     "notes": [
+      "Hidden Power type Grass dropped: trainerproc has no HP-type field in the .party format"
+     ],
+     "ivs": null,
+     "hp_type": "Grass",
+     "why_available": "wild / special acquisition",
+     "tier": "UUBL",
+     "flagged": false
+    },
+    {
+     "species": "SPECIES_LAPRAS",
+     "level": 56,
+     "moves": [
+      "MOVE_ICE_BEAM",
+      "MOVE_THUNDERBOLT",
+      "MOVE_TOXIC",
+      "MOVE_ROAR"
+     ],
+     "ability": "Water Absorb",
+     "item": "Leftovers",
+     "nature": "Bold",
+     "evs": {
+      "hp": 252,
+      "def": 164,
+      "spa": 92
+     },
+     "set_name": "Utility",
+     "set_source": "gen3_movesets.json",
+     "notes": [],
+     "ivs": null,
+     "hp_type": null,
+     "why_available": "wild / special acquisition",
+     "tier": "UU",
+     "flagged": false
+    },
+    {
+     "species": "SPECIES_ALTARIA",
+     "level": 56,
+     "moves": [
+      "MOVE_DRAGON_DANCE",
+      "MOVE_HIDDEN_POWER",
+      "MOVE_EARTHQUAKE",
+      "MOVE_REST"
+     ],
+     "ability": "Natural Cure",
+     "item": "Leftovers",
+     "nature": "Adamant",
+     "evs": {
+      "hp": 188,
+      "atk": 252,
+      "def": 44,
+      "spe": 24
+     },
+     "set_name": "Dragon Dance",
+     "set_source": "gen3_movesets.json",
+     "notes": [
+      "Hidden Power type Flying dropped: trainerproc has no HP-type field in the .party format"
+     ],
+     "ivs": null,
+     "hp_type": "Flying",
+     "why_available": "wild / special acquisition",
+     "tier": "UU",
+     "flagged": false
+    }
+   ]
+  },
+  "TRAINER_PLASTIC_OX_BLACKTHORN_TOBIN": {
+   "checkpoint": "blackthorn",
+   "cap": 60,
+   "tier": "OU",
+   "monsters": [
+    {
+     "species": "SPECIES_ALTARIA",
+     "level": 54,
+     "moves": [
+      "MOVE_DRAGON_DANCE",
+      "MOVE_HIDDEN_POWER",
+      "MOVE_EARTHQUAKE",
+      "MOVE_REST"
+     ],
+     "ability": "Natural Cure",
+     "item": "Leftovers",
+     "nature": "Adamant",
+     "evs": {
+      "hp": 188,
+      "atk": 252,
+      "def": 44,
+      "spe": 24
+     },
+     "set_name": "Dragon Dance",
+     "set_source": "gen3_movesets.json",
+     "notes": [
+      "Hidden Power type Flying dropped: trainerproc has no HP-type field in the .party format"
+     ],
+     "ivs": null,
+     "hp_type": "Flying",
+     "why_available": "wild / special acquisition",
+     "tier": "UU",
+     "flagged": false
+    },
+    {
+     "species": "SPECIES_LANTURN",
+     "level": 54,
+     "moves": [
+      "MOVE_THUNDERBOLT",
+      "MOVE_SURF",
+      "MOVE_REST",
+      "MOVE_SLEEP_TALK"
+     ],
+     "ability": "Volt Absorb",
+     "item": "Leftovers",
+     "nature": "Modest",
+     "evs": {
+      "hp": 40,
+      "spa": 252,
+      "spd": 216
+     },
+     "set_name": "RestTalk",
+     "set_source": "gen3_movesets.json",
+     "notes": [],
+     "ivs": null,
+     "hp_type": null,
+     "why_available": "wild / special acquisition",
+     "tier": "UU",
+     "flagged": false
+    }
+   ]
   }
  }
 }

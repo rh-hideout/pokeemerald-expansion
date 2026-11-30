@@ -116,8 +116,8 @@ def test_route45_seam_closed():
 
 
 def test_gym_reachable():
-    """Walk (no warps) from the Ice Path mouth to the gym door, through it,
-    and across the gym floor to the tile in front of CLAIR."""
+    """Walk (no warps) from the Ice Path mouth to the gym door and through it.
+    The bridge walk to CLAIR is test_blackthorn_gym.test_bridges_to_clair."""
     from test_region_walk import navigate
     g = game()
     g.test_water = False
@@ -125,13 +125,10 @@ def test_gym_reachable():
     g.warp('BlackthornCity_hns', 42, 23)
     g.frame(90)
     navigate(g, lambda x, y: (x, y) == (24, 27))
-    go(g, 'UP', 'PlasticOx_ClairGym')
-    gym = json.loads((ROOT / 'data/maps/PlasticOx_ClairGym/map.json').read_text())
-    clair = next(o for o in gym['object_events'] if o['script'] == 'Pox_Clair')
-    target = (clair['x'], clair['y'] + 1)
-    navigate(g, lambda x, y: (x, y) == target)
-    shot(g, 'clair')
-    print('PASS: gym door and CLAIR are reachable on foot from the Ice Path mouth', target, flush=True)
+    pos = go(g, 'UP', 'PlasticOx_ClairGym')
+    assert pos in ((20, 58), (20, 57)), pos
+    shot(g, 'gym_entrance')
+    print('PASS: the gym door is reachable on foot from the Ice Path mouth', pos, flush=True)
 
 
 if __name__ == '__main__':

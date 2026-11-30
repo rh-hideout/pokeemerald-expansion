@@ -35,12 +35,12 @@ The wet first hall of the final mountain, entered from Route 115 at `(6,39)`: a 
 
 | Interaction | Where | Trigger / state | Current behavior | Target behavior |
 | --- | --- | --- | --- | --- |
-| Cozmo | 1F `(13,23)` `MeteorFalls_1F_1R_EventScript_ProfCozmo` | `FLAG_MET_PROF_COZMO` is `0` | vanilla Magma/Meteorite/Aqua speech; second branch unreachable | rewrite as one exchange about water and stone, no villains; or retire the object |
+| Cozmo | 1F `(13,23)` `MeteorFalls_1F_1R_EventScript_ProfCozmo` | `FLAG_TEMP_1` (per visit) | a field geologist: the water outlasting the mountain, then his unread notebooks | keep |
 | Dead standoff | 1F `(12,20)`, `(14,21)`, `(6,20)`, `(6,21)` | script `0x0` | five silent objects; Archie and an Aqua grunt overlap at `(6,20)` | delete all five |
 | East stair | 1F `(27,18)` warp 0 | always | warps to Blackthorn `(42,22)` | keep |
 | Item balls | 1F `(2,4)`, `(2,14)`, `(27,5)`, `(26,32)` | item flags | `ITEM_NUGGET` under the TM Iron Tail flag; Moon Stone, Full Heal, PP Up | fix the TM mismatch; set the Moon Stone in the rockfall, not on a path |
 | Steven's Cave | 1F `(4,2)` → `MeteorFalls_StevensCave` | none | optional Lv 75–77 `TRAINER_STEVEN` fight, Emerald's "Sootopolis Space Center" text | gate to postgame or retire; it must not sit on the Act V path |
-| 1F 2R trainers | `(13,2)` Nicolas; `(6,12)`, `(7,12)` John & Jay | always | vanilla RS text, mons Lv 37–39 | rewrite; keep the double battle and the marriage; rescale |
+| 1F 2R trainers | `(13,2)` Nicolas; `(6,12)`, `(7,12)` John & Jay | always | rewritten lines, no rematches or match calls; Lv 52–54 (`apply_trainer_teams_v2.py`, `saffron` checkpoint); the couple is still a double battle | keep |
 | B1F 1R | whole map | none | 0 NPCs, 0 items, 6 warps | keep as traversal, or retire; no beat belongs here |
 
 ## Dialogue guidance
@@ -76,7 +76,7 @@ The wet first hall of the final mountain, entered from Route 115 at `(6,39)`: a 
 - Scripts: `data/maps/MeteorFalls_1F_1R/scripts.inc`, `data/maps/MeteorFalls_1F_2R/scripts.inc`, `data/scripts/plastic_ox_region.inc`
 - Flags: `FLAG_POX_STORY_SPACE_CENTER`; `FLAG_MET_PROF_COZMO`, `FLAG_DEFEATED_METEOR_FALLS_STEVEN` (both `0` in `flags_frlg.h`, so their branches are dead)
 - Trainers / items: `TRAINER_NICOLAS_1`, `TRAINER_JOHN_AND_JAY_1`, `TRAINER_STEVEN` (Lv 75–77, four Full Restores); `ITEM_NUGGET`, `ITEM_MOON_STONE`, `ITEM_FULL_HEAL`, `ITEM_PP_UP`
-- Known gaps: five dead villain objects with an overlapping pair at `(6,20)`; Cozmo's Emerald script with a zeroed flag; two item balls whose flags and contents disagree (Nugget under TM Iron Tail); `MeteorFalls_B1F_1R` empty with six warps; 1F 2R trainers Lv 37–39; the unclaimed Steven side cave.
+- Known gaps: five dead villain objects with an overlapping pair at `(6,20)`; two item balls whose flags and contents disagree (Nugget under TM Iron Tail); `MeteorFalls_B1F_1R` empty with six warps; the unclaimed Steven side cave.
 
 ## Open questions
 

@@ -217,19 +217,33 @@ MeteorFalls_1F_1R_Movement_PushPlayerOutOfWay:
 	face_right
 	step_end
 
+@ Plastic Ox: COZMO is a field geologist who has stayed too long. No villains,
+@ no METEORITE; one line about water and stone, and a second one after it.
 MeteorFalls_1F_1R_EventScript_ProfCozmo::
 	lock
 	faceplayer
-	goto_if_set FLAG_MET_PROF_COZMO, MeteorFalls_1F_1R_EventScript_MetCozmo
-	setflag FLAG_MET_PROF_COZMO
-	msgbox MeteorFalls_1F_1R_Text_MeetProfCozmo, MSGBOX_DEFAULT
+	goto_if_set FLAG_TEMP_1, MeteorFalls_1F_1R_EventScript_CozmoAgain
+	setflag FLAG_TEMP_1
+	msgbox MeteorFalls_1F_1R_Text_CozmoWater, MSGBOX_DEFAULT
 	release
 	end
 
-MeteorFalls_1F_1R_EventScript_MetCozmo::
-	msgbox MeteorFalls_1F_1R_Text_WhatsTeamMagmaDoingAtMtChimney, MSGBOX_DEFAULT
+MeteorFalls_1F_1R_EventScript_CozmoAgain::
+	msgbox MeteorFalls_1F_1R_Text_CozmoAgain, MSGBOX_DEFAULT
 	release
 	end
+
+MeteorFalls_1F_1R_Text_CozmoWater:
+	.string "COZMO: The water's been at this\n"
+	.string "longer than the mountain has.\p"
+	.string "I keep meaning to leave,\n"
+	.string "and then it rains.$"
+
+MeteorFalls_1F_1R_Text_CozmoAgain:
+	.string "COZMO: Listen. The falls change their\n"
+	.string "note a little every year.\p"
+	.string "I've filled four notebooks with it.\n"
+	.string "Nobody has asked to read them.$"
 
 MeteorFalls_1F_1R_Text_WithThisMeteorite:
 	.string "Hehehe!\p"
@@ -287,23 +301,3 @@ MeteorFalls_1F_1R_Text_ArchieFarewell:
 	.string "ARCHIE: {PLAYER}, you should keep\n"
 	.string "an eye out for TEAM MAGMA, too.\p"
 	.string "Farewell!$"
-
-MeteorFalls_1F_1R_Text_MeetProfCozmo:
-	.string "I… I'm COZMO…\n"
-	.string "I'm a PROFESSOR…\p"
-	.string "TEAM MAGMA asked me to guide them\n"
-	.string "to METEOR FALLS…\p"
-	.string "But they tricked me.\n"
-	.string "They even took my METEORITE away…\p"
-	.string "And then another similar bunch,\n"
-	.string "TEAM AQUA showed up.\p"
-	.string "After that…\n"
-	.string "I don't understand any of it.\p"
-	.string "But that TEAM MAGMA…\p"
-	.string "What are they going to do with that\n"
-	.string "METEORITE at MT. CHIMNEY?$"
-
-MeteorFalls_1F_1R_Text_WhatsTeamMagmaDoingAtMtChimney:
-	.string "PROF. COZMO: But that TEAM MAGMA…\p"
-	.string "What are they going to do with that\n"
-	.string "METEORITE at MT. CHIMNEY?$"

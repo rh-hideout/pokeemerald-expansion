@@ -135,7 +135,7 @@ def main() -> None:
     said('RustboroCity_Gym', 3, 19, K.KEY_UP, 'LITTLE CUP', 'is a Salamence', 'leave it in the PC')
     said('PlasticOx_WhitneyGym', 7, 18, K.KEY_UP, 'PU rules', 'is a Salamence', 'over the tier')
     for mapname, x, y, rule in (('PlasticOx_MortyGym', 7, 18, 'NU rules'),
-                                ('PlasticOx_ClairGym', 7, 18, 'OU rules'),
+                                ('PlasticOx_ClairGym', 22, 56, 'OU rules'),
                                 ('FortreeCity_Gym', 15, 22, 'RU rules')):
         if rule == 'OU rules':
             give(MEWTWO)
@@ -153,14 +153,14 @@ def main() -> None:
     give(SANDSHREW, 5)
     said('SaffronCity_Dojo_Frlg', 7, 13, K.KEY_RIGHT, 'has Sand Veil', 'allowed on this floor')
     give(TREECKO, 5)
-    said('PlasticOx_ClairGym', 7, 18, K.KEY_UP, 'OU rules', 'is a second Treecko', 'one of each')
+    said('PlasticOx_ClairGym', 22, 56, K.KEY_UP, 'OU rules', 'is a second Treecko', 'one of each')
     give(SANDSHREW, 5)
     said('FortreeCity_Gym', 15, 22, K.KEY_UP, 'RU rules', 'has Sand Veil', 'ability is banned')
     give(BELDUM, 5)
     teach(0, BATON_PASS, 1)
     teach(1, MEAN_LOOK, 1)
     said('SaffronCity_Dojo_Frlg', 7, 13, K.KEY_RIGHT, 'BATON PASS with Mean Look', 'That pairing isn')
-    said('PlasticOx_ClairGym', 7, 18, K.KEY_UP, 'OU rules', 'has BATON PASS', 'with Mean Look', 'combination is banned')
+    said('PlasticOx_ClairGym', 22, 56, K.KEY_UP, 'OU rules', 'has BATON PASS', 'with Mean Look', 'combination is banned')
     print('  ok  Ecruteak, Saffron, Blackthorn and Fortree greeters run their tier checks')
     give(SALAMENCE)
     print('  ok  Rustboro guide and Goldenrod greeter name the over-tier SALAMENCE')

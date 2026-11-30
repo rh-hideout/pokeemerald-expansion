@@ -560,7 +560,7 @@ goto_if_unset FLAG_POX_STORY_SPACE_CENTER, Pox_NotReady
 
 msgbox Pox_Text_ClairGuide, MSGBOX_DEFAULT
 
-warp MAP_PLASTIC_OX_CLAIR_GYM, 5, 17
+warp MAP_PLASTIC_OX_CLAIR_GYM, 20, 57
 	waitstate
 
 releaseall

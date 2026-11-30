@@ -50,6 +50,10 @@ REGISTRY: dict[str, tuple[str, str]] = {
     "MossdeepCity_Gym_EventScript_YellowFloorSwitch": ("Gym puzzle", "Tate & Liza Gym floor switch: rotates the arrow tiles."),
     "MossdeepCity_Gym_EventScript_PurpleFloorSwitch": ("Gym puzzle", "Tate & Liza Gym floor switch: rotates the arrow tiles."),
     "MossdeepCity_Gym_EventScript_WarpToEntrance": ("Gym puzzle", "Teleport pad back to the Gym entrance."),
+    "PlasticOx_ClairGym_TriggerBridge1": ("Gym puzzle", "Clair's lava hall: the stone row inside the door lowers the first bridge (VAR_POX_BLACKTHORN_GYM_STATE 0 -> 1)."),
+    "PlasticOx_ClairGym_TriggerBridge2": ("Gym puzzle", "Clair's lava hall: the west landing lowers the second bridge (VAR_POX_BLACKTHORN_GYM_STATE 1 -> 2)."),
+    "PlasticOx_ClairGym_TriggerBridge3": ("Gym puzzle", "Clair's lava hall: the east turn lowers the third bridge (VAR_POX_BLACKTHORN_GYM_STATE 2 -> 3)."),
+    "PlasticOx_ClairGym_TriggerBridge4": ("Gym puzzle", "Clair's lava hall: the row below her dais lowers the last bridge (VAR_POX_BLACKTHORN_GYM_STATE 3 -> 4)."),
     # League
     "PoxLeague_Checkpoint": ("League", "Ecruteak-Route 38 gatehouse checkpoint: all eight Badges open the way to Victory Road."),
     "PoxLeague_Return": ("League", "Victory Road's south exit returns to the Ecruteak gatehouse."),
