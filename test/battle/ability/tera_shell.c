@@ -44,6 +44,7 @@ SINGLE_BATTLE_TEST("Tera Shell makes all hits of multi-hit moves against Terapag
     s16 secondHit;
 
     GIVEN {
+        ASSUME(GetMoveStrikeCount(MOVE_DOUBLE_HIT) == 2);
         PLAYER(SPECIES_TERAPAGOS_TERASTAL) { Ability(ABILITY_TERA_SHELL); }
         OPPONENT(SPECIES_WOBBUFFET);
     } WHEN {
@@ -91,6 +92,7 @@ DOUBLE_BATTLE_TEST("Tera Shell only makes the first hit of a double battle turn 
 DOUBLE_BATTLE_TEST("Tera Shell only makes the first hit against Terapagos from a multi-target move not very effective")
 {
     GIVEN {
+        ASSUME(GetMoveTarget(MOVE_BLIZZARD) == TARGET_BOTH);
         PLAYER(SPECIES_TERAPAGOS_TERASTAL) { Ability(ABILITY_TERA_SHELL); }
         PLAYER(SPECIES_WOBBUFFET);
         OPPONENT(SPECIES_WOBBUFFET);
@@ -111,6 +113,7 @@ DOUBLE_BATTLE_TEST("Tera Shell only makes the first hit against Terapagos from a
 SINGLE_BATTLE_TEST("Tera Shell respects immunity")
 {
     GIVEN {
+        ASSUME(GetMoveType(MOVE_SHADOW_BALL) == TYPE_GHOST);
         PLAYER(SPECIES_TERAPAGOS_TERASTAL) { Ability(ABILITY_TERA_SHELL); }
         OPPONENT(SPECIES_WOBBUFFET);
     } WHEN {
@@ -161,7 +164,7 @@ SINGLE_BATTLE_TEST("Tera Shell overrides Tar Shot's increased Fire-type effectiv
         ASSUME(GetMoveEffect(MOVE_TAR_SHOT) == EFFECT_TAR_SHOT);
         ASSUME(GetMoveType(MOVE_EMBER) == TYPE_FIRE);
         PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_TERAPAGOS_TERASTAL) { Ability(ABILITY_TERA_SHELL); HP(100); MaxHP(100); }
+        OPPONENT(SPECIES_TERAPAGOS_TERASTAL) { Ability(ABILITY_TERA_SHELL); }
     } WHEN {
         TURN {
             if (tarShot)
