@@ -123,6 +123,77 @@ def find_daycare(g, p0, p1):
                 offspring=m0 + 2 * size, counter=m0 + 2 * size + 4)
 
 
+YARD = ((41, 30), (43, 30))       # Route34 yard objects (map.json VAR_0/VAR_1)
+
+
+def yard(g):
+    """Tiles of active object events standing on the day-care yard spots."""
+    base, size = g.syms['gObjectEvents'], g.sizes['gObjectEvents'] // 16
+    found = set()
+    for i in range(16):
+        o = base + i * size
+        if not g.u8(o) & 1:
+            continue
+        xy = (g.u16(o + 0x10) - 7, g.u16(o + 0x12) - 7)
+        if xy in YARD:
+            found.add(xy)
+    return found
+
+
+def look_at_yard(g, name):
+    navigate(g, (40, 32))
+    g.frame(30)
+    g.shot(name)
+
+
+def enter(g, route34):
+    navigate(g, (33, 32))
+    for _ in range(30):
+        g.tap(K.KEY_UP, hold=8, wait=18)
+        if (g.state()['group'], g.state()['num']) != route34:
+            break
+    assert (g.state()['group'], g.state()['num']) != route34, 'door never warped: ' + g.describe()
+    g.frame(150)
+    return (g.state()['group'], g.state()['num'])
+
+
+def leave(g, route34):
+    navigate(g, (2, 7))
+    for _ in range(30):
+        g.tap(K.KEY_DOWN, hold=8, wait=18)
+        if (g.state()['group'], g.state()['num']) == route34:
+            break
+    assert (g.state()['group'], g.state()['num']) == route34, g.describe()
+    g.frame(150)
+
+
+def deposit(g, more):
+    """Talk to the lady and leave party slot 0 via the storage-style chooser."""
+    navigate(g, (2, 4))
+    g.clear_text()
+    res = talk(g, K.KEY_UP, stop_at='Which')
+    seen = res['text']
+    g.frame(150)                          # let "Which..." finish printing
+    for key in ('A', 'UP', 'UP', 'A', 'A', 'A'):  # open, PARTY POKEMON, slot 0, SELECT
+        g.tap(getattr(K, 'KEY_' + key), hold=2, wait=60)
+        g.frame(60)
+    for _ in range(80):
+        t = g.text()
+        if t and seen[-1] != t:
+            seen.append(t)
+        if g.u8(g.syms['sGlobalScriptContextStatus']) == 2:
+            break
+        if 'one more' in t and not more:
+            g.frame(60)
+            g.tap(K.KEY_DOWN, hold=2, wait=20)   # NO
+            g.tap(K.KEY_A, hold=2, wait=30)
+            g.clear_text()
+            continue
+        g.tap(K.KEY_A, hold=2, wait=30)
+    settle(g)
+    return seen
+
+
 def main():
     static_checks()
     g = SudoGame()
@@ -146,59 +217,27 @@ def main():
     assert 'count heads' in text_log(res), res
     print('ok  keeper idle line:', res['text'][0][:40])
 
-    # Walk in through the door.
-    g.tap(K.KEY_DOWN, hold=2, wait=10)
-    navigate(g, (33, 32))
-    room = None
-    for _ in range(30):
-        g.tap(K.KEY_UP, hold=8, wait=18)
-        if (g.state()['group'], g.state()['num']) != route34:
-            room = (g.state()['group'], g.state()['num'])
-            break
-    assert room, 'door never warped: ' + g.describe()
-    g.frame(150)
+    # Walk in, leave ONE Pokemon (answer NO to "one more"), walk out.
+    room = enter(g, route34)
     print('ok  walked into the day-care:', g.describe())
-
-    # Deposit two: the lady's YES -> party menu -> A twice over.
-    navigate(g, (2, 4))
-    g.clear_text()
-    res = talk(g, K.KEY_UP, stop_at='Which')
-    seen = res['text']
-    for n in range(2):
-        # storage-style chooser: open, UP UP to PARTY POKEMON, pick slot 0, SELECT
-        g.frame(150)                          # let "Which..." finish printing
-        for ki, key in enumerate(('A', 'UP', 'UP', 'A', 'A', 'A')):
-            g.tap(getattr(K, 'KEY_' + key), hold=2, wait=60)
-            g.frame(60)
-        for _ in range(60):
-            t = g.text()
-            if t and seen[-1] != t:
-                seen.append(t)
-            if 'one more' in t or g.u8(g.syms['sGlobalScriptContextStatus']) == 2:
-                break
-            g.tap(K.KEY_A, hold=2, wait=30)
-        if n == 0:
-            g.frame(60)
-            g.tap(K.KEY_A, hold=2, wait=30)      # YES, raise one more
-            for _ in range(30):
-                if 'Which' in g.text():
-                    break
-                g.tap(K.KEY_A, hold=2, wait=30)
-    settle(g)
-    g.shot('daycare_deposit')
-    assert g.count() == 2, (g.count(), seen, [g.u8(party_mon(g, i) + 19) for i in range(4)])
-    print('ok  deposited two Pokemon, party now', g.count())
-
-    # Walk back out (both directions covered).
-    navigate(g, (2, 7))
-    for _ in range(30):
-        g.tap(K.KEY_DOWN, hold=8, wait=18)
-        if (g.state()['group'], g.state()['num']) == route34:
-            break
-    assert (g.state()['group'], g.state()['num']) == route34, g.describe()
-    g.frame(150)
+    deposit(g, more=False)
+    assert g.count() == 3, g.count()
+    leave(g, route34)
     assert pos(g) == DOOR or pos(g) == (DOOR[0], DOOR[1] + 1), pos(g)
     print('ok  walked out onto Route 34 at', pos(g))
+    assert yard(g) == {YARD[0]}, yard(g)
+    look_at_yard(g, 'daycare_yard_one')
+    print('ok  yard shows the one deposited Pokemon at', YARD[0])
+
+    # Second Pokemon: both appear in the yard.
+    enter(g, route34)
+    deposit(g, more=False)
+    assert g.count() == 2, g.count()
+    print('ok  deposited two Pokemon, party now', g.count())
+    leave(g, route34)
+    assert yard(g) == set(YARD), yard(g)
+    look_at_yard(g, 'daycare_yard_two')
+    print('ok  yard shows both deposited Pokemon at', sorted(YARD))
 
     # Compatibility line from the keeper.
     navigate(g, (32, 34))
@@ -244,12 +283,7 @@ def main():
 
     # Level gain and paid retrieval.
     run_code(g, opcode(g, 'addmoney') + struct.pack('<IB', 50000, 0))
-    navigate(g, (33, 32))
-    for _ in range(30):
-        g.tap(K.KEY_UP, hold=8, wait=18)
-        if (g.state()['group'], g.state()['num']) == room:
-            break
-    g.frame(150)
+    enter(g, route34)
     dc = find_daycare(g, p0, p1)
     for i in range(2):                       # 20000 steps = 20000 Exp. points
         g.write(dc['steps'][i], 20000, 4)
@@ -265,7 +299,11 @@ def main():
     levels = [party_level(g, i) for i in (3, 4)]
     assert all(l > 20 for l in levels), (levels, log)
     print('ok  both Pokemon bought back, levels now', levels)
-    print('PASS day-care: deposit, compatibility, egg, hatch, level gain, retrieval')
+    leave(g, route34)
+    assert yard(g) == set(), yard(g)
+    look_at_yard(g, 'daycare_yard_empty')
+    print('ok  yard is empty again after both were withdrawn')
+    print('PASS day-care: deposit, yard display, compatibility, egg, hatch, level gain, retrieval')
 
 
 if __name__ == '__main__':

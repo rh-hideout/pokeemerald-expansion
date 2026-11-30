@@ -1095,6 +1095,7 @@ PoxRegion_Arrival_Route33_hns_End::
 	end
 
 PoxRegion_Arrival_Route34_hns::
+	call Route34_EventScript_ShowDaycareMons
 PoxRegion_Arrival_Route34_hns_End::
 	end
 

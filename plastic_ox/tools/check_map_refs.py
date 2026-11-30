@@ -78,7 +78,7 @@ def check(map_name: str, data: dict, maps: dict, labels: set[str], script_text: 
     ids = {m["id"] for m in maps.values()}
 
     def check_ref(kind: str, label: str, where: str) -> None:
-        if not label or label in ("0x0", "0"):
+        if not label or label in ("0x0", "0", "NULL"):
             return
         if label.startswith("0x"):
             return

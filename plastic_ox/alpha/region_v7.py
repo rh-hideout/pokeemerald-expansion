@@ -870,6 +870,9 @@ def apply_region(read, put):
         if name=='Route24_hns':
             # The beaten Rocket walked off toward Rustboro; keep him gone.
             body+='\tcall_if_defeated TRAINER_PLASTIC_OX_ROUTE24_ROCKET, Route24_EventScript_HideRocket\n'
+        if name=='Route34_hns':
+            # Day-care yard: show the deposited Pokemon (Route117 parity).
+            body+='\tcall Route34_EventScript_ShowDaycareMons\n'
         if name.startswith('PlasticOx_Route20'):
             body+='\tcall_if_unset FLAG_STOPPED_SEAFOAM_B3F_CURRENT, Route20_EventScript_ResetSeafoamBouldersForB3F\n\tcall_if_unset FLAG_STOPPED_SEAFOAM_B4F_CURRENT, Route20_EventScript_ResetSeafoamBouldersForB4F\n'
         body+=callback+'_End::\n\tend'

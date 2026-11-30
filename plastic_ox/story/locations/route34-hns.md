@@ -71,4 +71,4 @@ Saffron's north road. It replaced the empty Kanto Route 5 on the way to Meteor F
 
 - Should Route 34 get trainers to match Route 115's OU band, or stay a breather between Saffron and the beach dojo? Recommend a breather: Route 115 already has ten.
 - Move the south-strip cooltrainers up onto the road, or delete them?
-- Day-care: resolved, wired as a real one. Should the two deposited Pokémon show in the yard (Route 117's `getdaycaregfx` pen objects)?
+- Day-care: resolved, wired as a real one. The deposited Pokémon stand in the fenced flower yard east of the house at `(41,30)` and `(43,30)` (`LOCALID_ROUTE34_DAYCARE_MON_0/1`, `FLAG_TEMP_1/2`, shown by `Route34_EventScript_ShowDaycareMons` from the generated arrival callback).
