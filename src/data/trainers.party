@@ -7650,13 +7650,35 @@ Music: Intense
 Double Battle: No
 AI: Check Bad Move
 
-Altaria
-Level: 37
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Altaria @ Leftovers
+Level: 53
+Ability: Natural Cure
+EVs: 248 HP / 44 Def / 216 SpD
+Calm Nature
+- Toxic
+- Fire Blast
+- Hyper Beam
+- Rest
 
-Vibrava
-Level: 37
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Flygon @ Choice Band
+Level: 53
+Ability: Levitate
+EVs: 252 Atk / 4 SpA / 252 Spe
+Jolly Nature
+- Earthquake
+- Rock Slide
+- Hidden Power
+- Hyper Beam
+
+Glalie @ Leftovers
+Level: 52
+Ability: Inner Focus
+EVs: 252 HP / 4 Atk / 252 Spe
+Jolly Nature
+- Explosion
+- Earthquake
+- Hidden Power
+- Toxic
 
 === TRAINER_NICOLAS_2 ===
 Name: NICOLAS
@@ -13288,21 +13310,35 @@ Music: Intense
 Double Battle: Yes
 AI: Basic Trainer
 
-Medicham
-Level: 39
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-- Psychic
-- Fire Punch
-- Psych Up
-- Protect
+Medicham @ Choice Band
+Level: 54
+Ability: Pure Power
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Brick Break
+- Shadow Ball
+- Rock Slide
+- Hyper Beam
 
-Hariyama
-Level: 39
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-- Focus Punch
-- Rock Tomb
+Hariyama @ Leftovers
+Level: 54
+Ability: Guts
+EVs: 252 Atk / 228 Def / 28 Spe
+Adamant Nature
+- Hyper Beam
+- Brick Break
+- Knock Off
+- Hidden Power
+
+Pelipper @ Leftovers
+Level: 53
+Ability: Keen Eye
+EVs: 252 HP / 252 Def / 4 Spe
+Bold Nature
+- Surf
+- Ice Beam
 - Rest
-- Belly Drum
+- Sleep Talk
 
 === TRAINER_JOHN_AND_JAY_2 ===
 Name: JOHN & JAY
@@ -23987,4 +24023,179 @@ Modest Nature
 - Light Screen
 - Counter
 - Toxic
+
+=== TRAINER_PLASTIC_OX_BLACKTHORN_TOBIN ===
+Name: TOBIN
+Class: Cooltrainer
+Pic: Cooltrainer M
+Gender: Male
+Music: Cool
+Double Battle: No
+AI: Basic Trainer / Smart Switching / PP Stall Prevention
+
+Altaria @ Leftovers
+Level: 54
+Ability: Natural Cure
+EVs: 188 HP / 252 Atk / 44 Def / 24 Spe
+Adamant Nature
+- Dragon Dance
+- Hidden Power
+- Earthquake
+- Rest
+
+Lanturn @ Leftovers
+Level: 54
+Ability: Volt Absorb
+EVs: 40 HP / 252 SpA / 216 SpD
+Modest Nature
+- Thunderbolt
+- Surf
+- Rest
+- Sleep Talk
+
+=== TRAINER_PLASTIC_OX_BLACKTHORN_MAREN ===
+Name: MAREN
+Class: Cooltrainer
+Pic: Cooltrainer F
+Gender: Female
+Music: Cool
+Double Battle: No
+AI: Basic Trainer / Smart Switching / PP Stall Prevention
+
+Milotic @ Leftovers
+Level: 55
+Ability: Marvel Scale
+EVs: 252 HP / 252 Def / 4 SpA
+Bold Nature
+- Surf
+- Recover
+- Toxic
+- Refresh
+
+Sharpedo @ Salac Berry
+Level: 54
+Ability: Rough Skin
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Surf
+- Ice Beam
+- Crunch
+- Endure
+
+Whiscash @ Leftovers
+Level: 54
+Ability: Oblivious
+EVs: 172 HP / 160 Atk / 176 Spe
+Naughty Nature
+- Earthquake
+- Hidden Power
+- Ice Beam
+- Toxic
+
+=== TRAINER_PLASTIC_OX_BLACKTHORN_KEIRAN ===
+Name: KEIRAN
+Class: Cooltrainer
+Pic: Cooltrainer M
+Gender: Male
+Music: Cool
+Double Battle: No
+AI: Basic Trainer / Smart Switching / PP Stall Prevention
+
+Flygon @ Leftovers
+Level: 55
+Ability: Levitate
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Earthquake
+- Rock Slide
+- Hidden Power
+- Dragon Claw
+
+Aerodactyl @ Choice Band
+Level: 55
+Ability: Rock Head
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Rock Slide
+- Double-Edge
+- Earthquake
+- Hidden Power
+
+Arcanine @ Choice Band
+Level: 55
+Ability: Intimidate
+EVs: 184 HP / 252 Atk / 72 Spe
+Adamant Nature
+- Extreme Speed
+- Iron Tail
+- Hidden Power
+- Overheat
+
+=== TRAINER_PLASTIC_OX_BLACKTHORN_ANSEL ===
+Name: ANSEL
+Class: Cooltrainer
+Pic: Cooltrainer M
+Gender: Male
+Music: Cool
+Double Battle: No
+AI: Basic Trainer / Smart Switching / PP Stall Prevention
+
+Dragonite @ Leftovers
+Level: 56
+Ability: Inner Focus
+EVs: 120 HP / 64 Atk / 252 SpA / 68 SpD / 4 Spe
+Brave Nature
+- Flamethrower
+- Focus Punch
+- Thunderbolt
+- Ice Beam
+
+Skarmory @ Leftovers
+Level: 56
+Ability: Keen Eye
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Spikes
+- Double-Edge
+- Hidden Power
+- Taunt
+
+=== TRAINER_PLASTIC_OX_BLACKTHORN_SERA ===
+Name: SERA
+Class: Cooltrainer
+Pic: Cooltrainer F
+Gender: Female
+Music: Cool
+Double Battle: No
+AI: Basic Trainer / Smart Switching / PP Stall Prevention
+
+Kingdra @ Lum Berry
+Level: 57
+Ability: Swift Swim
+EVs: 104 HP / 252 SpA / 152 Spe
+Modest Nature
+- Rain Dance
+- Surf
+- Ice Beam
+- Hidden Power
+
+Lapras @ Leftovers
+Level: 56
+Ability: Water Absorb
+EVs: 252 HP / 164 Def / 92 SpA
+Bold Nature
+- Ice Beam
+- Thunderbolt
+- Toxic
+- Roar
+
+Altaria @ Leftovers
+Level: 56
+Ability: Natural Cure
+EVs: 188 HP / 252 Atk / 44 Def / 24 Spe
+Adamant Nature
+- Dragon Dance
+- Hidden Power
+- Earthquake
+- Rest
 

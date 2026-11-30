@@ -289,7 +289,8 @@ def apply_region(read, put):
                         o['trainer_type']='TRAINER_TYPE_NONE'
                 if 'WANDER' in o.get('movement_type',''):
                     o['movement_type']='MOVEMENT_TYPE_FACE_DOWN'
-                if o.get('script')=='0x0' or any(x in o.get('script','') for x in ['Wally','Cozmo','Kecleon','BridgeAqua']):
+                # COZMO stays: Meteor Falls 1F gives him Plastic Ox lines (2026-11-30).
+                if o.get('script')=='0x0' or any(x in o.get('script','') for x in ['Wally','Kecleon','BridgeAqua']):
                     o['flag']='FLAG_POX_HIDE_UNUSED_ACTOR'
                 # Route 119's invisible KECLEON stay, revealed with the DEVON
                 # SCOPE that LINDEN hands over after Winona (as in Emerald).

@@ -11315,6 +11315,20 @@
       "include_in_versions": [
         "emerald"
       ]
+    },
+    {
+      "id": "LAYOUT_BLACKTHORN_CITY_GYM_HNS",
+      "name": "BlackthornCity_Gym_hns_Layout",
+      "width": 41,
+      "height": 60,
+      "primary_tileset": "gTileset_Johto_Building_Hns",
+      "secondary_tileset": "gTileset_BlackthornGym_Hns",
+      "border_filepath": "data/layouts/BlackthornCity_Gym_hns/border.bin",
+      "blockdata_filepath": "data/layouts/BlackthornCity_Gym_hns/map.bin",
+      "layout_version": "hns",
+      "include_in_versions": [
+        "emerald"
+      ]
     }
   ]
 }

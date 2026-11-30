@@ -528,13 +528,27 @@ def travel_tests():
         assert any(g.collision_at(x+dx,y+dy)[0]==0 for dx,dy in [(0,1),(0,-1),(1,0),(-1,0)]),(name,'isolated landing')
         g.shot('story_'+name+'.png')
         print(name+': '+g.describe()+' PASS',flush=True)
+        if dest=='PlasticOx_ClairGym':
+            # CLAIR's lava hall: her dais is behind four bridges that the player
+            # lowers on foot (test_blackthorn_gym.py walks them). Lower them all
+            # and reload so the reachability check sees the finished floor.
+            g.setvar(0x4091,4)   # VAR_POX_BLACKTHORN_GYM_STATE
+            g.warp(dest,x,y)
+            g.frame(60)
         if dest.startswith('PlasticOx_'):
             data=json.loads((ROOT/'data/maps'/dest/'map.json').read_text())
             for obj in data['object_events']:
+                if obj['script']=='0x0':
+                    continue   # scenery (the dragons on CLAIR's ledges), not an NPC
                 ox,oy=obj['x'],obj['y']
                 path=find_path_elev(g,lambda x,y,_w,_h:abs(x-ox)+abs(y-oy)==1)
                 assert path,(dest,'unreachable NPC',obj['script'],ox,oy)
-            exit_obj=next(o for o in data['object_events'] if o['script']=='Pox_'+dest[10:]+'Exit')
+            exit_obj=next((o for o in data['object_events'] if o['script']=='Pox_'+dest[10:]+'Exit'),None)
+            if exit_obj is None:
+                # Halls with a real door back to town (CLAIR's) have no exit guide.
+                assert data['warp_events'],(dest,'neither an exit guide nor a door')
+                print(dest+': every NPC approachable; leaves by its own door PASS',flush=True)
+                continue
             ox,oy=exit_obj['x'],exit_obj['y']
             path=find_path_elev(g,lambda x,y,_w,_h:abs(x-ox)+abs(y-oy)==1)
             navigate(g,path[-1])

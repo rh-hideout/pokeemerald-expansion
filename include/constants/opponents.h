@@ -993,14 +993,19 @@
 #define TRAINER_PLASTIC_OX_MANSION_BRAYDON 984
 #define TRAINER_PLASTIC_OX_MANSION_LEWIS 985
 #define TRAINER_PLASTIC_OX_MANSION_IVAN 986
+#define TRAINER_PLASTIC_OX_BLACKTHORN_TOBIN 987
+#define TRAINER_PLASTIC_OX_BLACKTHORN_MAREN 988
+#define TRAINER_PLASTIC_OX_BLACKTHORN_KEIRAN 989
+#define TRAINER_PLASTIC_OX_BLACKTHORN_ANSEL 990
+#define TRAINER_PLASTIC_OX_BLACKTHORN_SERA 991
 // End Plastic Ox story trainers.
 
 // Plastic Ox trainer victories above ID 856 use the reserved general flags in
 // constants/flags.h, preserving the original system-flag and save-block layout.
 // Keep new IDs below the end of that reserved range.
 
-#define TRAINERS_COUNT_EMERALD 987
-#define MAX_TRAINERS_COUNT_EMERALD 987
+#define TRAINERS_COUNT_EMERALD 992
+#define MAX_TRAINERS_COUNT_EMERALD 992
 
 #if IS_FRLG
 #define TRAINERS_COUNT                      TRAINERS_COUNT_FRLG

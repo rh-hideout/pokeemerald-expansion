@@ -362,7 +362,11 @@ ROOM_OVERRIDES = {
     'WhitneyGym': dict(boss_gfx='OBJ_EVENT_GFX_WHITNEY_HNS', boss_flag='0', exit_guide=False,
                        doors=[(5, 19, 0, 'GoldenrodCity_hns', '5'), (6, 19, 0, 'GoldenrodCity_hns', '5')]),
     'MortyGym': dict(doors=[(5, 19, 0, 'EcruteakCity_hns', '4'), (6, 19, 0, 'EcruteakCity_hns', '4')]),
-    'ClairGym': dict(doors=[(5, 19, 3, 'BlackthornCity_hns', '2'), (6, 19, 3, 'BlackthornCity_hns', '2')]),
+    # CLAIR's Gym is the HNS lava hall with its four bridges (2026-11-30); the
+    # puzzle, the Gym trainers and the statues are blackthorn.py's.
+    'ClairGym': dict(layout='LAYOUT_BLACKTHORN_CITY_GYM_HNS', music='MUS_RG_GYM', exit_guide=False,
+                     boss_gfx='OBJ_EVENT_GFX_CLAIR_HNS', boss_xy=(20, 5), greeter_xy=(22, 55),
+                     doors=[(20, 58, 0, 'BlackthornCity_hns', '2')]),
     'DanceTheater': dict(layout='LAYOUT_ECRUTEAK_CITY_THEATER_HNS', music='MUS_RG_CELADON',
                          battle_scene='MAP_BATTLE_SCENE_NORMAL',
                          doors=[(10, 17, 0, 'EcruteakCity_hns', '3')]),
@@ -455,6 +459,8 @@ def room(name, parent, boss, source="RustboroCity_Gym", objects=None, return_xy=
         data["object_events"][0]["graphics_id"] = over['boss_gfx']
     if 'boss_flag' in over:
         data["object_events"][0]["flag"] = over['boss_flag']
+    if 'boss_xy' in over:
+        data["object_events"][0]["x"], data["object_events"][0]["y"] = over['boss_xy']
     data["warp_events"] = [dict(x=x, y=y, elevation=e, dest_map=mapid(town), dest_warp_id=w)
                            for x, y, e, town, w in over.get('doors', [])]
     if over.get('retired'):
@@ -462,7 +468,7 @@ def room(name, parent, boss, source="RustboroCity_Gym", objects=None, return_xy=
     elif over.get('exit_guide', True):
         data["object_events"].append(npc(name + "Exit", 4, 17))
     if name in GREETER_HALLS:
-        greeter = npc(name + "Greeter", 7, 17, 'OBJ_EVENT_GFX_GYM_GUY', '0')
+        greeter = npc(name + "Greeter", *over.get('greeter_xy', (7, 17)), 'OBJ_EVENT_GFX_GYM_GUY', '0')
         greeter['script'] = dest + '_EventScript_Greeter'
         data["object_events"].append(greeter)
     save_map(dest, data)
@@ -484,7 +490,11 @@ def guide(mapname, index, name, destination, text, prerequisites=()):
         emit('Pox_WhitneyGuide::\n\tmsgbox Pox_Text_WhitneyGuide, MSGBOX_NPC\n\tend')
         speech('Pox_Text_WhitneyGuide', "I like watching the GYM challengers.|WHITNEY always gives them a tough battle!")
         return
-    travel(name, destination, 5, 17, text, prerequisites)
+    travel(name, destination, *GUIDE_ARRIVAL.get(name, (5, 17)), text, prerequisites)
+
+
+# Where a guide sets the player down inside a hall that is not the 11x20 room.
+GUIDE_ARRIVAL = {'ClairGuide': (20, 57)}
 
 
 starter = "FLAG_POX_STORY_STARTER"

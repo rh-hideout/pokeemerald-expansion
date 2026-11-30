@@ -11,6 +11,10 @@ Plastic Ox maps in gMapGroup_PlasticOxInteriors:
   BlackthornCity_House3_hns  (10,49)  the move deleter and the move tutor
   BlackthornCity_Mart_hns    (16,48)  late-game stock
 
+It also copies the donor Gym's layout, LAYOUT_BLACKTHORN_CITY_GYM_HNS (the
+lava hall with CLAIR's four bridges), which PlasticOx_ClairGym uses; the map
+itself stays the build_story.py room and blackthorn.py fills it in.
+
 Objects are re-authored (donor trades and flags are not imported); each
 interior's door returns to its own Blackthorn warp, which
 plastic_ox/alpha/blackthorn.py installs. Scripts are authored by hand and
@@ -63,6 +67,7 @@ OBJECTS = {
     ],
 }
 MUSIC = {"BlackthornCity_Mart_hns": "MUS_RG_CELADON"}
+GYM_LAYOUT = "LAYOUT_BLACKTHORN_CITY_GYM_HNS"
 
 
 def load(path):
@@ -84,6 +89,21 @@ def main():
     donor_layouts = {l["id"]: l for l in load(donor / "data/layouts/layouts.json")["layouts"] if "id" in l}
     groups = load(ROOT / "data/maps/map_groups.json")
     event_scripts = (ROOT / "data/event_scripts.s").read_text()
+    def import_layout(layout_id):
+        layout = copy.deepcopy(donor_layouts[layout_id])
+        layout.pop("game_version", None)
+        layout["layout_version"] = "hns"
+        layout["include_in_versions"] = ["emerald"]
+        for key in ("border_filepath", "blockdata_filepath"):
+            dst = ROOT / layout[key]
+            if not dst.exists():
+                dst.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(donor / layout[key], dst)
+        if layout["id"] not in have:
+            layouts["layouts"].append(layout)
+            have.add(layout["id"])
+
+    import_layout(GYM_LAYOUT)
     for name, (_door, warp_id) in INTERIORS.items():
         src = load(donor / "data/maps" / name / "map.json")
         layout = copy.deepcopy(donor_layouts[src["layout"]])

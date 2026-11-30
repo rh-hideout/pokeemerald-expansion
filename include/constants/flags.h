@@ -1360,7 +1360,8 @@
 // 0x4A0 run ends exactly at ID 952 and the Sage range is not for Gym staff.
 // The Weather Institute's Devon trial (957) uses the next appended POX flag.
 // RED on the Cerulean Cave summit (958) uses FLAG_POX_TRAINER_RED.
-// IDs 975+ (Kanto trainers moved off FRLG ids) use POX_KANTO_TRAINER_FLAGS.
+// IDs 975+ (Kanto trainers moved off FRLG ids, then the Blackthorn Gym staff at
+// 987-991) use POX_KANTO_TRAINER_FLAGS.
 #define TRAINER_FLAG(id) \
     ((!IS_FRLG && (id) >= POX_KANTO_TRAINER_ID_START && (id) < POX_KANTO_TRAINER_ID_START + POX_KANTO_TRAINER_FLAGS_COUNT) \
         ? (POX_KANTO_TRAINER_FLAGS_START + (id) - POX_KANTO_TRAINER_ID_START) : \

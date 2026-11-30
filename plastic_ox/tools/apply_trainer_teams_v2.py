@@ -1068,6 +1068,12 @@ LATE_SALTS = {"TRAINER_PLASTIC_OX_TOWERGRUNT3": 3000,
               "TRAINER_PLASTIC_OX_ECRUTEAK_RIN": 3012,
               "TRAINER_PLASTIC_OX_DOJO_KENJI": 3018,
               "TRAINER_PLASTIC_OX_DOJO_NOB": 3021}
+# Blackthorn Gym staff and the Meteor Falls 1F 2R pair (2026-11-30) come after
+# every salt above, so adding them reshuffles nobody.
+LATE_SALTS.update({name: 3200 + 3 * i for i, name in enumerate([
+    "TRAINER_PLASTIC_OX_BLACKTHORN_TOBIN", "TRAINER_PLASTIC_OX_BLACKTHORN_MAREN",
+    "TRAINER_PLASTIC_OX_BLACKTHORN_KEIRAN", "TRAINER_PLASTIC_OX_BLACKTHORN_ANSEL",
+    "TRAINER_PLASTIC_OX_BLACKTHORN_SERA", "TRAINER_NICOLAS_1", "TRAINER_JOHN_AND_JAY_1"])})
 # The southern-sea trainers (Routes 20 and 21) arrived after that, in map order.
 LATE_SALTS.update({name: 3024 + 3 * i for i, name in enumerate([
     "TRAINER_WADE", "TRAINER_CARTER", "TRAINER_SPENCER", "TRAINER_BETH",
@@ -1173,6 +1179,25 @@ ROSTERS["TRAINER_PLASTIC_OX_ECRUTEAK_GENZO"] = ("gym3", [
     ("SPECIES_PUPITAR", 27), ("SPECIES_SABLEYE", 26), ("SPECIES_TORKOAL", 25)])
 ROSTERS["TRAINER_PLASTIC_OX_ECRUTEAK_RIN"] = ("gym3", [
     ("SPECIES_HAUNTER", 27), ("SPECIES_DUSKULL", 26), ("SPECIES_PIDGEOT", 27)])
+
+# Blackthorn Gym staff: OU teams of two or three below CLAIR's 58-59, in
+# walking order (first landing, east turn, the pair before her dais).
+ROSTERS["TRAINER_PLASTIC_OX_BLACKTHORN_TOBIN"] = ("blackthorn", [
+    ("SPECIES_ALTARIA", 54), ("SPECIES_LANTURN", 54)])
+ROSTERS["TRAINER_PLASTIC_OX_BLACKTHORN_MAREN"] = ("blackthorn", [
+    ("SPECIES_MILOTIC", 55), ("SPECIES_SHARPEDO", 54), ("SPECIES_WHISCASH", 54)])
+ROSTERS["TRAINER_PLASTIC_OX_BLACKTHORN_KEIRAN"] = ("blackthorn", [
+    ("SPECIES_FLYGON", 55), ("SPECIES_AERODACTYL", 55), ("SPECIES_ARCANINE", 55)])
+ROSTERS["TRAINER_PLASTIC_OX_BLACKTHORN_ANSEL"] = ("blackthorn", [
+    ("SPECIES_DRAGONITE", 56), ("SPECIES_SKARMORY", 56)])
+ROSTERS["TRAINER_PLASTIC_OX_BLACKTHORN_SERA"] = ("blackthorn", [
+    ("SPECIES_KINGDRA", 57), ("SPECIES_LAPRAS", 56), ("SPECIES_ALTARIA", 56)])
+# Meteor Falls 1F 2R, the cave's two fights on the way down to Blackthorn:
+# rescaled from vanilla Lv 37-39 to the OU stretch after Saffron.
+ROSTERS["TRAINER_NICOLAS_1"] = ("saffron", [
+    ("SPECIES_ALTARIA", 53), ("SPECIES_FLYGON", 53), ("SPECIES_GLALIE", 52)])
+ROSTERS["TRAINER_JOHN_AND_JAY_1"] = ("saffron", [
+    ("SPECIES_MEDICHAM", 54), ("SPECIES_HARIYAMA", 54), ("SPECIES_PELIPPER", 53)])
 
 for trainer, (checkpoint, roster) in list(ROSTERS.items()):
     floor = minimum_level(checkpoint)
