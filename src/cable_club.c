@@ -973,7 +973,6 @@ static void CB2_CableClubTeamSelectionResult(void)
             else
             {
                 gLinkBattleTeamSelectionCount = 0;
-                SetCloseLinkCallback();
                 BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
                 gMain.state = 5;
             }
@@ -987,6 +986,8 @@ static void CB2_CableClubTeamSelectionResult(void)
         }
         break;
     case 5:
+        if (gReceivedRemoteLinkPlayers && IsLinkTaskFinished())
+            SetCloseLinkCallback();
         if (!gPaletteFade.active && !gReceivedRemoteLinkPlayers)
         {
             LoadPlayerParty();

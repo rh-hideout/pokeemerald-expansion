@@ -461,16 +461,6 @@ static const struct WindowTemplate sLinkBattlePartyMenuWindowTemplate[] =
     DUMMY_WIN_TEMPLATE
 };
 
-static const struct WindowTemplate sLinkBattleOpponentWindowTemplates[PARTY_SIZE] =
-{
-    { .bg = 0, .tilemapLeft = 16, .tilemapTop = 2,  .width = 14, .height = 2, .paletteNum = 14, .baseBlock = 0x320 },
-    { .bg = 0, .tilemapLeft = 16, .tilemapTop = 4,  .width = 14, .height = 2, .paletteNum = 14, .baseBlock = 0x33C },
-    { .bg = 0, .tilemapLeft = 16, .tilemapTop = 6,  .width = 14, .height = 2, .paletteNum = 14, .baseBlock = 0x358 },
-    { .bg = 0, .tilemapLeft = 16, .tilemapTop = 8,  .width = 14, .height = 2, .paletteNum = 14, .baseBlock = 0x374 },
-    { .bg = 0, .tilemapLeft = 16, .tilemapTop = 10, .width = 14, .height = 2, .paletteNum = 14, .baseBlock = 0x390 },
-    { .bg = 0, .tilemapLeft = 16, .tilemapTop = 12, .width = 14, .height = 2, .paletteNum = 14, .baseBlock = 0x3AC },
-};
-
 static const struct WindowTemplate sLinkBattleTeamHeaderWindowTemplates[] =
 {
     { .bg = 0, .tilemapLeft = 1,  .tilemapTop = 0, .width = 14, .height = 2, .paletteNum = 14, .baseBlock = 0x3C8 },
