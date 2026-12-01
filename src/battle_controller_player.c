@@ -330,16 +330,16 @@ static void HandleInputChooseAction(u32 battler)
 
         switch (gActionSelectionCursor[battler])
         {
-        case 0: // Top left
+        case 0:
             BtlController_EmitTwoReturnValues(battler, B_COMM_TO_ENGINE, B_ACTION_USE_MOVE, 0);
             break;
-        case 1: // Top right
+        case 1:
             BtlController_EmitTwoReturnValues(battler, B_COMM_TO_ENGINE, B_ACTION_USE_ITEM, 0);
             break;
-        case 2: // Bottom left
+        case 2:
             BtlController_EmitTwoReturnValues(battler, B_COMM_TO_ENGINE, B_ACTION_SWITCH, 0);
             break;
-        case 3: // Bottom right
+        case 3:
             BtlController_EmitTwoReturnValues(battler, B_COMM_TO_ENGINE, B_ACTION_RUN, 0);
             break;
         }
@@ -347,7 +347,7 @@ static void HandleInputChooseAction(u32 battler)
     }
     else if (JOY_NEW(DPAD_LEFT))
     {
-        if (gActionSelectionCursor[battler] & 1) // if is B_ACTION_USE_ITEM or B_ACTION_RUN
+        if (gActionSelectionCursor[battler] & 1)
         {
             PlaySE(SE_SELECT);
             ActionSelectionDestroyCursorAt(gActionSelectionCursor[battler]);
@@ -357,7 +357,7 @@ static void HandleInputChooseAction(u32 battler)
     }
     else if (JOY_NEW(DPAD_RIGHT))
     {
-        if (!(gActionSelectionCursor[battler] & 1)) // if is B_ACTION_USE_MOVE or B_ACTION_SWITCH
+        if (!(gActionSelectionCursor[battler] & 1))
         {
             PlaySE(SE_SELECT);
             ActionSelectionDestroyCursorAt(gActionSelectionCursor[battler]);
@@ -367,7 +367,7 @@ static void HandleInputChooseAction(u32 battler)
     }
     else if (JOY_NEW(DPAD_UP))
     {
-        if (gActionSelectionCursor[battler] & 2) // if is B_ACTION_SWITCH or B_ACTION_RUN
+        if (gActionSelectionCursor[battler] & 2)
         {
             PlaySE(SE_SELECT);
             ActionSelectionDestroyCursorAt(gActionSelectionCursor[battler]);
@@ -377,7 +377,7 @@ static void HandleInputChooseAction(u32 battler)
     }
     else if (JOY_NEW(DPAD_DOWN))
     {
-        if (!(gActionSelectionCursor[battler] & 2)) // if is B_ACTION_USE_MOVE or B_ACTION_USE_ITEM
+        if (!(gActionSelectionCursor[battler] & 2))
         {
             PlaySE(SE_SELECT);
             ActionSelectionDestroyCursorAt(gActionSelectionCursor[battler]);
@@ -392,7 +392,7 @@ static void HandleInputChooseAction(u32 battler)
          && !(gAbsentBattlerFlags & (1u << GetBattlerAtPosition(B_POSITION_PLAYER_LEFT)))
          && !(gBattleTypeFlags & BATTLE_TYPE_MULTI))
         {
-            // Return item to bag if partner had selected one (if consumable).
+
             if (gBattleResources->bufferA[battler][1] == B_ACTION_USE_ITEM && GetItemConsumability(itemId))
             {
                 AddBagItem(itemId, 1);
@@ -403,7 +403,7 @@ static void HandleInputChooseAction(u32 battler)
         }
         else if (B_QUICK_MOVE_CURSOR_TO_RUN)
         {
-            if (!(gBattleTypeFlags & BATTLE_TYPE_TRAINER)) // If wild battle, pressing B moves cursor to "Run".
+            if (!(gBattleTypeFlags & BATTLE_TYPE_TRAINER))
             {
                 PlaySE(SE_SELECT);
                 ActionSelectionDestroyCursorAt(gActionSelectionCursor[battler]);
@@ -457,11 +457,10 @@ static const struct BgTemplate sFieldGuideBgTemplates[] =
 };
 
 static const u16 sFieldGuideWhite[] = {RGB_WHITE};
+static const u16 sFieldGuideStatColors[] = {RGB_BLUE, RGB_RED};
 static const u8 sFieldGuideTextColors[] = {0, 1, 2};
-// These are the same palette slots used by the male/female text in the
-// summary screen, with gSummaryScreen_Pal loaded below.
-static const u8 sFieldGuidePositiveColors[] = {0, 7, 8};
-static const u8 sFieldGuideNegativeColors[] = {0, 4, 4};
+static const u8 sFieldGuidePositiveColors[] = {0, 3, 2};
+static const u8 sFieldGuideNegativeColors[] = {0, 4, 2};
 
 static void OpenFieldGuide(u32 battler)
 {
@@ -520,7 +519,7 @@ static void FieldGuidePrintStat(u8 windowId, u8 x, u8 y, s8 stage)
         text[2] = EOS;
         colors = change > 0 ? sFieldGuidePositiveColors : sFieldGuideNegativeColors;
     }
-    FieldGuidePrint(windowId, x, y, colors, text);
+    AddTextPrinterParameterized3(windowId, FONT_SMALL, x, y, colors, TEXT_SKIP_DRAW, text);
 }
 
 static void FieldGuideDrawContents(u8 windowId)
@@ -669,6 +668,7 @@ static void CB2_FieldGuide(void)
         LoadPalette(gSummaryScreen_Pal, BG_PLTT_ID(0), 8 * PLTT_SIZE_4BPP);
         LoadPalette(sFieldGuideWhite, 0, sizeof(sFieldGuideWhite));
         LoadPalette(&gSummaryScreen_Pal[6 * 16 + 1], BG_PLTT_ID(0) + 1, PLTT_SIZEOF(2));
+        LoadPalette(sFieldGuideStatColors, BG_PLTT_ID(0) + 3, sizeof(sFieldGuideStatColors));
         FillBgTilemapBufferRect(0, 0, 0, 0, 32, 32, 0);
         CopyBgTilemapBufferToVram(0);
         FillBgTilemapBufferRect(1, 0, 0, 0, 32, 32, 0);
@@ -712,7 +712,10 @@ static void CB2_FieldGuide(void)
                         x[i], y[i], 0,
                         GetMonData(GetBattlerMon(battler), MON_DATA_PERSONALITY));
                     if (sFieldGuideIconIds[i] != MAX_SPRITES && IsOnPlayerSide(battler))
-                        SetSpriteOamFlipBits(&gSprites[sFieldGuideIconIds[i]], TRUE, FALSE);
+                    {
+                        gSprites[sFieldGuideIconIds[i]].hFlip = TRUE;
+                        SetSpriteOamFlipBits(&gSprites[sFieldGuideIconIds[i]], FALSE, FALSE);
+                    }
                 }
             }
         }
@@ -994,10 +997,10 @@ void HandleInputChooseMove(u32 battler)
         {
             gBattleStruct->zmove.viewing = FALSE;
             if (GetMoveCategory(moveInfo->moves[gMoveSelectionCursor[battler]]) != DAMAGE_CATEGORY_STATUS)
-                moveTarget = MOVE_TARGET_SELECTED;  //damaging z moves always have selected target
+                moveTarget = MOVE_TARGET_SELECTED;
         }
 
-        // Status moves turn into Max Guard when Dynamaxed, targets user.
+
         if (GetActiveGimmick(battler) == GIMMICK_DYNAMAX || IsGimmickSelected(battler, GIMMICK_DYNAMAX))
             moveTarget = GetMoveTarget(GetMaxMove(battler, moveInfo->moves[gMoveSelectionCursor[battler]]));
 
@@ -1006,10 +1009,10 @@ void HandleInputChooseMove(u32 battler)
         else
             gMultiUsePlayerCursor = GetOpposingSideBattler(battler);
 
-        if (gBattleResources->bufferA[battler][1]) // a double battle
+        if (gBattleResources->bufferA[battler][1])
         {
             if (!(moveTarget & (MOVE_TARGET_RANDOM | MOVE_TARGET_BOTH | MOVE_TARGET_DEPENDS | MOVE_TARGET_FOES_AND_ALLY | MOVE_TARGET_OPPONENTS_FIELD | MOVE_TARGET_USER | MOVE_TARGET_ALLY)))
-                canSelectTarget = 1; // either selected or user
+                canSelectTarget = 1;
             if (moveTarget == (MOVE_TARGET_USER | MOVE_TARGET_ALLY) && IsBattlerAlive(BATTLE_PARTNER(battler)))
                 canSelectTarget = 1;
 
@@ -1025,7 +1028,7 @@ void HandleInputChooseMove(u32 battler)
 
             if (B_SHOW_TARGETS == TRUE)
             {
-                // Show all available targets for multi-target moves
+
                 if ((moveTarget & MOVE_TARGET_ALL_BATTLERS) == MOVE_TARGET_ALL_BATTLERS)
                 {
                     u32 i = 0;
@@ -1074,7 +1077,7 @@ void HandleInputChooseMove(u32 battler)
         case 2:
             gBattlerControllerFuncs[battler] = HandleInputShowTargets;
             break;
-        case 3: // Entire field
+        case 3:
             gBattlerControllerFuncs[battler] = HandleInputShowEntireFieldTargets;
             break;
         }
@@ -1306,7 +1309,7 @@ void HandleMoveSwitching(u32 battler)
             struct ChooseMoveStruct *moveInfo = (struct ChooseMoveStruct *)(&gBattleResources->bufferA[battler][4]);
             s32 i;
 
-            // swap moves and pp
+
             i = moveInfo->moves[gMoveSelectionCursor[battler]];
             moveInfo->moves[gMoveSelectionCursor[battler]] = moveInfo->moves[gMultiUsePlayerCursor];
             moveInfo->moves[gMultiUsePlayerCursor] = i;
@@ -1512,7 +1515,7 @@ static void SetLinkBattleEndCallbacks(u32 battler)
     }
 }
 
-// Despite handling link battles separately, this is only ever used by link battles
+
 void SetBattleEndCallbacks(u32 battler)
 {
     if (!gPaletteFade.active)
@@ -1543,7 +1546,7 @@ static void Intro_WaitForShinyAnimAndHealthbox(u32 battler)
 {
     bool8 healthboxAnimDone = FALSE;
 
-    // Check if healthbox has finished sliding in
+
     if (TwoPlayerIntroMons(battler) && !(gBattleTypeFlags & BATTLE_TYPE_MULTI))
     {
         if (gSprites[gHealthboxSpriteIds[battler]].callback == SpriteCallbackDummy
@@ -1556,11 +1559,11 @@ static void Intro_WaitForShinyAnimAndHealthbox(u32 battler)
             healthboxAnimDone = TRUE;
     }
 
-    // If healthbox and shiny anim are done
+
     if (healthboxAnimDone && gBattleSpritesDataPtr->healthBoxesData[battler].finishedShinyMonAnim
         && gBattleSpritesDataPtr->healthBoxesData[BATTLE_PARTNER(battler)].finishedShinyMonAnim)
     {
-        // Reset shiny anim (even if it didn't occur)
+
         gBattleSpritesDataPtr->healthBoxesData[battler].triedShinyMonAnim = FALSE;
         gBattleSpritesDataPtr->healthBoxesData[battler].finishedShinyMonAnim = FALSE;
         gBattleSpritesDataPtr->healthBoxesData[BATTLE_PARTNER(battler)].triedShinyMonAnim = FALSE;
@@ -1582,17 +1585,17 @@ static void Intro_TryShinyAnimShowHealthbox(u32 battler)
     bool32 bgmRestored = FALSE;
     bool32 battlerAnimsDone = FALSE;
 
-    // Start shiny animation if applicable for 1st Pokémon
+
     if (!gBattleSpritesDataPtr->healthBoxesData[battler].triedShinyMonAnim
      && !gBattleSpritesDataPtr->healthBoxesData[battler].ballAnimActive)
         TryShinyAnimation(battler, GetBattlerMon(battler));
 
-    // Start shiny animation if applicable for 2nd Pokémon
+
     if (!gBattleSpritesDataPtr->healthBoxesData[BATTLE_PARTNER(battler)].triedShinyMonAnim
      && !gBattleSpritesDataPtr->healthBoxesData[BATTLE_PARTNER(battler)].ballAnimActive)
         TryShinyAnimation(BATTLE_PARTNER(battler), GetBattlerMon(BATTLE_PARTNER(battler)));
 
-    // Show healthbox after ball anim
+
     if (!gBattleSpritesDataPtr->healthBoxesData[battler].ballAnimActive
      && !gBattleSpritesDataPtr->healthBoxesData[BATTLE_PARTNER(battler)].ballAnimActive)
     {
@@ -1611,7 +1614,7 @@ static void Intro_TryShinyAnimShowHealthbox(u32 battler)
         gBattleSpritesDataPtr->healthBoxesData[battler].healthboxSlideInStarted = TRUE;
     }
 
-    // Restore bgm after cry has played and healthbox anim is started
+
     if (!gBattleSpritesDataPtr->healthBoxesData[battler].waitForCry
         && gBattleSpritesDataPtr->healthBoxesData[battler].healthboxSlideInStarted
         && !gBattleSpritesDataPtr->healthBoxesData[BATTLE_PARTNER(battler)].waitForCry
@@ -1628,7 +1631,7 @@ static void Intro_TryShinyAnimShowHealthbox(u32 battler)
         bgmRestored = TRUE;
     }
 
-    // Wait for battler anims
+
     if (TwoPlayerIntroMons(battler) && !(gBattleTypeFlags & BATTLE_TYPE_MULTI))
     {
         if (gSprites[gBattleControllerData[battler]].callback == SpriteCallbackDummy
@@ -1648,7 +1651,7 @@ static void Intro_TryShinyAnimShowHealthbox(u32 battler)
         }
     }
 
-    // Clean up
+
     if (bgmRestored && battlerAnimsDone)
     {
         if (TwoPlayerIntroMons(battler) && !(gBattleTypeFlags & BATTLE_TYPE_MULTI))
@@ -1675,13 +1678,13 @@ void Task_PlayerController_RestoreBgmAfterCry(u8 taskId)
 #define tExpTask_monId          data[0]
 #define tExpTask_battler        data[2]
 #define tExpTask_gainedExp_1    data[3]
-#define tExpTask_gainedExp_2    data[4] // Stored as two half-words containing a word.
+#define tExpTask_gainedExp_2    data[4]
 #define tExpTask_frames         data[10]
 
 static void DynamaxModifyHPLevelUp(struct Pokemon *mon, u32 battler, u32 oldMaxHP)
 {
     ApplyDynamaxHPMultiplier(mon);
-    gBattleScripting.levelUpHP = GetMonData(mon, MON_DATA_MAX_HP) - oldMaxHP; // overwrite levelUpHP since it overflows
+    gBattleScripting.levelUpHP = GetMonData(mon, MON_DATA_MAX_HP) - oldMaxHP;
     gBattleMons[battler].hp += gBattleScripting.levelUpHP;
     SetMonData(mon, MON_DATA_HP, &gBattleMons[battler].hp);
 }
@@ -1697,7 +1700,7 @@ static void Task_GiveExpToMon(u8 taskId)
     u8 battler = gTasks[taskId].tExpTask_battler;
     s32 gainedExp = GetTaskExpValue(taskId);
 
-    if (GetBattlerCoordsIndex(battler) == BATTLE_COORDS_DOUBLES || monId != gBattlerPartyIndexes[battler]) // Give exp without moving the expbar.
+    if (GetBattlerCoordsIndex(battler) == BATTLE_COORDS_DOUBLES || monId != gBattlerPartyIndexes[battler])
     {
         struct Pokemon *mon = &gPlayerParty[monId];
         u16 species = GetMonData(mon, MON_DATA_SPECIES);
@@ -1713,7 +1716,7 @@ static void Task_GiveExpToMon(u8 taskId)
 
             CalculateMonStats(mon);
 
-            // Reapply Dynamax HP multiplier after stats are recalculated.
+
             if (GetActiveGimmick(battler) == GIMMICK_DYNAMAX && monId == gBattlerPartyIndexes[battler])
                 DynamaxModifyHPLevelUp(mon, battler, oldMaxHP);
 
@@ -1780,7 +1783,7 @@ static void Task_GiveExpWithExpBar(u8 taskId)
 
         newExpPoints = MoveBattleBar(battler, gHealthboxSpriteIds[battler], EXP_BAR, 0);
         SetHealthboxSpriteVisible(gHealthboxSpriteIds[battler]);
-        if (newExpPoints == -1) // The bar has been filled with given exp points.
+        if (newExpPoints == -1)
         {
             m4aSongNumStop(SE_EXP);
             level = GetMonData(mon, MON_DATA_LEVEL);
@@ -1799,7 +1802,7 @@ static void Task_GiveExpWithExpBar(u8 taskId)
 
                 CalculateMonStats(mon);
 
-                // Reapply Dynamax HP multiplier after stats are recalculated.
+
                 if (GetActiveGimmick(battler) == GIMMICK_DYNAMAX && monId == gBattlerPartyIndexes[battler])
                     DynamaxModifyHPLevelUp(mon, battler, oldMaxHP);
 
@@ -1953,7 +1956,7 @@ static void MoveSelectionDisplayMoveNames(u32 battler)
             StringCopy(gDisplayedStringBattle, GetMoveName(GetMaxMove(battler, moveInfo->moves[i])));
         else
             StringCopy(gDisplayedStringBattle, GetMoveName(moveInfo->moves[i]));
-        // Prints on windows B_WIN_MOVE_NAME_1, B_WIN_MOVE_NAME_2, B_WIN_MOVE_NAME_3, B_WIN_MOVE_NAME_4
+
         BattlePutTextOnWindow(gDisplayedStringBattle, i + B_WIN_MOVE_NAME_1);
         if (moveInfo->moves[i] != MOVE_NONE)
             gNumberOfMovesToChoose++;
@@ -1971,7 +1974,7 @@ static void MoveSelectionDisplayPpNumber(u32 battler)
     u8 *txtPtr;
     struct ChooseMoveStruct *moveInfo;
 
-    if (gBattleResources->bufferA[battler][2] == TRUE) // check if we didn't want to display pp number
+    if (gBattleResources->bufferA[battler][2] == TRUE)
         return;
 
     SetPpNumbersPaletteInMoveSelection(battler);
@@ -2008,7 +2011,7 @@ static void MoveSelectionDisplayMoveType(u32 battler)
     else if (GetMoveCategory(move) == DAMAGE_CATEGORY_STATUS
              && (GetActiveGimmick(battler) == GIMMICK_DYNAMAX || IsGimmickSelected(battler, GIMMICK_DYNAMAX)))
     {
-        type = TYPE_NORMAL; // Max Guard is always a Normal-type move
+        type = TYPE_NORMAL;
     }
     else if (effect == EFFECT_TERA_STARSTORM)
     {
@@ -2016,7 +2019,7 @@ static void MoveSelectionDisplayMoveType(u32 battler)
         || (IsGimmickSelected(battler, GIMMICK_TERA) && speciesId == SPECIES_TERAPAGOS_TERASTAL))
             type = TYPE_STELLAR;
     }
-    else if (P_SHOW_DYNAMIC_TYPES) // Non-vanilla changes to battle UI showing dynamic types
+    else if (P_SHOW_DYNAMIC_TYPES)
     {
         struct Pokemon *mon = GetBattlerMon(battler);
         type = CheckDynamicMoveType(mon, move, battler, MON_IN_BATTLE);
@@ -2189,9 +2192,9 @@ static u32 PlayerGetTrainerBackPicId(void)
     return trainerPicId;
 }
 
-// In emerald it's possible to have a tag battle in the battle frontier facilities with AI
-// which use the front sprite for both the player and the partner as opposed to any other battles (including the one with Steven)
-// that use an animated back pic.
+
+
+
 static void PlayerHandleDrawTrainerPic(u32 battler)
 {
     bool32 isFrontPic;
@@ -2211,9 +2214,9 @@ static void PlayerHandleDrawTrainerPic(u32 battler)
         trainerPicId = PlayerGetTrainerBackPicId();
         if (gBattleTypeFlags & BATTLE_TYPE_MULTI)
         {
-            if ((GetBattlerPosition(battler) & BIT_FLANK) != B_FLANK_LEFT) // Second mon, on the right.
+            if ((GetBattlerPosition(battler) & BIT_FLANK) != B_FLANK_LEFT)
                 xPos = 90;
-            else // First mon, on the left.
+            else
                 xPos = 32;
 
             if (gBattleTypeFlags & BATTLE_TYPE_INGAME_PARTNER && gPartnerTrainerId < TRAINER_PARTNER(PARTNER_NONE))
@@ -2233,13 +2236,13 @@ static void PlayerHandleDrawTrainerPic(u32 battler)
         }
     }
 
-    // Use front pic table for any tag battles unless your partner is Steven or a custom partner.
+
     if (gBattleTypeFlags & BATTLE_TYPE_INGAME_PARTNER && gPartnerTrainerId < TRAINER_PARTNER(PARTNER_NONE))
     {
         trainerPicId = PlayerGenderToFrontTrainerPicId(gSaveBlock2Ptr->playerGender);
         isFrontPic = TRUE;
     }
-    else // Use back pic in all the other usual circumstances.
+    else
     {
         isFrontPic = FALSE;
     }
@@ -2301,7 +2304,7 @@ static void HandleChooseActionAfterDma3(u32 battler)
                 ConvertIntToDecimalStringN(gDisplayedStringBattle, gBattleStruct->aiDelayFrames, STR_CONV_MODE_RIGHT_ALIGN, 3);
                 u8* end = StringAppend(gDisplayedStringBattle, sFramesText);
                 ConvertIntToDecimalStringN(end, gBattleStruct->aiDelayCycles, STR_CONV_MODE_RIGHT_ALIGN, 8);
-                // Clear old result once read out
+
                 gBattleStruct->aiDelayCycles = 0;
                 StringAppend(gDisplayedStringBattle, sCyclesText);
                 BattlePutTextOnWindow(gDisplayedStringBattle, B_WIN_ACTION_PROMPT);
@@ -2390,7 +2393,7 @@ void HandleChooseMoveAfterDma3(u32 battler)
     }
 }
 
-// arenaMindPoints is used here as a placeholder for a timer.
+
 
 static void PlayerChooseMoveInBattlePalace(u32 battler)
 {
@@ -2610,7 +2613,7 @@ static void PlayerHandleLinkStandbyMsg(u32 battler)
     {
     case LINK_STANDBY_MSG_STOP_BOUNCE:
         PrintLinkStandbyMsg();
-        // fall through
+
     case LINK_STANDBY_STOP_BOUNCE_ONLY:
         EndBounceEffect(battler, BOUNCE_HEALTHBOX);
         EndBounceEffect(battler, BOUNCE_MON);
@@ -2666,7 +2669,7 @@ static void PlayerHandleBattleDebug(u32 battler)
     gBattlerControllerFuncs[battler] = Controller_WaitForDebug;
 }
 
-// Order based numerically, with EFFECTIVENESS_CANNOT_VIEW at 0 to always prioritize any other effectiveness during comparison
+
 enum
 {
     EFFECTIVENESS_CANNOT_VIEW,
@@ -2707,12 +2710,12 @@ static u32 CheckTypeEffectiveness(u32 battlerAtk, u32 battlerDef)
         return EFFECTIVENESS_CANNOT_VIEW;
 
     if (modifier == UQ_4_12(0.0))
-        return EFFECTIVENESS_NO_EFFECT; // No effect
+        return EFFECTIVENESS_NO_EFFECT;
     else if (modifier <= UQ_4_12(0.5))
-        return EFFECTIVENESS_NOT_VERY_EFFECTIVE; // Not very effective
+        return EFFECTIVENESS_NOT_VERY_EFFECTIVE;
     else if (modifier >= UQ_4_12(2.0))
-        return EFFECTIVENESS_SUPER_EFFECTIVE; // Super effective
-    return EFFECTIVENESS_NORMAL; // Normal effectiveness
+        return EFFECTIVENESS_SUPER_EFFECTIVE;
+    return EFFECTIVENESS_NORMAL;
 }
 
 static u32 CheckTargetTypeEffectiveness(u32 battler)
@@ -2730,7 +2733,7 @@ static u32 CheckTargetTypeEffectiveness(u32 battler)
          && partnerFoeEffectiveness > foeEffectiveness)
             return partnerFoeEffectiveness;
     }
-    return foeEffectiveness; // fallthrough for any other circumstance
+    return foeEffectiveness;
 }
 
 static void MoveSelectionDisplayMoveEffectiveness(u32 foeEffectiveness, u32 battler)
