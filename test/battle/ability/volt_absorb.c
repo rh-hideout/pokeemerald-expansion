@@ -29,7 +29,7 @@ SINGLE_BATTLE_TEST("Volt Absorb does not activate if protected")
     }
 }
 
-SINGLE_BATTLE_TEST("Volt Absorb activates on status moves")
+SINGLE_BATTLE_TEST("Volt Absorb does not activate on status moves (Gen 3)")
 {
     GIVEN {
         ASSUME(GetMoveType(MOVE_THUNDER_WAVE) == TYPE_ELECTRIC);
@@ -39,9 +39,9 @@ SINGLE_BATTLE_TEST("Volt Absorb activates on status moves")
     } WHEN {
         TURN { MOVE(opponent, MOVE_THUNDER_WAVE); }
     } SCENE {
-        ABILITY_POPUP(player, ABILITY_VOLT_ABSORB);
-        HP_BAR(player, damage: -25);
-        MESSAGE("Jolteon had its HP restored.");
+        NOT ABILITY_POPUP(player, ABILITY_VOLT_ABSORB);
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_THUNDER_WAVE, opponent);
+        STATUS_ICON(player, paralysis: TRUE);
     }
 }
 

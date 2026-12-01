@@ -2262,7 +2262,8 @@ bool32 CanAbilityAbsorbMove(struct DamageContext *ctx)
     switch (ctx->abilities[ctx->battlerDef])
     {
     case ABILITY_VOLT_ABSORB:
-        if (ctx->moveType == TYPE_ELECTRIC)
+        // Gen 3: Volt Absorb only absorbs damaging Electric moves (Thunder Wave still paralyzes).
+        if (ctx->moveType == TYPE_ELECTRIC && !IsBattleMoveStatus(ctx->move))
             battleScript = AbsorbedByDrainHpAbility(ctx->battlerDef);
         break;
     case ABILITY_WATER_ABSORB:
