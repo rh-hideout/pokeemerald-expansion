@@ -251,6 +251,22 @@ struct WishFutureKnock
     u8 knockedOffMons[NUM_BATTLE_SIDES]; // Each battler is represented by a bit.
 };
 
+struct FieldGuideBattleState
+{
+    u32 fieldStatuses;
+    u16 battleWeather;
+    u8 weatherDuration;
+    bool8 weatherDurationExtended;
+    struct FieldTimer fieldTimers;
+    u32 sideStatuses[NUM_BATTLE_SIDES];
+    struct SideTimer sideTimers[NUM_BATTLE_SIDES];
+    bool8 stealthRock[NUM_BATTLE_SIDES];
+    bool8 stickyWeb[NUM_BATTLE_SIDES];
+    u16 species[MAX_BATTLERS_COUNT];
+    s8 statStages[MAX_BATTLERS_COUNT][NUM_BATTLE_STATS];
+    bool8 isValid;
+};
+
 struct AI_SavedBattleMon
 {
     enum Ability ability;
@@ -1076,6 +1092,7 @@ extern struct ProtectStruct gProtectStructs[MAX_BATTLERS_COUNT];
 extern struct SpecialStatus gSpecialStatuses[MAX_BATTLERS_COUNT];
 extern u16 gBattleWeather;
 extern struct WishFutureKnock gWishFutureKnock;
+extern struct FieldGuideBattleState gFieldGuideBattleState;
 extern u16 gIntroSlideFlags;
 extern u8 gSentPokesToOpponent[2];
 extern struct BattleEnigmaBerry gEnigmaBerries[MAX_BATTLERS_COUNT];

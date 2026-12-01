@@ -146,7 +146,10 @@ enum {
    // a reply. During multiplayer, it must NOT directly mark itself
    // as inactive, but instead send one of these, with the player's
    // multiplayer ID as data.
-   B_COMM_CONTROLLER_IS_DONE
+   B_COMM_CONTROLLER_IS_DONE,
+
+   // Master-to-client Field Guide state snapshot.
+   B_COMM_FIELD_GUIDE_STATE
 };
 
 enum {

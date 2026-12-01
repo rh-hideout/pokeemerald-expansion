@@ -527,20 +527,7 @@ static void FieldGuideAppendVariableTurns(u8 *text, u16 turns, bool8 wasExtended
             return;
         }
     }
-    else if (turns >= 4 && turns <= 8)
-    {
-        if (turns == 4)
-        {
-            firstTurn = turns;
-            lastTurn = turns + 3;
-        }
-        else
-        {
-            firstTurn = turns - 3;
-            lastTurn = turns;
-        }
-    }
-    else if (turns >= 1 && turns <= 3)
+    else if (turns >= 1 && turns <= 5)
     {
         firstTurn = turns;
         lastTurn = turns + 3;
@@ -584,31 +571,59 @@ static void FieldGuidePrintHazardLayers(u8 windowId, u8 x, u8 row, const u8 *nam
     FieldGuidePrint(windowId, x, 48 + row * 9, sFieldGuideTextColors, text);
 }
 
-static void FieldGuideDrawSideEffects(u8 windowId, u8 side, u8 x)
+static const struct FieldGuideBattleState *FieldGuideGetSyncedState(void)
 {
+    if ((gBattleTypeFlags & BATTLE_TYPE_LINK)
+     && !(gBattleTypeFlags & BATTLE_TYPE_IS_MASTER)
+     && gFieldGuideBattleState.isValid)
+        return &gFieldGuideBattleState;
+    return NULL;
+}
+
+static u8 FieldGuideGetStatePosition(u8 position, const struct FieldGuideBattleState *state)
+{
+    if (state != NULL && !(gBattleTypeFlags & BATTLE_TYPE_MULTI))
+        return position ^ BIT_SIDE;
+    return position;
+}
+
+static u8 FieldGuideGetStateSide(u8 side, const struct FieldGuideBattleState *state)
+{
+    if (state != NULL && !(gBattleTypeFlags & BATTLE_TYPE_MULTI))
+        return side ^ BIT_SIDE;
+    return side;
+}
+
+static void FieldGuideDrawSideEffects(u8 windowId, u8 side, u8 x, const struct FieldGuideBattleState *state)
+{
+    u8 stateSide = FieldGuideGetStateSide(side, state);
+    u32 sideStatus = state != NULL ? state->sideStatuses[stateSide] : gSideStatuses[side];
+    const struct SideTimer *sideTimer = state != NULL ? &state->sideTimers[stateSide] : &gSideTimers[side];
+    bool8 stealthRock = state != NULL ? state->stealthRock[stateSide] : IsHazardOnSide(side, HAZARDS_STEALTH_ROCK);
+    bool8 stickyWeb = state != NULL ? state->stickyWeb[stateSide] : IsHazardOnSide(side, HAZARDS_STICKY_WEB);
     u8 row = 0;
 
-    if (gSideStatuses[side] & SIDE_STATUS_TAILWIND)
-        FieldGuidePrintSideEffect(windowId, x, row++, COMPOUND_STRING("Tailwind"), gSideTimers[side].tailwindTimer, TRUE);
-    if (gSideStatuses[side] & SIDE_STATUS_AURORA_VEIL)
-        FieldGuidePrintVariableSideEffect(windowId, x, row++, COMPOUND_STRING("A Veil"), gSideTimers[side].auroraVeilTimer, gSideTimers[side].auroraVeilTimerExtended);
-    if (gSideStatuses[side] & SIDE_STATUS_REFLECT)
-        FieldGuidePrintVariableSideEffect(windowId, x, row++, COMPOUND_STRING("Reflect"), gSideTimers[side].reflectTimer, gSideTimers[side].reflectTimerExtended);
-    if (gSideStatuses[side] & SIDE_STATUS_LIGHTSCREEN)
-        FieldGuidePrintVariableSideEffect(windowId, x, row++, COMPOUND_STRING("L Screen"), gSideTimers[side].lightscreenTimer, gSideTimers[side].lightscreenTimerExtended);
-    if (gSideStatuses[side] & SIDE_STATUS_MIST)
-        FieldGuidePrintSideEffect(windowId, x, row++, COMPOUND_STRING("Mist"), gSideTimers[side].mistTimer, TRUE);
-    if (gSideStatuses[side] & SIDE_STATUS_SAFEGUARD)
-        FieldGuidePrintSideEffect(windowId, x, row++, COMPOUND_STRING("Safeguard"), gSideTimers[side].safeguardTimer, TRUE);
-    if (gSideStatuses[side] & SIDE_STATUS_LUCKY_CHANT)
-        FieldGuidePrintSideEffect(windowId, x, row++, COMPOUND_STRING("L Chant"), gSideTimers[side].luckyChantTimer, TRUE);
-    if (IsHazardOnSide(side, HAZARDS_STEALTH_ROCK))
+    if (sideStatus & SIDE_STATUS_TAILWIND)
+        FieldGuidePrintSideEffect(windowId, x, row++, COMPOUND_STRING("Tailwind"), sideTimer->tailwindTimer, TRUE);
+    if (sideStatus & SIDE_STATUS_AURORA_VEIL)
+        FieldGuidePrintVariableSideEffect(windowId, x, row++, COMPOUND_STRING("A Veil"), sideTimer->auroraVeilTimer, sideTimer->auroraVeilTimerExtended);
+    if (sideStatus & SIDE_STATUS_REFLECT)
+        FieldGuidePrintVariableSideEffect(windowId, x, row++, COMPOUND_STRING("Reflect"), sideTimer->reflectTimer, sideTimer->reflectTimerExtended);
+    if (sideStatus & SIDE_STATUS_LIGHTSCREEN)
+        FieldGuidePrintVariableSideEffect(windowId, x, row++, COMPOUND_STRING("L Screen"), sideTimer->lightscreenTimer, sideTimer->lightscreenTimerExtended);
+    if (sideStatus & SIDE_STATUS_MIST)
+        FieldGuidePrintSideEffect(windowId, x, row++, COMPOUND_STRING("Mist"), sideTimer->mistTimer, TRUE);
+    if (sideStatus & SIDE_STATUS_SAFEGUARD)
+        FieldGuidePrintSideEffect(windowId, x, row++, COMPOUND_STRING("Safeguard"), sideTimer->safeguardTimer, TRUE);
+    if (sideStatus & SIDE_STATUS_LUCKY_CHANT)
+        FieldGuidePrintSideEffect(windowId, x, row++, COMPOUND_STRING("L Chant"), sideTimer->luckyChantTimer, TRUE);
+    if (stealthRock)
         FieldGuidePrintSideEffect(windowId, x, row++, COMPOUND_STRING("S Rocks"), 0, FALSE);
-    if (gSideTimers[side].spikesAmount != 0)
-        FieldGuidePrintHazardLayers(windowId, x, row++, COMPOUND_STRING("Spikes"), gSideTimers[side].spikesAmount);
-    if (gSideTimers[side].toxicSpikesAmount != 0)
-        FieldGuidePrintHazardLayers(windowId, x, row++, COMPOUND_STRING("T Spikes"), gSideTimers[side].toxicSpikesAmount);
-    if (IsHazardOnSide(side, HAZARDS_STICKY_WEB))
+    if (sideTimer->spikesAmount != 0)
+        FieldGuidePrintHazardLayers(windowId, x, row++, COMPOUND_STRING("Spikes"), sideTimer->spikesAmount);
+    if (sideTimer->toxicSpikesAmount != 0)
+        FieldGuidePrintHazardLayers(windowId, x, row++, COMPOUND_STRING("T Spikes"), sideTimer->toxicSpikesAmount);
+    if (stickyWeb)
         FieldGuidePrintSideEffect(windowId, x, row++, COMPOUND_STRING("S Web"), 0, FALSE);
 }
 
@@ -669,54 +684,60 @@ static void FieldGuideDrawContents(u8 windowId)
     };
     u8 i, row;
     u8 roomCount = 0;
+    const struct FieldGuideBattleState *state = FieldGuideGetSyncedState();
+    u32 fieldStatuses = state != NULL ? state->fieldStatuses : gFieldStatuses;
+    u16 battleWeather = state != NULL ? state->battleWeather : gBattleWeather;
+    u8 weatherDuration = state != NULL ? state->weatherDuration : gWishFutureKnock.weatherDuration;
+    bool8 weatherDurationExtended = state != NULL ? state->weatherDurationExtended : gWishFutureKnock.weatherDurationExtended;
+    const struct FieldTimer *fieldTimers = state != NULL ? &state->fieldTimers : &gFieldTimers;
 
     StringCopy(effectNames[0], COMPOUND_STRING("Default"));
     StringCopy(effectNames[1], COMPOUND_STRING("Default"));
     StringCopy(effectNames[2], COMPOUND_STRING("Default"));
-    if (gBattleWeather & B_WEATHER_SUN)
+    if (battleWeather & B_WEATHER_SUN)
         StringCopy(effectNames[0], COMPOUND_STRING("Sun"));
-    else if (gBattleWeather & B_WEATHER_RAIN)
+    else if (battleWeather & B_WEATHER_RAIN)
         StringCopy(effectNames[0], COMPOUND_STRING("Rain"));
-    else if (gBattleWeather & B_WEATHER_SNOW)
+    else if (battleWeather & B_WEATHER_SNOW)
         StringCopy(effectNames[0], COMPOUND_STRING("Snow"));
-    else if (gBattleWeather & B_WEATHER_SANDSTORM)
+    else if (battleWeather & B_WEATHER_SANDSTORM)
         StringCopy(effectNames[0], COMPOUND_STRING("Sandstorm"));
-    if (gBattleWeather & (B_WEATHER_SUN | B_WEATHER_RAIN | B_WEATHER_SNOW | B_WEATHER_SANDSTORM))
-        FieldGuideAppendVariableTurns(effectNames[0], gWishFutureKnock.weatherDuration, gWishFutureKnock.weatherDurationExtended);
+    if (battleWeather & (B_WEATHER_SUN | B_WEATHER_RAIN | B_WEATHER_SNOW | B_WEATHER_SANDSTORM))
+        FieldGuideAppendVariableTurns(effectNames[0], weatherDuration, weatherDurationExtended);
 
-    if (gFieldStatuses & STATUS_FIELD_ELECTRIC_TERRAIN)
+    if (fieldStatuses & STATUS_FIELD_ELECTRIC_TERRAIN)
         StringCopy(effectNames[1], COMPOUND_STRING("Electric"));
-    else if (gFieldStatuses & STATUS_FIELD_MISTY_TERRAIN)
+    else if (fieldStatuses & STATUS_FIELD_MISTY_TERRAIN)
         StringCopy(effectNames[1], COMPOUND_STRING("Misty"));
-    else if (gFieldStatuses & STATUS_FIELD_GRASSY_TERRAIN)
+    else if (fieldStatuses & STATUS_FIELD_GRASSY_TERRAIN)
         StringCopy(effectNames[1], COMPOUND_STRING("Grassy"));
-    else if (gFieldStatuses & STATUS_FIELD_PSYCHIC_TERRAIN)
+    else if (fieldStatuses & STATUS_FIELD_PSYCHIC_TERRAIN)
         StringCopy(effectNames[1], COMPOUND_STRING("Psychic"));
-    if (gFieldStatuses & STATUS_FIELD_TERRAIN_ANY)
-        FieldGuideAppendVariableTurns(effectNames[1], gFieldTimers.terrainTimer, gFieldTimers.terrainTimerExtended);
+    if (fieldStatuses & STATUS_FIELD_TERRAIN_ANY)
+        FieldGuideAppendVariableTurns(effectNames[1], fieldTimers->terrainTimer, fieldTimers->terrainTimerExtended);
 
-    if (gFieldStatuses & STATUS_FIELD_GRAVITY)
+    if (fieldStatuses & STATUS_FIELD_GRAVITY)
     {
         StringCopy(effectNames[2], COMPOUND_STRING("Gravity"));
-        FieldGuideAppendTurns(effectNames[2], gFieldTimers.gravityTimer);
+        FieldGuideAppendTurns(effectNames[2], fieldTimers->gravityTimer);
     }
 
-    if (gFieldStatuses & STATUS_FIELD_TRICK_ROOM)
+    if (fieldStatuses & STATUS_FIELD_TRICK_ROOM)
     {
         StringCopy(roomEffects[roomCount], COMPOUND_STRING("Trick"));
-        FieldGuideAppendTurns(roomEffects[roomCount], gFieldTimers.trickRoomTimer);
+        FieldGuideAppendTurns(roomEffects[roomCount], fieldTimers->trickRoomTimer);
         roomCount++;
     }
-    if (gFieldStatuses & STATUS_FIELD_WONDER_ROOM)
+    if (fieldStatuses & STATUS_FIELD_WONDER_ROOM)
     {
         StringCopy(roomEffects[roomCount], COMPOUND_STRING("Wonder"));
-        FieldGuideAppendTurns(roomEffects[roomCount], gFieldTimers.wonderRoomTimer);
+        FieldGuideAppendTurns(roomEffects[roomCount], fieldTimers->wonderRoomTimer);
         roomCount++;
     }
-    if (gFieldStatuses & STATUS_FIELD_MAGIC_ROOM)
+    if (fieldStatuses & STATUS_FIELD_MAGIC_ROOM)
     {
         StringCopy(roomEffects[roomCount], COMPOUND_STRING("Magic"));
-        FieldGuideAppendTurns(roomEffects[roomCount], gFieldTimers.magicRoomTimer);
+        FieldGuideAppendTurns(roomEffects[roomCount], fieldTimers->magicRoomTimer);
         roomCount++;
     }
     if (roomCount == 0)
@@ -734,8 +755,8 @@ static void FieldGuideDrawContents(u8 windowId)
             FieldGuidePrint(windowId, 193, 26, sFieldGuideTextColors, roomEffects[i]);
     }
 
-    FieldGuideDrawSideEffects(windowId, B_SIDE_PLAYER, 107);
-    FieldGuideDrawSideEffects(windowId, B_SIDE_OPPONENT, 174);
+    FieldGuideDrawSideEffects(windowId, B_SIDE_PLAYER, 107, state);
+    FieldGuideDrawSideEffects(windowId, B_SIDE_OPPONENT, 174, state);
 
     for (row = 0; row < ARRAY_COUNT(statNames); row++)
     {
@@ -745,7 +766,15 @@ static void FieldGuideDrawContents(u8 windowId)
             u32 battler = GetBattlerAtPosition(positions[i]);
             if (battler >= gBattlersCount || (gAbsentBattlerFlags & (1u << battler)))
                 continue;
-            FieldGuidePrintStat(windowId, sFieldGuideIconX[i], 94 + row * 8, gBattleMons[battler].statStages[statIds[row]]);
+            if (state != NULL)
+            {
+                u8 statePosition = FieldGuideGetStatePosition(positions[i], state);
+                FieldGuidePrintStat(windowId, sFieldGuideIconX[i], 94 + row * 8, state->statStages[statePosition][statIds[row]]);
+            }
+            else
+            {
+                FieldGuidePrintStat(windowId, sFieldGuideIconX[i], 94 + row * 8, gBattleMons[battler].statStages[statIds[row]]);
+            }
         }
     }
 
@@ -785,6 +814,7 @@ static void Task_FieldGuideFadeOut(u8 taskId)
 static void CB2_FieldGuide(void)
 {
     u8 i;
+    const struct FieldGuideBattleState *state = FieldGuideGetSyncedState();
 
     switch (gMain.state)
     {
@@ -809,7 +839,8 @@ static void CB2_FieldGuide(void)
     case 2:
         ResetPaletteFade();
         ScanlineEffect_Stop();
-        ResetTasks();
+        if (!(gBattleTypeFlags & BATTLE_TYPE_LINK))
+            ResetTasks();
         ResetSpriteData();
         FreeAllSpritePalettes();
         gReservedSpritePaletteCount = 0;
@@ -856,8 +887,12 @@ static void CB2_FieldGuide(void)
                 u32 battler = GetBattlerAtPosition(positions[i]);
                 if (battler < gBattlersCount && !(gAbsentBattlerFlags & (1u << battler)))
                 {
+                    u16 species = gBattleMons[battler].species;
+
+                    if (state != NULL)
+                        species = state->species[FieldGuideGetStatePosition(positions[i], state)];
                     sFieldGuideIconIds[i] = CreateMonIcon(
-                        gBattleMons[battler].species,
+                        species,
                         SpriteCallbackDummy,
                         sFieldGuideIconX[i], y[i], 0,
                         GetMonData(GetBattlerMon(battler), MON_DATA_PERSONALITY));
