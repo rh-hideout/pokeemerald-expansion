@@ -3921,9 +3921,15 @@ void SetMoveEffect(u32 battler, u32 effectBattler, enum MoveEffect moveEffect, c
             gFieldStatuses &= ~STATUS_FIELD_TERRAIN_ANY;
             gFieldStatuses |= statusFlag;
             if (GetBattlerHoldEffect(gBattlerAttacker) == HOLD_EFFECT_TERRAIN_EXTENDER)
+            {
                 gFieldTimers.terrainTimer = 8;
+                gFieldTimers.terrainTimerExtended = TRUE;
+            }
             else
+            {
                 gFieldTimers.terrainTimer = 5;
+                gFieldTimers.terrainTimerExtended = FALSE;
+            }
             BattleScriptPush(battleScript);
             gBattlescriptCurrInstr = BattleScript_EffectSetTerrain;
         }
@@ -9360,6 +9366,7 @@ bool32 CanUseLastResort(u8 battler)
 static void RemoveAllWeather(void)
 {
     gWishFutureKnock.weatherDuration = 0;
+    gWishFutureKnock.weatherDurationExtended = FALSE;
 
     if (gBattleWeather & B_WEATHER_RAIN)
         gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_WEATHER_END_RAIN;

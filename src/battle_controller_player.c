@@ -502,6 +502,58 @@ static void FieldGuidePrint(u8 windowId, u8 x, u8 y, const u8 *colors, const u8 
     AddTextPrinterParameterized3(windowId, FONT_SMALL_NARROW, x, y, colors, TEXT_SKIP_DRAW, text);
 }
 
+static void FieldGuideAppendTurns(u8 *text, u16 turns)
+{
+    StringAppend(text, COMPOUND_STRING(" "));
+    ConvertIntToDecimalStringN(text + StringLength(text), turns, STR_CONV_MODE_LEFT_ALIGN, 5);
+}
+
+static void FieldGuideAppendVariableTurns(u8 *text, u16 turns, bool8 wasExtended)
+{
+    u16 firstTurn, lastTurn;
+
+    StringAppend(text, COMPOUND_STRING(" "));
+    if (wasExtended)
+    {
+        if (turns >= 4 && turns <= 8)
+        {
+            firstTurn = turns - 3;
+            lastTurn = turns;
+        }
+        else
+        {
+            ConvertIntToDecimalStringN(text + StringLength(text), turns, STR_CONV_MODE_LEFT_ALIGN, 5);
+            return;
+        }
+    }
+    else if (turns >= 4 && turns <= 8)
+    {
+        if (turns == 4)
+        {
+            firstTurn = turns;
+            lastTurn = turns + 3;
+        }
+        else
+        {
+            firstTurn = turns - 3;
+            lastTurn = turns;
+        }
+    }
+    else if (turns >= 1 && turns <= 3)
+    {
+        firstTurn = turns;
+        lastTurn = turns + 3;
+    }
+    else
+    {
+        ConvertIntToDecimalStringN(text + StringLength(text), turns, STR_CONV_MODE_LEFT_ALIGN, 5);
+        return;
+    }
+    ConvertIntToDecimalStringN(text + StringLength(text), firstTurn, STR_CONV_MODE_LEFT_ALIGN, 5);
+    StringAppend(text, COMPOUND_STRING("-"));
+    ConvertIntToDecimalStringN(text + StringLength(text), lastTurn, STR_CONV_MODE_LEFT_ALIGN, 5);
+}
+
 static void FieldGuidePrintStat(u8 windowId, u8 centerX, u8 y, s8 stage)
 {
     u8 text[4];
@@ -548,8 +600,8 @@ static void FieldGuideDrawContents(u8 windowId)
     {
         STAT_ATK, STAT_DEF, STAT_SPATK, STAT_SPDEF, STAT_SPEED, STAT_ACC, STAT_EVASION,
     };
-    u8 effectNames[2][20];
-    u8 roomEffects[3][16];
+    u8 effectNames[3][20];
+    u8 roomEffects[3][20];
     static const u8 positions[] =
     {
         B_POSITION_PLAYER_LEFT,
@@ -562,6 +614,7 @@ static void FieldGuideDrawContents(u8 windowId)
 
     StringCopy(effectNames[0], COMPOUND_STRING("Default"));
     StringCopy(effectNames[1], COMPOUND_STRING("Default"));
+    StringCopy(effectNames[2], COMPOUND_STRING("Default"));
     if (gBattleWeather & B_WEATHER_SUN)
         StringCopy(effectNames[0], COMPOUND_STRING("Sun"));
     else if (gBattleWeather & B_WEATHER_RAIN)
@@ -570,6 +623,8 @@ static void FieldGuideDrawContents(u8 windowId)
         StringCopy(effectNames[0], COMPOUND_STRING("Snow"));
     else if (gBattleWeather & B_WEATHER_SANDSTORM)
         StringCopy(effectNames[0], COMPOUND_STRING("Sandstorm"));
+    if (gBattleWeather & (B_WEATHER_SUN | B_WEATHER_RAIN | B_WEATHER_SNOW | B_WEATHER_SANDSTORM))
+        FieldGuideAppendVariableTurns(effectNames[0], gWishFutureKnock.weatherDuration, gWishFutureKnock.weatherDurationExtended);
 
     if (gFieldStatuses & STATUS_FIELD_ELECTRIC_TERRAIN)
         StringCopy(effectNames[1], COMPOUND_STRING("Electric"));
@@ -579,31 +634,57 @@ static void FieldGuideDrawContents(u8 windowId)
         StringCopy(effectNames[1], COMPOUND_STRING("Grassy"));
     else if (gFieldStatuses & STATUS_FIELD_PSYCHIC_TERRAIN)
         StringCopy(effectNames[1], COMPOUND_STRING("Psychic"));
+    if (gFieldStatuses & STATUS_FIELD_TERRAIN_ANY)
+        FieldGuideAppendVariableTurns(effectNames[1], gFieldTimers.terrainTimer, gFieldTimers.terrainTimerExtended);
+
+    if (gFieldStatuses & STATUS_FIELD_GRAVITY)
+    {
+        StringCopy(effectNames[2], COMPOUND_STRING("Gravity"));
+        FieldGuideAppendTurns(effectNames[2], gFieldTimers.gravityTimer);
+    }
 
     if (gFieldStatuses & STATUS_FIELD_TRICK_ROOM)
-        StringCopy(roomEffects[roomCount++], COMPOUND_STRING("Trick Room"));
+    {
+        StringCopy(roomEffects[roomCount], COMPOUND_STRING("Trick"));
+        FieldGuideAppendTurns(roomEffects[roomCount], gFieldTimers.trickRoomTimer);
+        roomCount++;
+    }
     if (gFieldStatuses & STATUS_FIELD_WONDER_ROOM)
-        StringCopy(roomEffects[roomCount++], COMPOUND_STRING("Wonder Room"));
+    {
+        StringCopy(roomEffects[roomCount], COMPOUND_STRING("Wonder"));
+        FieldGuideAppendTurns(roomEffects[roomCount], gFieldTimers.wonderRoomTimer);
+        roomCount++;
+    }
     if (gFieldStatuses & STATUS_FIELD_MAGIC_ROOM)
-        StringCopy(roomEffects[roomCount++], COMPOUND_STRING("Magic Room"));
+    {
+        StringCopy(roomEffects[roomCount], COMPOUND_STRING("Magic"));
+        FieldGuideAppendTurns(roomEffects[roomCount], gFieldTimers.magicRoomTimer);
+        roomCount++;
+    }
     if (roomCount == 0)
         StringCopy(roomEffects[roomCount++], COMPOUND_STRING("Default"));
 
     FillWindowPixelBuffer(windowId, PIXEL_FILL(0));
-    FieldGuidePrint(windowId, 4, 2, sFieldGuideTextColors, effectNames[0]);
-    FieldGuidePrint(windowId, 56, 2, sFieldGuideTextColors, effectNames[1]);
+    FieldGuidePrint(windowId, 4, 18, sFieldGuideTextColors, effectNames[0]);
+    FieldGuidePrint(windowId, 70, 18, sFieldGuideTextColors, effectNames[1]);
+    FieldGuidePrint(windowId, 193, 18, sFieldGuideTextColors, effectNames[2]);
     for (i = 0; i < roomCount; i++)
-        FieldGuidePrint(windowId, 108, 2 + i * 10, sFieldGuideTextColors, roomEffects[i]);
+    {
+        if (i < 2)
+            FieldGuidePrint(windowId, 129, 18 + i * 8, sFieldGuideTextColors, roomEffects[i]);
+        else
+            FieldGuidePrint(windowId, 193, 26, sFieldGuideTextColors, roomEffects[i]);
+    }
 
     for (row = 0; row < ARRAY_COUNT(statNames); row++)
     {
-        FieldGuidePrint(windowId, 4, 82 + row * 9, sFieldGuideTextColors, statNames[row]);
+        FieldGuidePrint(windowId, 4, 94 + row * 8, sFieldGuideTextColors, statNames[row]);
         for (i = 0; i < MAX_BATTLERS_COUNT; i++)
         {
             u32 battler = GetBattlerAtPosition(positions[i]);
             if (battler >= gBattlersCount || (gAbsentBattlerFlags & (1u << battler)))
                 continue;
-            FieldGuidePrintStat(windowId, sFieldGuideIconX[i], 82 + row * 9, gBattleMons[battler].statStages[statIds[row]]);
+            FieldGuidePrintStat(windowId, sFieldGuideIconX[i], 94 + row * 8, gBattleMons[battler].statStages[statIds[row]]);
         }
     }
 
@@ -708,7 +789,7 @@ static void CB2_FieldGuide(void)
                 B_POSITION_PLAYER_RIGHT,
                 B_POSITION_OPPONENT_LEFT,
             };
-            static const s16 y[] = {40, 40, 68, 68};
+            static const s16 y[] = {50, 50, 78, 78};
             for (i = 0; i < MAX_BATTLERS_COUNT; i++)
             {
                 u32 battler = GetBattlerAtPosition(positions[i]);

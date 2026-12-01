@@ -230,6 +230,7 @@ struct FieldTimer
     u16 magicRoomTimer;
     u16 trickRoomTimer;
     u16 terrainTimer;
+    bool8 terrainTimerExtended;
     u16 gravityTimer;
     u16 fairyLockTimer;
 };
@@ -243,6 +244,7 @@ struct WishFutureKnock
     u16 wishCounter[MAX_BATTLERS_COUNT];
     u8 wishPartyId[MAX_BATTLERS_COUNT];
     u8 weatherDuration;
+    bool8 weatherDurationExtended;
     u8 knockedOffMons[NUM_BATTLE_SIDES]; // Each battler is represented by a bit.
 };
 

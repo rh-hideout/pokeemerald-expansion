@@ -1186,6 +1186,7 @@ static bool32 EndTurnTerrain(u32 terrainFlag, u32 stringTableId)
 {
     if (gFieldTimers.terrainTimer > 0 && --gFieldTimers.terrainTimer == 0)
     {
+        gFieldTimers.terrainTimerExtended = FALSE;
         gFieldStatuses &= ~terrainFlag;
         TryToRevertMimicryAndFlags();
         gBattleCommunication[MULTISTRING_CHOOSER] = stringTableId;
