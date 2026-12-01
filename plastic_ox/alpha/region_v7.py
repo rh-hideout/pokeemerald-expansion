@@ -107,7 +107,7 @@ GATE_ROOMS = [
     ('route19_saffron', 'Route19_Frlg', [(11, 5), (12, 5)], 'Gate_SaffronCity_Route6_hns', (1,),
      'SaffronCity_hns', [(28, 46), (29, 46)], (0,), SPACE, 'walk_down'),
     ('saffron_route34', 'SaffronCity_hns', [(28, 5), (29, 5)], 'Gate_SaffronCity_Route5_hns', (1,),
-     'Route34_hns', [(30, 67), (31, 67), (32, 67), (33, 67)], (0,), SPACE, 'walk_down'),
+     'Route34_hns', [(30, 67), (31, 67), (32, 67), (33, 67)], (0,), SPACE + ['FLAG_POX_HIDE_SILPH_GIOVANNI'], 'walk_down'),
 ]
 # HNS gate rooms come with no warps: a door at the top (warp 0, north side) and
 # the bottom (warp 1, south side). Their guard stands behind the west counter;
@@ -128,11 +128,16 @@ GATE_TEXT = {
         'Folks from MOSSDEEP keep rowing up\\nhere hoping I\'ll bend. I won\'t.\\p'
         'Word is the SPACE CENTER has the\\ncity\'s ear. Try asking over there.$',
         'SAFFRON\'s gates are open. Straight\\nup and you\'re in the city.$'),
+    # A SILPH scientist holds the north road while TEAM ROCKET holds the tower.
     'saffron_route34': (
-        'ROUTE 34 is closed from this side\\nuntil SAFFRON opens.$',
-        'North of here it\'s ROUTE 34, then\\nROUTE 115 and METEOR FALLS.\\p'
-        'Past the falls, BLACKTHORN. Bring\\nsomething for the climb.$',
-        'Road\'s clear to ROUTE 34. Mind the\\ntall grass where it meets 115.$'),
+        'Please, not this way! TEAM ROCKET\\nhas men watching the north road.\\p'
+        'Nobody leaves until SILPH CO.\\nis back in our hands.$',
+        'I got out of SILPH through the\\nloading dock. The ROCKETS took\\l'
+        'every floor above the lobby.\\p'
+        'Their boss is up in the boardroom.\\nUntil he\'s gone, I\'m keeping\\l'
+        'people off this road.$',
+        'The ROCKETS cleared out of SILPH!\\nThe north road to ROUTE 34 is\\l'
+        'safe again. Thank you!$'),
 }
 
 # These transitions are visually self-explanatory roads.  Extra object signs
@@ -781,6 +786,8 @@ def apply_region(read, put):
         for i in b_warps:
             r['warp_events'][i].update(dest_map=mid(b),dest_warp_id=str(ids[b]))
         guard='PoxRegion_'+key+'_Guard'
+        if key == 'saffron_route34':
+            r['object_events'][0]['graphics_id'] = 'OBJ_EVENT_GFX_SCIENTIST'
         r['object_events'][0].update(script=guard+'Talk',movement_type='MOVEMENT_TYPE_FACE_RIGHT' if hns else 'MOVEMENT_TYPE_FACE_DOWN',
                                      movement_range_x=0,movement_range_y=0)
         line=[(x,5) for x in range(5,10)] if hns else [(6,y) for y in (4,5,6)]

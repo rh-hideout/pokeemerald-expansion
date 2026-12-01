@@ -18274,7 +18274,6 @@ AI: Basic Trainer / Smart Switching / PP Stall Prevention
 Salamence @ Leftovers
 Level: 59
 Ability: Intimidate
-Shiny: Yes
 IVs: 31 HP / 31 Atk / 31 Def / 30 SpA / 30 SpD / 30 Spe
 EVs: 252 HP / 88 Atk / 44 Def / 56 SpD / 68 Spe
 Adamant Nature
@@ -18286,7 +18285,6 @@ Adamant Nature
 Shedinja @ Choice Band
 Level: 58
 Ability: Wonder Guard
-Shiny: Yes
 IVs: 31 HP / 31 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 EVs: 252 Atk / 4 SpD / 252 Spe
 Lonely Nature
@@ -18308,7 +18306,6 @@ Relaxed Nature
 Kingdra @ Leftovers
 Level: 59
 Ability: Swift Swim
-Shiny: Yes
 IVs: 31 HP / 3 Atk / 31 Def / 30 SpA / 31 SpD / 31 Spe
 EVs: 104 HP / 252 SpA / 152 Spe
 Modest Nature
@@ -18320,7 +18317,6 @@ Modest Nature
 Raikou @ Leftovers
 Level: 58
 Ability: Pressure
-Shiny: Yes
 IVs: 31 HP / 2 Atk / 31 Def / 30 SpA / 31 SpD / 31 Spe
 EVs: 252 SpA / 4 SpD / 252 Spe
 Timid Nature
@@ -18332,7 +18328,6 @@ Timid Nature
 Gyarados @ Leftovers
 Level: 58
 Ability: Intimidate
-Shiny: Yes
 IVs: 31 HP / 31 Atk / 30 Def / 31 SpA / 30 SpD / 30 Spe
 EVs: 24 HP / 252 Atk / 232 Spe
 Jolly Nature

@@ -116,6 +116,7 @@ LINES = {
     'NobDefeat': "Nine years, and still a lesson.",
     'NobAfter': "HITMONCHAN and I will be here tomorrow. We are always here tomorrow.",
     'BrunoNotReady': "BRUNO: Not yet. The LEAGUE sends me challengers who hold six BADGES. Train, and come back.",
+    'BrunoRocket': "BRUNO: Not while TEAM ROCKET sits in the SILPH tower across the street. I will not hand out a BADGE while this city is held.|Clear the tower. Then come back and we will fight.",
     'BrunoRules': "BRUNO: Your {STR_VAR_1}, and its {STR_VAR_2}. Not on this floor.|The desk will explain. I will be here when it is settled.",
     'BrunoAfter': "BRUNO: That is the seventh BADGE by the LEAGUE's count. Count however you like. The roads out of this city do not ask what order you walked them in.|Behind me are two POKé BALLS. Each year this hall raises two fighters for someone who has earned the floor. Take one. Only one.",
     'BrunoDone': "BRUNO: You are welcome on this floor whenever you wish. Shoes off.",
@@ -310,6 +311,10 @@ def scripts():
 @ BRUNO's story battle (plastic_ox_story.inc) jumps to these.
 {P}BrunoNotReady::
 	msgbox {P}Text_BrunoNotReady, MSGBOX_DEFAULT
+	releaseall
+	end
+{P}BrunoRocket::
+	msgbox {P}Text_BrunoRocket, MSGBOX_DEFAULT
 	releaseall
 	end
 {P}BrunoRules::

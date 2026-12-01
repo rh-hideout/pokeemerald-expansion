@@ -728,6 +728,7 @@ PoxRegion_route19_saffron_Guard_OpenText::
 PoxRegion_saffron_route34_Guard::
 	goto_if_unset FLAG_POX_TRIGGERS_ENABLED, PoxRegion_saffron_route34_Guard_Open
 	goto_if_unset FLAG_POX_STORY_SPACE_CENTER, PoxRegion_saffron_route34_Guard_Closed
+	goto_if_unset FLAG_POX_HIDE_SILPH_GIOVANNI, PoxRegion_saffron_route34_Guard_Closed
 PoxRegion_saffron_route34_Guard_Open::
 	end
 PoxRegion_saffron_route34_Guard_Closed::
@@ -743,17 +744,18 @@ PoxRegion_saffron_route34_Guard_StepBack:
 	step_end
 PoxRegion_saffron_route34_GuardTalk::
 	goto_if_unset FLAG_POX_STORY_SPACE_CENTER, PoxRegion_saffron_route34_GuardTalk_Closed
+	goto_if_unset FLAG_POX_HIDE_SILPH_GIOVANNI, PoxRegion_saffron_route34_GuardTalk_Closed
 	msgbox PoxRegion_saffron_route34_Guard_OpenText, MSGBOX_NPC
 	end
 PoxRegion_saffron_route34_GuardTalk_Closed::
 	msgbox PoxRegion_saffron_route34_Guard_TalkText, MSGBOX_NPC
 	end
 PoxRegion_saffron_route34_Guard_ClosedText::
-	.string "ROUTE 34 is closed from this side\nuntil SAFFRON opens.$"
+	.string "Please, not this way! TEAM ROCKET\nhas men watching the north road.\pNobody leaves until SILPH CO.\nis back in our hands.$"
 PoxRegion_saffron_route34_Guard_TalkText::
-	.string "North of here it's ROUTE 34, then\nROUTE 115 and METEOR FALLS.\pPast the falls, BLACKTHORN. Bring\nsomething for the climb.$"
+	.string "I got out of SILPH through the\nloading dock. The ROCKETS took\levery floor above the lobby.\pTheir boss is up in the boardroom.\nUntil he's gone, I'm keeping\lpeople off this road.$"
 PoxRegion_saffron_route34_Guard_OpenText::
-	.string "Road's clear to ROUTE 34. Mind the\ntall grass where it meets 115.$"
+	.string "The ROCKETS cleared out of SILPH!\nThe north road to ROUTE 34 is\lsafe again. Thank you!$"
 
 PoxRoute2_Ether::
 	finditem ITEM_ETHER

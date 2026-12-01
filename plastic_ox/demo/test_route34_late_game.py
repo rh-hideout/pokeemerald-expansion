@@ -35,6 +35,19 @@ def closed_gate():
     g.frame(240)
     assert W.current(g) == room and g.state()['y'] >= 6, ('north gate opened early', W.current(g), g.state())
     print('PASS north gate closed before the Space Center', flush=True)
+    # After the Space Center, the SILPH scientist still holds the road until
+    # GIOVANNI is beaten.
+    g.flag('FLAG_POX_STORY_SPACE_CENTER', True)
+    g.flag('FLAG_POX_HIDE_SILPH_GIOVANNI', False)
+    g.warp(room, 7, 8)
+    g.frame(60)
+    for _ in range(3):
+        g.tap(K.KEY_UP, hold=24, wait=60)
+        for _ in range(20):
+            g.tap(K.KEY_A, hold=2, wait=10)
+    g.frame(240)
+    assert W.current(g) == room and g.state()['y'] >= 6, ('north gate opened before GIOVANNI', W.current(g), g.state())
+    print('PASS north gate closed until GIOVANNI is beaten', flush=True)
 
 
 def no_route116_door():
@@ -47,6 +60,7 @@ def no_route116_door():
 def walk():
     g = W.setup(('SaffronCity_hns', 16, 23))
     g.test_water = True
+    g.flag('FLAG_POX_HIDE_SILPH_GIOVANNI', True)
     g.warp('SaffronCity_hns', 16, 23)
     g.frame(60)
     for index in (10, 0):                        # Saffron north door, then the room's
