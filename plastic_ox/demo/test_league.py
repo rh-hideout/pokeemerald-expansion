@@ -76,6 +76,8 @@ def static():
     g=Geometry('PlasticOx_VictoryRoad');c=g.component((27,48))
     assert g.layout['layout_version']=='hns' and (14,2) in c
     assert (27,48) in g.component((14,2)), 'return requires a one-way ledge'
+    # The landing lane must not spill west into a dead-end strip (import_layout.seal_landing_pocket).
+    assert not any((x,y) in c for x in range(19,25) for y in (49,50)), 'landing pocket west of (27,48) is open'
     assert g.data['map_type']=='MAP_TYPE_ROUTE' and not g.data['requires_flash']
     for o in g.data['object_events']:
         assert (o['x'],o['y']) in c,o

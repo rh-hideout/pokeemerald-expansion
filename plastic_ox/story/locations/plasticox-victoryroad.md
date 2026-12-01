@@ -23,7 +23,7 @@ An outdoor 39 × 51 ridge, entered from the Ecruteak gatehouse at `(27,48)` and 
 ## Plot points
 
 1. **The gate finally opens.** Ecruteak's west throat `(8,34)`–`(8,37)` runs `PoxLeague_Checkpoint`, which checks `FLAG_BADGE01_GET` through `FLAG_BADGE08_GET` and warps here to `(27,48)`. No cutscene, no speech: eight badges buy a tile transition. **Reveal-ladder step 16**, and the last map that can carry an explanation — it must carry none.
-2. **A greeting and a hazard on the same two tiles.** `(26,43)` is the first trainer, five tiles up from the landing; the south return band `(25..28,49)` sits immediately below the landing tile, so one step south on arrival throws the player back to the gatehouse. Fix the proximity, not the text.
+2. **A greeting and a hazard on the same two tiles.** `(26,43)` is the first trainer, five tiles up from the landing; the south return band `(25..28,50)` sits two tiles below the landing, and the landing lane has no side pockets.
 3. **The direct climb is a diagnostic.** Rain `(24,33)` on the eastern path, sand `(26,25)`, offense `(22,13)`, then balance `(13,5)` on the narrow summit. Each intro names the thing it tests. They are the last teaching surface before the League, and they teach matchups, not lore.
 4. **The terraces are optional and load-bearing.** The stall specialist `(9,26)` has sight range 0 and must be talked to; `ITEM_LEFTOVERS` sits at `(9,34)`, `ITEM_MAX_ELIXIR` at `(15,28)`, `ITEM_RARE_CANDY` at `(20,11)`; the healing house is at `(9,31)`. A player who takes the direct line reaches the summit with no heal stop.
 5. **The summit re-checks the badges.** `(13..15,1)` `PoxLeague_Summit` re-runs all eight checks, then warps to Indigo `(12,18)`. Redundant, harmless, and worth keeping as a belt-and-braces door.
@@ -35,7 +35,7 @@ An outdoor 39 × 51 ridge, entered from the Ecruteak gatehouse at `(27,48)` and 
 
 | Interaction | Where | Trigger / state | Current behavior | Target behavior |
 | --- | --- | --- | --- | --- |
-| South return band | `(25,49)`, `(26,49)`, `(27,49)`, `(28,49)` `PoxLeague_Return` | always, `VAR_TEMP_0` | instant warp to `Gate_EcruteakCity_Route38_hns` `(5,5)`, one tile below the landing | move the band two tiles south or add a confirmation; do not bounce a player who just arrived |
+| South return band | `(25..28,50)` `PoxLeague_Return` | always, `VAR_TEMP_0` | warp back to Ecruteak, two tiles below the landing; the dead-end grass strip west of the landing (`x=19..24`, rows 49–50) is tree-filled by `import_layout.py` | done — keep the landing a single lane |
 | Trail sign | `(28,47)` `PoxLeague_TrailSign` | always | names north/south, the optional terraces, the direct eastern climb | keep verbatim — it is the route's only orienting voice |
 | First trainer | `(26,43)` `PoxLeague_VICTORYROAD`, `TRAINER_PLASTIC_OX_VICTORYROAD` | sight 2 | "Six partners, one last test." | keep, and make him the greeter: six of us, nobody works for the League |
 | Rain specialist | `(24,33)` `PoxLeague_RIDGE_RAIN` | sight 4, direct path | weather intro, then "You earned that victory!" | keep the intro; give her a post-battle line about the weather turning |
