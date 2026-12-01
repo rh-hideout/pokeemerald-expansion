@@ -31284,6 +31284,160 @@
           }
         },
         {
+          "map": "MAP_ROUTE45_HNS",
+          "base_label": "gPoxOURoute45Hns",
+          "land_mons": {
+            "encounter_rate": 20,
+            "mons": [
+              {
+                "min_level": 48,
+                "max_level": 52,
+                "species": "SPECIES_GRAVELER"
+              },
+              {
+                "min_level": 48,
+                "max_level": 52,
+                "species": "SPECIES_GLIGAR"
+              },
+              {
+                "min_level": 48,
+                "max_level": 52,
+                "species": "SPECIES_SKARMORY"
+              },
+              {
+                "min_level": 48,
+                "max_level": 52,
+                "species": "SPECIES_DONPHAN"
+              },
+              {
+                "min_level": 48,
+                "max_level": 52,
+                "species": "SPECIES_URSARING"
+              },
+              {
+                "min_level": 48,
+                "max_level": 52,
+                "species": "SPECIES_SANDSLASH"
+              },
+              {
+                "min_level": 48,
+                "max_level": 52,
+                "species": "SPECIES_SKARMORY"
+              },
+              {
+                "min_level": 48,
+                "max_level": 52,
+                "species": "SPECIES_GOLEM"
+              },
+              {
+                "min_level": 48,
+                "max_level": 52,
+                "species": "SPECIES_MAGCARGO"
+              },
+              {
+                "min_level": 48,
+                "max_level": 52,
+                "species": "SPECIES_PRIMEAPE"
+              },
+              {
+                "min_level": 48,
+                "max_level": 52,
+                "species": "SPECIES_STEELIX"
+              },
+              {
+                "min_level": 48,
+                "max_level": 52,
+                "species": "SPECIES_SKARMORY"
+              }
+            ]
+          },
+          "water_mons": {
+            "encounter_rate": 4,
+            "mons": [
+              {
+                "min_level": 45,
+                "max_level": 50,
+                "species": "SPECIES_POLIWHIRL"
+              },
+              {
+                "min_level": 45,
+                "max_level": 50,
+                "species": "SPECIES_QUAGSIRE"
+              },
+              {
+                "min_level": 45,
+                "max_level": 50,
+                "species": "SPECIES_GOLDUCK"
+              },
+              {
+                "min_level": 45,
+                "max_level": 50,
+                "species": "SPECIES_AZUMARILL"
+              },
+              {
+                "min_level": 45,
+                "max_level": 50,
+                "species": "SPECIES_POLIWRATH"
+              }
+            ]
+          },
+          "fishing_mons": {
+            "encounter_rate": 30,
+            "mons": [
+              {
+                "min_level": 20,
+                "max_level": 25,
+                "species": "SPECIES_MAGIKARP"
+              },
+              {
+                "min_level": 20,
+                "max_level": 25,
+                "species": "SPECIES_POLIWAG"
+              },
+              {
+                "min_level": 35,
+                "max_level": 45,
+                "species": "SPECIES_POLIWHIRL"
+              },
+              {
+                "min_level": 35,
+                "max_level": 45,
+                "species": "SPECIES_MAGIKARP"
+              },
+              {
+                "min_level": 35,
+                "max_level": 45,
+                "species": "SPECIES_GYARADOS"
+              },
+              {
+                "min_level": 40,
+                "max_level": 50,
+                "species": "SPECIES_DRATINI"
+              },
+              {
+                "min_level": 40,
+                "max_level": 50,
+                "species": "SPECIES_DRATINI"
+              },
+              {
+                "min_level": 40,
+                "max_level": 50,
+                "species": "SPECIES_DRAGONAIR"
+              },
+              {
+                "min_level": 40,
+                "max_level": 50,
+                "species": "SPECIES_GYARADOS"
+              },
+              {
+                "min_level": 40,
+                "max_level": 50,
+                "species": "SPECIES_DRAGONAIR"
+              }
+            ]
+          }
+        },
+        {
           "map": "MAP_CHERRYGROVE_CITY_HNS",
           "base_label": "gPoxCherrygroveCityHns",
           "fishing_mons": {
@@ -37479,12 +37633,12 @@
               {
                 "min_level": 40,
                 "max_level": 40,
-                "species": "SPECIES_HERACROSS"
+                "species": "SPECIES_SHUCKLE"
               },
               {
                 "min_level": 40,
                 "max_level": 40,
-                "species": "SPECIES_HERACROSS"
+                "species": "SPECIES_GOLEM"
               },
               {
                 "min_level": 40,
@@ -37663,12 +37817,12 @@
               {
                 "min_level": 40,
                 "max_level": 40,
-                "species": "SPECIES_HERACROSS"
+                "species": "SPECIES_SHUCKLE"
               },
               {
                 "min_level": 40,
                 "max_level": 40,
-                "species": "SPECIES_HERACROSS"
+                "species": "SPECIES_GOLEM"
               },
               {
                 "min_level": 40,
@@ -37817,12 +37971,12 @@
               {
                 "min_level": 40,
                 "max_level": 40,
-                "species": "SPECIES_HERACROSS"
+                "species": "SPECIES_SHUCKLE"
               },
               {
                 "min_level": 40,
                 "max_level": 40,
-                "species": "SPECIES_HERACROSS"
+                "species": "SPECIES_GOLEM"
               },
               {
                 "min_level": 40,
@@ -40382,7 +40536,7 @@
               {
                 "min_level": 52,
                 "max_level": 56,
-                "species": "SPECIES_HERACROSS"
+                "species": "SPECIES_RHYDON"
               },
               {
                 "min_level": 52,

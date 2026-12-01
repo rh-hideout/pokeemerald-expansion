@@ -3590,9 +3590,25 @@ Music: Intense
 Double Battle: No
 AI: Check Bad Move
 
-Machop
-Level: 19
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Machamp @ Leftovers
+Level: 54
+Ability: Guts
+EVs: 252 Atk / 4 SpD / 252 Spe
+Adamant Nature
+- Bulk Up
+- Cross Chop
+- Rock Slide
+- Hidden Power
+
+Hariyama @ Leftovers
+Level: 54
+Ability: Guts
+EVs: 252 Atk / 228 Def / 28 Spe
+Adamant Nature
+- Focus Punch
+- Brick Break
+- Knock Off
+- Hidden Power
 
 === TRAINER_ATSUSHI ===
 Name: ATSUSHI
@@ -12094,13 +12110,35 @@ Music: Hiker
 Double Battle: No
 AI: Check Bad Move
 
-Numel
-Level: 17
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Aggron @ Leftovers
+Level: 54
+Ability: Sturdy
+EVs: 228 HP / 252 Atk / 28 Spe
+Adamant Nature
+- Hidden Power
+- Focus Punch
+- Rock Slide
+- Thunder Wave
 
-Machop
-Level: 17
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Sandslash @ Leftovers
+Level: 53
+Ability: Sand Veil
+EVs: 252 HP / 72 Atk / 36 SpD / 148 Spe
+Adamant Nature
+- Swords Dance
+- Earthquake
+- Counter
+- Rock Slide
+
+Gligar @ Leftovers
+Level: 53
+Ability: Hyper Cutter
+EVs: 252 Atk / 4 SpD / 252 Spe
+Jolly Nature
+- Swords Dance
+- Earthquake
+- Hidden Power
+- Quick Attack
 
 === TRAINER_TRENT_1 ===
 Name: TRENT
@@ -12132,13 +12170,66 @@ Music: Hiker
 Double Battle: No
 AI: Check Bad Move
 
-Geodude
-Level: 18
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Golem @ Choice Band
+Level: 55
+Ability: Rock Head
+IVs: 31 HP / 30 Atk / 30 Def / 31 SpA / 30 SpD / 31 Spe
+EVs: 200 HP / 220 Atk / 88 Spe
+Adamant Nature
+- Earthquake
+- Rock Slide
+- Hidden Power
+- Explosion
 
-Machop
-Level: 18
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Steelix @ Leftovers
+Level: 55
+Ability: Sturdy
+EVs: 252 HP / 36 Atk / 220 SpD
+Impish Nature
+- Earthquake
+- Toxic
+- Roar
+- Rest
+
+Donphan @ Choice Band
+Level: 55
+Ability: Sturdy
+EVs: 80 HP / 188 Atk / 216 Def / 24 Spe
+Adamant Nature
+- Earthquake
+- Rock Slide
+- Hidden Power
+- Rapid Spin
+
+Skarmory @ Leftovers
+Level: 55
+Ability: Keen Eye
+EVs: 252 HP / 252 SpD / 4 Spe
+Careful Nature
+- Spikes
+- Roar
+- Double-Edge
+- Protect
+
+Rhydon @ Choice Band
+Level: 55
+Ability: Rock Head
+EVs: 252 HP / 252 Atk / 4 Spe
+Adamant Nature
+- Focus Punch
+- Earthquake
+- Rock Slide
+- Hidden Power
+
+Ursaring @ Leftovers
+Level: 55
+Ability: Guts
+EVs: 160 HP / 252 Atk / 96 Spe
+Adamant Nature
+- Swords Dance
+- Return
+- Hidden Power
+- Focus Punch
 
 === TRAINER_LUCAS_1 ===
 Name: LUCAS
@@ -19655,22 +19746,22 @@ Double Battle: No
 AI: Basic Trainer
 
 Machop
-Level: 7
+Level: 10
 
 Geodude
-Level: 7
+Level: 10
 
 Sandshrew
-Level: 7
+Level: 10
 
 Bagon
-Level: 7
+Level: 10
 
 Numel
-Level: 7
+Level: 10
 
 Phanpy
-Level: 7
+Level: 10
 
 === TRAINER_PLASTIC_OX_ROUTE46_ERIN ===
 Name: ERIN
@@ -19682,10 +19773,10 @@ Double Battle: No
 AI: Basic Trainer
 
 Onix
-Level: 7
+Level: 10
 
 Larvitar
-Level: 7
+Level: 10
 
 === TRAINER_PLASTIC_OX_ROUTE1 ===
 Name: BEN

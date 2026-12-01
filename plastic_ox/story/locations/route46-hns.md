@@ -17,14 +17,15 @@ status: drafted
 
 ## Snapshot
 
-A 27×46 scree slope that only goes one way: down. The player enters from the gate at `(10,40)`/`(11,40)` or from the Dark Cave mouth at `(20,11)`, and learns at the sign `(11,35)` that the ledges are descent-only. Two Lv.7 trainers hold the top of the slope, three walkers dot the way down, and a Revive plus a Sitrus and Liechi tree reward the drop. It is the first road in the game that tells the player they cannot go back; the emotional note is gravity.
+A 27×46 scree slope that only goes one way: down. The player enters from the gate at `(10,40)`/`(11,40)` or from the Dark Cave mouth at `(20,11)`, and learns at the sign `(11,35)` that the ledges are descent-only. Two Lv.10 trainers hold the top of the slope, three walkers dot the way down, and a Revive plus a Sitrus and Liechi tree reward the drop. It is the first road in the game that tells the player they cannot go back; the emotional note is gravity.
 
 ## Plot points
 
 1. **The gate is a door, not a check.** `(10,40)` and `(11,40)` both warp to `Gate_Route29_Route46_hns` (warp 0) with no flag and no officer on this side. The gatehouse belongs to Route 29's note; this note owns the slope.
 2. **Descent only.** The sign at `(11,35)` states it; Ted at `(14,36)` says a short walk still counts as a hike; Bailey at `(19,25)` came down and refuses the climb. The rule is given three times by three objects and never by a tutorial. A player entering from the gate is told, three steps in, that the road above is one-way.
-3. **The two trainers sit at the top.** `(6,18)` runs `TRAINER_PLASTIC_OX_ROUTE46` (Camper: Machop, Geodude, Sandshrew, Bagon, Numel, Phanpy, all Lv.7); `(4,18)` runs `TRAINER_PLASTIC_OX_ROUTE46_ERIN` (Picnicker: Onix, Larvitar, Lv.7). They are met coming down out of the cave, so the battle is the price of the shortcut, not a gate on the way in. Both are avoidable.
-4. **The cave mouth is the mountain door.** `(20,11)` warps to `DarkCave_SouthSide_hns` (warp 1); that cave's other mouth is `Route2_Frlg` at `(17,11)`, in the north half of the Route 2 climb, south of the hiker gate at `(8,0)`. The loop is Route 2 → cave → Route 46 → gate → Route 29, and it cannot be walked backwards.
+3. **The two trainers sit at the top.** `(6,18)` runs `TRAINER_PLASTIC_OX_ROUTE46` (Camper: Machop, Geodude, Sandshrew, Bagon, Numel, Phanpy, all Lv.10); `(4,18)` runs `TRAINER_PLASTIC_OX_ROUTE46_ERIN` (Picnicker: Onix, Larvitar, Lv.10). They are met coming down out of the cave, so the battle is the price of the shortcut, not a gate on the way in. Both are avoidable.
+4. **The shelf meets Route 45.** The shelf's east edge (rows 10–13) is a walk-across seam with Route 45's foot. It stays shut until `FLAG_POX_STORY_SPACE_CENTER`, so early players coming through Dark Cave can only drop down to Route 29.
+5. **The cave mouth is the mountain door.** `(20,11)` warps to `DarkCave_SouthSide_hns` (warp 1); that cave's other mouth is `Route2_Frlg` at `(17,11)`, in the north half of the Route 2 climb, south of the hiker gate at `(8,0)`. The loop is Route 2 → cave → Route 46 → gate → Route 29, and it cannot be walked backwards.
 5. **First daily fruit.** Sitrus at `(9,11)` and Liechi at `(11,11)`, five berries a day via `pox_fruit_tree` (`FLAG_POX_DAILY_R46_SITRUS`, `FLAG_POX_DAILY_R46_LIECHI`); `ITEM_REVIVE` at `(2,21)` (`FLAG_POX_HIDDEN_R46_REVIVE`).
 6. **The wild table is rock and bone.** Lv4–6 Geodude, Rattata, Machop, Sandshrew, Rhyhorn, Cubone, Numel, Bagon, plus Phanpy in the morning, Slugma by day and Zubat at night. Bagon at Lv4 is a dragon before the first badge.
 
@@ -37,8 +38,8 @@ A 27×46 scree slope that only goes one way: down. The player enters from the ga
 | Gate warps | `(10,40)`, `(11,40)` | always | two tiles to gate warp 0, no lock | keep; the gate officer stays in Route 29's note |
 | Cave mouth | `(20,11)` | always | warp to `DarkCave_SouthSide_hns` warp 1 | keep; add a sign, since the cave is the only landmark at the top |
 | Route sign | `(11,35)`, `Route46_EventScript_Sign` | always | "Ledges allow descent only. No uphill passage." | keep; it is the route's only authority |
-| Camper TED | `(6,18)`, `TRAINER_PLASTIC_OX_ROUTE46` | trainer, always | six Lv.7 rock/ground Pokémon; gear talk after | keep; make him a climbing instructor between shifts |
-| Picnicker ERIN | `(4,18)`, `TRAINER_PLASTIC_OX_ROUTE46_ERIN` | trainer, always | Onix and Larvitar Lv.7; lunch and napkin lines | keep; she is the route's only warm voice |
+| Camper TED | `(6,18)`, `TRAINER_PLASTIC_OX_ROUTE46` | trainer, always | six Lv.10 rock/ground Pokémon; gear talk after | keep; make him a climbing instructor between shifts |
+| Picnicker ERIN | `(4,18)`, `TRAINER_PLASTIC_OX_ROUTE46_ERIN` | trainer, always | Onix and Larvitar Lv.10; lunch and napkin lines | keep; she is the route's only warm voice |
 | Bailey | `(19,25)`, `Route46_EventScript_Bailey` | always | came down from the mountains; won't go back up on these legs | keep; he states the cost of the road without explaining it |
 | Ted (walker) | `(14,36)`, `Route46_EventScript_Ted` | always | a short walk still counts as a hike | keep; rename, because the trainer at `(6,18)` is also TED |
 | Revive | `(2,21)` | `FLAG_POX_HIDDEN_R46_REVIVE` | one-shot item ball | keep; the only heal on the slope |

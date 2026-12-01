@@ -50,8 +50,9 @@ LEGS={
  # opens on Saffron's south door; Saffron's north door (warp 10) and its gate
  # room come out at Route 34's bottom gatehouse; Route 34's grass runs on into 115.
 # Meteor Falls' east stair (warp 0) comes out of Blackthorn's old Ice Path
-# mouth, and Blackthorn's south road runs straight onto Route 45.
- 'north':('MossdeepCity',(28,17),[('seam','N','Route19_Frlg'),('warp',0),('warp',0),('warp',10),('warp',0),('seam','N','Route115'),('warp',0),('warp',0),('seam','S','Route45_hns'),'route45_route46_a',('warp',2),('warp',0)]),
+# mouth, and Blackthorn's south road runs straight onto Route 45, whose foot
+# runs west onto Route 46's Dark Cave shelf.
+ 'north':('MossdeepCity',(28,17),[('seam','N','Route19_Frlg'),('warp',0),('warp',0),('warp',10),('warp',0),('seam','N','Route115'),('warp',0),('warp',0),('seam','S','Route45_hns'),('seam','W','Route46_hns'),('warp',2),('warp',0)]),
  'postgame':('LavenderTown_hns',(9,7),['lavender_harbor_a','harbor_frontier_a','harbor_frontier_b','lavender_harbor_b']),
 }
 

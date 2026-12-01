@@ -447,27 +447,21 @@ PoxRegion_blackthorn_route45_a_StepBack:
 	walk_up
 	step_end
 
-PoxRegion_route45_route46_a::
+PoxRegion_route46_route45_a::
+	goto_if_unset FLAG_POX_TRIGGERS_ENABLED, PoxRegion_route46_route45_a_Open
+	goto_if_unset FLAG_POX_STORY_SPACE_CENTER, PoxRegion_route46_route45_a_Closed
+PoxRegion_route46_route45_a_Open::
+	end
+PoxRegion_route46_route45_a_Closed::
 	lockall
-	goto_if_unset FLAG_POX_TRIGGERS_ENABLED, PoxRegion_route45_route46_a_Open
-	goto_if_unset FLAG_POX_STORY_SPACE_CENTER, PoxRegion_route45_route46_a_Closed
-PoxRegion_route45_route46_a_Open::
-	warp MAP_ROUTE46_HNS, 12, 10
-	waitstate
-	releaseall
-	end
-PoxRegion_route45_route46_a_Closed::
 	msgbox PoxRegion_ClosedText, MSGBOX_DEFAULT
-	warp MAP_ROUTE45_HNS, 15, 89
-	waitstate
+	applymovement OBJ_EVENT_ID_PLAYER, PoxRegion_route46_route45_a_StepBack
+	waitmovement 0
 	releaseall
 	end
-
-PoxRegion_route45_route46_a_Sign::
-	msgbox PoxRegion_route45_route46_a_Text, MSGBOX_SIGN
-	end
-PoxRegion_route45_route46_a_Text::
-	.string "Route46\nMarked passage ahead.\pYou are leaving ROUTE 45.$"
+PoxRegion_route46_route45_a_StepBack:
+	walk_left
+	step_end
 
 PoxRegion_ecruteak_league_a::
 	goto PoxLeague_Checkpoint

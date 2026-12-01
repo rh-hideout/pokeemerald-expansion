@@ -15,15 +15,15 @@ status: drafted
 
 ## Snapshot
 
-A 46 × 100 southward descent off Blackthorn's plateau, entered at `(25,1)` from `BlackthornCity_hns` and leaving at `(15,90)` for `Route46_hns`. It carries no trainer, no wild encounter, no item, and no hidden object: eight hikers stand on it reciting one line, and two signs point at raw map directory names. Treat this note as a design ticket for a corridor that v7 calls the *fast downhill return into the early world* — the walk is the whole reward, so the work is voice and directionality, not combat.
+A 46 × 100 southward descent off Blackthorn's plateau, entered at `(25,1)` from `BlackthornCity_hns` and leaving across its west edge (rows 85–88) onto `Route46_hns`'s Dark Cave shelf (rows 10–13), the native HNS seam. Three trainers hold the slope (Hikers LENNY and BRICE, Black Belt DAISUKE, OU Lv 53–55), the wild table is mountain stock with SKARMORY, and the ponds give DRATINI on the super rod. Five hikers stay as voices. V7 calls this road the *fast downhill return into the early world*.
 
 ## Plot points
 
 1. **One direction, by construction.** The north edge is a walk-across map connection with Blackthorn's south road (Route 45 x 26–29 = Blackthorn x 20–23); the south portal `(15,90)` runs `PoxRegion_route45_route46_a` to `Route46_hns` `(12,10)`. `Route46_hns` has **no** matching trigger, so the chain is a chute: a player who descends before beating Clair must climb back through Meteor Falls.
-2. **The gate is the wrong predicate for the promise.** Both portals check `FLAG_POX_STORY_SPACE_CENTER`, so the road opens with the northern region — before badge 8. `plastic_ox_map_v7.md`'s gating matrix gives the unlock as *reach Blackthorn*, and the player has that on arrival. Decide which sentence is true; today the player can drop into the early world holding seven badges.
+2. **The gate sits on Route 46's side.** The Route 46 east edge checks `FLAG_POX_STORY_SPACE_CENTER` and steps the player back before then, so the early Dark Cave shelf cannot climb in. Route 45's own ledges stop anyone coming up from the seam below row 35, so Blackthorn is never reachable from below.
 3. **Eight hikers, one script, no facing.** Every body runs `PoxRegion_TrailHint`, which is `msgbox PoxRegion_TrailText, MSGBOX_SIGN` — the hikers do not lock, do not turn, and all say "Follow the marked trails to the next town."
 4. **The signs read like debug output.** `(25,2)` prints "BlackthornCity / Marked passage ahead." and `(15,88)` prints "Route46 / Marked passage ahead." Both sit within two tiles of a portal, so the first and last thing the player reads is a directory name.
-5. **Nothing can happen on 100 tiles.** No `gWildMonHeaders` entry exists for `MAP_ROUTE45_HNS`, and `data/maps/Route45_hns/scripts.inc` holds only the empty arrival stub. That is either a deliberate free descent or an unfinished route; the note assumes the first and spends the budget on three voices.
+5. **Wild table `gPoxOURoute45Hns`** (blackthorn checkpoint): Lv 48–52 Graveler, Gligar, Skarmory, Donphan, Ursaring, Sandslash, Golem, Magcargo, Primeape, Steelix; surf Poliwhirl/Quagsire/Golduck/Azumarill/Poliwrath; old/good rod Magikarp, Poliwag, Poliwhirl, Gyarados; super rod Dratini, Dragonair, Gyarados.
 6. **Reveal-ladder step 15, and nothing new.** This trail knows weather, knees and sheep. It does not know why the world is folded.
 
 **Must not:** add a Rocket, a "convergence" line, a shortcut back uphill, a legendary sighting, or an item that outclasses Act 6 gear; do not let anyone explain the merge as geography.
@@ -35,7 +35,8 @@ A 46 × 100 southward descent off Blackthorn's plateau, entered at `(25,1)` from
 | Eight identical hikers | `(8,10)`, `(37,25)`, `(25,28)`, `(30,14)`, `(28,45)`, `(33,64)`, `(29,61)`, `(12,73)` all `PoxRegion_TrailHint` | always | one sign-style line, no lock, no facing | three jobs: trail crew at the top, shepherd mid-slope, kid near the bottom; delete the other five or give each a one-liner |
 | South sign | `(15,88)` `PoxRegion_route45_route46_a_Sign` | always | "Route46 / Marked passage ahead." | "ROUTE 46 — south. Steep. Mind your knees." |
 | North seam | north edge, x 26–29 | none on this side (Blackthorn's edge holds the gate) | walk-across map connection into Blackthorn | keep |
-| South portal | `(15,90)` `PoxRegion_route45_route46_a` | `FLAG_POX_STORY_SPACE_CENTER` | warps to `Route46_hns` `(12,10)` | keep; add the missing return trigger on Route 46's side or state plainly that the descent is one-way |
+| West seam | west edge rows 85–88 ↔ Route 46 east edge rows 10–13 | gate on Route 46's side (`PoxRegion_route46_route45_a`, `FLAG_POX_STORY_SPACE_CENTER`) | walk-across map connection both ways | keep |
+| Trainers | LENNY `(12,73)`, BRICE `(25,28)`, DAISUKE `(33,64)` | sight | OU Lv 53–55 | keep |
 
 ## Dialogue guidance
 

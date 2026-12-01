@@ -185,8 +185,9 @@ static const struct WildPokemon sPoxRoute34HeadbuttDayMons[] = {
     { 44, 48, SPECIES_NOCTOWL },
     { 44, 48, SPECIES_BEAUTIFLY },
     { 44, 48, SPECIES_ARIADOS },
+    { 44, 48, SPECIES_HERACROSS },
 };
-static const u8 sPoxRoute34HeadbuttDayWeights[] = { 30, 25, 15, 15, 15 };
+static const u8 sPoxRoute34HeadbuttDayWeights[] = { 30, 20, 15, 15, 10, 10 };
 static const struct WildPokemonInfo sPoxRoute34HeadbuttDay = { 20, sPoxRoute34HeadbuttDayMons, sPoxRoute34HeadbuttDayWeights, ARRAY_COUNT(sPoxRoute34HeadbuttDayMons) };
 static const struct WildPokemon sPoxRoute34HeadbuttNightMons[] = {
     { 44, 48, SPECIES_NOCTOWL },
@@ -194,8 +195,9 @@ static const struct WildPokemon sPoxRoute34HeadbuttNightMons[] = {
     { 44, 48, SPECIES_LEDIAN },
     { 44, 48, SPECIES_DUSTOX },
     { 44, 48, SPECIES_FEAROW },
+    { 44, 48, SPECIES_HERACROSS },
 };
-static const u8 sPoxRoute34HeadbuttNightWeights[] = { 30, 25, 15, 15, 15 };
+static const u8 sPoxRoute34HeadbuttNightWeights[] = { 30, 20, 15, 15, 10, 10 };
 static const struct WildPokemonInfo sPoxRoute34HeadbuttNight = { 20, sPoxRoute34HeadbuttNightMons, sPoxRoute34HeadbuttNightWeights, ARRAY_COUNT(sPoxRoute34HeadbuttNightMons) };
 static const struct WildPokemon sPoxRoute115HeadbuttDayMons[] = {
     { 46, 50, SPECIES_EXEGGUTOR },

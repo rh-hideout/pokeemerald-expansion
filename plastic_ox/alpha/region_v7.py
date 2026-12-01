@@ -50,7 +50,7 @@ LANE_PORTALS = {
     'route119_fortree','route36_shortcut',
     'route110_lavender','lavender_route8',
     'route7_route103','oldale_route103','route103_cinnabar',
-    'mossdeep_route127','route34_route115','blackthorn_route45','route45_route46',
+    'mossdeep_route127','route34_route115','blackthorn_route45','route46_route45',
     'lavender_harbor','harbor_frontier',
 }
 
@@ -75,6 +75,11 @@ SEAM_TRAILS = {
     'route34_route115': ('up', 'down', 6),
     # Blackthorn's south road runs straight onto Route 45 (HNS native join).
     'blackthorn_route45': ('down', 'up', -6),
+    # Route 46's top shelf (rows 10..13) runs east onto Route 45's foot
+    # (rows 85..88): the native HNS join. The gate stands on Route 46's edge,
+    # so the Dark Cave shelf cannot climb into Route 45 early; Route 45's
+    # ledges still stop anyone below row 35 from reaching Blackthorn.
+    'route46_route45': ('right', 'left', -75),
 }
 
 # Seam and edge ports pinned to the map edge. Geometry.port() otherwise picks
@@ -89,6 +94,7 @@ PINNED_PORTS = {
     'route34_route115_a': {'tile': [27, 0], 'approach': [27, 1], 'direction': 'N'},
     # Blackthorn's south road (x 20..23) runs onto Route 45's sand (x 26..29).
     'blackthorn_route45_a': {'tile': [21, 59], 'approach': [21, 58], 'direction': 'S'},
+    'route46_route45_a': {'tile': [26, 12], 'approach': [25, 12], 'direction': 'E'},
 }
 
 # Saffron's gatehouses. East and west, as in FRLG: an arrow doorway on each
@@ -147,7 +153,7 @@ SIGNLESS_TRAILS = {'rustboro_route44'}
 SIGNLESS_ENDPOINTS = {'route7_route103_a', 'route7_route103_b'}
 # Trails with no reverse portal. Route 103 drops south to Cinnabar; nothing on
 # the island leads back (map bible, Stage 7).
-ONE_WAY_TRAILS = {'route45_route46', 'route103_cinnabar'}
+ONE_WAY_TRAILS = {'route103_cinnabar'}
 
 # Explicit source/destination port targets. A target may name a compass edge;
 # coordinates denote a native gate plaza, cave mouth, or dock.
@@ -174,7 +180,7 @@ TRAILS = [
     # Meteor Falls' east stair and Blackthorn's old Ice Path mouth are a plain
     # warp pair (blackthorn.py); the north is already behind the Saffron gates.
     ('blackthorn_route45','BlackthornCity_hns','S','Route45_hns','N',SPACE),
-    ('route45_route46','Route45_hns','S','Route46_hns','N',SPACE),
+    ('route46_route45','Route46_hns','E','Route45_hns','W',SPACE),
     ('ecruteak_league','EcruteakCity_hns','W','VictoryRoad_1F',(15,39),BADGES),
     ('victory_indigo','VictoryRoad_1F',(39,6),'IndigoPlateau_hns','S',BADGES),
     # Postgame: OAK's FRONTIER INVITE (frontier.py), not the Hall of Fame alone.
@@ -457,7 +463,14 @@ def apply_region(read, put):
     ports={k:v for k,v in ports.items() if not k.startswith(('cherry_route1','route1_route31','ilex_route104',
                                                              'lavender_route8','route8_saffron','route7_saffron','route2_rustboro',
                                                              'route24_route25','route35_park','park_route36','ecruteak_route119',
-                                                             'underground_west'))}
+                                                             'underground_west','route45_route46'))}
+    # Route 46 meets Route 45 at their native seam (route46_route45); the old
+    # one-way portal in Route 45's south-west pocket is retired.
+    d=load('Route45_hns')
+    d['coord_events']=[c for c in d['coord_events'] if not c.get('script','').startswith('PoxRegion_route45_route46_a')]
+    for field in ('object_events','bg_events'):
+        d[field]=[o for o in d[field] if not o.get('script','').startswith('PoxRegion_route45_route46_a')]
+    save('Route45_hns',d)
     ports.update(copy.deepcopy(PINNED_PORTS))
     reserved={}
     for key,a,at,b,bt,requirements in TRAILS:

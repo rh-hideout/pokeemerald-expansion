@@ -39,10 +39,12 @@ ROUTE34_SURF = (44, 48, [(40, "TENTACRUEL"), (25, "QUAGSIRE"), (20, "PELIPPER"),
 ROUTE34_FISHING = (40, 48, [(25, "OCTILLERY"), (20, "QWILFISH"), (15, "GYARADOS"),
                             (15, "SEAKING"), (15, "KINGLER"), (10, "CORSOLA")])
 ROUTE34_HEADBUTT = {
-    "Day":   (44, 48, [(30, "LEDIAN"), (25, "FEAROW"), (15, "NOCTOWL"),
-                       (15, "BEAUTIFLY"), (15, "ARIADOS")]),
-    "Night": (44, 48, [(30, "NOCTOWL"), (25, "ARIADOS"), (15, "LEDIAN"),
-                       (15, "DUSTOX"), (15, "FEAROW")]),
+    # HERACROSS lives only in the headbutt trees north of Saffron (Routes 34
+    # and 115), not in Victory Road or Cerulean Cave (2026-11-30).
+    "Day":   (44, 48, [(30, "LEDIAN"), (20, "FEAROW"), (15, "NOCTOWL"),
+                       (15, "BEAUTIFLY"), (10, "ARIADOS"), (10, "HERACROSS")]),
+    "Night": (44, 48, [(30, "NOCTOWL"), (20, "ARIADOS"), (15, "LEDIAN"),
+                       (15, "DUSTOX"), (10, "FEAROW"), (10, "HERACROSS")]),
 }
 
 # ----------------------------------------------------------------- Route 115

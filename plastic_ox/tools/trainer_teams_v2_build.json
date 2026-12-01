@@ -6449,7 +6449,7 @@
    "monsters": [
     {
      "species": "SPECIES_MACHOP",
-     "level": 7,
+     "level": 10,
      "simple": true,
      "set_name": "level-up moves",
      "set_source": "opening route",
@@ -6460,7 +6460,7 @@
     },
     {
      "species": "SPECIES_GEODUDE",
-     "level": 7,
+     "level": 10,
      "simple": true,
      "set_name": "level-up moves",
      "set_source": "opening route",
@@ -6471,7 +6471,7 @@
     },
     {
      "species": "SPECIES_SANDSHREW",
-     "level": 7,
+     "level": 10,
      "simple": true,
      "set_name": "level-up moves",
      "set_source": "opening route",
@@ -6482,7 +6482,7 @@
     },
     {
      "species": "SPECIES_BAGON",
-     "level": 7,
+     "level": 10,
      "simple": true,
      "set_name": "level-up moves",
      "set_source": "opening route",
@@ -6493,7 +6493,7 @@
     },
     {
      "species": "SPECIES_NUMEL",
-     "level": 7,
+     "level": 10,
      "simple": true,
      "set_name": "level-up moves",
      "set_source": "opening route",
@@ -6504,7 +6504,7 @@
     },
     {
      "species": "SPECIES_PHANPY",
-     "level": 7,
+     "level": 10,
      "simple": true,
      "set_name": "level-up moves",
      "set_source": "opening route",
@@ -6522,7 +6522,7 @@
    "monsters": [
     {
      "species": "SPECIES_ONIX",
-     "level": 7,
+     "level": 10,
      "simple": true,
      "set_name": "level-up moves",
      "set_source": "opening route",
@@ -6533,7 +6533,7 @@
     },
     {
      "species": "SPECIES_LARVITAR",
-     "level": 7,
+     "level": 10,
      "simple": true,
      "set_name": "level-up moves",
      "set_source": "opening route",
@@ -12612,6 +12612,334 @@
      "hp_type": null,
      "why_available": "wild / special acquisition",
      "tier": "UU",
+     "flagged": false
+    }
+   ]
+  },
+  "TRAINER_BRICE": {
+   "checkpoint": "blackthorn",
+   "cap": 60,
+   "tier": "OU",
+   "monsters": [
+    {
+     "species": "SPECIES_AGGRON",
+     "level": 54,
+     "moves": [
+      "MOVE_HIDDEN_POWER",
+      "MOVE_FOCUS_PUNCH",
+      "MOVE_ROCK_SLIDE",
+      "MOVE_THUNDER_WAVE"
+     ],
+     "ability": "Sturdy",
+     "item": "Leftovers",
+     "nature": "Adamant",
+     "evs": {
+      "hp": 228,
+      "atk": 252,
+      "spe": 28
+     },
+     "set_name": "SubPunch",
+     "set_source": "gen3_movesets.json",
+     "notes": [],
+     "ivs": null,
+     "hp_type": null,
+     "why_available": "evolves from Lairon at Lv36",
+     "tier": "RU",
+     "flagged": false
+    },
+    {
+     "species": "SPECIES_SANDSLASH",
+     "level": 53,
+     "moves": [
+      "MOVE_SWORDS_DANCE",
+      "MOVE_EARTHQUAKE",
+      "MOVE_COUNTER",
+      "MOVE_ROCK_SLIDE"
+     ],
+     "ability": "Sand Veil",
+     "item": "Leftovers",
+     "nature": "Adamant",
+     "evs": {
+      "hp": 252,
+      "atk": 72,
+      "spd": 36,
+      "spe": 148
+     },
+     "set_name": "Counter",
+     "set_source": "gen3_movesets.json",
+     "notes": [],
+     "ivs": null,
+     "hp_type": null,
+     "why_available": "wild / special acquisition",
+     "tier": "UU",
+     "flagged": false
+    },
+    {
+     "species": "SPECIES_GLIGAR",
+     "level": 53,
+     "moves": [
+      "MOVE_SWORDS_DANCE",
+      "MOVE_EARTHQUAKE",
+      "MOVE_HIDDEN_POWER",
+      "MOVE_QUICK_ATTACK"
+     ],
+     "ability": "Hyper Cutter",
+     "item": "Leftovers",
+     "nature": "Jolly",
+     "evs": {
+      "atk": 252,
+      "spd": 4,
+      "spe": 252
+     },
+     "set_name": "Swords Dance",
+     "set_source": "gen3_movesets.json",
+     "notes": [
+      "Hidden Power type Flying dropped: trainerproc has no HP-type field in the .party format"
+     ],
+     "ivs": null,
+     "hp_type": "Flying",
+     "why_available": "wild / special acquisition",
+     "tier": "UU",
+     "flagged": false
+    }
+   ]
+  },
+  "TRAINER_DAISUKE": {
+   "checkpoint": "blackthorn",
+   "cap": 60,
+   "tier": "OU",
+   "monsters": [
+    {
+     "species": "SPECIES_MACHAMP",
+     "level": 54,
+     "moves": [
+      "MOVE_BULK_UP",
+      "MOVE_CROSS_CHOP",
+      "MOVE_ROCK_SLIDE",
+      "MOVE_HIDDEN_POWER"
+     ],
+     "ability": "Guts",
+     "item": "Leftovers",
+     "nature": "Adamant",
+     "evs": {
+      "atk": 252,
+      "spd": 4,
+      "spe": 252
+     },
+     "set_name": "Bulk Up",
+     "set_source": "gen3_movesets.json",
+     "notes": [
+      "Hidden Power type Ghost dropped: trainerproc has no HP-type field in the .party format"
+     ],
+     "ivs": null,
+     "hp_type": "Ghost",
+     "why_available": "evolves from MACHOKE (trade)",
+     "tier": "UUBL",
+     "flagged": false
+    },
+    {
+     "species": "SPECIES_HARIYAMA",
+     "level": 54,
+     "moves": [
+      "MOVE_FOCUS_PUNCH",
+      "MOVE_BRICK_BREAK",
+      "MOVE_KNOCK_OFF",
+      "MOVE_HIDDEN_POWER"
+     ],
+     "ability": "Guts",
+     "item": "Leftovers",
+     "nature": "Adamant",
+     "evs": {
+      "atk": 252,
+      "def": 228,
+      "spe": 28
+     },
+     "set_name": "Offensive",
+     "set_source": "gen3_movesets.json",
+     "notes": [
+      "Cross Chop -> Focus Punch (egg or special-case only)",
+      "Hidden Power type Bug dropped: trainerproc has no HP-type field in the .party format"
+     ],
+     "ivs": null,
+     "hp_type": "Bug",
+     "why_available": "wild / special acquisition",
+     "tier": "UUBL",
+     "flagged": false
+    }
+   ]
+  },
+  "TRAINER_LENNY": {
+   "checkpoint": "blackthorn",
+   "cap": 60,
+   "tier": "OU",
+   "monsters": [
+    {
+     "species": "SPECIES_GOLEM",
+     "level": 55,
+     "moves": [
+      "MOVE_EARTHQUAKE",
+      "MOVE_ROCK_SLIDE",
+      "MOVE_HIDDEN_POWER",
+      "MOVE_EXPLOSION"
+     ],
+     "ability": "Rock Head",
+     "item": "Choice Band",
+     "nature": "Adamant",
+     "evs": {
+      "hp": 200,
+      "atk": 220,
+      "spe": 88
+     },
+     "set_name": "Choice Band",
+     "set_source": "gen3_movesets.json",
+     "notes": [],
+     "ivs": {
+      "atk": 30,
+      "def": 30,
+      "spd": 30
+     },
+     "hp_type": null,
+     "why_available": "wild / special acquisition",
+     "tier": "UU",
+     "flagged": false
+    },
+    {
+     "species": "SPECIES_STEELIX",
+     "level": 55,
+     "moves": [
+      "MOVE_EARTHQUAKE",
+      "MOVE_TOXIC",
+      "MOVE_ROAR",
+      "MOVE_REST"
+     ],
+     "ability": "Sturdy",
+     "item": "Leftovers",
+     "nature": "Impish",
+     "evs": {
+      "hp": 252,
+      "atk": 36,
+      "spd": 220
+     },
+     "set_name": "Standard Wall",
+     "set_source": "gen3_movesets.json",
+     "notes": [],
+     "ivs": null,
+     "hp_type": null,
+     "why_available": "wild / special acquisition",
+     "tier": "UUBL",
+     "flagged": false
+    },
+    {
+     "species": "SPECIES_DONPHAN",
+     "level": 55,
+     "moves": [
+      "MOVE_EARTHQUAKE",
+      "MOVE_ROCK_SLIDE",
+      "MOVE_HIDDEN_POWER",
+      "MOVE_RAPID_SPIN"
+     ],
+     "ability": "Sturdy",
+     "item": "Choice Band",
+     "nature": "Adamant",
+     "evs": {
+      "hp": 80,
+      "atk": 188,
+      "def": 216,
+      "spe": 24
+     },
+     "set_name": "Choice Band",
+     "set_source": "gen3_movesets.json",
+     "notes": [
+      "Hidden Power type Bug dropped: trainerproc has no HP-type field in the .party format"
+     ],
+     "ivs": null,
+     "hp_type": "Bug",
+     "why_available": "wild / special acquisition",
+     "tier": "UUBL",
+     "flagged": false
+    },
+    {
+     "species": "SPECIES_SKARMORY",
+     "level": 55,
+     "moves": [
+      "MOVE_SPIKES",
+      "MOVE_ROAR",
+      "MOVE_DOUBLE_EDGE",
+      "MOVE_PROTECT"
+     ],
+     "ability": "Keen Eye",
+     "item": "Leftovers",
+     "nature": "Careful",
+     "evs": {
+      "hp": 252,
+      "spd": 252,
+      "spe": 4
+     },
+     "set_name": "Standard",
+     "set_source": "gen3_movesets.json",
+     "notes": [
+      "Drill Peck -> Double Edge (egg or special-case only)"
+     ],
+     "ivs": null,
+     "hp_type": null,
+     "why_available": "wild / special acquisition",
+     "tier": "OU",
+     "flagged": false
+    },
+    {
+     "species": "SPECIES_RHYDON",
+     "level": 55,
+     "moves": [
+      "MOVE_FOCUS_PUNCH",
+      "MOVE_EARTHQUAKE",
+      "MOVE_ROCK_SLIDE",
+      "MOVE_HIDDEN_POWER"
+     ],
+     "ability": "Rock Head",
+     "item": "Choice Band",
+     "nature": "Adamant",
+     "evs": {
+      "hp": 252,
+      "atk": 252,
+      "spe": 4
+     },
+     "set_name": "Choice Band",
+     "set_source": "gen3_movesets.json",
+     "notes": [
+      "Megahorn -> Focus Punch (level-up move needs Lv66)"
+     ],
+     "ivs": null,
+     "hp_type": null,
+     "why_available": "evolves from Rhyhorn at Lv42",
+     "tier": "UUBL",
+     "flagged": false
+    },
+    {
+     "species": "SPECIES_URSARING",
+     "level": 55,
+     "moves": [
+      "MOVE_SWORDS_DANCE",
+      "MOVE_RETURN",
+      "MOVE_HIDDEN_POWER",
+      "MOVE_FOCUS_PUNCH"
+     ],
+     "ability": "Guts",
+     "item": "Leftovers",
+     "nature": "Adamant",
+     "evs": {
+      "hp": 160,
+      "atk": 252,
+      "spe": 96
+     },
+     "set_name": "Swords Dance",
+     "set_source": "gen3_movesets.json",
+     "notes": [
+      "Hidden Power type Ghost dropped: trainerproc has no HP-type field in the .party format"
+     ],
+     "ivs": null,
+     "hp_type": "Ghost",
+     "why_available": "wild / special acquisition",
+     "tier": "UUBL",
      "flagged": false
     }
    ]
