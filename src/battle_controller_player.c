@@ -503,17 +503,15 @@ static void FieldGuidePrint(u8 windowId, u8 x, u8 y, const u8 *colors, const u8 
     AddTextPrinterParameterized3(windowId, FONT_SMALL_NARROW, x, y, colors, TEXT_SKIP_DRAW, text);
 }
 
-static void FieldGuideAppendTurns(u8 *text, u16 turns)
+static void FieldGuideFormatTurns(u8 *text, u16 turns)
 {
-    StringAppend(text, COMPOUND_STRING(" "));
-    ConvertIntToDecimalStringN(text + StringLength(text), turns, STR_CONV_MODE_LEFT_ALIGN, 5);
+    ConvertIntToDecimalStringN(text, turns, STR_CONV_MODE_LEFT_ALIGN, 5);
 }
 
-static void FieldGuideAppendVariableTurns(u8 *text, u16 turns, bool8 wasExtended)
+static void FieldGuideFormatVariableTurns(u8 *text, u16 turns, bool8 wasExtended)
 {
     u16 firstTurn, lastTurn;
 
-    StringAppend(text, COMPOUND_STRING(" "));
     if (wasExtended)
     {
         if (turns >= 4 && turns <= 8)
@@ -523,7 +521,7 @@ static void FieldGuideAppendVariableTurns(u8 *text, u16 turns, bool8 wasExtended
         }
         else
         {
-            ConvertIntToDecimalStringN(text + StringLength(text), turns, STR_CONV_MODE_LEFT_ALIGN, 5);
+            FieldGuideFormatTurns(text, turns);
             return;
         }
     }
@@ -534,41 +532,45 @@ static void FieldGuideAppendVariableTurns(u8 *text, u16 turns, bool8 wasExtended
     }
     else
     {
-        ConvertIntToDecimalStringN(text + StringLength(text), turns, STR_CONV_MODE_LEFT_ALIGN, 5);
+        FieldGuideFormatTurns(text, turns);
         return;
     }
-    ConvertIntToDecimalStringN(text + StringLength(text), firstTurn, STR_CONV_MODE_LEFT_ALIGN, 5);
+    ConvertIntToDecimalStringN(text, firstTurn, STR_CONV_MODE_LEFT_ALIGN, 5);
     StringAppend(text, COMPOUND_STRING("-"));
     ConvertIntToDecimalStringN(text + StringLength(text), lastTurn, STR_CONV_MODE_LEFT_ALIGN, 5);
 }
 
-static void FieldGuidePrintSideEffect(u8 windowId, u8 x, u8 row, const u8 *name, u16 turns, bool8 hasTurns)
+static void FieldGuidePrintLabeledValue(u8 windowId, u8 x, u8 rightX, u8 y, const u8 *name, const u8 *value)
 {
-    u8 text[32];
+    u32 valueWidth = GetStringWidth(FONT_SMALL_NARROW, value, 0);
 
-    StringCopy(text, name);
-    if (hasTurns)
-        FieldGuideAppendTurns(text, turns);
-    FieldGuidePrint(windowId, x, 48 + row * 9, sFieldGuideTextColors, text);
+    FieldGuidePrint(windowId, x, y, sFieldGuideTextColors, name);
+    FieldGuidePrint(windowId, rightX - valueWidth, y, sFieldGuideTextColors, value);
 }
 
-static void FieldGuidePrintVariableSideEffect(u8 windowId, u8 x, u8 row, const u8 *name, u16 turns, bool8 wasExtended)
+static void FieldGuidePrintSideEffect(u8 windowId, u8 x, u8 rightX, u8 row, const u8 *name, u16 turns)
 {
-    u8 text[32];
+    u8 value[8];
 
-    StringCopy(text, name);
-    FieldGuideAppendVariableTurns(text, turns, wasExtended);
-    FieldGuidePrint(windowId, x, 48 + row * 9, sFieldGuideTextColors, text);
+    FieldGuideFormatTurns(value, turns);
+    FieldGuidePrintLabeledValue(windowId, x, rightX, 48 + row * 9, name, value);
 }
 
-static void FieldGuidePrintHazardLayers(u8 windowId, u8 x, u8 row, const u8 *name, u16 layers)
+static void FieldGuidePrintVariableSideEffect(u8 windowId, u8 x, u8 rightX, u8 row, const u8 *name, u16 turns, bool8 wasExtended)
 {
-    u8 text[32];
+    u8 value[8];
 
-    StringCopy(text, name);
-    StringAppend(text, COMPOUND_STRING(" x"));
-    ConvertIntToDecimalStringN(text + StringLength(text), layers, STR_CONV_MODE_LEFT_ALIGN, 5);
-    FieldGuidePrint(windowId, x, 48 + row * 9, sFieldGuideTextColors, text);
+    FieldGuideFormatVariableTurns(value, turns, wasExtended);
+    FieldGuidePrintLabeledValue(windowId, x, rightX, 48 + row * 9, name, value);
+}
+
+static void FieldGuidePrintHazardLayers(u8 windowId, u8 x, u8 rightX, u8 row, const u8 *name, u16 layers)
+{
+    u8 value[8];
+
+    StringCopy(value, COMPOUND_STRING("x"));
+    ConvertIntToDecimalStringN(value + StringLength(value), layers, STR_CONV_MODE_LEFT_ALIGN, 5);
+    FieldGuidePrintLabeledValue(windowId, x, rightX, 48 + row * 9, name, value);
 }
 
 static const struct FieldGuideBattleState *FieldGuideGetSyncedState(void)
@@ -594,7 +596,7 @@ static u8 FieldGuideGetStateSide(u8 side, const struct FieldGuideBattleState *st
     return side;
 }
 
-static void FieldGuideDrawSideEffects(u8 windowId, u8 side, u8 x, const struct FieldGuideBattleState *state)
+static void FieldGuideDrawSideEffects(u8 windowId, u8 side, u8 x, u8 rightX, const struct FieldGuideBattleState *state)
 {
     u8 stateSide = FieldGuideGetStateSide(side, state);
     u32 sideStatus = state != NULL ? state->sideStatuses[stateSide] : gSideStatuses[side];
@@ -604,27 +606,27 @@ static void FieldGuideDrawSideEffects(u8 windowId, u8 side, u8 x, const struct F
     u8 row = 0;
 
     if (sideStatus & SIDE_STATUS_TAILWIND)
-        FieldGuidePrintSideEffect(windowId, x, row++, COMPOUND_STRING("Tailwind"), sideTimer->tailwindTimer, TRUE);
+        FieldGuidePrintSideEffect(windowId, x, rightX, row++, COMPOUND_STRING("Tailwind"), sideTimer->tailwindTimer);
     if (sideStatus & SIDE_STATUS_AURORA_VEIL)
-        FieldGuidePrintVariableSideEffect(windowId, x, row++, COMPOUND_STRING("A Veil"), sideTimer->auroraVeilTimer, sideTimer->auroraVeilTimerExtended);
+        FieldGuidePrintVariableSideEffect(windowId, x, rightX, row++, COMPOUND_STRING("A Veil"), sideTimer->auroraVeilTimer, sideTimer->auroraVeilTimerExtended);
     if (sideStatus & SIDE_STATUS_REFLECT)
-        FieldGuidePrintVariableSideEffect(windowId, x, row++, COMPOUND_STRING("Reflect"), sideTimer->reflectTimer, sideTimer->reflectTimerExtended);
+        FieldGuidePrintVariableSideEffect(windowId, x, rightX, row++, COMPOUND_STRING("Reflect"), sideTimer->reflectTimer, sideTimer->reflectTimerExtended);
     if (sideStatus & SIDE_STATUS_LIGHTSCREEN)
-        FieldGuidePrintVariableSideEffect(windowId, x, row++, COMPOUND_STRING("L Screen"), sideTimer->lightscreenTimer, sideTimer->lightscreenTimerExtended);
+        FieldGuidePrintVariableSideEffect(windowId, x, rightX, row++, COMPOUND_STRING("L Screen"), sideTimer->lightscreenTimer, sideTimer->lightscreenTimerExtended);
     if (sideStatus & SIDE_STATUS_MIST)
-        FieldGuidePrintSideEffect(windowId, x, row++, COMPOUND_STRING("Mist"), sideTimer->mistTimer, TRUE);
+        FieldGuidePrintSideEffect(windowId, x, rightX, row++, COMPOUND_STRING("Mist"), sideTimer->mistTimer);
     if (sideStatus & SIDE_STATUS_SAFEGUARD)
-        FieldGuidePrintSideEffect(windowId, x, row++, COMPOUND_STRING("Safeguard"), sideTimer->safeguardTimer, TRUE);
+        FieldGuidePrintSideEffect(windowId, x, rightX, row++, COMPOUND_STRING("Safeguard"), sideTimer->safeguardTimer);
     if (sideStatus & SIDE_STATUS_LUCKY_CHANT)
-        FieldGuidePrintSideEffect(windowId, x, row++, COMPOUND_STRING("L Chant"), sideTimer->luckyChantTimer, TRUE);
+        FieldGuidePrintSideEffect(windowId, x, rightX, row++, COMPOUND_STRING("L Chant"), sideTimer->luckyChantTimer);
     if (stealthRock)
-        FieldGuidePrintSideEffect(windowId, x, row++, COMPOUND_STRING("S Rocks"), 0, FALSE);
+        FieldGuidePrint(windowId, x, 48 + row++ * 9, sFieldGuideTextColors, COMPOUND_STRING("S Rocks"));
     if (sideTimer->spikesAmount != 0)
-        FieldGuidePrintHazardLayers(windowId, x, row++, COMPOUND_STRING("Spikes"), sideTimer->spikesAmount);
+        FieldGuidePrintHazardLayers(windowId, x, rightX, row++, COMPOUND_STRING("Spikes"), sideTimer->spikesAmount);
     if (sideTimer->toxicSpikesAmount != 0)
-        FieldGuidePrintHazardLayers(windowId, x, row++, COMPOUND_STRING("T Spikes"), sideTimer->toxicSpikesAmount);
+        FieldGuidePrintHazardLayers(windowId, x, rightX, row++, COMPOUND_STRING("T Spikes"), sideTimer->toxicSpikesAmount);
     if (stickyWeb)
-        FieldGuidePrintSideEffect(windowId, x, row++, COMPOUND_STRING("S Web"), 0, FALSE);
+        FieldGuidePrint(windowId, x, 48 + row++ * 9, sFieldGuideTextColors, COMPOUND_STRING("S Web"));
 }
 
 static void FieldGuidePrintStat(u8 windowId, u8 centerX, u8 y, s8 stage)
@@ -673,8 +675,10 @@ static void FieldGuideDrawContents(u8 windowId)
     {
         STAT_ATK, STAT_DEF, STAT_SPATK, STAT_SPDEF, STAT_SPEED, STAT_ACC, STAT_EVASION,
     };
-    u8 effectNames[3][20];
-    u8 roomEffects[3][20];
+    u8 effectNames[2][20];
+    u8 effectValues[2][8];
+    u8 fieldEffects[4][20];
+    u8 fieldEffectValues[4][8];
     static const u8 positions[] =
     {
         B_POSITION_PLAYER_LEFT,
@@ -682,8 +686,12 @@ static void FieldGuideDrawContents(u8 windowId)
         B_POSITION_PLAYER_RIGHT,
         B_POSITION_OPPONENT_LEFT,
     };
+    static const u8 fieldEffectX[] = {129, 193, 129, 193};
+    static const u8 fieldEffectRightX[] = {190, 238, 190, 238};
+    static const u8 fieldEffectY[] = {18, 18, 26, 26};
+    static const u8 effectRightX[] = {65, 128};
     u8 i, row;
-    u8 roomCount = 0;
+    u8 fieldEffectCount = 0;
     const struct FieldGuideBattleState *state = FieldGuideGetSyncedState();
     u32 fieldStatuses = state != NULL ? state->fieldStatuses : gFieldStatuses;
     u16 battleWeather = state != NULL ? state->battleWeather : gBattleWeather;
@@ -691,9 +699,13 @@ static void FieldGuideDrawContents(u8 windowId)
     bool8 weatherDurationExtended = state != NULL ? state->weatherDurationExtended : gWishFutureKnock.weatherDurationExtended;
     const struct FieldTimer *fieldTimers = state != NULL ? &state->fieldTimers : &gFieldTimers;
 
+    for (i = 0; i < ARRAY_COUNT(effectValues); i++)
+        effectValues[i][0] = EOS;
+    for (i = 0; i < ARRAY_COUNT(fieldEffectValues); i++)
+        fieldEffectValues[i][0] = EOS;
+
     StringCopy(effectNames[0], COMPOUND_STRING("Default"));
     StringCopy(effectNames[1], COMPOUND_STRING("Default"));
-    StringCopy(effectNames[2], COMPOUND_STRING("Default"));
     if (battleWeather & B_WEATHER_SUN)
         StringCopy(effectNames[0], COMPOUND_STRING("Sun"));
     else if (battleWeather & B_WEATHER_RAIN)
@@ -703,7 +715,7 @@ static void FieldGuideDrawContents(u8 windowId)
     else if (battleWeather & B_WEATHER_SANDSTORM)
         StringCopy(effectNames[0], COMPOUND_STRING("Sandstorm"));
     if (battleWeather & (B_WEATHER_SUN | B_WEATHER_RAIN | B_WEATHER_SNOW | B_WEATHER_SANDSTORM))
-        FieldGuideAppendVariableTurns(effectNames[0], weatherDuration, weatherDurationExtended);
+        FieldGuideFormatVariableTurns(effectValues[0], weatherDuration, weatherDurationExtended);
 
     if (fieldStatuses & STATUS_FIELD_ELECTRIC_TERRAIN)
         StringCopy(effectNames[1], COMPOUND_STRING("Electric"));
@@ -714,49 +726,44 @@ static void FieldGuideDrawContents(u8 windowId)
     else if (fieldStatuses & STATUS_FIELD_PSYCHIC_TERRAIN)
         StringCopy(effectNames[1], COMPOUND_STRING("Psychic"));
     if (fieldStatuses & STATUS_FIELD_TERRAIN_ANY)
-        FieldGuideAppendVariableTurns(effectNames[1], fieldTimers->terrainTimer, fieldTimers->terrainTimerExtended);
+        FieldGuideFormatVariableTurns(effectValues[1], fieldTimers->terrainTimer, fieldTimers->terrainTimerExtended);
 
     if (fieldStatuses & STATUS_FIELD_GRAVITY)
     {
-        StringCopy(effectNames[2], COMPOUND_STRING("Gravity"));
-        FieldGuideAppendTurns(effectNames[2], fieldTimers->gravityTimer);
+        StringCopy(fieldEffects[fieldEffectCount], COMPOUND_STRING("Gravity"));
+        FieldGuideFormatTurns(fieldEffectValues[fieldEffectCount], fieldTimers->gravityTimer);
+        fieldEffectCount++;
     }
 
     if (fieldStatuses & STATUS_FIELD_TRICK_ROOM)
     {
-        StringCopy(roomEffects[roomCount], COMPOUND_STRING("Trick"));
-        FieldGuideAppendTurns(roomEffects[roomCount], fieldTimers->trickRoomTimer);
-        roomCount++;
+        StringCopy(fieldEffects[fieldEffectCount], COMPOUND_STRING("Trick"));
+        FieldGuideFormatTurns(fieldEffectValues[fieldEffectCount], fieldTimers->trickRoomTimer);
+        fieldEffectCount++;
     }
     if (fieldStatuses & STATUS_FIELD_WONDER_ROOM)
     {
-        StringCopy(roomEffects[roomCount], COMPOUND_STRING("Wonder"));
-        FieldGuideAppendTurns(roomEffects[roomCount], fieldTimers->wonderRoomTimer);
-        roomCount++;
+        StringCopy(fieldEffects[fieldEffectCount], COMPOUND_STRING("Wonder"));
+        FieldGuideFormatTurns(fieldEffectValues[fieldEffectCount], fieldTimers->wonderRoomTimer);
+        fieldEffectCount++;
     }
     if (fieldStatuses & STATUS_FIELD_MAGIC_ROOM)
     {
-        StringCopy(roomEffects[roomCount], COMPOUND_STRING("Magic"));
-        FieldGuideAppendTurns(roomEffects[roomCount], fieldTimers->magicRoomTimer);
-        roomCount++;
+        StringCopy(fieldEffects[fieldEffectCount], COMPOUND_STRING("Magic"));
+        FieldGuideFormatTurns(fieldEffectValues[fieldEffectCount], fieldTimers->magicRoomTimer);
+        fieldEffectCount++;
     }
-    if (roomCount == 0)
-        StringCopy(roomEffects[roomCount++], COMPOUND_STRING("Default"));
+    if (fieldEffectCount == 0)
+        StringCopy(fieldEffects[fieldEffectCount++], COMPOUND_STRING("Default"));
 
     FillWindowPixelBuffer(windowId, PIXEL_FILL(0));
-    FieldGuidePrint(windowId, 4, 18, sFieldGuideTextColors, effectNames[0]);
-    FieldGuidePrint(windowId, 70, 18, sFieldGuideTextColors, effectNames[1]);
-    FieldGuidePrint(windowId, 193, 18, sFieldGuideTextColors, effectNames[2]);
-    for (i = 0; i < roomCount; i++)
-    {
-        if (i < 2)
-            FieldGuidePrint(windowId, 129, 18 + i * 8, sFieldGuideTextColors, roomEffects[i]);
-        else
-            FieldGuidePrint(windowId, 193, 26, sFieldGuideTextColors, roomEffects[i]);
-    }
+    FieldGuidePrintLabeledValue(windowId, 4, effectRightX[0], 18, effectNames[0], effectValues[0]);
+    FieldGuidePrintLabeledValue(windowId, 70, effectRightX[1], 18, effectNames[1], effectValues[1]);
+    for (i = 0; i < fieldEffectCount; i++)
+        FieldGuidePrintLabeledValue(windowId, fieldEffectX[i], fieldEffectRightX[i], fieldEffectY[i], fieldEffects[i], fieldEffectValues[i]);
 
-    FieldGuideDrawSideEffects(windowId, B_SIDE_PLAYER, 107, state);
-    FieldGuideDrawSideEffects(windowId, B_SIDE_OPPONENT, 174, state);
+    FieldGuideDrawSideEffects(windowId, B_SIDE_PLAYER, 107, 169, state);
+    FieldGuideDrawSideEffects(windowId, B_SIDE_OPPONENT, 174, 238, state);
 
     for (row = 0; row < ARRAY_COUNT(statNames); row++)
     {
