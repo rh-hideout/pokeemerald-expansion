@@ -1432,12 +1432,6 @@
 	.4byte \jumpInstr
 	.endm
 
-	.macro trypsychoshift failInstr:req sleepClauseFailInstr:req
-	callnative BS_TryPsychoShift
-	.4byte \failInstr
-	.4byte \sleepClauseFailInstr
-	.endm
-
 	.macro curestatus battler:req
 	callnative BS_CureStatus
 	.byte \battler
