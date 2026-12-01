@@ -898,7 +898,7 @@ static bool32 CheckCanLoadOWE_Palette(enum Species speciesId, bool32 isFemale, b
     u32 numFreePalSlots = CountFreePaletteSlots();
     u32 tag = speciesId + OBJ_EVENT_MON + (isShiny ? OBJ_EVENT_MON_SHINY : 0);
 
-#if P_GENDER_DIFFERENCES
+#if (P_GENDER_DIFFERENCES && OW_POKEMON_OBJECT_EVENTS)
     if (isFemale && gSpeciesInfo[speciesId].overworldShinyPaletteFemale != NULL)
         tag += OBJ_EVENT_MON_FEMALE;
 #endif
@@ -936,7 +936,7 @@ static bool32 CheckCanLoadOWE_Tiles(enum Species speciesId, bool32 isFemale, boo
     u32 graphicsId = GetGraphicsIdForMon(speciesId, isShiny, isFemale);
     const struct ObjectEventGraphicsInfo *graphicsInfo = GetObjectEventGraphicsInfo(graphicsId);
     u32 tileCount = graphicsInfo->size / TILE_SIZE_4BPP;
-    if (OW_GFX_COMPRESS)
+    if (OW_GFX_COMPRESS == OGC_SMALL)
     {
         u32 tag = graphicsInfo->tileTag;
         u32 frames;
