@@ -8273,16 +8273,6 @@ static inline void MulByTypeEffectiveness(struct DamageContext *ctx, uq4_12_t *m
             mod = UQ_4_12(1.0);
     }
 
-    if (mod > UQ_4_12(0.0) && ShouldTeraShellDistortTypeMatchups(ctx))
-    {
-        mod = UQ_4_12(0.5);
-        if (ctx->updateFlags)
-        {
-            gSpecialStatuses[ctx->battlerDef].teraShellAbilityDone = TRUE;
-            RecordAbilityBattle(ctx->battlerDef, ctx->abilities[ctx->battlerDef]);
-        }
-    }
-
     *modifier = uq4_12_multiply(*modifier, mod);
 }
 
@@ -8458,6 +8448,17 @@ uq4_12_t CalcTypeEffectivenessMultiplier(struct DamageContext *ctx)
             ctx->moveType = GetMoveArgType(ctx->move);
             modifier = CalcTypeEffectivenessMultiplierInternal(ctx, modifier);
             ctx->moveType = primaryType;
+        }
+
+        // Tera Shell overrides the whole move's effectiveness, including Tar Shot, but not immunity.
+        if (modifier > UQ_4_12(0.0) && ShouldTeraShellDistortTypeMatchups(ctx))
+        {
+            modifier = UQ_4_12(0.5);
+            if (ctx->updateFlags)
+            {
+                gSpecialStatuses[ctx->battlerDef].teraShellAbilityDone = TRUE;
+                RecordAbilityBattle(ctx->battlerDef, ctx->abilities[ctx->battlerDef]);
+            }
         }
     }
 
