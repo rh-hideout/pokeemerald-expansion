@@ -532,7 +532,10 @@ struct BattlerState
     u16 notOnField:1;
     u16 redCardSwitched:1;
     u16 isFirstTurn:2; // Starts at 2 on switch in and counts down during end turn
-    u16 padding:11;
+    u16 sandDmgAnnounced:1; // B_QUIET_REPEAT_RESIDUALS: cleared on switch in
+    u16 hailDmgAnnounced:1;
+    u16 leftoversAnnounced:1;
+    u16 padding:8;
     // End of Word
 };
 
@@ -585,6 +588,7 @@ struct BattleStruct
     u32 expShareExpValue;
     u32 expValue;
     u8 weatherDuration;
+    u8 weatherContinuesAnnounced; // B_QUIET_REPEAT_RESIDUALS: weather id + 1 whose "continues" message was already shown
     u8 expGettersOrder[PARTY_SIZE]; // First battlers which were sent out, then via exp-share
     u8 expGetterMonId;
     u8 expOrderId:3;

@@ -3240,6 +3240,9 @@ void SwitchInClearSetData(enum BattlerId battler, struct Volatiles *volatilesCop
 
     gBattleStruct->moveResultFlags[battler] = 0;
     gBattleStruct->battlerState[battler].isFirstTurn = 2;
+    gBattleStruct->battlerState[battler].sandDmgAnnounced = FALSE;
+    gBattleStruct->battlerState[battler].hailDmgAnnounced = FALSE;
+    gBattleStruct->battlerState[battler].leftoversAnnounced = FALSE;
     gBattleStruct->battlerState[battler].notOnField = FALSE;
     gBattleMons[battler].volatiles.truantSwitchInHack = volatilesCopy->truantSwitchInHack;
     gLastMoves[battler] = MOVE_NONE;
@@ -3355,6 +3358,9 @@ void FaintClearSetData(enum BattlerId battler)
     gSpecialStatuses[battler].shellBellEmergencyExit = FALSE;
 
     gBattleStruct->battlerState[battler].isFirstTurn = 2;
+    gBattleStruct->battlerState[battler].sandDmgAnnounced = FALSE;
+    gBattleStruct->battlerState[battler].hailDmgAnnounced = FALSE;
+    gBattleStruct->battlerState[battler].leftoversAnnounced = FALSE;
 
     gLastMoves[battler] = MOVE_NONE;
     gLastLandedMoves[battler] = MOVE_NONE;

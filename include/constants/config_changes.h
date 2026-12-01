@@ -205,6 +205,7 @@
     /* Weather settings */ \
     F(B_ABILITY_WEATHER,           abilityWeather,          (u32, GEN_COUNT - 1)) \
     F(B_SANDSTORM_SPDEF_BOOST,     sandstormSpDefBoost,     (u32, GEN_COUNT - 1)) \
+    F(B_QUIET_REPEAT_RESIDUALS,    quietRepeatResiduals,    (u32, TRUE)) \
     F(B_OVERWORLD_FOG,             overworldFog,            (u32, GEN_COUNT - 1)) /* TODO: use in tests */ \
     F(B_OVERWORLD_SNOW,            overworldSnow,           (u32, GEN_COUNT - 1)) /* TODO: use in tests */ \
     F(B_SNOW_WARNING,              snowWarning,             (u32, GEN_COUNT - 1)) \
