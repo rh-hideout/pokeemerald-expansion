@@ -5202,11 +5202,10 @@ bool32 IsConsideringZMove(enum BattlerId battlerAtk, enum BattlerId battlerDef, 
     if (GetMovePower(move) == 0 && GetMoveZEffect(move) == Z_EFFECT_NONE)
         return FALSE;
 
-    // Edge case for Last Restort since the gimmick is active for ai calcs
+    // Edge case for Last Resort since the gimmick is active for ai calcs
     if (GetActiveGimmick(battlerAtk) == GIMMICK_Z_MOVE)
         return TRUE;
 
-    // DebugPrintf("gimmick %d", GetUsableGimmick(battlerAtk));
     return GetUsableGimmick(battlerAtk) == GIMMICK_Z_MOVE && ShouldUseZMove(battlerAtk, battlerDef, move);
 }
 
