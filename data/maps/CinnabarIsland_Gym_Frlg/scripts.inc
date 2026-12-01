@@ -824,7 +824,7 @@ CinnabarIsland_Gym_Text_GymStatuePlayerWon::
 	.string "CINNABAR ISLAND POKéMON GYM\nLEADER: BLAINE\pWINNING TRAINERS:\n{PLAYER}$"
 
 CinnabarIsland_Gym_Text_PokemonQuizRules::
-	.string "The CINNABAR GYM quiz! A house\ntradition since before the fire.\pRight answer, and the door\nopens. Wrong answer, and you\lface a TRAINER.\pThe island has tomatoes riding\non you. Here we go!$"
+	.string "POKéMON QUIZ.\pCorrect: door opens. Incorrect:\nTRAINER battle.$"
 
 CinnabarIsland_Gym_Text_QuizQuestion1::
 	.string "CATERPIE evolves into METAPOD?$"
