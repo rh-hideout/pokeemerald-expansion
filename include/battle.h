@@ -200,7 +200,9 @@ struct SpecialStatus
 struct SideTimer
 {
     u16 reflectTimer;
+    bool8 reflectTimerExtended;
     u16 lightscreenTimer;
+    bool8 lightscreenTimerExtended;
     u16 mistTimer;
     u16 safeguardTimer;
     u8 spikesAmount:4;
@@ -208,6 +210,7 @@ struct SideTimer
     u8 stickyWebBattlerId;
     u8 stickyWebBattlerSide; // Used for Court Change
     u16 auroraVeilTimer;
+    bool8 auroraVeilTimerExtended;
     u16 tailwindTimer;
     u16 luckyChantTimer;
     // Timers below this point are not swapped by Court Change

@@ -2920,9 +2920,15 @@ static inline bool32 TrySetReflect(u32 battler)
     {
         gSideStatuses[side] |= SIDE_STATUS_REFLECT;
         if (GetBattlerHoldEffect(battler) == HOLD_EFFECT_LIGHT_CLAY)
+        {
             gSideTimers[side].reflectTimer = 8;
+            gSideTimers[side].reflectTimerExtended = TRUE;
+        }
         else
+        {
             gSideTimers[side].reflectTimer = 5;
+            gSideTimers[side].reflectTimerExtended = FALSE;
+        }
 
         if (IsDoubleBattle() && CountAliveMonsInBattle(BATTLE_ALIVE_SIDE, battler) == 2)
             gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_SET_REFLECT_DOUBLE;
@@ -2941,9 +2947,15 @@ static inline bool32 TrySetLightScreen(u32 battler)
     {
         gSideStatuses[side] |= SIDE_STATUS_LIGHTSCREEN;
         if (GetBattlerHoldEffect(battler) == HOLD_EFFECT_LIGHT_CLAY)
+        {
             gSideTimers[side].lightscreenTimer = 8;
+            gSideTimers[side].lightscreenTimerExtended = TRUE;
+        }
         else
+        {
             gSideTimers[side].lightscreenTimer = 5;
+            gSideTimers[side].lightscreenTimerExtended = FALSE;
+        }
 
         if (IsDoubleBattle() && CountAliveMonsInBattle(BATTLE_ALIVE_SIDE, battler) == 2)
             gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_SET_LIGHTSCREEN_DOUBLE;
@@ -3976,9 +3988,15 @@ void SetMoveEffect(u32 battler, u32 effectBattler, enum MoveEffect moveEffect, c
         {
             gSideStatuses[GetBattlerSide(gBattlerAttacker)] |= SIDE_STATUS_AURORA_VEIL;
             if (GetBattlerHoldEffect(gBattlerAttacker) == HOLD_EFFECT_LIGHT_CLAY)
+            {
                 gSideTimers[GetBattlerSide(gBattlerAttacker)].auroraVeilTimer = 8;
+                gSideTimers[GetBattlerSide(gBattlerAttacker)].auroraVeilTimerExtended = TRUE;
+            }
             else
+            {
                 gSideTimers[GetBattlerSide(gBattlerAttacker)].auroraVeilTimer = 5;
+                gSideTimers[GetBattlerSide(gBattlerAttacker)].auroraVeilTimerExtended = FALSE;
+            }
             gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_SET_SAFEGUARD;
             BattleScriptPush(battleScript);
             gBattlescriptCurrInstr = BattleScript_MoveEffectAuroraVeil;
@@ -9647,6 +9665,9 @@ void BS_CourtChangeSwapSideStatuses(void)
     COURTCHANGE_SWAP(SIDE_STATUS_MIST, mistTimer, temp);
     COURTCHANGE_SWAP(SIDE_STATUS_SAFEGUARD, safeguardTimer, temp);
     COURTCHANGE_SWAP(SIDE_STATUS_AURORA_VEIL, auroraVeilTimer, temp);
+    SWAP(sideTimerPlayer->reflectTimerExtended, sideTimerOpp->reflectTimerExtended, temp);
+    SWAP(sideTimerPlayer->lightscreenTimerExtended, sideTimerOpp->lightscreenTimerExtended, temp);
+    SWAP(sideTimerPlayer->auroraVeilTimerExtended, sideTimerOpp->auroraVeilTimerExtended, temp);
     COURTCHANGE_SWAP(SIDE_STATUS_TAILWIND, tailwindTimer, temp);
     // Lucky Chant doesn't exist in gen 8, but seems like it should be affected by Court Change
     COURTCHANGE_SWAP(SIDE_STATUS_LUCKY_CHANT, luckyChantTimer, temp);
@@ -17626,9 +17647,15 @@ void BS_SetAuroraVeil(void)
     {
         gSideStatuses[side] |= SIDE_STATUS_AURORA_VEIL;
         if (GetBattlerHoldEffect(gBattlerAttacker) == HOLD_EFFECT_LIGHT_CLAY)
+        {
             gSideTimers[GetBattlerSide(gBattlerAttacker)].auroraVeilTimer = 8;
+            gSideTimers[GetBattlerSide(gBattlerAttacker)].auroraVeilTimerExtended = TRUE;
+        }
         else
+        {
             gSideTimers[GetBattlerSide(gBattlerAttacker)].auroraVeilTimer = 5;
+            gSideTimers[GetBattlerSide(gBattlerAttacker)].auroraVeilTimerExtended = FALSE;
+        }
 
         if (IsDoubleBattle() && CountAliveMonsInBattle(BATTLE_ALIVE_SIDE, gBattlerAttacker) == 2)
             gBattleCommunication[MULTISTRING_CHOOSER] = 5;

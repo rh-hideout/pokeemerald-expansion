@@ -976,6 +976,7 @@ static bool32 HandleEndTurnSecondEventBlock(u32 battler)
     case SECOND_EVENT_BLOCK_REFLECT:
         if (gSideTimers[side].reflectTimer > 0 && --gSideTimers[side].reflectTimer == 0)
         {
+            gSideTimers[side].reflectTimerExtended = FALSE;
             gBattlerAttacker = GetBattlerSideForMessage(side);
             gSideStatuses[side] &= ~SIDE_STATUS_REFLECT;
             BattleScriptExecute(BattleScript_SideStatusWoreOff);
@@ -988,6 +989,7 @@ static bool32 HandleEndTurnSecondEventBlock(u32 battler)
     case SECOND_EVENT_BLOCK_LIGHT_SCREEN:
         if (gSideTimers[side].lightscreenTimer > 0 && --gSideTimers[side].lightscreenTimer == 0)
         {
+            gSideTimers[side].lightscreenTimerExtended = FALSE;
             gBattlerAttacker = GetBattlerSideForMessage(side);
             gSideStatuses[side] &= ~SIDE_STATUS_LIGHTSCREEN;
             BattleScriptExecute(BattleScript_SideStatusWoreOff);
@@ -1071,6 +1073,7 @@ static bool32 HandleEndTurnSecondEventBlock(u32 battler)
     case SECOND_EVENT_BLOCK_AURORA_VEIL:
         if (gSideTimers[side].auroraVeilTimer > 0 && --gSideTimers[side].auroraVeilTimer == 0)
         {
+            gSideTimers[side].auroraVeilTimerExtended = FALSE;
             gBattlerAttacker = GetBattlerSideForMessage(side);
             gSideStatuses[side] &= ~SIDE_STATUS_AURORA_VEIL;
             BattleScriptExecute(BattleScript_SideStatusWoreOff);

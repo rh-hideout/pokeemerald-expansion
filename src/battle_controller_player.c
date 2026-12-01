@@ -8,6 +8,7 @@
 #include "battle_message.h"
 #include "battle_setup.h"
 #include "battle_tv.h"
+#include "battle_util.h"
 #include "battle_z_move.h"
 #include "battle_gimmick.h"
 #include "bg.h"
@@ -554,6 +555,63 @@ static void FieldGuideAppendVariableTurns(u8 *text, u16 turns, bool8 wasExtended
     ConvertIntToDecimalStringN(text + StringLength(text), lastTurn, STR_CONV_MODE_LEFT_ALIGN, 5);
 }
 
+static void FieldGuidePrintSideEffect(u8 windowId, u8 x, u8 row, const u8 *name, u16 turns, bool8 hasTurns)
+{
+    u8 text[32];
+
+    StringCopy(text, name);
+    if (hasTurns)
+        FieldGuideAppendTurns(text, turns);
+    FieldGuidePrint(windowId, x, 48 + row * 9, sFieldGuideTextColors, text);
+}
+
+static void FieldGuidePrintVariableSideEffect(u8 windowId, u8 x, u8 row, const u8 *name, u16 turns, bool8 wasExtended)
+{
+    u8 text[32];
+
+    StringCopy(text, name);
+    FieldGuideAppendVariableTurns(text, turns, wasExtended);
+    FieldGuidePrint(windowId, x, 48 + row * 9, sFieldGuideTextColors, text);
+}
+
+static void FieldGuidePrintHazardLayers(u8 windowId, u8 x, u8 row, const u8 *name, u16 layers)
+{
+    u8 text[32];
+
+    StringCopy(text, name);
+    StringAppend(text, COMPOUND_STRING(" x"));
+    ConvertIntToDecimalStringN(text + StringLength(text), layers, STR_CONV_MODE_LEFT_ALIGN, 5);
+    FieldGuidePrint(windowId, x, 48 + row * 9, sFieldGuideTextColors, text);
+}
+
+static void FieldGuideDrawSideEffects(u8 windowId, u8 side, u8 x)
+{
+    u8 row = 0;
+
+    if (gSideStatuses[side] & SIDE_STATUS_TAILWIND)
+        FieldGuidePrintSideEffect(windowId, x, row++, COMPOUND_STRING("Tailwind"), gSideTimers[side].tailwindTimer, TRUE);
+    if (gSideStatuses[side] & SIDE_STATUS_AURORA_VEIL)
+        FieldGuidePrintVariableSideEffect(windowId, x, row++, COMPOUND_STRING("A Veil"), gSideTimers[side].auroraVeilTimer, gSideTimers[side].auroraVeilTimerExtended);
+    if (gSideStatuses[side] & SIDE_STATUS_REFLECT)
+        FieldGuidePrintVariableSideEffect(windowId, x, row++, COMPOUND_STRING("Reflect"), gSideTimers[side].reflectTimer, gSideTimers[side].reflectTimerExtended);
+    if (gSideStatuses[side] & SIDE_STATUS_LIGHTSCREEN)
+        FieldGuidePrintVariableSideEffect(windowId, x, row++, COMPOUND_STRING("L Screen"), gSideTimers[side].lightscreenTimer, gSideTimers[side].lightscreenTimerExtended);
+    if (gSideStatuses[side] & SIDE_STATUS_MIST)
+        FieldGuidePrintSideEffect(windowId, x, row++, COMPOUND_STRING("Mist"), gSideTimers[side].mistTimer, TRUE);
+    if (gSideStatuses[side] & SIDE_STATUS_SAFEGUARD)
+        FieldGuidePrintSideEffect(windowId, x, row++, COMPOUND_STRING("Safeguard"), gSideTimers[side].safeguardTimer, TRUE);
+    if (gSideStatuses[side] & SIDE_STATUS_LUCKY_CHANT)
+        FieldGuidePrintSideEffect(windowId, x, row++, COMPOUND_STRING("L Chant"), gSideTimers[side].luckyChantTimer, TRUE);
+    if (IsHazardOnSide(side, HAZARDS_STEALTH_ROCK))
+        FieldGuidePrintSideEffect(windowId, x, row++, COMPOUND_STRING("S Rocks"), 0, FALSE);
+    if (gSideTimers[side].spikesAmount != 0)
+        FieldGuidePrintHazardLayers(windowId, x, row++, COMPOUND_STRING("Spikes"), gSideTimers[side].spikesAmount);
+    if (gSideTimers[side].toxicSpikesAmount != 0)
+        FieldGuidePrintHazardLayers(windowId, x, row++, COMPOUND_STRING("T Spikes"), gSideTimers[side].toxicSpikesAmount);
+    if (IsHazardOnSide(side, HAZARDS_STICKY_WEB))
+        FieldGuidePrintSideEffect(windowId, x, row++, COMPOUND_STRING("S Web"), 0, FALSE);
+}
+
 static void FieldGuidePrintStat(u8 windowId, u8 centerX, u8 y, s8 stage)
 {
     u8 text[4];
@@ -675,6 +733,9 @@ static void FieldGuideDrawContents(u8 windowId)
         else
             FieldGuidePrint(windowId, 193, 26, sFieldGuideTextColors, roomEffects[i]);
     }
+
+    FieldGuideDrawSideEffects(windowId, B_SIDE_PLAYER, 107);
+    FieldGuideDrawSideEffects(windowId, B_SIDE_OPPONENT, 174);
 
     for (row = 0; row < ARRAY_COUNT(statNames); row++)
     {
