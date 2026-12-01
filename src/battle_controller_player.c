@@ -461,6 +461,7 @@ static const u16 sFieldGuideStatColors[] = {RGB_BLUE, RGB_RED};
 static const u8 sFieldGuideTextColors[] = {0, 1, 2};
 static const u8 sFieldGuidePositiveColors[] = {0, 3, 2};
 static const u8 sFieldGuideNegativeColors[] = {0, 4, 2};
+static const s16 sFieldGuideIconX[] = {49, 88, 29, 68};
 
 static void OpenFieldGuide(u32 battler)
 {
@@ -501,10 +502,11 @@ static void FieldGuidePrint(u8 windowId, u8 x, u8 y, const u8 *colors, const u8 
     AddTextPrinterParameterized3(windowId, FONT_SMALL_NARROW, x, y, colors, TEXT_SKIP_DRAW, text);
 }
 
-static void FieldGuidePrintStat(u8 windowId, u8 x, u8 y, s8 stage)
+static void FieldGuidePrintStat(u8 windowId, u8 centerX, u8 y, s8 stage)
 {
     u8 text[4];
     const u8 *colors = sFieldGuideTextColors;
+    u32 textWidth;
     s8 change = stage - DEFAULT_STAT_STAGE;
 
     if (change == 0)
@@ -519,7 +521,8 @@ static void FieldGuidePrintStat(u8 windowId, u8 x, u8 y, s8 stage)
         text[2] = EOS;
         colors = change > 0 ? sFieldGuidePositiveColors : sFieldGuideNegativeColors;
     }
-    AddTextPrinterParameterized3(windowId, FONT_SMALL, x, y, colors, TEXT_SKIP_DRAW, text);
+    textWidth = GetStringWidth(FONT_SMALL, text, 0);
+    AddTextPrinterParameterized3(windowId, FONT_SMALL, centerX - textWidth / 2, y, colors, TEXT_SKIP_DRAW, text);
 }
 
 static void FieldGuideDrawContents(u8 windowId)
@@ -545,7 +548,8 @@ static void FieldGuideDrawContents(u8 windowId)
     {
         STAT_ATK, STAT_DEF, STAT_SPATK, STAT_SPDEF, STAT_SPEED, STAT_ACC, STAT_EVASION,
     };
-    u8 effectNames[3][20];
+    u8 effectNames[2][20];
+    u8 roomEffects[3][16];
     static const u8 positions[] =
     {
         B_POSITION_PLAYER_LEFT,
@@ -554,10 +558,10 @@ static void FieldGuideDrawContents(u8 windowId)
         B_POSITION_OPPONENT_LEFT,
     };
     u8 i, row;
+    u8 roomCount = 0;
 
     StringCopy(effectNames[0], COMPOUND_STRING("Default"));
     StringCopy(effectNames[1], COMPOUND_STRING("Default"));
-    StringCopy(effectNames[2], COMPOUND_STRING("Default"));
     if (gBattleWeather & B_WEATHER_SUN)
         StringCopy(effectNames[0], COMPOUND_STRING("Sun"));
     else if (gBattleWeather & B_WEATHER_RAIN)
@@ -577,11 +581,19 @@ static void FieldGuideDrawContents(u8 windowId)
         StringCopy(effectNames[1], COMPOUND_STRING("Psychic"));
 
     if (gFieldStatuses & STATUS_FIELD_TRICK_ROOM)
-        StringCopy(effectNames[2], COMPOUND_STRING("Trick Room"));
+        StringCopy(roomEffects[roomCount++], COMPOUND_STRING("Trick Room"));
+    if (gFieldStatuses & STATUS_FIELD_WONDER_ROOM)
+        StringCopy(roomEffects[roomCount++], COMPOUND_STRING("Wonder Room"));
+    if (gFieldStatuses & STATUS_FIELD_MAGIC_ROOM)
+        StringCopy(roomEffects[roomCount++], COMPOUND_STRING("Magic Room"));
+    if (roomCount == 0)
+        StringCopy(roomEffects[roomCount++], COMPOUND_STRING("Default"));
 
     FillWindowPixelBuffer(windowId, PIXEL_FILL(0));
-    for (i = 0; i < ARRAY_COUNT(effectNames); i++)
-        FieldGuidePrint(windowId, 4 + i * 52, 2, sFieldGuideTextColors, effectNames[i]);
+    FieldGuidePrint(windowId, 4, 2, sFieldGuideTextColors, effectNames[0]);
+    FieldGuidePrint(windowId, 56, 2, sFieldGuideTextColors, effectNames[1]);
+    for (i = 0; i < roomCount; i++)
+        FieldGuidePrint(windowId, 108, 2 + i * 10, sFieldGuideTextColors, roomEffects[i]);
 
     for (row = 0; row < ARRAY_COUNT(statNames); row++)
     {
@@ -591,10 +603,7 @@ static void FieldGuideDrawContents(u8 windowId)
             u32 battler = GetBattlerAtPosition(positions[i]);
             if (battler >= gBattlersCount || (gAbsentBattlerFlags & (1u << battler)))
                 continue;
-            if (row == ARRAY_COUNT(statIds))
-                FieldGuidePrint(windowId, 45 + i * 21, 82 + row * 9, sFieldGuideTextColors, COMPOUND_STRING("-"));
-            else
-                FieldGuidePrintStat(windowId, 45 + i * 21, 82 + row * 9, gBattleMons[battler].statStages[statIds[row]]);
+            FieldGuidePrintStat(windowId, sFieldGuideIconX[i], 82 + row * 9, gBattleMons[battler].statStages[statIds[row]]);
         }
     }
 
@@ -699,7 +708,6 @@ static void CB2_FieldGuide(void)
                 B_POSITION_PLAYER_RIGHT,
                 B_POSITION_OPPONENT_LEFT,
             };
-            static const s16 x[] = {49, 88, 29, 68};
             static const s16 y[] = {40, 40, 68, 68};
             for (i = 0; i < MAX_BATTLERS_COUNT; i++)
             {
@@ -709,7 +717,7 @@ static void CB2_FieldGuide(void)
                     sFieldGuideIconIds[i] = CreateMonIcon(
                         gBattleMons[battler].species,
                         SpriteCallbackDummy,
-                        x[i], y[i], 0,
+                        sFieldGuideIconX[i], y[i], 0,
                         GetMonData(GetBattlerMon(battler), MON_DATA_PERSONALITY));
                     if (sFieldGuideIconIds[i] != MAX_SPRITES && IsOnPlayerSide(battler))
                     {
