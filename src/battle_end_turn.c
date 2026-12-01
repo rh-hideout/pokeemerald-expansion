@@ -97,6 +97,14 @@ static bool32 HandleEndTurnWeather(enum BattlerId battler)
     return EndOrContinueWeather();
 }
 
+// Prints the weather damage message the first time for each battler, and whenever the damage makes it faint.
+static const u8 *GetDamagingWeatherScript(enum BattlerId battler, bool32 alreadyAnnounced, u32 damage)
+{
+    if (GetConfig(B_QUIET_REPEAT_RESIDUALS) && alreadyAnnounced && gBattleMons[battler].hp > damage)
+        return BattleScript_DamagingWeatherQuiet;
+    return BattleScript_DamagingWeather;
+}
+
 static bool32 HandleEndTurnWeatherDamage(enum BattlerId battler)
 {
     bool32 effect = FALSE;
@@ -153,7 +161,8 @@ static bool32 HandleEndTurnWeatherDamage(enum BattlerId battler)
         {
             SetPassiveDamageAmount(battler, GetNonDynamaxMaxHP(battler) / 16);
             gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_SANDSTORM;
-            BattleScriptCall(BattleScript_DamagingWeather);
+            BattleScriptCall(GetDamagingWeatherScript(battler, gBattleStruct->battlerState[battler].sandDmgAnnounced, GetNonDynamaxMaxHP(battler) / 16));
+            gBattleStruct->battlerState[battler].sandDmgAnnounced = TRUE;
             effect = TRUE;
         }
         break;
@@ -176,7 +185,8 @@ static bool32 HandleEndTurnWeatherDamage(enum BattlerId battler)
             {
                 SetPassiveDamageAmount(battler, GetNonDynamaxMaxHP(battler) / 16);
                 gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_HAIL;
-                BattleScriptCall(BattleScript_DamagingWeather);
+                BattleScriptCall(GetDamagingWeatherScript(battler, gBattleStruct->battlerState[battler].hailDmgAnnounced, GetNonDynamaxMaxHP(battler) / 16));
+                gBattleStruct->battlerState[battler].hailDmgAnnounced = TRUE;
                 effect = TRUE;
             }
         }

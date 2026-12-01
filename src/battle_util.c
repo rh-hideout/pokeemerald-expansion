@@ -291,11 +291,15 @@ bool32 EndOrContinueWeather(void)
     u32 currBattleWeather = GetCurrentBattleWeather();
 
     if (currBattleWeather == 0xFF)
+    {
+        gBattleStruct->weatherContinuesAnnounced = 0;
         return FALSE;
+    }
 
     if (gBattleStruct->weatherDuration > 0 && --gBattleStruct->weatherDuration == 0)
     {
         gBattleWeather = B_WEATHER_NONE;
+        gBattleStruct->weatherContinuesAnnounced = 0;
         for (enum BattlerId battler = 0; battler < gBattlersCount; battler++)
         {
             gBattleMons[battler].volatiles.weatherAbilityDone = FALSE;
@@ -309,7 +313,11 @@ bool32 EndOrContinueWeather(void)
     {
         gBattleCommunication[MULTISTRING_CHOOSER] = sBattleWeatherInfo[currBattleWeather].continuesMessage;
         gBattleScripting.animArg1 = sBattleWeatherInfo[currBattleWeather].animation;
-        BattleScriptCall(BattleScript_WeatherContinues);
+        if (GetConfig(B_QUIET_REPEAT_RESIDUALS) && gBattleStruct->weatherContinuesAnnounced == currBattleWeather + 1)
+            BattleScriptCall(BattleScript_WeatherContinuesQuiet);
+        else
+            BattleScriptCall(BattleScript_WeatherContinues);
+        gBattleStruct->weatherContinuesAnnounced = currBattleWeather + 1;
         return TRUE;
     }
 
