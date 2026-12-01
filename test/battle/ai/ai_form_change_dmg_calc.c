@@ -10,7 +10,7 @@ AI_SINGLE_BATTLE_TEST("Damage Calc Form Change: AI will see it's own new weather
     PARAMETRIZE { item = ITEM_CHARIZARDITE_Y; }
 
     GIVEN {
-        WITH_CONFIG(SHOULD_CALC_DMG_WITH_FORM_CHANGE, 1);
+        WITH_CONFIG(AI_SHOULD_CALC_DMG_WITH_FORM_CHANGE, 1);
         ASSUME(GetMovePower(MOVE_SOLAR_BEAM) == 120);
         ASSUME(GetMovePower(MOVE_ENERGY_BALL) == 90);
         AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_TRY_TO_FAINT);
@@ -33,7 +33,7 @@ AI_SINGLE_BATTLE_TEST("Damage Calc Form Change: AI sees its own weather setting 
     PARAMETRIZE { item = ITEM_CHARIZARDITE_Y; }
 
     GIVEN {
-        WITH_CONFIG(SHOULD_CALC_DMG_WITH_FORM_CHANGE, 1);
+        WITH_CONFIG(AI_SHOULD_CALC_DMG_WITH_FORM_CHANGE, 1);
         ASSUME(GetMovePower(MOVE_FIRE_BLAST) == 110);
         ASSUME(GetMoveType(MOVE_FIRE_BLAST) == TYPE_FIRE);
         ASSUME(GetMovePower(MOVE_SUPERPOWER) == 120);
@@ -54,7 +54,7 @@ AI_SINGLE_BATTLE_TEST("Damage Calc Form Change: AI sees its own weather setting 
 AI_MULTI_BATTLE_TEST("Damage Calc Form Change: AI sees its own Mega form on turn 1 (Multi)")
 {
     GIVEN {
-        WITH_CONFIG(SHOULD_CALC_DMG_WITH_FORM_CHANGE, 1);
+        WITH_CONFIG(AI_SHOULD_CALC_DMG_WITH_FORM_CHANGE, 1);
         AI_FLAGS(AI_FLAG_SMART_TRAINER);
         PLAYER(SPECIES_GENGAR) { Speed(4); Moves(MOVE_DRAGON_RAGE, MOVE_CELEBRATE); HP(3); Defense(999); }
         PARTNER(SPECIES_LOPUNNY) { Speed(1); Moves(MOVE_FAKE_OUT, MOVE_DRAGON_RAGE); HP(40); Attack(1); Item(ITEM_LOPUNNITE); }
@@ -75,7 +75,7 @@ AI_ONE_VS_TWO_BATTLE_TEST("Damage Calc Form Change: AI sees its own Mega form fo
     // The first Lopunny in each AI party should see itself outspeed but unable to damage
     // The second Lopunny should see it has scrappy and can therefore KO the Gengars
     GIVEN {
-        WITH_CONFIG(SHOULD_CALC_DMG_WITH_FORM_CHANGE, 1);
+        WITH_CONFIG(AI_SHOULD_CALC_DMG_WITH_FORM_CHANGE, 1);
         AI_FLAGS(AI_FLAG_SMART_TRAINER);
         TIE_BREAK_TARGET(TARGET_TIE_LO, 0);
 

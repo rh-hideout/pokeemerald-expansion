@@ -117,8 +117,13 @@ static void InitializeSwitchinCandidate(enum BattlerId switchinBattler, u32 monI
     if (gimmickSwitchIn != GIMMICK_NONE || primalReversion)
     {
         if (!primalReversion)
+        {
             SetActiveGimmick(switchinBattler, GIMMICK_NONE);
-        TryBattleFormChange(switchinBattler, FORM_CHANGE_END_BATTLE, gBattleMons[switchinBattler].ability);
+        }
+        if (gimmickSwitchIn != GIMMICK_Z_MOVE)
+        {
+            TryBattleFormChange(switchinBattler, FORM_CHANGE_END_BATTLE, gBattleMons[switchinBattler].ability);
+        }
     }
 
     gAiLogicData->switchInCalc = FALSE;

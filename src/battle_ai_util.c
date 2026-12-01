@@ -540,41 +540,38 @@ u32 AI_TryGimmick(enum BattlerId battler, enum Ability ability, enum Gimmick gim
     switch (gimmick)
     {
     case GIMMICK_MEGA:
-        TryBattleFormChange(battler, FORM_CHANGE_BATTLE_MEGA_EVOLUTION_ITEM, ability);
+        if (!GetConfig(AI_SHOULD_CALC_DMG_WITH_FORM_CHANGE))
+            return GIMMICK_NONE;
         SetActiveGimmick(battler, gimmick);
+        if (!TryBattleFormChange(battler, FORM_CHANGE_BATTLE_MEGA_EVOLUTION_ITEM, ability))
+        {
+            TryBattleFormChange(battler, FORM_CHANGE_BATTLE_MEGA_EVOLUTION_MOVE, ability);
+        }
         break;
     case GIMMICK_ULTRA_BURST:
-        TryBattleFormChange(battler, FORM_CHANGE_BATTLE_ULTRA_BURST, ability);
+        if (!GetConfig(AI_SHOULD_CALC_DMG_WITH_FORM_CHANGE))
+            return GIMMICK_NONE;
         SetActiveGimmick(battler, gimmick);
+        TryBattleFormChange(battler, FORM_CHANGE_BATTLE_ULTRA_BURST, ability);
         break;
     case GIMMICK_TERA:
         if (GetMonData(GetBattlerMon(battler), MON_DATA_TERA_TYPE) == TYPE_MYSTERY)
-        {
-            gimmick = GIMMICK_NONE;
-        }
-        else
-        {
-            TryBattleFormChange(battler, FORM_CHANGE_BATTLE_TERASTALLIZATION, ability);
-            SetActiveGimmick(battler, gimmick);
-        }
+            return GIMMICK_NONE;
+        SetActiveGimmick(battler, gimmick);
+        TryBattleFormChange(battler, FORM_CHANGE_BATTLE_TERASTALLIZATION, ability);
         break;
     case GIMMICK_DYNAMAX:
         if (GetMonData(GetBattlerMon(battler), MON_DATA_DYNAMAX_LEVEL) == BLOCK_AI_DYNAMAX)
-        {
-            gimmick = GIMMICK_NONE;
-        }
-        else
-        {
-            TryBattleFormChange(battler, FORM_CHANGE_BATTLE_GIGANTAMAX, ability);
-            SetActiveGimmick(battler, gimmick);
-        }
+            return GIMMICK_NONE;
+        SetActiveGimmick(battler, gimmick);
+        TryBattleFormChange(battler, FORM_CHANGE_BATTLE_GIGANTAMAX, ability);
         break;
     case GIMMICK_Z_MOVE:
         // Z moves are handled directly in AI_CalcDamage since they depend on the move
         break;
     case GIMMICK_NONE:
     case GIMMICKS_COUNT:
-        break;
+        return GIMMICK_NONE;
     }
 
     return gimmick;
@@ -1909,31 +1906,34 @@ u32 AI_GetWeather(void)
     return gBattleWeather;
 }
 
+static u32 AI_GetAbilityWeather(enum BattlerId battler)
+{
+    switch (gAiLogicData->abilities[battler])
+    {
+    case ABILITY_DRIZZLE:          return B_WEATHER_RAIN_NORMAL;
+    case ABILITY_DROUGHT:
+    case ABILITY_ORICHALCUM_PULSE: return B_WEATHER_SUN_NORMAL;
+    case ABILITY_SAND_STREAM:      return B_WEATHER_SANDSTORM;
+    case ABILITY_SNOW_WARNING:     return GetConfig(B_SNOW_WARNING) >= GEN_9 ? B_WEATHER_SNOW : B_WEATHER_HAIL;
+    case ABILITY_DESOLATE_LAND:    return B_WEATHER_SUN_PRIMAL;
+    case ABILITY_PRIMORDIAL_SEA:   return B_WEATHER_RAIN_PRIMAL;
+    case ABILITY_DELTA_STREAM:     return B_WEATHER_STRONG_WINDS;
+    default:                       return gBattleWeather;
+    }
+}
+
 u32 AI_GetSwitchinWeather(enum BattlerId battler)
 {
-    enum Ability ability = gAiLogicData->abilities[battler];
-
     // Forced weather behaviour
     if (!AI_WeatherHasEffect())
         return B_WEATHER_NONE;
-    if (gBattleWeather & B_WEATHER_PRIMAL_ANY)
+
+    u32 weather = AI_GetAbilityWeather(battler);
+
+    if (gBattleWeather & B_WEATHER_PRIMAL_ANY && !(weather & B_WEATHER_PRIMAL_ANY))
         return gBattleWeather;
 
-    // Switchin will introduce new weather
-    switch (ability)
-    {
-    case ABILITY_DRIZZLE:
-        return B_WEATHER_RAIN_NORMAL;
-    case ABILITY_DROUGHT:
-    case ABILITY_ORICHALCUM_PULSE:
-        return B_WEATHER_SUN_NORMAL;
-    case ABILITY_SAND_STREAM:
-        return B_WEATHER_SANDSTORM;
-    case ABILITY_SNOW_WARNING:
-        return GetConfig(B_SNOW_WARNING) >= GEN_9 ? B_WEATHER_SNOW : B_WEATHER_HAIL;
-    default:
-        return gBattleWeather;
-    }
+    return weather;
 }
 
 u32 AI_GetSwitchinTerrain(enum BattlerId battler)
@@ -5416,6 +5416,7 @@ enum AIConsiderGimmick ShouldTeraFromCalcs(enum BattlerId battler, enum BattlerI
     for (u32 monIndex = 0; monIndex < PARTY_SIZE; monIndex++)
     {
         if (GetMonData(&party[monIndex], MON_DATA_HP) != 0
+         && GetMonData(&party[monIndex], MON_DATA_TERA_TYPE) != TYPE_MYSTERY
          && GetMonData(&party[monIndex], MON_DATA_SPECIES_OR_EGG) != SPECIES_NONE
          && GetMonData(&party[monIndex], MON_DATA_SPECIES_OR_EGG) != SPECIES_EGG)
             numPossibleTera++;

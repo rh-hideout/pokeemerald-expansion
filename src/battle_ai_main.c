@@ -804,22 +804,21 @@ void SimulateAiMovesData(struct AiCalcValues *aiCalc, struct AiLogicData *aiData
         aiCalc->typeEffectiveness = Q_4_12(0.0);
         aiCalc->move = moves[moveIndex];
 
+        // Move data is reused for consecutive switch-in candidates, so reset every slot before skipping unusable moves.
+        aiData->simulatedDmg[battlerAtk][battlerDef][moveIndex] = dmg;
+        aiData->effectiveness[battlerAtk][battlerDef][moveIndex] = Q_4_12(0.0);
+        aiData->moveAccuracy[battlerAtk][battlerDef][moveIndex] = 0;
+        aiData->resistBerryAffected[battlerAtk][battlerDef][moveIndex] = FALSE;
+
         if (IsMoveUnusable(moveIndex, aiCalc->move, moveLimitations))
-        {
-            // Move data is reused for consecutive switch-in candidates, so reset every slot before skipping unusable moves.
-            aiData->simulatedDmg[battlerAtk][battlerDef][moveIndex] = dmg;
-            aiData->effectiveness[battlerAtk][battlerDef][moveIndex] = Q_4_12(0.0);
-            aiData->moveAccuracy[battlerAtk][battlerDef][moveIndex] = 0;
-            aiData->resistBerryAffected[battlerAtk][battlerDef][moveIndex] = FALSE;
             continue;
-        }
 
         // Also get effectiveness of status moves
         dmg = AI_CalcDamage(aiCalc, battlerAtk, battlerDef);
-        aiData->moveAccuracy[battlerAtk][battlerDef][moveIndex] = Ai_SetMoveAccuracy(aiData, battlerAtk, battlerDef, aiCalc->move);
 
         aiData->simulatedDmg[battlerAtk][battlerDef][moveIndex] = dmg;
         aiData->effectiveness[battlerAtk][battlerDef][moveIndex] = aiCalc->typeEffectiveness;
+        aiData->moveAccuracy[battlerAtk][battlerDef][moveIndex] = Ai_SetMoveAccuracy(aiData, battlerAtk, battlerDef, aiCalc->move);
     }
 }
 
@@ -861,17 +860,19 @@ static void SetUpBattlersForDamageCalc(struct AiLogicData *aiData, u32 battlersC
     enum Ability storedAbilities[MAX_BATTLERS_COUNT] = { ABILITY_NONE }; // Form Change might overwrite abilities
     enum Species currSpecies[MAX_BATTLERS_COUNT] = { SPECIES_NONE };
     enum Gimmick gimmick[MAX_BATTLERS_COUNT] = { GIMMICK_NONE };
+    u32 storedSpeed[MAX_BATTLERS_COUNT] = {0};
+    u32 storedMoveLimitations[MAX_BATTLERS_COUNT] = {0};
 
     for (enum BattlerId battler = 0; battler < battlersCount; battler++)
     {
-        if (!GetConfig(SHOULD_CALC_DMG_WITH_FORM_CHANGE))
-            break;
-
         if (!IsBattlerAlive(battler) || GetActiveGimmick(battler) != GIMMICK_NONE)
             continue;
 
         currSpecies[battler] = gBattleMons[battler].species;
         storedAbilities[battler] = aiData->abilities[battler];
+        storedSpeed[battler] = aiData->speedStats[battler];
+        storedMoveLimitations[battler] = aiData->moveLimitations[battler];
+
         gimmick[battler] = AI_TryGimmick(battler, storedAbilities[battler], gBattleStruct->gimmick.usableGimmick[battler]);
 
         if (gimmick[battler] == GIMMICK_Z_MOVE)
@@ -883,8 +884,14 @@ static void SetUpBattlersForDamageCalc(struct AiLogicData *aiData, u32 battlersC
         if (currSpecies[battler] != gBattleMons[battler].species)
         {
             aiData->abilities[battler] = AI_DecideKnownAbilityForTurn(battler);
+            aiData->speedStats[battler] = GetBattlerTotalSpeedStat(battler, aiData->abilities[battler], aiData->holdEffects[battler]);
             aiCalc.weather = AI_GetSwitchinWeather(battler);
             aiCalc.terrain = AI_GetSwitchinTerrain(battler);
+            aiData->moveLimitations[battler] = CheckMoveLimitations(battler, 0, ~(MOVE_LIMITATION_UNUSABLE));
+        }
+        else if (gimmick[battler] == GIMMICK_DYNAMAX)
+        {
+            aiData->moveLimitations[battler] = CheckMoveLimitations(battler, 0, ~(MOVE_LIMITATION_UNUSABLE));
         }
     }
 
@@ -895,9 +902,14 @@ static void SetUpBattlersForDamageCalc(struct AiLogicData *aiData, u32 battlersC
         if (gimmick[battler] != GIMMICK_NONE) // Revert form and deactivate gimmick
         {
             SetActiveGimmick(battler, GIMMICK_NONE);
-            TryBattleFormChange(battler, FORM_CHANGE_END_BATTLE, gBattleMons[battler].ability);
+            if (gimmick[battler] != GIMMICK_Z_MOVE)
+            {
+                TryBattleFormChange(battler, FORM_CHANGE_END_BATTLE, gBattleMons[battler].ability);
+            }
         }
         aiData->abilities[battler] = storedAbilities[battler]; // Restore old ability
+        aiData->speedStats[battler] = storedSpeed[battler];
+        aiData->moveLimitations[battler] = storedMoveLimitations[battler];
     }
 }
 

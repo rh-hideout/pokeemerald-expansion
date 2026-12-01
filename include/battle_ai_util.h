@@ -83,7 +83,7 @@ struct AiCalcValues
 {
     uq4_12_t typeEffectiveness;
     enum Move move:16;
-    u32 weather:8;
+    u16 weather;
     enum BattleTerrain terrain:8;
     u32 considerZMove:4;
     u32 padding:28;
