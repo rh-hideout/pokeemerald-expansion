@@ -1475,6 +1475,34 @@ u8 CreatePartyStatusSummarySprites(u8 battler, struct HpAndStatus *partyInfo, bo
     return taskId;
 }
 
+void LoadFieldGuidePartyStatusGfx(void)
+{
+    LoadSpriteSheet(&sStatusSummaryBallsSpriteSheet);
+    LoadSpritePalette(&sStatusSummaryBallsSpritePal);
+}
+
+u8 CreateFieldGuidePartyStatusSprite(u8 state, bool8 isOpponent, s16 x, s16 y)
+{
+    u8 spriteId = CreateSprite(&sStatusSummaryBallsSpriteTemplates[isOpponent], x, y, 1);
+
+    if (spriteId != MAX_SPRITES)
+    {
+        gSprites[spriteId].callback = SpriteCallbackDummy;
+        if (state == FIELD_GUIDE_PARTY_MON_EMPTY)
+            gSprites[spriteId].oam.tileNum++;
+        else if (state == FIELD_GUIDE_PARTY_MON_FAINTED)
+            gSprites[spriteId].oam.tileNum += 3;
+    }
+
+    return spriteId;
+}
+
+void FreeFieldGuidePartyStatusGfx(void)
+{
+    FreeSpriteTilesByTag(TAG_STATUS_SUMMARY_BALLS_TILE);
+    FreeSpritePaletteByTag(TAG_STATUS_SUMMARY_BALLS_PAL);
+}
+
 // Slide the party summary tray back offscreen
 void Task_HidePartyStatusSummary(u8 taskId)
 {

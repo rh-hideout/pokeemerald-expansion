@@ -257,6 +257,7 @@ bool32 EndOrContinueWeather(void)
 
     if (gWishFutureKnock.weatherDuration > 0 && --gWishFutureKnock.weatherDuration == 0)
     {
+        gWishFutureKnock.weatherDurationExtended = FALSE;
         gBattleWeather = B_WEATHER_NONE;
         for (u32 battler = 0; battler < gBattlersCount; battler++)
         {
@@ -3251,11 +3252,20 @@ bool32 TryChangeBattleWeather(u32 battler, u32 battleWeatherId, u32 ability)
         u32 rock = sBattleWeatherInfo[battleWeatherId].rock;
         gBattleWeather = sBattleWeatherInfo[battleWeatherId].flag;
         if (gBattleWeather & B_WEATHER_PRIMAL_ANY)
+        {
             gWishFutureKnock.weatherDuration = 0;
+            gWishFutureKnock.weatherDurationExtended = FALSE;
+        }
         else if (rock != 0 && GetBattlerHoldEffect(battler) == rock)
+        {
             gWishFutureKnock.weatherDuration = 8;
+            gWishFutureKnock.weatherDurationExtended = TRUE;
+        }
         else
+        {
             gWishFutureKnock.weatherDuration = 5;
+            gWishFutureKnock.weatherDurationExtended = FALSE;
+        }
         for (u32 i = 0; i < gBattlersCount; i++)
         {
             gDisableStructs[i].weatherAbilityDone = FALSE;
@@ -3282,9 +3292,15 @@ bool32 TryChangeBattleTerrain(u32 battler, u32 statusFlag)
             ResetParadoxTerrainStat(i);
         }
         if (GetBattlerHoldEffect(battler) == HOLD_EFFECT_TERRAIN_EXTENDER)
+        {
             gFieldTimers.terrainTimer = 8;
+            gFieldTimers.terrainTimerExtended = TRUE;
+        }
         else
+        {
             gFieldTimers.terrainTimer = 5;
+            gFieldTimers.terrainTimerExtended = FALSE;
+        }
         gBattleScripting.battler = battler;
         return TRUE;
     }
@@ -3874,6 +3890,7 @@ bool32 TryFieldEffects(enum FieldEffectCases caseId)
             // overworld weather started rain, so just do electric terrain anim
             gFieldStatuses = STATUS_FIELD_ELECTRIC_TERRAIN;
             gFieldTimers.terrainTimer = 0;
+            gFieldTimers.terrainTimerExtended = FALSE;
             gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_TERRAIN_SET_ELECTRIC;
             BattleScriptPushCursorAndCallback(BattleScript_OverworldTerrain);
             effect = TRUE;
@@ -3884,6 +3901,7 @@ bool32 TryFieldEffects(enum FieldEffectCases caseId)
         {
             gFieldStatuses = STATUS_FIELD_MISTY_TERRAIN;
             gFieldTimers.terrainTimer = 0;
+            gFieldTimers.terrainTimerExtended = FALSE;
             gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_TERRAIN_SET_MISTY;
             BattleScriptPushCursorAndCallback(BattleScript_OverworldTerrain);
             effect = TRUE;

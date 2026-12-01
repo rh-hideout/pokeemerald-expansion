@@ -8,6 +8,7 @@
 #include "battle_message.h"
 #include "battle_setup.h"
 #include "battle_tv.h"
+#include "battle_util.h"
 #include "battle_z_move.h"
 #include "battle_gimmick.h"
 #include "bg.h"
@@ -44,6 +45,11 @@
 #include "caps.h"
 #include "menu.h"
 #include "pokemon_summary_screen.h"
+#include "pokemon_icon.h"
+#include "graphics.h"
+#include "battle_bg.h"
+#include "gpu_regs.h"
+#include "scanline_effect.h"
 #include "type_icons.h"
 #include "pokedex.h"
 #include "test/battle.h"
@@ -83,6 +89,14 @@ static void MoveSelectionDisplayMoveType(u32 battler);
 static void MoveSelectionDisplayMoveNames(u32 battler);
 static void TryMoveSelectionDisplayMoveDescription(u32 battler);
 static void MoveSelectionDisplayMoveDescription(u32 battler);
+static void CB2_FieldGuide(void);
+static void FieldGuideMainCB2(void);
+static void FieldGuideVBlankCB(void);
+static void Task_FieldGuideInput(u8 taskId);
+static void Task_FieldGuideFadeOut(u8 taskId);
+static void FieldGuideDrawContents(u8 windowId);
+static void OpenFieldGuide(u32 battler);
+static void FieldGuideWaitForInput(u32 battler);
 static void WaitForMonSelection(u32 battler);
 static void CompleteWhenChoseItem(u32 battler);
 static void Task_LaunchLvlUpAnim(u8);
@@ -242,7 +256,16 @@ static void HandleInputChooseAction(u32 battler)
     else
         gPlayerDpadHoldFrames = 0;
 
-    if (B_LAST_USED_BALL == TRUE && B_LAST_USED_BALL_CYCLE == TRUE
+    if (JOY_NEW(R_BUTTON))
+    {
+        PlaySE(SE_SELECT);
+        TryHideLastUsedBall();
+        gBattlerInMenuId = battler;
+        gBattlerControllerFuncs[battler] = OpenFieldGuide;
+        BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 0x10, RGB_BLACK);
+        return;
+    }
+    else if (B_LAST_USED_BALL == TRUE && B_LAST_USED_BALL_CYCLE == TRUE
     && !(B_LAST_USED_BALL_BUTTON == L_BUTTON && gSaveBlock2Ptr->optionsButtonMode == OPTIONS_BUTTON_MODE_L_EQUALS_A))
     {
         if (!gLastUsedBallMenuPresent)
@@ -308,16 +331,16 @@ static void HandleInputChooseAction(u32 battler)
 
         switch (gActionSelectionCursor[battler])
         {
-        case 0: // Top left
+        case 0:
             BtlController_EmitTwoReturnValues(battler, B_COMM_TO_ENGINE, B_ACTION_USE_MOVE, 0);
             break;
-        case 1: // Top right
+        case 1:
             BtlController_EmitTwoReturnValues(battler, B_COMM_TO_ENGINE, B_ACTION_USE_ITEM, 0);
             break;
-        case 2: // Bottom left
+        case 2:
             BtlController_EmitTwoReturnValues(battler, B_COMM_TO_ENGINE, B_ACTION_SWITCH, 0);
             break;
-        case 3: // Bottom right
+        case 3:
             BtlController_EmitTwoReturnValues(battler, B_COMM_TO_ENGINE, B_ACTION_RUN, 0);
             break;
         }
@@ -325,7 +348,7 @@ static void HandleInputChooseAction(u32 battler)
     }
     else if (JOY_NEW(DPAD_LEFT))
     {
-        if (gActionSelectionCursor[battler] & 1) // if is B_ACTION_USE_ITEM or B_ACTION_RUN
+        if (gActionSelectionCursor[battler] & 1)
         {
             PlaySE(SE_SELECT);
             ActionSelectionDestroyCursorAt(gActionSelectionCursor[battler]);
@@ -335,7 +358,7 @@ static void HandleInputChooseAction(u32 battler)
     }
     else if (JOY_NEW(DPAD_RIGHT))
     {
-        if (!(gActionSelectionCursor[battler] & 1)) // if is B_ACTION_USE_MOVE or B_ACTION_SWITCH
+        if (!(gActionSelectionCursor[battler] & 1))
         {
             PlaySE(SE_SELECT);
             ActionSelectionDestroyCursorAt(gActionSelectionCursor[battler]);
@@ -345,7 +368,7 @@ static void HandleInputChooseAction(u32 battler)
     }
     else if (JOY_NEW(DPAD_UP))
     {
-        if (gActionSelectionCursor[battler] & 2) // if is B_ACTION_SWITCH or B_ACTION_RUN
+        if (gActionSelectionCursor[battler] & 2)
         {
             PlaySE(SE_SELECT);
             ActionSelectionDestroyCursorAt(gActionSelectionCursor[battler]);
@@ -355,7 +378,7 @@ static void HandleInputChooseAction(u32 battler)
     }
     else if (JOY_NEW(DPAD_DOWN))
     {
-        if (!(gActionSelectionCursor[battler] & 2)) // if is B_ACTION_USE_MOVE or B_ACTION_USE_ITEM
+        if (!(gActionSelectionCursor[battler] & 2))
         {
             PlaySE(SE_SELECT);
             ActionSelectionDestroyCursorAt(gActionSelectionCursor[battler]);
@@ -370,7 +393,7 @@ static void HandleInputChooseAction(u32 battler)
          && !(gAbsentBattlerFlags & (1u << GetBattlerAtPosition(B_POSITION_PLAYER_LEFT)))
          && !(gBattleTypeFlags & BATTLE_TYPE_MULTI))
         {
-            // Return item to bag if partner had selected one (if consumable).
+
             if (gBattleResources->bufferA[battler][1] == B_ACTION_USE_ITEM && GetItemConsumability(itemId))
             {
                 AddBagItem(itemId, 1);
@@ -381,7 +404,7 @@ static void HandleInputChooseAction(u32 battler)
         }
         else if (B_QUICK_MOVE_CURSOR_TO_RUN)
         {
-            if (!(gBattleTypeFlags & BATTLE_TYPE_TRAINER)) // If wild battle, pressing B moves cursor to "Run".
+            if (!(gBattleTypeFlags & BATTLE_TYPE_TRAINER))
             {
                 PlaySE(SE_SELECT);
                 ActionSelectionDestroyCursorAt(gActionSelectionCursor[battler]);
@@ -406,6 +429,646 @@ static void HandleInputChooseAction(u32 battler)
         TryHideLastUsedBall();
         BtlController_EmitTwoReturnValues(battler, B_COMM_TO_ENGINE, B_ACTION_THROW_BALL, 0);
         BtlController_Complete(battler);
+    }
+}
+
+static u8 sFieldGuideWindowId;
+static u8 sFieldGuideIconIds[MAX_BATTLERS_COUNT];
+static u8 sFieldGuidePartyStatusIconIds[NUM_BATTLE_SIDES][PARTY_SIZE];
+static const u32 sFieldGuideBackgroundTiles[] = INCBIN_U32("graphics/battle_interface/field_guide_background.4bpp");
+static const u16 sFieldGuideBackgroundPalette[] = INCBIN_U16("graphics/battle_interface/field_guide_background.gbapal");
+static const u16 sFieldGuideBackgroundTilemap[] = INCBIN_U16("graphics/battle_interface/field_guide_background_tilemap.bin");
+
+static const struct BgTemplate sFieldGuideBgTemplates[] =
+{
+    {
+        .bg = 0,
+        .charBaseIndex = 0,
+        .mapBaseIndex = 31,
+        .screenSize = 0,
+        .paletteMode = 0,
+        .priority = 1,
+        .baseTile = 0,
+    },
+    {
+        .bg = 1,
+        .charBaseIndex = 2,
+        .mapBaseIndex = 28,
+        .screenSize = 0,
+        .paletteMode = 0,
+        .priority = 2,
+        .baseTile = 0,
+    },
+};
+
+static const u16 sFieldGuideWhite[] = {RGB_WHITE};
+static const u16 sFieldGuideStatColors[] = {RGB_BLUE, RGB_RED};
+static const u16 sFieldGuideEffectColors[] =
+{
+    RGB(0, 20, 31),
+    RGB(18, 10, 2),
+    RGB(31, 13, 0),
+    RGB(15, 15, 15),
+    RGB(25, 13, 17),
+    RGB(27, 24, 0),
+    RGB(0, 18, 2),
+    RGB(31, 0, 18),
+    RGB(18, 0, 26),
+    RGB(24, 20, 8),
+    RGB_BLACK,
+};
+enum
+{
+    FIELD_GUIDE_TEXT_COLOR_DEFAULT = 1,
+    FIELD_GUIDE_TEXT_COLOR_WONDER = 3,
+    FIELD_GUIDE_TEXT_COLOR_SNOW = 5,
+    FIELD_GUIDE_TEXT_COLOR_SANDSTORM,
+    FIELD_GUIDE_TEXT_COLOR_SUN,
+    FIELD_GUIDE_TEXT_COLOR_RAIN,
+    FIELD_GUIDE_TEXT_COLOR_MISTY,
+    FIELD_GUIDE_TEXT_COLOR_ELECTRIC,
+    FIELD_GUIDE_TEXT_COLOR_GRASSY,
+    FIELD_GUIDE_TEXT_COLOR_PSYCHIC,
+    FIELD_GUIDE_TEXT_COLOR_TRICK,
+    FIELD_GUIDE_TEXT_COLOR_MAGIC,
+    FIELD_GUIDE_TEXT_COLOR_GRAVITY,
+};
+static const u8 sFieldGuideTextColors[] = {0, 1, 2};
+static const u8 sFieldGuidePositiveColors[] = {0, 3, 2};
+static const u8 sFieldGuideNegativeColors[] = {0, 4, 2};
+static const s16 sFieldGuideIconX[] = {44, 80, 24, 60};
+#define FIELD_GUIDE_SIDE_EFFECT_START_Y 55
+#define FIELD_GUIDE_SIDE_EFFECT_ROW_SPACING 9
+#define FIELD_GUIDE_STAT_START_Y 88
+
+static void OpenFieldGuide(u32 battler)
+{
+    if (!gPaletteFade.active)
+    {
+        gBattlerControllerFuncs[battler] = FieldGuideWaitForInput;
+        FreeAllWindowBuffers();
+        gMain.state = 0;
+        SetMainCallback2(CB2_FieldGuide);
+    }
+}
+
+static void FieldGuideWaitForInput(u32 battler)
+{
+    if (gMain.callback2 == BattleMainCB2 && !gPaletteFade.active)
+    {
+        PlayerHandleChooseAction(battler);
+    }
+}
+
+static void FieldGuideVBlankCB(void)
+{
+    LoadOam();
+    ProcessSpriteCopyRequests();
+    TransferPlttBuffer();
+}
+
+static void FieldGuideMainCB2(void)
+{
+    RunTasks();
+    AnimateSprites();
+    BuildOamBuffer();
+    UpdatePaletteFade();
+}
+
+static void FieldGuidePrint(u8 windowId, u8 x, u8 y, const u8 *colors, const u8 *text)
+{
+    AddTextPrinterParameterized3(windowId, FONT_SMALL_NARROW, x, y, colors, TEXT_SKIP_DRAW, text);
+}
+
+static void FieldGuideFormatTurns(u8 *text, u16 turns)
+{
+    ConvertIntToDecimalStringN(text, turns, STR_CONV_MODE_LEFT_ALIGN, 5);
+}
+
+static void FieldGuideFormatVariableTurns(u8 *text, u16 turns, bool8 wasExtended)
+{
+    u16 firstTurn, lastTurn;
+
+    if (wasExtended)
+    {
+        if (turns >= 4 && turns <= 8)
+        {
+            firstTurn = turns - 3;
+            lastTurn = turns;
+        }
+        else
+        {
+            FieldGuideFormatTurns(text, turns);
+            return;
+        }
+    }
+    else if (turns >= 1 && turns <= 5)
+    {
+        firstTurn = turns;
+        lastTurn = turns + 3;
+    }
+    else
+    {
+        FieldGuideFormatTurns(text, turns);
+        return;
+    }
+    ConvertIntToDecimalStringN(text, firstTurn, STR_CONV_MODE_LEFT_ALIGN, 5);
+    StringAppend(text, COMPOUND_STRING("-"));
+    ConvertIntToDecimalStringN(text + StringLength(text), lastTurn, STR_CONV_MODE_LEFT_ALIGN, 5);
+}
+
+static void FieldGuidePrintLabeledValueWithNameColor(u8 windowId, u8 x, u8 rightX, u8 y, const u8 *name, const u8 *value, u8 nameColor)
+{
+    const u8 nameColors[] = {0, nameColor, 2};
+    u32 valueWidth = GetStringWidth(FONT_SMALL_NARROW, value, 0);
+
+    FieldGuidePrint(windowId, x, y, nameColors, name);
+    FieldGuidePrint(windowId, rightX - valueWidth, y, sFieldGuideTextColors, value);
+}
+
+static void FieldGuidePrintLabeledValue(u8 windowId, u8 x, u8 rightX, u8 y, const u8 *name, const u8 *value)
+{
+    FieldGuidePrintLabeledValueWithNameColor(windowId, x, rightX, y, name, value, FIELD_GUIDE_TEXT_COLOR_DEFAULT);
+}
+
+static void FieldGuidePrintSideEffect(u8 windowId, u8 x, u8 rightX, u8 row, const u8 *name, u16 turns)
+{
+    u8 value[8];
+
+    FieldGuideFormatTurns(value, turns);
+    FieldGuidePrintLabeledValue(windowId, x, rightX, FIELD_GUIDE_SIDE_EFFECT_START_Y + row * FIELD_GUIDE_SIDE_EFFECT_ROW_SPACING, name, value);
+}
+
+static void FieldGuidePrintVariableSideEffect(u8 windowId, u8 x, u8 rightX, u8 row, const u8 *name, u16 turns, bool8 wasExtended)
+{
+    u8 value[8];
+
+    FieldGuideFormatVariableTurns(value, turns, wasExtended);
+    FieldGuidePrintLabeledValue(windowId, x, rightX, FIELD_GUIDE_SIDE_EFFECT_START_Y + row * FIELD_GUIDE_SIDE_EFFECT_ROW_SPACING, name, value);
+}
+
+static void FieldGuidePrintHazardLayers(u8 windowId, u8 x, u8 rightX, u8 row, const u8 *name, u16 layers)
+{
+    u8 value[8];
+
+    StringCopy(value, COMPOUND_STRING("x"));
+    ConvertIntToDecimalStringN(value + StringLength(value), layers, STR_CONV_MODE_LEFT_ALIGN, 5);
+    FieldGuidePrintLabeledValue(windowId, x, rightX, FIELD_GUIDE_SIDE_EFFECT_START_Y + row * FIELD_GUIDE_SIDE_EFFECT_ROW_SPACING, name, value);
+}
+
+static const struct FieldGuideBattleState *FieldGuideGetSyncedState(void)
+{
+    if ((gBattleTypeFlags & BATTLE_TYPE_LINK)
+     && !(gBattleTypeFlags & BATTLE_TYPE_IS_MASTER)
+     && gFieldGuideBattleState.isValid)
+        return &gFieldGuideBattleState;
+    return NULL;
+}
+
+static bool8 FieldGuideShouldSwapStateSides(const struct FieldGuideBattleState *state)
+{
+    if (state == NULL || (gBattleTypeFlags & BATTLE_TYPE_TOWER_LINK_MULTI))
+        return FALSE;
+    if (gBattleTypeFlags & BATTLE_TYPE_MULTI)
+        return (gLinkPlayers[GetMultiplayerId()].id & 1) != state->masterTeamIdParity;
+    return TRUE;
+}
+
+static u8 FieldGuideGetStatePosition(u8 position, const struct FieldGuideBattleState *state)
+{
+    if (FieldGuideShouldSwapStateSides(state))
+        return position ^ BIT_SIDE;
+    return position;
+}
+
+static u8 FieldGuideGetStateSide(u8 side, const struct FieldGuideBattleState *state)
+{
+    if (FieldGuideShouldSwapStateSides(state))
+        return side ^ BIT_SIDE;
+    return side;
+}
+
+static u8 FieldGuideGetPartyMonState(u8 side, u8 partyIndex, const struct FieldGuideBattleState *state)
+{
+    struct Pokemon *party;
+    u32 species;
+
+    if (state != NULL)
+        return state->partyMonStates[FieldGuideGetStateSide(side, state)][partyIndex];
+
+    party = GetSideParty(side);
+    species = GetMonData(&party[partyIndex], MON_DATA_SPECIES_OR_EGG);
+    if (species == SPECIES_NONE || species == SPECIES_EGG)
+        return FIELD_GUIDE_PARTY_MON_EMPTY;
+    if (GetMonData(&party[partyIndex], MON_DATA_HP) == 0)
+        return FIELD_GUIDE_PARTY_MON_FAINTED;
+    return FIELD_GUIDE_PARTY_MON_ACTIVE;
+}
+
+static void FieldGuideDrawSideEffects(u8 windowId, u8 side, u8 x, u8 rightX, const struct FieldGuideBattleState *state)
+{
+    u8 stateSide = FieldGuideGetStateSide(side, state);
+    u32 sideStatus = state != NULL ? state->sideStatuses[stateSide] : gSideStatuses[side];
+    const struct SideTimer *sideTimer = state != NULL ? &state->sideTimers[stateSide] : &gSideTimers[side];
+    bool8 stealthRock = state != NULL ? state->stealthRock[stateSide] : IsHazardOnSide(side, HAZARDS_STEALTH_ROCK);
+    bool8 stickyWeb = state != NULL ? state->stickyWeb[stateSide] : IsHazardOnSide(side, HAZARDS_STICKY_WEB);
+    u8 row = 0;
+
+    if (sideStatus & SIDE_STATUS_TAILWIND)
+        FieldGuidePrintSideEffect(windowId, x, rightX, row++, COMPOUND_STRING("Tailwind"), sideTimer->tailwindTimer);
+    if (sideStatus & SIDE_STATUS_AURORA_VEIL)
+        FieldGuidePrintVariableSideEffect(windowId, x, rightX, row++, COMPOUND_STRING("A Veil"), sideTimer->auroraVeilTimer, sideTimer->auroraVeilTimerExtended);
+    if (sideStatus & SIDE_STATUS_REFLECT)
+        FieldGuidePrintVariableSideEffect(windowId, x, rightX, row++, COMPOUND_STRING("Reflect"), sideTimer->reflectTimer, sideTimer->reflectTimerExtended);
+    if (sideStatus & SIDE_STATUS_LIGHTSCREEN)
+        FieldGuidePrintVariableSideEffect(windowId, x, rightX, row++, COMPOUND_STRING("L Screen"), sideTimer->lightscreenTimer, sideTimer->lightscreenTimerExtended);
+    if (sideStatus & SIDE_STATUS_MIST)
+        FieldGuidePrintSideEffect(windowId, x, rightX, row++, COMPOUND_STRING("Mist"), sideTimer->mistTimer);
+    if (sideStatus & SIDE_STATUS_SAFEGUARD)
+        FieldGuidePrintSideEffect(windowId, x, rightX, row++, COMPOUND_STRING("Safeguard"), sideTimer->safeguardTimer);
+    if (sideStatus & SIDE_STATUS_LUCKY_CHANT)
+        FieldGuidePrintSideEffect(windowId, x, rightX, row++, COMPOUND_STRING("L Chant"), sideTimer->luckyChantTimer);
+    if (stealthRock)
+        FieldGuidePrint(windowId, x, FIELD_GUIDE_SIDE_EFFECT_START_Y + row++ * FIELD_GUIDE_SIDE_EFFECT_ROW_SPACING, sFieldGuideTextColors, COMPOUND_STRING("S Rocks"));
+    if (sideTimer->spikesAmount != 0)
+        FieldGuidePrintHazardLayers(windowId, x, rightX, row++, COMPOUND_STRING("Spikes"), sideTimer->spikesAmount);
+    if (sideTimer->toxicSpikesAmount != 0)
+        FieldGuidePrintHazardLayers(windowId, x, rightX, row++, COMPOUND_STRING("T Spikes"), sideTimer->toxicSpikesAmount);
+    if (stickyWeb)
+        FieldGuidePrint(windowId, x, FIELD_GUIDE_SIDE_EFFECT_START_Y + row++ * FIELD_GUIDE_SIDE_EFFECT_ROW_SPACING, sFieldGuideTextColors, COMPOUND_STRING("S Web"));
+}
+
+static void FieldGuidePrintStat(u8 windowId, u8 centerX, u8 y, s8 stage)
+{
+    u8 text[4];
+    const u8 *colors = sFieldGuideTextColors;
+    u32 textWidth;
+    s8 change = stage - DEFAULT_STAT_STAGE;
+
+    if (change == 0)
+    {
+        text[0] = CHAR_HYPHEN;
+        text[1] = EOS;
+    }
+    else
+    {
+        text[0] = change > 0 ? CHAR_PLUS : CHAR_HYPHEN;
+        text[1] = CHAR_0 + (change > 0 ? change : -change);
+        text[2] = EOS;
+        colors = change > 0 ? sFieldGuidePositiveColors : sFieldGuideNegativeColors;
+    }
+    textWidth = GetStringWidth(FONT_SMALL, text, 0);
+    AddTextPrinterParameterized3(windowId, FONT_SMALL, centerX - textWidth / 2, y, colors, TEXT_SKIP_DRAW, text);
+}
+
+static void FieldGuideDrawContents(u8 windowId)
+{
+    static const u8 pkmnTitle[] = {CHAR_PK, CHAR_MN, EOS};
+    static const u8 statAtk[] = _("ATK");
+    static const u8 statDef[] = _("DEF");
+    static const u8 statSpa[] = _("SPA");
+    static const u8 statSpd[] = _("SPD");
+    static const u8 statSpe[] = _("SPE");
+    static const u8 statAcc[] = _("ACC");
+    static const u8 statEva[] = _("EVA");
+    static const u8 *const statNames[] =
+    {
+        statAtk,
+        statDef,
+        statSpa,
+        statSpd,
+        statSpe,
+        statAcc,
+        statEva,
+    };
+    static const u8 statIds[] =
+    {
+        STAT_ATK, STAT_DEF, STAT_SPATK, STAT_SPDEF, STAT_SPEED, STAT_ACC, STAT_EVASION,
+    };
+    u8 effectNames[2][20];
+    u8 effectValues[2][8];
+    u8 fieldEffects[4][20];
+    u8 fieldEffectValues[4][8];
+    static const u8 positions[] =
+    {
+        B_POSITION_PLAYER_LEFT,
+        B_POSITION_OPPONENT_RIGHT,
+        B_POSITION_PLAYER_RIGHT,
+        B_POSITION_OPPONENT_LEFT,
+    };
+    static const u8 fieldEffectX[] = {141, 190, 141, 190};
+    static const u8 fieldEffectRightX[] = {185, 234, 185, 234};
+    static const u8 fieldEffectY[] = {4, 4, 14, 14};
+    static const u8 effectX[] = {8, 78};
+    static const u8 effectRightX[] = {69, 134};
+    u8 i, row;
+    u8 fieldEffectCount = 0;
+    bool8 hasRoomEffects;
+    u8 weatherTextColor = FIELD_GUIDE_TEXT_COLOR_DEFAULT;
+    u8 terrainTextColor = FIELD_GUIDE_TEXT_COLOR_DEFAULT;
+    u8 fieldEffectTextColors[4];
+    const struct FieldGuideBattleState *state = FieldGuideGetSyncedState();
+    u32 fieldStatuses = state != NULL ? state->fieldStatuses : gFieldStatuses;
+    u16 battleWeather = state != NULL ? state->battleWeather : gBattleWeather;
+    u8 weatherDuration = state != NULL ? state->weatherDuration : gWishFutureKnock.weatherDuration;
+    bool8 weatherDurationExtended = state != NULL ? state->weatherDurationExtended : gWishFutureKnock.weatherDurationExtended;
+    const struct FieldTimer *fieldTimers = state != NULL ? &state->fieldTimers : &gFieldTimers;
+
+    for (i = 0; i < ARRAY_COUNT(effectValues); i++)
+        effectValues[i][0] = EOS;
+    for (i = 0; i < ARRAY_COUNT(fieldEffectValues); i++)
+        fieldEffectValues[i][0] = EOS;
+
+    StringCopy(effectNames[0], COMPOUND_STRING("Default"));
+    StringCopy(effectNames[1], COMPOUND_STRING("Default"));
+    if (battleWeather & B_WEATHER_SUN)
+    {
+        StringCopy(effectNames[0], COMPOUND_STRING("Sun"));
+        weatherTextColor = FIELD_GUIDE_TEXT_COLOR_SUN;
+    }
+    else if (battleWeather & B_WEATHER_RAIN)
+    {
+        StringCopy(effectNames[0], COMPOUND_STRING("Rain"));
+        weatherTextColor = FIELD_GUIDE_TEXT_COLOR_RAIN;
+    }
+    else if (battleWeather & B_WEATHER_SNOW)
+    {
+        StringCopy(effectNames[0], COMPOUND_STRING("Snow"));
+        weatherTextColor = FIELD_GUIDE_TEXT_COLOR_SNOW;
+    }
+    else if (battleWeather & B_WEATHER_SANDSTORM)
+    {
+        StringCopy(effectNames[0], COMPOUND_STRING("Sandstorm"));
+        weatherTextColor = FIELD_GUIDE_TEXT_COLOR_SANDSTORM;
+    }
+    if (battleWeather & (B_WEATHER_SUN | B_WEATHER_RAIN | B_WEATHER_SNOW | B_WEATHER_SANDSTORM))
+        FieldGuideFormatVariableTurns(effectValues[0], weatherDuration, weatherDurationExtended);
+
+    if (fieldStatuses & STATUS_FIELD_ELECTRIC_TERRAIN)
+    {
+        StringCopy(effectNames[1], COMPOUND_STRING("Electric"));
+        terrainTextColor = FIELD_GUIDE_TEXT_COLOR_ELECTRIC;
+    }
+    else if (fieldStatuses & STATUS_FIELD_MISTY_TERRAIN)
+    {
+        StringCopy(effectNames[1], COMPOUND_STRING("Misty"));
+        terrainTextColor = FIELD_GUIDE_TEXT_COLOR_MISTY;
+    }
+    else if (fieldStatuses & STATUS_FIELD_GRASSY_TERRAIN)
+    {
+        StringCopy(effectNames[1], COMPOUND_STRING("Grassy"));
+        terrainTextColor = FIELD_GUIDE_TEXT_COLOR_GRASSY;
+    }
+    else if (fieldStatuses & STATUS_FIELD_PSYCHIC_TERRAIN)
+    {
+        StringCopy(effectNames[1], COMPOUND_STRING("Psychic"));
+        terrainTextColor = FIELD_GUIDE_TEXT_COLOR_PSYCHIC;
+    }
+    if (fieldStatuses & STATUS_FIELD_TERRAIN_ANY)
+        FieldGuideFormatVariableTurns(effectValues[1], fieldTimers->terrainTimer, fieldTimers->terrainTimerExtended);
+
+    if (fieldStatuses & STATUS_FIELD_GRAVITY)
+    {
+        StringCopy(fieldEffects[fieldEffectCount], COMPOUND_STRING("Gravity"));
+        FieldGuideFormatTurns(fieldEffectValues[fieldEffectCount], fieldTimers->gravityTimer);
+        fieldEffectTextColors[fieldEffectCount] = FIELD_GUIDE_TEXT_COLOR_GRAVITY;
+        fieldEffectCount++;
+    }
+
+    if (fieldStatuses & STATUS_FIELD_TRICK_ROOM)
+    {
+        StringCopy(fieldEffects[fieldEffectCount], COMPOUND_STRING("Trick R"));
+        FieldGuideFormatTurns(fieldEffectValues[fieldEffectCount], fieldTimers->trickRoomTimer);
+        fieldEffectTextColors[fieldEffectCount] = FIELD_GUIDE_TEXT_COLOR_TRICK;
+        fieldEffectCount++;
+    }
+    if (fieldStatuses & STATUS_FIELD_WONDER_ROOM)
+    {
+        StringCopy(fieldEffects[fieldEffectCount], COMPOUND_STRING("Wonder R"));
+        FieldGuideFormatTurns(fieldEffectValues[fieldEffectCount], fieldTimers->wonderRoomTimer);
+        fieldEffectTextColors[fieldEffectCount] = FIELD_GUIDE_TEXT_COLOR_WONDER;
+        fieldEffectCount++;
+    }
+    if (fieldStatuses & STATUS_FIELD_MAGIC_ROOM)
+    {
+        StringCopy(fieldEffects[fieldEffectCount], COMPOUND_STRING("Magic R"));
+        FieldGuideFormatTurns(fieldEffectValues[fieldEffectCount], fieldTimers->magicRoomTimer);
+        fieldEffectTextColors[fieldEffectCount] = FIELD_GUIDE_TEXT_COLOR_MAGIC;
+        fieldEffectCount++;
+    }
+    hasRoomEffects = fieldEffectCount != 0;
+    if (!hasRoomEffects)
+        StringCopy(fieldEffects[fieldEffectCount++], COMPOUND_STRING("No Special Effects"));
+
+    FillWindowPixelBuffer(windowId, PIXEL_FILL(0));
+    FieldGuidePrint(windowId, effectX[0], 4, sFieldGuideTextColors, COMPOUND_STRING("Weather"));
+    FieldGuidePrint(windowId, effectX[1], 4, sFieldGuideTextColors, COMPOUND_STRING("Terrain"));
+    FieldGuidePrintLabeledValueWithNameColor(windowId, effectX[0], effectRightX[0], 14, effectNames[0], effectValues[0], weatherTextColor);
+    FieldGuidePrintLabeledValueWithNameColor(windowId, effectX[1], effectRightX[1], 14, effectNames[1], effectValues[1], terrainTextColor);
+    if (hasRoomEffects)
+    {
+        for (i = 0; i < fieldEffectCount; i++)
+            FieldGuidePrintLabeledValueWithNameColor(windowId, fieldEffectX[i], fieldEffectRightX[i], fieldEffectY[i], fieldEffects[i], fieldEffectValues[i], fieldEffectTextColors[i]);
+    }
+    else
+    {
+        FieldGuidePrint(windowId, 188 - GetStringWidth(FONT_SMALL_NARROW, fieldEffects[0], 0) / 2, 14, sFieldGuideTextColors, fieldEffects[0]);
+    }
+
+    FieldGuidePrint(windowId, 4, 34, sFieldGuideTextColors, pkmnTitle);
+    FieldGuidePrint(windowId, 4, 42, sFieldGuideTextColors, COMPOUND_STRING("stats"));
+    FieldGuidePrint(windowId, 136 - GetStringWidth(FONT_SMALL_NARROW, COMPOUND_STRING("Your Team"), 0) / 2, 30, sFieldGuidePositiveColors, COMPOUND_STRING("Your Team"));
+    FieldGuidePrint(windowId, 204 - GetStringWidth(FONT_SMALL_NARROW, COMPOUND_STRING("Opponent"), 0) / 2, 30, sFieldGuideNegativeColors, COMPOUND_STRING("Opponent"));
+    FieldGuideDrawSideEffects(windowId, B_SIDE_PLAYER, 105, 168, state);
+    FieldGuideDrawSideEffects(windowId, B_SIDE_OPPONENT, 175, 235, state);
+
+    for (row = 0; row < ARRAY_COUNT(statNames); row++)
+    {
+        FieldGuidePrint(windowId, 4, FIELD_GUIDE_STAT_START_Y + row * 8, sFieldGuideTextColors, statNames[row]);
+        for (i = 0; i < MAX_BATTLERS_COUNT; i++)
+        {
+            u32 battler = GetBattlerAtPosition(positions[i]);
+            if (battler >= gBattlersCount || (gAbsentBattlerFlags & (1u << battler)))
+                continue;
+            if (state != NULL)
+            {
+                u8 statePosition = FieldGuideGetStatePosition(positions[i], state);
+                FieldGuidePrintStat(windowId, sFieldGuideIconX[i], FIELD_GUIDE_STAT_START_Y + row * 8, state->statStages[statePosition][statIds[row]]);
+            }
+            else
+            {
+                FieldGuidePrintStat(windowId, sFieldGuideIconX[i], FIELD_GUIDE_STAT_START_Y + row * 8, gBattleMons[battler].statStages[statIds[row]]);
+            }
+        }
+    }
+
+    CopyWindowToVram(windowId, COPYWIN_FULL);
+}
+
+static void Task_FieldGuideInput(u8 taskId)
+{
+    if (!JOY_NEW(A_BUTTON | B_BUTTON | R_BUTTON))
+        return;
+
+    PlaySE(SE_SELECT);
+    BeginNormalPaletteFade(-1, 0, 0, 0x10, RGB_BLACK);
+    gTasks[taskId].func = Task_FieldGuideFadeOut;
+}
+
+static void Task_FieldGuideFadeOut(u8 taskId)
+{
+    u8 i;
+
+    if (gPaletteFade.active)
+        return;
+
+    FreeMonIconPalettes();
+    for (i = 0; i < MAX_BATTLERS_COUNT; i++)
+    {
+        if (sFieldGuideIconIds[i] != 0xFF)
+            FreeAndDestroyMonIconSprite(&gSprites[sFieldGuideIconIds[i]]);
+    }
+    for (i = 0; i < NUM_BATTLE_SIDES; i++)
+    {
+        u8 partyIndex;
+
+        for (partyIndex = 0; partyIndex < PARTY_SIZE; partyIndex++)
+        {
+            u8 spriteId = sFieldGuidePartyStatusIconIds[i][partyIndex];
+
+            if (spriteId != 0xFF && spriteId != MAX_SPRITES)
+                DestroySprite(&gSprites[spriteId]);
+        }
+    }
+    FreeFieldGuidePartyStatusGfx();
+    ClearWindowTilemap(sFieldGuideWindowId);
+    RemoveWindow(sFieldGuideWindowId);
+    FreeAllWindowBuffers();
+    DestroyTask(taskId);
+    SetMainCallback2(ReshowBattleScreenAfterMenu);
+}
+
+static void CB2_FieldGuide(void)
+{
+    u8 i;
+    const struct FieldGuideBattleState *state = FieldGuideGetSyncedState();
+
+    switch (gMain.state)
+    {
+    case 0:
+        SetVBlankCallback(NULL);
+        gMain.state++;
+        break;
+    case 1:
+        ResetVramOamAndBgCntRegs();
+        SetGpuReg(REG_OFFSET_DISPCNT, 0);
+        CpuFastFill(0, (void *)(VRAM), VRAM_SIZE);
+        ResetBgsAndClearDma3BusyFlags(0);
+        InitBgsFromTemplates(0, sFieldGuideBgTemplates, ARRAY_COUNT(sFieldGuideBgTemplates));
+        ResetAllBgsCoordinates();
+        FreeAllWindowBuffers();
+        DeactivateAllTextPrinters();
+        SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_OBJ_ON | DISPCNT_OBJ_1D_MAP);
+        ShowBg(0);
+        ShowBg(1);
+        gMain.state++;
+        break;
+    case 2:
+        ResetPaletteFade();
+        ScanlineEffect_Stop();
+        if (!(gBattleTypeFlags & BATTLE_TYPE_LINK))
+            ResetTasks();
+        ResetSpriteData();
+        FreeAllSpritePalettes();
+        gReservedSpritePaletteCount = 0;
+        gMain.state++;
+        break;
+    case 3:
+        LoadPalette(gSummaryScreen_Pal, BG_PLTT_ID(0), 8 * PLTT_SIZE_4BPP);
+        LoadPalette(sFieldGuideWhite, 0, sizeof(sFieldGuideWhite));
+        LoadPalette(&gSummaryScreen_Pal[6 * 16 + 1], BG_PLTT_ID(0) + 1, PLTT_SIZEOF(2));
+        LoadPalette(sFieldGuideStatColors, BG_PLTT_ID(0) + 3, sizeof(sFieldGuideStatColors));
+        LoadPalette(sFieldGuideEffectColors, BG_PLTT_ID(0) + FIELD_GUIDE_TEXT_COLOR_SNOW, sizeof(sFieldGuideEffectColors));
+        FillBgTilemapBufferRect(0, 0, 0, 0, 32, 32, 0);
+        CopyBgTilemapBufferToVram(0);
+        LoadBgTiles(1, sFieldGuideBackgroundTiles, sizeof(sFieldGuideBackgroundTiles), 0);
+        LoadPalette(sFieldGuideBackgroundPalette, BG_PLTT_ID(1), sizeof(sFieldGuideBackgroundPalette));
+        LoadBgTilemap(1, sFieldGuideBackgroundTilemap, sizeof(sFieldGuideBackgroundTilemap), 0);
+        LoadMonIconPalettes();
+        LoadFieldGuidePartyStatusGfx();
+        gMain.state++;
+        break;
+    case 4:
+        sFieldGuideWindowId = AddWindow(&(struct WindowTemplate)
+        {
+            .bg = 0,
+            .tilemapLeft = 0,
+            .tilemapTop = 0,
+            .width = 30,
+            .height = 20,
+            .paletteNum = 0,
+            .baseBlock = 1,
+        });
+        PutWindowTilemap(sFieldGuideWindowId);
+        FieldGuideDrawContents(sFieldGuideWindowId);
+        for (i = 0; i < MAX_BATTLERS_COUNT; i++)
+            sFieldGuideIconIds[i] = 0xFF;
+        {
+            u8 side, partyIndex;
+
+            for (side = 0; side < NUM_BATTLE_SIDES; side++)
+            {
+                for (partyIndex = 0; partyIndex < PARTY_SIZE; partyIndex++)
+                {
+                    s16 x = side == B_SIDE_PLAYER ? 111 + partyIndex * 10 : 229 - partyIndex * 10;
+
+                    sFieldGuidePartyStatusIconIds[side][partyIndex] = CreateFieldGuidePartyStatusSprite(
+                        FieldGuideGetPartyMonState(side, partyIndex, state),
+                        side == B_SIDE_OPPONENT,
+                        x,
+                        48);
+                }
+            }
+        }
+        {
+            static const u8 positions[] =
+            {
+                B_POSITION_PLAYER_LEFT,
+                B_POSITION_OPPONENT_RIGHT,
+                B_POSITION_PLAYER_RIGHT,
+                B_POSITION_OPPONENT_LEFT,
+            };
+            static const s16 y[] = {46, 46, 72, 72};
+            for (i = 0; i < MAX_BATTLERS_COUNT; i++)
+            {
+                u32 battler = GetBattlerAtPosition(positions[i]);
+                if (battler < gBattlersCount && !(gAbsentBattlerFlags & (1u << battler)))
+                {
+                    u16 species = gBattleMons[battler].species;
+
+                    if (state != NULL)
+                        species = state->species[FieldGuideGetStatePosition(positions[i], state)];
+                    sFieldGuideIconIds[i] = CreateMonIcon(
+                        species,
+                        SpriteCallbackDummy,
+                        sFieldGuideIconX[i], y[i], 0,
+                        GetMonData(GetBattlerMon(battler), MON_DATA_PERSONALITY));
+                    if (sFieldGuideIconIds[i] != MAX_SPRITES && IsOnPlayerSide(battler))
+                    {
+                        gSprites[sFieldGuideIconIds[i]].hFlip = TRUE;
+                        SetSpriteOamFlipBits(&gSprites[sFieldGuideIconIds[i]], FALSE, FALSE);
+                    }
+                }
+            }
+        }
+        CreateTask(Task_FieldGuideInput, 0);
+        gMain.state++;
+        break;
+    default:
+        BeginNormalPaletteFade(-1, 0, 0x10, 0, 0);
+        SetVBlankCallback(FieldGuideVBlankCB);
+        SetMainCallback2(FieldGuideMainCB2);
+        break;
     }
 }
 
@@ -676,10 +1339,10 @@ void HandleInputChooseMove(u32 battler)
         {
             gBattleStruct->zmove.viewing = FALSE;
             if (GetMoveCategory(moveInfo->moves[gMoveSelectionCursor[battler]]) != DAMAGE_CATEGORY_STATUS)
-                moveTarget = MOVE_TARGET_SELECTED;  //damaging z moves always have selected target
+                moveTarget = MOVE_TARGET_SELECTED;
         }
 
-        // Status moves turn into Max Guard when Dynamaxed, targets user.
+
         if (GetActiveGimmick(battler) == GIMMICK_DYNAMAX || IsGimmickSelected(battler, GIMMICK_DYNAMAX))
             moveTarget = GetMoveTarget(GetMaxMove(battler, moveInfo->moves[gMoveSelectionCursor[battler]]));
 
@@ -688,10 +1351,10 @@ void HandleInputChooseMove(u32 battler)
         else
             gMultiUsePlayerCursor = GetOpposingSideBattler(battler);
 
-        if (gBattleResources->bufferA[battler][1]) // a double battle
+        if (gBattleResources->bufferA[battler][1])
         {
             if (!(moveTarget & (MOVE_TARGET_RANDOM | MOVE_TARGET_BOTH | MOVE_TARGET_DEPENDS | MOVE_TARGET_FOES_AND_ALLY | MOVE_TARGET_OPPONENTS_FIELD | MOVE_TARGET_USER | MOVE_TARGET_ALLY)))
-                canSelectTarget = 1; // either selected or user
+                canSelectTarget = 1;
             if (moveTarget == (MOVE_TARGET_USER | MOVE_TARGET_ALLY) && IsBattlerAlive(BATTLE_PARTNER(battler)))
                 canSelectTarget = 1;
 
@@ -707,7 +1370,7 @@ void HandleInputChooseMove(u32 battler)
 
             if (B_SHOW_TARGETS == TRUE)
             {
-                // Show all available targets for multi-target moves
+
                 if ((moveTarget & MOVE_TARGET_ALL_BATTLERS) == MOVE_TARGET_ALL_BATTLERS)
                 {
                     u32 i = 0;
@@ -756,7 +1419,7 @@ void HandleInputChooseMove(u32 battler)
         case 2:
             gBattlerControllerFuncs[battler] = HandleInputShowTargets;
             break;
-        case 3: // Entire field
+        case 3:
             gBattlerControllerFuncs[battler] = HandleInputShowEntireFieldTargets;
             break;
         }
@@ -988,7 +1651,7 @@ void HandleMoveSwitching(u32 battler)
             struct ChooseMoveStruct *moveInfo = (struct ChooseMoveStruct *)(&gBattleResources->bufferA[battler][4]);
             s32 i;
 
-            // swap moves and pp
+
             i = moveInfo->moves[gMoveSelectionCursor[battler]];
             moveInfo->moves[gMoveSelectionCursor[battler]] = moveInfo->moves[gMultiUsePlayerCursor];
             moveInfo->moves[gMultiUsePlayerCursor] = i;
@@ -1194,7 +1857,7 @@ static void SetLinkBattleEndCallbacks(u32 battler)
     }
 }
 
-// Despite handling link battles separately, this is only ever used by link battles
+
 void SetBattleEndCallbacks(u32 battler)
 {
     if (!gPaletteFade.active)
@@ -1225,7 +1888,7 @@ static void Intro_WaitForShinyAnimAndHealthbox(u32 battler)
 {
     bool8 healthboxAnimDone = FALSE;
 
-    // Check if healthbox has finished sliding in
+
     if (TwoPlayerIntroMons(battler) && !(gBattleTypeFlags & BATTLE_TYPE_MULTI))
     {
         if (gSprites[gHealthboxSpriteIds[battler]].callback == SpriteCallbackDummy
@@ -1238,11 +1901,11 @@ static void Intro_WaitForShinyAnimAndHealthbox(u32 battler)
             healthboxAnimDone = TRUE;
     }
 
-    // If healthbox and shiny anim are done
+
     if (healthboxAnimDone && gBattleSpritesDataPtr->healthBoxesData[battler].finishedShinyMonAnim
         && gBattleSpritesDataPtr->healthBoxesData[BATTLE_PARTNER(battler)].finishedShinyMonAnim)
     {
-        // Reset shiny anim (even if it didn't occur)
+
         gBattleSpritesDataPtr->healthBoxesData[battler].triedShinyMonAnim = FALSE;
         gBattleSpritesDataPtr->healthBoxesData[battler].finishedShinyMonAnim = FALSE;
         gBattleSpritesDataPtr->healthBoxesData[BATTLE_PARTNER(battler)].triedShinyMonAnim = FALSE;
@@ -1264,17 +1927,17 @@ static void Intro_TryShinyAnimShowHealthbox(u32 battler)
     bool32 bgmRestored = FALSE;
     bool32 battlerAnimsDone = FALSE;
 
-    // Start shiny animation if applicable for 1st Pokémon
+
     if (!gBattleSpritesDataPtr->healthBoxesData[battler].triedShinyMonAnim
      && !gBattleSpritesDataPtr->healthBoxesData[battler].ballAnimActive)
         TryShinyAnimation(battler, GetBattlerMon(battler));
 
-    // Start shiny animation if applicable for 2nd Pokémon
+
     if (!gBattleSpritesDataPtr->healthBoxesData[BATTLE_PARTNER(battler)].triedShinyMonAnim
      && !gBattleSpritesDataPtr->healthBoxesData[BATTLE_PARTNER(battler)].ballAnimActive)
         TryShinyAnimation(BATTLE_PARTNER(battler), GetBattlerMon(BATTLE_PARTNER(battler)));
 
-    // Show healthbox after ball anim
+
     if (!gBattleSpritesDataPtr->healthBoxesData[battler].ballAnimActive
      && !gBattleSpritesDataPtr->healthBoxesData[BATTLE_PARTNER(battler)].ballAnimActive)
     {
@@ -1293,7 +1956,7 @@ static void Intro_TryShinyAnimShowHealthbox(u32 battler)
         gBattleSpritesDataPtr->healthBoxesData[battler].healthboxSlideInStarted = TRUE;
     }
 
-    // Restore bgm after cry has played and healthbox anim is started
+
     if (!gBattleSpritesDataPtr->healthBoxesData[battler].waitForCry
         && gBattleSpritesDataPtr->healthBoxesData[battler].healthboxSlideInStarted
         && !gBattleSpritesDataPtr->healthBoxesData[BATTLE_PARTNER(battler)].waitForCry
@@ -1310,7 +1973,7 @@ static void Intro_TryShinyAnimShowHealthbox(u32 battler)
         bgmRestored = TRUE;
     }
 
-    // Wait for battler anims
+
     if (TwoPlayerIntroMons(battler) && !(gBattleTypeFlags & BATTLE_TYPE_MULTI))
     {
         if (gSprites[gBattleControllerData[battler]].callback == SpriteCallbackDummy
@@ -1330,7 +1993,7 @@ static void Intro_TryShinyAnimShowHealthbox(u32 battler)
         }
     }
 
-    // Clean up
+
     if (bgmRestored && battlerAnimsDone)
     {
         if (TwoPlayerIntroMons(battler) && !(gBattleTypeFlags & BATTLE_TYPE_MULTI))
@@ -1357,13 +2020,13 @@ void Task_PlayerController_RestoreBgmAfterCry(u8 taskId)
 #define tExpTask_monId          data[0]
 #define tExpTask_battler        data[2]
 #define tExpTask_gainedExp_1    data[3]
-#define tExpTask_gainedExp_2    data[4] // Stored as two half-words containing a word.
+#define tExpTask_gainedExp_2    data[4]
 #define tExpTask_frames         data[10]
 
 static void DynamaxModifyHPLevelUp(struct Pokemon *mon, u32 battler, u32 oldMaxHP)
 {
     ApplyDynamaxHPMultiplier(mon);
-    gBattleScripting.levelUpHP = GetMonData(mon, MON_DATA_MAX_HP) - oldMaxHP; // overwrite levelUpHP since it overflows
+    gBattleScripting.levelUpHP = GetMonData(mon, MON_DATA_MAX_HP) - oldMaxHP;
     gBattleMons[battler].hp += gBattleScripting.levelUpHP;
     SetMonData(mon, MON_DATA_HP, &gBattleMons[battler].hp);
 }
@@ -1379,7 +2042,7 @@ static void Task_GiveExpToMon(u8 taskId)
     u8 battler = gTasks[taskId].tExpTask_battler;
     s32 gainedExp = GetTaskExpValue(taskId);
 
-    if (GetBattlerCoordsIndex(battler) == BATTLE_COORDS_DOUBLES || monId != gBattlerPartyIndexes[battler]) // Give exp without moving the expbar.
+    if (GetBattlerCoordsIndex(battler) == BATTLE_COORDS_DOUBLES || monId != gBattlerPartyIndexes[battler])
     {
         struct Pokemon *mon = &gPlayerParty[monId];
         u16 species = GetMonData(mon, MON_DATA_SPECIES);
@@ -1395,7 +2058,7 @@ static void Task_GiveExpToMon(u8 taskId)
 
             CalculateMonStats(mon);
 
-            // Reapply Dynamax HP multiplier after stats are recalculated.
+
             if (GetActiveGimmick(battler) == GIMMICK_DYNAMAX && monId == gBattlerPartyIndexes[battler])
                 DynamaxModifyHPLevelUp(mon, battler, oldMaxHP);
 
@@ -1462,7 +2125,7 @@ static void Task_GiveExpWithExpBar(u8 taskId)
 
         newExpPoints = MoveBattleBar(battler, gHealthboxSpriteIds[battler], EXP_BAR, 0);
         SetHealthboxSpriteVisible(gHealthboxSpriteIds[battler]);
-        if (newExpPoints == -1) // The bar has been filled with given exp points.
+        if (newExpPoints == -1)
         {
             m4aSongNumStop(SE_EXP);
             level = GetMonData(mon, MON_DATA_LEVEL);
@@ -1481,7 +2144,7 @@ static void Task_GiveExpWithExpBar(u8 taskId)
 
                 CalculateMonStats(mon);
 
-                // Reapply Dynamax HP multiplier after stats are recalculated.
+
                 if (GetActiveGimmick(battler) == GIMMICK_DYNAMAX && monId == gBattlerPartyIndexes[battler])
                     DynamaxModifyHPLevelUp(mon, battler, oldMaxHP);
 
@@ -1635,7 +2298,7 @@ static void MoveSelectionDisplayMoveNames(u32 battler)
             StringCopy(gDisplayedStringBattle, GetMoveName(GetMaxMove(battler, moveInfo->moves[i])));
         else
             StringCopy(gDisplayedStringBattle, GetMoveName(moveInfo->moves[i]));
-        // Prints on windows B_WIN_MOVE_NAME_1, B_WIN_MOVE_NAME_2, B_WIN_MOVE_NAME_3, B_WIN_MOVE_NAME_4
+
         BattlePutTextOnWindow(gDisplayedStringBattle, i + B_WIN_MOVE_NAME_1);
         if (moveInfo->moves[i] != MOVE_NONE)
             gNumberOfMovesToChoose++;
@@ -1653,7 +2316,7 @@ static void MoveSelectionDisplayPpNumber(u32 battler)
     u8 *txtPtr;
     struct ChooseMoveStruct *moveInfo;
 
-    if (gBattleResources->bufferA[battler][2] == TRUE) // check if we didn't want to display pp number
+    if (gBattleResources->bufferA[battler][2] == TRUE)
         return;
 
     SetPpNumbersPaletteInMoveSelection(battler);
@@ -1690,7 +2353,7 @@ static void MoveSelectionDisplayMoveType(u32 battler)
     else if (GetMoveCategory(move) == DAMAGE_CATEGORY_STATUS
              && (GetActiveGimmick(battler) == GIMMICK_DYNAMAX || IsGimmickSelected(battler, GIMMICK_DYNAMAX)))
     {
-        type = TYPE_NORMAL; // Max Guard is always a Normal-type move
+        type = TYPE_NORMAL;
     }
     else if (effect == EFFECT_TERA_STARSTORM)
     {
@@ -1698,7 +2361,7 @@ static void MoveSelectionDisplayMoveType(u32 battler)
         || (IsGimmickSelected(battler, GIMMICK_TERA) && speciesId == SPECIES_TERAPAGOS_TERASTAL))
             type = TYPE_STELLAR;
     }
-    else if (P_SHOW_DYNAMIC_TYPES) // Non-vanilla changes to battle UI showing dynamic types
+    else if (P_SHOW_DYNAMIC_TYPES)
     {
         struct Pokemon *mon = GetBattlerMon(battler);
         type = CheckDynamicMoveType(mon, move, battler, MON_IN_BATTLE);
@@ -1871,9 +2534,9 @@ static u32 PlayerGetTrainerBackPicId(void)
     return trainerPicId;
 }
 
-// In emerald it's possible to have a tag battle in the battle frontier facilities with AI
-// which use the front sprite for both the player and the partner as opposed to any other battles (including the one with Steven)
-// that use an animated back pic.
+
+
+
 static void PlayerHandleDrawTrainerPic(u32 battler)
 {
     bool32 isFrontPic;
@@ -1893,9 +2556,9 @@ static void PlayerHandleDrawTrainerPic(u32 battler)
         trainerPicId = PlayerGetTrainerBackPicId();
         if (gBattleTypeFlags & BATTLE_TYPE_MULTI)
         {
-            if ((GetBattlerPosition(battler) & BIT_FLANK) != B_FLANK_LEFT) // Second mon, on the right.
+            if ((GetBattlerPosition(battler) & BIT_FLANK) != B_FLANK_LEFT)
                 xPos = 90;
-            else // First mon, on the left.
+            else
                 xPos = 32;
 
             if (gBattleTypeFlags & BATTLE_TYPE_INGAME_PARTNER && gPartnerTrainerId < TRAINER_PARTNER(PARTNER_NONE))
@@ -1915,13 +2578,13 @@ static void PlayerHandleDrawTrainerPic(u32 battler)
         }
     }
 
-    // Use front pic table for any tag battles unless your partner is Steven or a custom partner.
+
     if (gBattleTypeFlags & BATTLE_TYPE_INGAME_PARTNER && gPartnerTrainerId < TRAINER_PARTNER(PARTNER_NONE))
     {
         trainerPicId = PlayerGenderToFrontTrainerPicId(gSaveBlock2Ptr->playerGender);
         isFrontPic = TRUE;
     }
-    else // Use back pic in all the other usual circumstances.
+    else
     {
         isFrontPic = FALSE;
     }
@@ -1983,7 +2646,7 @@ static void HandleChooseActionAfterDma3(u32 battler)
                 ConvertIntToDecimalStringN(gDisplayedStringBattle, gBattleStruct->aiDelayFrames, STR_CONV_MODE_RIGHT_ALIGN, 3);
                 u8* end = StringAppend(gDisplayedStringBattle, sFramesText);
                 ConvertIntToDecimalStringN(end, gBattleStruct->aiDelayCycles, STR_CONV_MODE_RIGHT_ALIGN, 8);
-                // Clear old result once read out
+
                 gBattleStruct->aiDelayCycles = 0;
                 StringAppend(gDisplayedStringBattle, sCyclesText);
                 BattlePutTextOnWindow(gDisplayedStringBattle, B_WIN_ACTION_PROMPT);
@@ -2072,7 +2735,7 @@ void HandleChooseMoveAfterDma3(u32 battler)
     }
 }
 
-// arenaMindPoints is used here as a placeholder for a timer.
+
 
 static void PlayerChooseMoveInBattlePalace(u32 battler)
 {
@@ -2292,7 +2955,7 @@ static void PlayerHandleLinkStandbyMsg(u32 battler)
     {
     case LINK_STANDBY_MSG_STOP_BOUNCE:
         PrintLinkStandbyMsg();
-        // fall through
+
     case LINK_STANDBY_STOP_BOUNCE_ONLY:
         EndBounceEffect(battler, BOUNCE_HEALTHBOX);
         EndBounceEffect(battler, BOUNCE_MON);
@@ -2348,7 +3011,7 @@ static void PlayerHandleBattleDebug(u32 battler)
     gBattlerControllerFuncs[battler] = Controller_WaitForDebug;
 }
 
-// Order based numerically, with EFFECTIVENESS_CANNOT_VIEW at 0 to always prioritize any other effectiveness during comparison
+
 enum
 {
     EFFECTIVENESS_CANNOT_VIEW,
@@ -2389,12 +3052,12 @@ static u32 CheckTypeEffectiveness(u32 battlerAtk, u32 battlerDef)
         return EFFECTIVENESS_CANNOT_VIEW;
 
     if (modifier == UQ_4_12(0.0))
-        return EFFECTIVENESS_NO_EFFECT; // No effect
+        return EFFECTIVENESS_NO_EFFECT;
     else if (modifier <= UQ_4_12(0.5))
-        return EFFECTIVENESS_NOT_VERY_EFFECTIVE; // Not very effective
+        return EFFECTIVENESS_NOT_VERY_EFFECTIVE;
     else if (modifier >= UQ_4_12(2.0))
-        return EFFECTIVENESS_SUPER_EFFECTIVE; // Super effective
-    return EFFECTIVENESS_NORMAL; // Normal effectiveness
+        return EFFECTIVENESS_SUPER_EFFECTIVE;
+    return EFFECTIVENESS_NORMAL;
 }
 
 static u32 CheckTargetTypeEffectiveness(u32 battler)
@@ -2412,7 +3075,7 @@ static u32 CheckTargetTypeEffectiveness(u32 battler)
          && partnerFoeEffectiveness > foeEffectiveness)
             return partnerFoeEffectiveness;
     }
-    return foeEffectiveness; // fallthrough for any other circumstance
+    return foeEffectiveness;
 }
 
 static void MoveSelectionDisplayMoveEffectiveness(u32 foeEffectiveness, u32 battler)

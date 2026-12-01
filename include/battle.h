@@ -200,7 +200,9 @@ struct SpecialStatus
 struct SideTimer
 {
     u16 reflectTimer;
+    bool8 reflectTimerExtended;
     u16 lightscreenTimer;
+    bool8 lightscreenTimerExtended;
     u16 mistTimer;
     u16 safeguardTimer;
     u8 spikesAmount:4;
@@ -208,6 +210,7 @@ struct SideTimer
     u8 stickyWebBattlerId;
     u8 stickyWebBattlerSide; // Used for Court Change
     u16 auroraVeilTimer;
+    bool8 auroraVeilTimerExtended;
     u16 tailwindTimer;
     u16 luckyChantTimer;
     // Timers below this point are not swapped by Court Change
@@ -230,6 +233,7 @@ struct FieldTimer
     u16 magicRoomTimer;
     u16 trickRoomTimer;
     u16 terrainTimer;
+    bool8 terrainTimerExtended;
     u16 gravityTimer;
     u16 fairyLockTimer;
 };
@@ -243,7 +247,33 @@ struct WishFutureKnock
     u16 wishCounter[MAX_BATTLERS_COUNT];
     u8 wishPartyId[MAX_BATTLERS_COUNT];
     u8 weatherDuration;
+    bool8 weatherDurationExtended;
     u8 knockedOffMons[NUM_BATTLE_SIDES]; // Each battler is represented by a bit.
+};
+
+enum FieldGuidePartyMonState
+{
+    FIELD_GUIDE_PARTY_MON_EMPTY,
+    FIELD_GUIDE_PARTY_MON_ACTIVE,
+    FIELD_GUIDE_PARTY_MON_FAINTED,
+};
+
+struct FieldGuideBattleState
+{
+    u32 fieldStatuses;
+    u16 battleWeather;
+    u8 weatherDuration;
+    bool8 weatherDurationExtended;
+    struct FieldTimer fieldTimers;
+    u32 sideStatuses[NUM_BATTLE_SIDES];
+    struct SideTimer sideTimers[NUM_BATTLE_SIDES];
+    bool8 stealthRock[NUM_BATTLE_SIDES];
+    bool8 stickyWeb[NUM_BATTLE_SIDES];
+    u16 species[MAX_BATTLERS_COUNT];
+    s8 statStages[MAX_BATTLERS_COUNT][NUM_BATTLE_STATS];
+    u8 partyMonStates[NUM_BATTLE_SIDES][PARTY_SIZE];
+    u8 masterTeamIdParity;
+    bool8 isValid;
 };
 
 struct AI_SavedBattleMon
@@ -1071,6 +1101,7 @@ extern struct ProtectStruct gProtectStructs[MAX_BATTLERS_COUNT];
 extern struct SpecialStatus gSpecialStatuses[MAX_BATTLERS_COUNT];
 extern u16 gBattleWeather;
 extern struct WishFutureKnock gWishFutureKnock;
+extern struct FieldGuideBattleState gFieldGuideBattleState;
 extern u16 gIntroSlideFlags;
 extern u8 gSentPokesToOpponent[2];
 extern struct BattleEnigmaBerry gEnigmaBerries[MAX_BATTLERS_COUNT];

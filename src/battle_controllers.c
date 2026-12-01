@@ -71,6 +71,7 @@ void SetUpBattleVarsAndBirchZigzagoon(void)
     s32 i;
 
     gBattleMainFunc = BeginBattleIntroDummy;
+    gFieldGuideBattleState.isValid = FALSE;
 
     for (i = 0; i < MAX_BATTLERS_COUNT; i++)
     {
@@ -769,6 +770,10 @@ static void Task_HandleCopyReceivedLinkBuffersData(u8 taskId)
             playerId = BYTE_TO_RECEIVE(LINK_BUFF_DATA);
             MarkBattleControllerIdleForPlayer(battler, playerId);
             break;
+        case B_COMM_FIELD_GUIDE_STATE:
+            if (blockSize >= sizeof(gFieldGuideBattleState))
+                memcpy(&gFieldGuideBattleState, &BYTE_TO_RECEIVE(LINK_BUFF_DATA), sizeof(gFieldGuideBattleState));
+            break;
         }
 
         gTasks[taskId].tCurrentBlock_Start = gTasks[taskId].tCurrentBlock_Start + blockSize + LINK_BUFF_DATA;
@@ -1017,6 +1022,55 @@ void BtlController_EmitPrintSelectionString(u32 battler, u32 bufferId, enum Stri
 // itemId only relevant for B_ACTION_USE_ITEM
 void BtlController_EmitChooseAction(u32 battler, u32 bufferId, u8 action, u16 itemId)
 {
+    if ((gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_IS_MASTER)) == (BATTLE_TYPE_LINK | BATTLE_TYPE_IS_MASTER))
+    {
+        struct FieldGuideBattleState state = {0};
+        u32 i;
+
+        state.masterTeamIdParity = gLinkPlayers[GetMultiplayerId()].id & 1;
+        state.fieldStatuses = gFieldStatuses;
+        state.battleWeather = gBattleWeather;
+        state.weatherDuration = gWishFutureKnock.weatherDuration;
+        state.weatherDurationExtended = gWishFutureKnock.weatherDurationExtended;
+        state.fieldTimers = gFieldTimers;
+        for (i = 0; i < NUM_BATTLE_SIDES; i++)
+        {
+            state.sideStatuses[i] = gSideStatuses[i];
+            state.sideTimers[i] = gSideTimers[i];
+            state.stealthRock[i] = IsHazardOnSide(i, HAZARDS_STEALTH_ROCK);
+            state.stickyWeb[i] = IsHazardOnSide(i, HAZARDS_STICKY_WEB);
+        }
+        for (i = 0; i < gBattlersCount; i++)
+        {
+            u8 position = GetBattlerPosition(i);
+
+            if (position < MAX_BATTLERS_COUNT)
+            {
+                state.species[position] = gBattleMons[i].species;
+                memcpy(state.statStages[position], gBattleMons[i].statStages, sizeof(state.statStages[position]));
+            }
+        }
+        for (i = 0; i < NUM_BATTLE_SIDES; i++)
+        {
+            struct Pokemon *party = GetSideParty(i);
+            u32 j;
+
+            for (j = 0; j < PARTY_SIZE; j++)
+            {
+                u32 species = GetMonData(&party[j], MON_DATA_SPECIES_OR_EGG);
+
+                if (species == SPECIES_NONE || species == SPECIES_EGG)
+                    state.partyMonStates[i][j] = FIELD_GUIDE_PARTY_MON_EMPTY;
+                else if (GetMonData(&party[j], MON_DATA_HP) == 0)
+                    state.partyMonStates[i][j] = FIELD_GUIDE_PARTY_MON_FAINTED;
+                else
+                    state.partyMonStates[i][j] = FIELD_GUIDE_PARTY_MON_ACTIVE;
+            }
+        }
+        state.isValid = TRUE;
+        PrepareBufferDataTransfer(battler, B_COMM_FIELD_GUIDE_STATE, (u8 *)&state, sizeof(state));
+    }
+
     gBattleResources->transferBuffer[0] = CONTROLLER_CHOOSEACTION;
     gBattleResources->transferBuffer[1] = action;
     gBattleResources->transferBuffer[2] = itemId;
