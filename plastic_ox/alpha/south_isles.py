@@ -209,7 +209,7 @@ REWRITES = {
         'CinnabarIsland_Gym_Text_GymGuyPostVictory': "{PLAYER}! You put the old firefighter out!|He gave you the house key? Then I'm staying down here, where it's warm.",
         'CinnabarIsland_Gym_Text_GymStatue': raw("CINNABAR ISLAND POKéMON GYM\nLEADER: BLAINE", "The Hotheaded Quiz Master!"),
         'CinnabarIsland_Gym_Text_GymStatuePlayerWon': raw("CINNABAR ISLAND POKéMON GYM\nLEADER: BLAINE", "WINNING TRAINERS:\n{PLAYER}"),
-        'CinnabarIsland_Gym_Text_PokemonQuizRules': "The CINNABAR GYM quiz! A house tradition since before the fire.|Right answer, and the door opens. Wrong answer, and you face a TRAINER.|The island has tomatoes riding on you. Here we go!",
+        'CinnabarIsland_Gym_Text_PokemonQuizRules': "POKéMON QUIZ.|Correct: door opens.\nIncorrect: TRAINER battle.",
     },
     M % 'CinnabarIsland_PokemonCenter_1F_Frlg': {
         'CinnabarIsland_PokemonCenter_1F_Text_CinnabarGymLocked': "I came for the GYM and stayed for the hot spring. There isn't one. The ash filled it in years ago.|The quiz is real, though. Six doors. I got through five on brains and one on my GOLDUCK.",
