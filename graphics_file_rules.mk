@@ -281,6 +281,15 @@ $(TITLESCREENGFXDIR)/pokemon_logo.gbapal: %.gbapal: %.pal
 $(TITLESCREENGFXDIR)/emerald_version.8bpp: %.8bpp: %.png
 	$(GFX) $< $@ -mwidth 8 -mheight 4
 
+$(BATINTGFXDIR)/field_guide_background.4bpp: $(BATINTGFXDIR)/field_guide_background.png tools/build_field_guide_background.py
+	python3 tools/build_field_guide_background.py tiles $< $@
+
+$(BATINTGFXDIR)/field_guide_background.gbapal: $(BATINTGFXDIR)/field_guide_background.png tools/build_field_guide_background.py
+	python3 tools/build_field_guide_background.py palette $< $@
+
+$(BATINTGFXDIR)/field_guide_background_tilemap.bin: $(BATINTGFXDIR)/field_guide_background.png tools/build_field_guide_background.py
+	python3 tools/build_field_guide_background.py tilemap $< $@
+
 graphics/pokemon_jump/bg.4bpp: %.4bpp: %.png
 	$(GFX) $< $@ -num_tiles 63 -Wnum_tiles
 

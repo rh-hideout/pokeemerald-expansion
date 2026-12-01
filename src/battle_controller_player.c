@@ -434,6 +434,10 @@ static void HandleInputChooseAction(u32 battler)
 
 static u8 sFieldGuideWindowId;
 static u8 sFieldGuideIconIds[MAX_BATTLERS_COUNT];
+static u8 sFieldGuidePartyStatusIconIds[NUM_BATTLE_SIDES][PARTY_SIZE];
+static const u32 sFieldGuideBackgroundTiles[] = INCBIN_U32("graphics/battle_interface/field_guide_background.4bpp");
+static const u16 sFieldGuideBackgroundPalette[] = INCBIN_U16("graphics/battle_interface/field_guide_background.gbapal");
+static const u16 sFieldGuideBackgroundTilemap[] = INCBIN_U16("graphics/battle_interface/field_guide_background_tilemap.bin");
 
 static const struct BgTemplate sFieldGuideBgTemplates[] =
 {
@@ -449,20 +453,53 @@ static const struct BgTemplate sFieldGuideBgTemplates[] =
     {
         .bg = 1,
         .charBaseIndex = 2,
-        .mapBaseIndex = 20,
+        .mapBaseIndex = 28,
         .screenSize = 0,
         .paletteMode = 0,
-        .priority = 0,
+        .priority = 2,
         .baseTile = 0,
     },
 };
 
 static const u16 sFieldGuideWhite[] = {RGB_WHITE};
 static const u16 sFieldGuideStatColors[] = {RGB_BLUE, RGB_RED};
+static const u16 sFieldGuideEffectColors[] =
+{
+    RGB(0, 20, 31),
+    RGB(18, 10, 2),
+    RGB(31, 13, 0),
+    RGB(15, 15, 15),
+    RGB(25, 13, 17),
+    RGB(27, 24, 0),
+    RGB(0, 18, 2),
+    RGB(31, 0, 18),
+    RGB(18, 0, 26),
+    RGB(24, 20, 8),
+    RGB_BLACK,
+};
+enum
+{
+    FIELD_GUIDE_TEXT_COLOR_DEFAULT = 1,
+    FIELD_GUIDE_TEXT_COLOR_WONDER = 3,
+    FIELD_GUIDE_TEXT_COLOR_SNOW = 5,
+    FIELD_GUIDE_TEXT_COLOR_SANDSTORM,
+    FIELD_GUIDE_TEXT_COLOR_SUN,
+    FIELD_GUIDE_TEXT_COLOR_RAIN,
+    FIELD_GUIDE_TEXT_COLOR_MISTY,
+    FIELD_GUIDE_TEXT_COLOR_ELECTRIC,
+    FIELD_GUIDE_TEXT_COLOR_GRASSY,
+    FIELD_GUIDE_TEXT_COLOR_PSYCHIC,
+    FIELD_GUIDE_TEXT_COLOR_TRICK,
+    FIELD_GUIDE_TEXT_COLOR_MAGIC,
+    FIELD_GUIDE_TEXT_COLOR_GRAVITY,
+};
 static const u8 sFieldGuideTextColors[] = {0, 1, 2};
 static const u8 sFieldGuidePositiveColors[] = {0, 3, 2};
 static const u8 sFieldGuideNegativeColors[] = {0, 4, 2};
-static const s16 sFieldGuideIconX[] = {49, 88, 29, 68};
+static const s16 sFieldGuideIconX[] = {44, 80, 24, 60};
+#define FIELD_GUIDE_SIDE_EFFECT_START_Y 55
+#define FIELD_GUIDE_SIDE_EFFECT_ROW_SPACING 9
+#define FIELD_GUIDE_STAT_START_Y 88
 
 static void OpenFieldGuide(u32 battler)
 {
@@ -540,12 +577,18 @@ static void FieldGuideFormatVariableTurns(u8 *text, u16 turns, bool8 wasExtended
     ConvertIntToDecimalStringN(text + StringLength(text), lastTurn, STR_CONV_MODE_LEFT_ALIGN, 5);
 }
 
-static void FieldGuidePrintLabeledValue(u8 windowId, u8 x, u8 rightX, u8 y, const u8 *name, const u8 *value)
+static void FieldGuidePrintLabeledValueWithNameColor(u8 windowId, u8 x, u8 rightX, u8 y, const u8 *name, const u8 *value, u8 nameColor)
 {
+    const u8 nameColors[] = {0, nameColor, 2};
     u32 valueWidth = GetStringWidth(FONT_SMALL_NARROW, value, 0);
 
-    FieldGuidePrint(windowId, x, y, sFieldGuideTextColors, name);
+    FieldGuidePrint(windowId, x, y, nameColors, name);
     FieldGuidePrint(windowId, rightX - valueWidth, y, sFieldGuideTextColors, value);
+}
+
+static void FieldGuidePrintLabeledValue(u8 windowId, u8 x, u8 rightX, u8 y, const u8 *name, const u8 *value)
+{
+    FieldGuidePrintLabeledValueWithNameColor(windowId, x, rightX, y, name, value, FIELD_GUIDE_TEXT_COLOR_DEFAULT);
 }
 
 static void FieldGuidePrintSideEffect(u8 windowId, u8 x, u8 rightX, u8 row, const u8 *name, u16 turns)
@@ -553,7 +596,7 @@ static void FieldGuidePrintSideEffect(u8 windowId, u8 x, u8 rightX, u8 row, cons
     u8 value[8];
 
     FieldGuideFormatTurns(value, turns);
-    FieldGuidePrintLabeledValue(windowId, x, rightX, 48 + row * 9, name, value);
+    FieldGuidePrintLabeledValue(windowId, x, rightX, FIELD_GUIDE_SIDE_EFFECT_START_Y + row * FIELD_GUIDE_SIDE_EFFECT_ROW_SPACING, name, value);
 }
 
 static void FieldGuidePrintVariableSideEffect(u8 windowId, u8 x, u8 rightX, u8 row, const u8 *name, u16 turns, bool8 wasExtended)
@@ -561,7 +604,7 @@ static void FieldGuidePrintVariableSideEffect(u8 windowId, u8 x, u8 rightX, u8 r
     u8 value[8];
 
     FieldGuideFormatVariableTurns(value, turns, wasExtended);
-    FieldGuidePrintLabeledValue(windowId, x, rightX, 48 + row * 9, name, value);
+    FieldGuidePrintLabeledValue(windowId, x, rightX, FIELD_GUIDE_SIDE_EFFECT_START_Y + row * FIELD_GUIDE_SIDE_EFFECT_ROW_SPACING, name, value);
 }
 
 static void FieldGuidePrintHazardLayers(u8 windowId, u8 x, u8 rightX, u8 row, const u8 *name, u16 layers)
@@ -570,7 +613,7 @@ static void FieldGuidePrintHazardLayers(u8 windowId, u8 x, u8 rightX, u8 row, co
 
     StringCopy(value, COMPOUND_STRING("x"));
     ConvertIntToDecimalStringN(value + StringLength(value), layers, STR_CONV_MODE_LEFT_ALIGN, 5);
-    FieldGuidePrintLabeledValue(windowId, x, rightX, 48 + row * 9, name, value);
+    FieldGuidePrintLabeledValue(windowId, x, rightX, FIELD_GUIDE_SIDE_EFFECT_START_Y + row * FIELD_GUIDE_SIDE_EFFECT_ROW_SPACING, name, value);
 }
 
 static const struct FieldGuideBattleState *FieldGuideGetSyncedState(void)
@@ -582,18 +625,44 @@ static const struct FieldGuideBattleState *FieldGuideGetSyncedState(void)
     return NULL;
 }
 
+static bool8 FieldGuideShouldSwapStateSides(const struct FieldGuideBattleState *state)
+{
+    if (state == NULL || (gBattleTypeFlags & BATTLE_TYPE_TOWER_LINK_MULTI))
+        return FALSE;
+    if (gBattleTypeFlags & BATTLE_TYPE_MULTI)
+        return (gLinkPlayers[GetMultiplayerId()].id & 1) != state->masterTeamIdParity;
+    return TRUE;
+}
+
 static u8 FieldGuideGetStatePosition(u8 position, const struct FieldGuideBattleState *state)
 {
-    if (state != NULL && !(gBattleTypeFlags & BATTLE_TYPE_MULTI))
+    if (FieldGuideShouldSwapStateSides(state))
         return position ^ BIT_SIDE;
     return position;
 }
 
 static u8 FieldGuideGetStateSide(u8 side, const struct FieldGuideBattleState *state)
 {
-    if (state != NULL && !(gBattleTypeFlags & BATTLE_TYPE_MULTI))
+    if (FieldGuideShouldSwapStateSides(state))
         return side ^ BIT_SIDE;
     return side;
+}
+
+static u8 FieldGuideGetPartyMonState(u8 side, u8 partyIndex, const struct FieldGuideBattleState *state)
+{
+    struct Pokemon *party;
+    u32 species;
+
+    if (state != NULL)
+        return state->partyMonStates[FieldGuideGetStateSide(side, state)][partyIndex];
+
+    party = GetSideParty(side);
+    species = GetMonData(&party[partyIndex], MON_DATA_SPECIES_OR_EGG);
+    if (species == SPECIES_NONE || species == SPECIES_EGG)
+        return FIELD_GUIDE_PARTY_MON_EMPTY;
+    if (GetMonData(&party[partyIndex], MON_DATA_HP) == 0)
+        return FIELD_GUIDE_PARTY_MON_FAINTED;
+    return FIELD_GUIDE_PARTY_MON_ACTIVE;
 }
 
 static void FieldGuideDrawSideEffects(u8 windowId, u8 side, u8 x, u8 rightX, const struct FieldGuideBattleState *state)
@@ -620,13 +689,13 @@ static void FieldGuideDrawSideEffects(u8 windowId, u8 side, u8 x, u8 rightX, con
     if (sideStatus & SIDE_STATUS_LUCKY_CHANT)
         FieldGuidePrintSideEffect(windowId, x, rightX, row++, COMPOUND_STRING("L Chant"), sideTimer->luckyChantTimer);
     if (stealthRock)
-        FieldGuidePrint(windowId, x, 48 + row++ * 9, sFieldGuideTextColors, COMPOUND_STRING("S Rocks"));
+        FieldGuidePrint(windowId, x, FIELD_GUIDE_SIDE_EFFECT_START_Y + row++ * FIELD_GUIDE_SIDE_EFFECT_ROW_SPACING, sFieldGuideTextColors, COMPOUND_STRING("S Rocks"));
     if (sideTimer->spikesAmount != 0)
         FieldGuidePrintHazardLayers(windowId, x, rightX, row++, COMPOUND_STRING("Spikes"), sideTimer->spikesAmount);
     if (sideTimer->toxicSpikesAmount != 0)
         FieldGuidePrintHazardLayers(windowId, x, rightX, row++, COMPOUND_STRING("T Spikes"), sideTimer->toxicSpikesAmount);
     if (stickyWeb)
-        FieldGuidePrint(windowId, x, 48 + row++ * 9, sFieldGuideTextColors, COMPOUND_STRING("S Web"));
+        FieldGuidePrint(windowId, x, FIELD_GUIDE_SIDE_EFFECT_START_Y + row++ * FIELD_GUIDE_SIDE_EFFECT_ROW_SPACING, sFieldGuideTextColors, COMPOUND_STRING("S Web"));
 }
 
 static void FieldGuidePrintStat(u8 windowId, u8 centerX, u8 y, s8 stage)
@@ -654,6 +723,7 @@ static void FieldGuidePrintStat(u8 windowId, u8 centerX, u8 y, s8 stage)
 
 static void FieldGuideDrawContents(u8 windowId)
 {
+    static const u8 pkmnTitle[] = {CHAR_PK, CHAR_MN, EOS};
     static const u8 statAtk[] = _("ATK");
     static const u8 statDef[] = _("DEF");
     static const u8 statSpa[] = _("SPA");
@@ -686,12 +756,17 @@ static void FieldGuideDrawContents(u8 windowId)
         B_POSITION_PLAYER_RIGHT,
         B_POSITION_OPPONENT_LEFT,
     };
-    static const u8 fieldEffectX[] = {129, 193, 129, 193};
-    static const u8 fieldEffectRightX[] = {190, 238, 190, 238};
-    static const u8 fieldEffectY[] = {18, 18, 26, 26};
-    static const u8 effectRightX[] = {65, 128};
+    static const u8 fieldEffectX[] = {141, 190, 141, 190};
+    static const u8 fieldEffectRightX[] = {185, 234, 185, 234};
+    static const u8 fieldEffectY[] = {4, 4, 14, 14};
+    static const u8 effectX[] = {8, 78};
+    static const u8 effectRightX[] = {69, 134};
     u8 i, row;
     u8 fieldEffectCount = 0;
+    bool8 hasRoomEffects;
+    u8 weatherTextColor = FIELD_GUIDE_TEXT_COLOR_DEFAULT;
+    u8 terrainTextColor = FIELD_GUIDE_TEXT_COLOR_DEFAULT;
+    u8 fieldEffectTextColors[4];
     const struct FieldGuideBattleState *state = FieldGuideGetSyncedState();
     u32 fieldStatuses = state != NULL ? state->fieldStatuses : gFieldStatuses;
     u16 battleWeather = state != NULL ? state->battleWeather : gBattleWeather;
@@ -707,24 +782,48 @@ static void FieldGuideDrawContents(u8 windowId)
     StringCopy(effectNames[0], COMPOUND_STRING("Default"));
     StringCopy(effectNames[1], COMPOUND_STRING("Default"));
     if (battleWeather & B_WEATHER_SUN)
+    {
         StringCopy(effectNames[0], COMPOUND_STRING("Sun"));
+        weatherTextColor = FIELD_GUIDE_TEXT_COLOR_SUN;
+    }
     else if (battleWeather & B_WEATHER_RAIN)
+    {
         StringCopy(effectNames[0], COMPOUND_STRING("Rain"));
+        weatherTextColor = FIELD_GUIDE_TEXT_COLOR_RAIN;
+    }
     else if (battleWeather & B_WEATHER_SNOW)
+    {
         StringCopy(effectNames[0], COMPOUND_STRING("Snow"));
+        weatherTextColor = FIELD_GUIDE_TEXT_COLOR_SNOW;
+    }
     else if (battleWeather & B_WEATHER_SANDSTORM)
+    {
         StringCopy(effectNames[0], COMPOUND_STRING("Sandstorm"));
+        weatherTextColor = FIELD_GUIDE_TEXT_COLOR_SANDSTORM;
+    }
     if (battleWeather & (B_WEATHER_SUN | B_WEATHER_RAIN | B_WEATHER_SNOW | B_WEATHER_SANDSTORM))
         FieldGuideFormatVariableTurns(effectValues[0], weatherDuration, weatherDurationExtended);
 
     if (fieldStatuses & STATUS_FIELD_ELECTRIC_TERRAIN)
+    {
         StringCopy(effectNames[1], COMPOUND_STRING("Electric"));
+        terrainTextColor = FIELD_GUIDE_TEXT_COLOR_ELECTRIC;
+    }
     else if (fieldStatuses & STATUS_FIELD_MISTY_TERRAIN)
+    {
         StringCopy(effectNames[1], COMPOUND_STRING("Misty"));
+        terrainTextColor = FIELD_GUIDE_TEXT_COLOR_MISTY;
+    }
     else if (fieldStatuses & STATUS_FIELD_GRASSY_TERRAIN)
+    {
         StringCopy(effectNames[1], COMPOUND_STRING("Grassy"));
+        terrainTextColor = FIELD_GUIDE_TEXT_COLOR_GRASSY;
+    }
     else if (fieldStatuses & STATUS_FIELD_PSYCHIC_TERRAIN)
+    {
         StringCopy(effectNames[1], COMPOUND_STRING("Psychic"));
+        terrainTextColor = FIELD_GUIDE_TEXT_COLOR_PSYCHIC;
+    }
     if (fieldStatuses & STATUS_FIELD_TERRAIN_ANY)
         FieldGuideFormatVariableTurns(effectValues[1], fieldTimers->terrainTimer, fieldTimers->terrainTimerExtended);
 
@@ -732,42 +831,60 @@ static void FieldGuideDrawContents(u8 windowId)
     {
         StringCopy(fieldEffects[fieldEffectCount], COMPOUND_STRING("Gravity"));
         FieldGuideFormatTurns(fieldEffectValues[fieldEffectCount], fieldTimers->gravityTimer);
+        fieldEffectTextColors[fieldEffectCount] = FIELD_GUIDE_TEXT_COLOR_GRAVITY;
         fieldEffectCount++;
     }
 
     if (fieldStatuses & STATUS_FIELD_TRICK_ROOM)
     {
-        StringCopy(fieldEffects[fieldEffectCount], COMPOUND_STRING("Trick"));
+        StringCopy(fieldEffects[fieldEffectCount], COMPOUND_STRING("Trick R"));
         FieldGuideFormatTurns(fieldEffectValues[fieldEffectCount], fieldTimers->trickRoomTimer);
+        fieldEffectTextColors[fieldEffectCount] = FIELD_GUIDE_TEXT_COLOR_TRICK;
         fieldEffectCount++;
     }
     if (fieldStatuses & STATUS_FIELD_WONDER_ROOM)
     {
-        StringCopy(fieldEffects[fieldEffectCount], COMPOUND_STRING("Wonder"));
+        StringCopy(fieldEffects[fieldEffectCount], COMPOUND_STRING("Wonder R"));
         FieldGuideFormatTurns(fieldEffectValues[fieldEffectCount], fieldTimers->wonderRoomTimer);
+        fieldEffectTextColors[fieldEffectCount] = FIELD_GUIDE_TEXT_COLOR_WONDER;
         fieldEffectCount++;
     }
     if (fieldStatuses & STATUS_FIELD_MAGIC_ROOM)
     {
-        StringCopy(fieldEffects[fieldEffectCount], COMPOUND_STRING("Magic"));
+        StringCopy(fieldEffects[fieldEffectCount], COMPOUND_STRING("Magic R"));
         FieldGuideFormatTurns(fieldEffectValues[fieldEffectCount], fieldTimers->magicRoomTimer);
+        fieldEffectTextColors[fieldEffectCount] = FIELD_GUIDE_TEXT_COLOR_MAGIC;
         fieldEffectCount++;
     }
-    if (fieldEffectCount == 0)
-        StringCopy(fieldEffects[fieldEffectCount++], COMPOUND_STRING("Default"));
+    hasRoomEffects = fieldEffectCount != 0;
+    if (!hasRoomEffects)
+        StringCopy(fieldEffects[fieldEffectCount++], COMPOUND_STRING("No Special Effects"));
 
     FillWindowPixelBuffer(windowId, PIXEL_FILL(0));
-    FieldGuidePrintLabeledValue(windowId, 4, effectRightX[0], 18, effectNames[0], effectValues[0]);
-    FieldGuidePrintLabeledValue(windowId, 70, effectRightX[1], 18, effectNames[1], effectValues[1]);
-    for (i = 0; i < fieldEffectCount; i++)
-        FieldGuidePrintLabeledValue(windowId, fieldEffectX[i], fieldEffectRightX[i], fieldEffectY[i], fieldEffects[i], fieldEffectValues[i]);
+    FieldGuidePrint(windowId, effectX[0], 4, sFieldGuideTextColors, COMPOUND_STRING("Weather"));
+    FieldGuidePrint(windowId, effectX[1], 4, sFieldGuideTextColors, COMPOUND_STRING("Terrain"));
+    FieldGuidePrintLabeledValueWithNameColor(windowId, effectX[0], effectRightX[0], 14, effectNames[0], effectValues[0], weatherTextColor);
+    FieldGuidePrintLabeledValueWithNameColor(windowId, effectX[1], effectRightX[1], 14, effectNames[1], effectValues[1], terrainTextColor);
+    if (hasRoomEffects)
+    {
+        for (i = 0; i < fieldEffectCount; i++)
+            FieldGuidePrintLabeledValueWithNameColor(windowId, fieldEffectX[i], fieldEffectRightX[i], fieldEffectY[i], fieldEffects[i], fieldEffectValues[i], fieldEffectTextColors[i]);
+    }
+    else
+    {
+        FieldGuidePrint(windowId, 188 - GetStringWidth(FONT_SMALL_NARROW, fieldEffects[0], 0) / 2, 14, sFieldGuideTextColors, fieldEffects[0]);
+    }
 
-    FieldGuideDrawSideEffects(windowId, B_SIDE_PLAYER, 107, 169, state);
-    FieldGuideDrawSideEffects(windowId, B_SIDE_OPPONENT, 174, 238, state);
+    FieldGuidePrint(windowId, 4, 34, sFieldGuideTextColors, pkmnTitle);
+    FieldGuidePrint(windowId, 4, 42, sFieldGuideTextColors, COMPOUND_STRING("stats"));
+    FieldGuidePrint(windowId, 136 - GetStringWidth(FONT_SMALL_NARROW, COMPOUND_STRING("Your Team"), 0) / 2, 30, sFieldGuidePositiveColors, COMPOUND_STRING("Your Team"));
+    FieldGuidePrint(windowId, 204 - GetStringWidth(FONT_SMALL_NARROW, COMPOUND_STRING("Opponent"), 0) / 2, 30, sFieldGuideNegativeColors, COMPOUND_STRING("Opponent"));
+    FieldGuideDrawSideEffects(windowId, B_SIDE_PLAYER, 105, 168, state);
+    FieldGuideDrawSideEffects(windowId, B_SIDE_OPPONENT, 175, 235, state);
 
     for (row = 0; row < ARRAY_COUNT(statNames); row++)
     {
-        FieldGuidePrint(windowId, 4, 94 + row * 8, sFieldGuideTextColors, statNames[row]);
+        FieldGuidePrint(windowId, 4, FIELD_GUIDE_STAT_START_Y + row * 8, sFieldGuideTextColors, statNames[row]);
         for (i = 0; i < MAX_BATTLERS_COUNT; i++)
         {
             u32 battler = GetBattlerAtPosition(positions[i]);
@@ -776,11 +893,11 @@ static void FieldGuideDrawContents(u8 windowId)
             if (state != NULL)
             {
                 u8 statePosition = FieldGuideGetStatePosition(positions[i], state);
-                FieldGuidePrintStat(windowId, sFieldGuideIconX[i], 94 + row * 8, state->statStages[statePosition][statIds[row]]);
+                FieldGuidePrintStat(windowId, sFieldGuideIconX[i], FIELD_GUIDE_STAT_START_Y + row * 8, state->statStages[statePosition][statIds[row]]);
             }
             else
             {
-                FieldGuidePrintStat(windowId, sFieldGuideIconX[i], 94 + row * 8, gBattleMons[battler].statStages[statIds[row]]);
+                FieldGuidePrintStat(windowId, sFieldGuideIconX[i], FIELD_GUIDE_STAT_START_Y + row * 8, gBattleMons[battler].statStages[statIds[row]]);
             }
         }
     }
@@ -811,6 +928,19 @@ static void Task_FieldGuideFadeOut(u8 taskId)
         if (sFieldGuideIconIds[i] != 0xFF)
             FreeAndDestroyMonIconSprite(&gSprites[sFieldGuideIconIds[i]]);
     }
+    for (i = 0; i < NUM_BATTLE_SIDES; i++)
+    {
+        u8 partyIndex;
+
+        for (partyIndex = 0; partyIndex < PARTY_SIZE; partyIndex++)
+        {
+            u8 spriteId = sFieldGuidePartyStatusIconIds[i][partyIndex];
+
+            if (spriteId != 0xFF && spriteId != MAX_SPRITES)
+                DestroySprite(&gSprites[spriteId]);
+        }
+    }
+    FreeFieldGuidePartyStatusGfx();
     ClearWindowTilemap(sFieldGuideWindowId);
     RemoveWindow(sFieldGuideWindowId);
     FreeAllWindowBuffers();
@@ -858,11 +988,14 @@ static void CB2_FieldGuide(void)
         LoadPalette(sFieldGuideWhite, 0, sizeof(sFieldGuideWhite));
         LoadPalette(&gSummaryScreen_Pal[6 * 16 + 1], BG_PLTT_ID(0) + 1, PLTT_SIZEOF(2));
         LoadPalette(sFieldGuideStatColors, BG_PLTT_ID(0) + 3, sizeof(sFieldGuideStatColors));
+        LoadPalette(sFieldGuideEffectColors, BG_PLTT_ID(0) + FIELD_GUIDE_TEXT_COLOR_SNOW, sizeof(sFieldGuideEffectColors));
         FillBgTilemapBufferRect(0, 0, 0, 0, 32, 32, 0);
         CopyBgTilemapBufferToVram(0);
-        FillBgTilemapBufferRect(1, 0, 0, 0, 32, 32, 0);
-        CopyBgTilemapBufferToVram(1);
+        LoadBgTiles(1, sFieldGuideBackgroundTiles, sizeof(sFieldGuideBackgroundTiles), 0);
+        LoadPalette(sFieldGuideBackgroundPalette, BG_PLTT_ID(1), sizeof(sFieldGuideBackgroundPalette));
+        LoadBgTilemap(1, sFieldGuideBackgroundTilemap, sizeof(sFieldGuideBackgroundTilemap), 0);
         LoadMonIconPalettes();
+        LoadFieldGuidePartyStatusGfx();
         gMain.state++;
         break;
     case 4:
@@ -881,6 +1014,23 @@ static void CB2_FieldGuide(void)
         for (i = 0; i < MAX_BATTLERS_COUNT; i++)
             sFieldGuideIconIds[i] = 0xFF;
         {
+            u8 side, partyIndex;
+
+            for (side = 0; side < NUM_BATTLE_SIDES; side++)
+            {
+                for (partyIndex = 0; partyIndex < PARTY_SIZE; partyIndex++)
+                {
+                    s16 x = side == B_SIDE_PLAYER ? 111 + partyIndex * 10 : 229 - partyIndex * 10;
+
+                    sFieldGuidePartyStatusIconIds[side][partyIndex] = CreateFieldGuidePartyStatusSprite(
+                        FieldGuideGetPartyMonState(side, partyIndex, state),
+                        side == B_SIDE_OPPONENT,
+                        x,
+                        48);
+                }
+            }
+        }
+        {
             static const u8 positions[] =
             {
                 B_POSITION_PLAYER_LEFT,
@@ -888,7 +1038,7 @@ static void CB2_FieldGuide(void)
                 B_POSITION_PLAYER_RIGHT,
                 B_POSITION_OPPONENT_LEFT,
             };
-            static const s16 y[] = {50, 50, 78, 78};
+            static const s16 y[] = {46, 46, 72, 72};
             for (i = 0; i < MAX_BATTLERS_COUNT; i++)
             {
                 u32 battler = GetBattlerAtPosition(positions[i]);

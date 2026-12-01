@@ -1027,6 +1027,7 @@ void BtlController_EmitChooseAction(u32 battler, u32 bufferId, u8 action, u16 it
         struct FieldGuideBattleState state = {0};
         u32 i;
 
+        state.masterTeamIdParity = gLinkPlayers[GetMultiplayerId()].id & 1;
         state.fieldStatuses = gFieldStatuses;
         state.battleWeather = gBattleWeather;
         state.weatherDuration = gWishFutureKnock.weatherDuration;
@@ -1047,6 +1048,23 @@ void BtlController_EmitChooseAction(u32 battler, u32 bufferId, u8 action, u16 it
             {
                 state.species[position] = gBattleMons[i].species;
                 memcpy(state.statStages[position], gBattleMons[i].statStages, sizeof(state.statStages[position]));
+            }
+        }
+        for (i = 0; i < NUM_BATTLE_SIDES; i++)
+        {
+            struct Pokemon *party = GetSideParty(i);
+            u32 j;
+
+            for (j = 0; j < PARTY_SIZE; j++)
+            {
+                u32 species = GetMonData(&party[j], MON_DATA_SPECIES_OR_EGG);
+
+                if (species == SPECIES_NONE || species == SPECIES_EGG)
+                    state.partyMonStates[i][j] = FIELD_GUIDE_PARTY_MON_EMPTY;
+                else if (GetMonData(&party[j], MON_DATA_HP) == 0)
+                    state.partyMonStates[i][j] = FIELD_GUIDE_PARTY_MON_FAINTED;
+                else
+                    state.partyMonStates[i][j] = FIELD_GUIDE_PARTY_MON_ACTIVE;
             }
         }
         state.isValid = TRUE;

@@ -251,6 +251,13 @@ struct WishFutureKnock
     u8 knockedOffMons[NUM_BATTLE_SIDES]; // Each battler is represented by a bit.
 };
 
+enum FieldGuidePartyMonState
+{
+    FIELD_GUIDE_PARTY_MON_EMPTY,
+    FIELD_GUIDE_PARTY_MON_ACTIVE,
+    FIELD_GUIDE_PARTY_MON_FAINTED,
+};
+
 struct FieldGuideBattleState
 {
     u32 fieldStatuses;
@@ -264,6 +271,8 @@ struct FieldGuideBattleState
     bool8 stickyWeb[NUM_BATTLE_SIDES];
     u16 species[MAX_BATTLERS_COUNT];
     s8 statStages[MAX_BATTLERS_COUNT][NUM_BATTLE_STATS];
+    u8 partyMonStates[NUM_BATTLE_SIDES][PARTY_SIZE];
+    u8 masterTeamIdParity;
     bool8 isValid;
 };
 
