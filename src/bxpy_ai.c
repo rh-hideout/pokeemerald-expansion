@@ -30,7 +30,6 @@ void BXPY_SetupAIData()
     BXPY_SetupBattlers();
     BXPY_SetupAIFlags();
     InitializeStartingStatus();
-    AssignUsableGimmicks();
     gFieldStatuses = BXPY_GetStartingFieldStatus();
     gBattleWeather = BXPY_GetWeather();
     gFieldTimers.terrain = BXPY_GetTerrain();
@@ -128,7 +127,7 @@ void BXPY_ScorePartyMons(enum BattlerId battler, struct BXPYAiPartyData *bxpyAiP
     // AI's party
     s32 lastId = GetAILastPartyIndex(battler);
     struct Pokemon *party = GetBattlerParty(battler);
-    
+
     // Other's party
     s32 opposingLastId = 0;
     struct Pokemon *opposingParty;
@@ -236,12 +235,12 @@ static void BXPY_CalcAiBattlerDamage(enum BattlerId battlerAtk, enum BattlerId b
     u32 moveLimitations = gAiLogicData->moveLimitations[battlerAtk];
 
     struct AiCalcValues aiCalc = {
-        .gimmickAtk = gBattleStruct->gimmick.usableGimmick[battlerAtk],
+        .gimmickAtk = GetUsableGimmick(battlerAtk),
         .gimmickDef = GIMMICK_NONE,
         .weather = BXPY_GetWeather(),
         .terrain = BXPY_GetTerrain(),
     };
-    
+
     for (u32 moveIndex = 0; moveIndex < MAX_MON_MOVES; moveIndex++)
     {
         struct SimulatedDamage dmg = {0};

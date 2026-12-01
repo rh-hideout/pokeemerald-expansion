@@ -1033,7 +1033,7 @@ static void HandleSetEffectEerieSpell(struct BattleCalcValues *cv, struct SetEff
         return;
 
     if (IsMaxMove(moveToReduce))
-        moveToReduce = gBattleStruct->dynamax.baseMoves[se->effectBattler];
+        moveToReduce = gBattleStruct->baseMoves[se->effectBattler];
 
     u32 i;
     for (i = 0; i < MAX_MON_MOVES; i++)
@@ -1611,7 +1611,7 @@ static void HandleSetEffectDefog(struct BattleCalcValues *cv, struct SetEffect *
 
 static bool32 HasValidMoveToReducePP(enum BattlerId battler, u32 *moveSlot, enum Move move)
 {
-    enum Move moveToCheck = IsMaxMove(move) ? gBattleStruct->dynamax.baseMoves[battler] : move;
+    enum Move moveToCheck = IsMaxMove(move) ? gBattleStruct->baseMoves[battler] : move;
 
     for (u32 i = 0; i < MAX_MON_MOVES; i++)
     {
@@ -1634,7 +1634,7 @@ static void HandleSetEffectSpite(struct BattleCalcValues *cv, struct SetEffect *
     u32 moveSlot = MAX_MON_MOVES;
     enum Move lastMove = gLastMoves[se->effectBattler];
 
-    if (!IsMoveValid(gLastMoves[se->effectBattler]) 
+    if (!IsMoveValid(gLastMoves[se->effectBattler])
      || !HasValidMoveToReducePP(se->effectBattler, &moveSlot, lastMove))
     {
         SetEffectFail(BattleScript_ButItFailedRet, cv->isStatusMove);
@@ -2148,7 +2148,7 @@ static void HandleSetEffectEncore(struct BattleCalcValues *cv, struct SetEffect 
     {
         for (moveIndex = 0; moveIndex < MAX_MON_MOVES; moveIndex++)
         {
-            if (gBattleMons[se->effectBattler].moves[moveIndex] == gBattleStruct->dynamax.baseMoves[se->effectBattler])
+            if (gBattleMons[se->effectBattler].moves[moveIndex] == gBattleStruct->baseMoves[se->effectBattler])
                 break;
         }
     }
