@@ -259,6 +259,12 @@ def dojo(g):
     for _ in range(5):                      # straight up the middle of the mat
         g.tap(K.KEY_UP, hold=8, wait=16)
         assert not in_battle(g), 'a BLACK BELT stopped a challenger on the middle of the mat'
+    # GIOVANNI still holds SILPH: BRUNO refuses before anything else.
+    g.flag('FLAG_POX_HIDE_SILPH_GIOVANNI', False)
+    text, r = say(g, (6, 6), 'UP')
+    assert 'TEAM ROCKET' in text and not r['battle'], r
+    print('ok  BRUNO refuses while GIOVANNI holds SILPH', flush=True)
+    g.flag('FLAG_POX_HIDE_SILPH_GIOVANNI', True)
     text, r = say(g, (6, 6), 'UP')
     assert 'Not on this floor' in text and not r['battle'], r
     assert not g.flag('FLAG_BADGE07_GET')
@@ -307,6 +313,7 @@ def dojo(g):
     assert not talk(g, K.KEY_LEFT)['text'] and not talk(g, K.KEY_RIGHT)['text']
     print('ok  one prize fighter (HITMONLEE) taken; the other ball is put away', flush=True)
     walk_in(g, (6, 14), 'DOWN', CITY, 'dojo -> city, with the badge')
+    g.flag('FLAG_POX_HIDE_SILPH_GIOVANNI', False)   # silph() fights him for real
 
 
 def silph(g):

@@ -237,6 +237,10 @@ PoxSaffron_BrunoNotReady::
 	msgbox PoxSaffron_Text_BrunoNotReady, MSGBOX_DEFAULT
 	releaseall
 	end
+PoxSaffron_BrunoRocket::
+	msgbox PoxSaffron_Text_BrunoRocket, MSGBOX_DEFAULT
+	releaseall
+	end
 PoxSaffron_BrunoRules::
 	msgbox PoxSaffron_Text_BrunoRules, MSGBOX_DEFAULT
 	releaseall
@@ -717,6 +721,9 @@ PoxSaffron_Text_NobAfter::
 
 PoxSaffron_Text_BrunoNotReady::
 	.string "BRUNO: Not yet. The LEAGUE sends\nme challengers who hold six\pBADGES. Train, and come back.$"
+
+PoxSaffron_Text_BrunoRocket::
+	.string "BRUNO: Not while TEAM ROCKET\nsits in the SILPH tower across\pthe street. I will not hand out\na BADGE while this city is held.\pClear the tower. Then come back\nand we will fight.$"
 
 PoxSaffron_Text_BrunoRules::
 	.string "BRUNO: Your {STR_VAR_1}, and its\n{STR_VAR_2}. Not on this floor.\pThe desk will explain. I will be\nhere when it is settled.$"

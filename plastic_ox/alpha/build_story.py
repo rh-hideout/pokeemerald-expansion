@@ -570,7 +570,7 @@ gymdata = [
  ("Winona", "WINONA", "FortreeCity", [badges[2],weather], 32, [('Swellow',['Quick Attack','Aerial Ace','Facade']),('Pelipper',['Water Pulse','Protect','Wing Attack']),('Altaria',['Dragon Dance','Dragon Breath','Aerial Ace'])]),
  ("Blaine", "BLAINE", "CinnabarIsland_Frlg", [badges[3],fuji], 38, [('Ninetales',['Flamethrower','Will O Wisp','Confuse Ray']),('Rapidash',['Fire Blast','Return','Sunny Day']),('Arcanine',['Flamethrower','Extreme Speed','Crunch'])]),
  ("TateLiza", "TATE & LIZA", "MossdeepCity", [badges[4],mansion], 44, [('Claydol',['Earthquake','Psychic','Protect']),('Xatu',['Psychic','Reflect','Protect']),('Lunatone',['Psychic','Hypnosis','Protect']),('Solrock',['Rock Slide','Sunny Day','Protect'])]),
- ("Bruno", "BRUNO", "SaffronCity_hns", [badges[5],space], 50, [('Heracross',['Megahorn','Brick Break','Rock Slide']),('Machamp',['Cross Chop','Rock Slide','Bulk Up']),('Hariyama',['Fake Out','Brick Break','Knock Off']),('Snorlax',['Return','Rest','Curse'])]),
+ ("Bruno", "BRUNO", "SaffronCity_hns", [badges[5],space,'FLAG_POX_HIDE_SILPH_GIOVANNI'], 50, [('Heracross',['Megahorn','Brick Break','Rock Slide']),('Machamp',['Cross Chop','Rock Slide','Bulk Up']),('Hariyama',['Fake Out','Brick Break','Knock Off']),('Snorlax',['Return','Rest','Curse'])]),
  ("Clair", "CLAIR", "BlackthornCity_hns", northern_ou, 55, [('Gyarados',['Dragon Dance','Return','Earthquake']),('Flygon',['Earthquake','Rock Slide','Dragon Claw']),('Kingdra',['Rain Dance','Surf','Ice Beam']),('Salamence',['Dragon Dance','Earthquake','Aerial Ace'])]),
 ]
 for i, (name, display, town, prereq, level, team) in enumerate(gymdata):
@@ -597,6 +597,8 @@ for i, (name, display, town, prereq, level, team) in enumerate(gymdata):
              if name == 'Morty' else
              "BRUNO: You have already decided to fight. Good. Then we can skip the tea.|I held a room at the top of the LEAGUE once. Everyone who reached it had finished learning. I had not, so I came back to this floor.|I am not interested in your BADGES. I am interested in what your POKéMON do when they are tired. Begin."
              if name == 'Bruno' else
+             "CLAIR: Even when the world around us changes, we can still battle our POKéMON!"
+             if name == 'Clair' else
              f"{display}: Show me what you and your POKéMON have learned!")
     own = {}
     if name == 'Whitney':
@@ -604,7 +606,9 @@ for i, (name, display, town, prereq, level, team) in enumerate(gymdata):
     if name == 'Bruno':
         # The Dojo is a League Gym under ADV OU clauses; BRUNO will not begin
         # while the party breaks one (the desk clerk explains which).
-        own = dict(notready={flag_name: 'PoxSaffron_BrunoNotReady' for flag_name in prereq},
+        own = dict(notready={**{flag_name: 'PoxSaffron_BrunoNotReady' for flag_name in prereq},
+                             # GIOVANNI still holds SILPH: BRUNO won't battle.
+                             'FLAG_POX_HIDE_SILPH_GIOVANNI': 'PoxSaffron_BrunoRocket'},
                    pre="\tspecialvar VAR_RESULT, CheckSaffronGymOURules\n\tgoto_if_ne VAR_RESULT, 0, PoxSaffron_BrunoRules")
     battle(name, display, intro, team, level, badges[i], prereq, extra,
            repeat=repeat, **own)

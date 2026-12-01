@@ -487,6 +487,8 @@ goto_if_unset FLAG_BADGE06_GET, PoxSaffron_BrunoNotReady
 
 goto_if_unset FLAG_POX_STORY_SPACE_CENTER, PoxSaffron_BrunoNotReady
 
+goto_if_unset FLAG_POX_HIDE_SILPH_GIOVANNI, PoxSaffron_BrunoRocket
+
 goto_if_set FLAG_BADGE07_GET, PoxSaffron_BrunoDone
 
 specialvar VAR_RESULT, CheckSaffronGymOURules
@@ -532,7 +534,7 @@ releaseall
 	end
 
 Pox_Text_Clair::
-	.string "CLAIR: Show me what you and your\nPOKéMON have learned!$"
+	.string "CLAIR: Even when the world\naround us changes, we can still\pbattle our POKéMON!$"
 
 Pox_Text_Clair_Defeat::
 	.string "CLAIR: Fine. You've earned it.\nDon't expect me to say so twice.$"
