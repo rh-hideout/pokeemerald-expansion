@@ -158,3 +158,139 @@ SINGLE_BATTLE_TEST("Inverse battle reverses type matchups")
         EXPECT_EQ(opponent->ability, ABILITY_INSOMNIA);
     }
 }
+
+SINGLE_BATTLE_TEST("Inverse battle turns a 4x weakness into a 0.25x resistance")
+{
+    GIVEN {
+        FLAG_SET(B_FLAG_INVERSE_BATTLE);
+        ASSUME(GetSpeciesType(SPECIES_GARCHOMP, 0) == TYPE_DRAGON);
+        ASSUME(GetSpeciesType(SPECIES_GARCHOMP, 1) == TYPE_GROUND);
+        PLAYER(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_GARCHOMP);
+    } WHEN {
+        TURN { MOVE(player, MOVE_ICE_BEAM); }
+    } SCENE {
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_ICE_BEAM, player);
+        HP_BAR(opponent);
+        MESSAGE("It's mostly ineffective…");
+    }
+}
+
+SINGLE_BATTLE_TEST("Inverse battle makes Ground-type moves super effective against Flying types holding Iron Ball (Gen5+)")
+{
+    GIVEN {
+        WITH_CONFIG(B_IRON_BALL, GEN_5);
+        FLAG_SET(B_FLAG_INVERSE_BATTLE);
+        ASSUME(gItemsInfo[ITEM_IRON_BALL].holdEffect == HOLD_EFFECT_IRON_BALL);
+        PLAYER(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_TORNADUS) { Item(ITEM_IRON_BALL); }
+    } WHEN {
+        TURN { MOVE(player, MOVE_MUD_SLAP); }
+    } SCENE {
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_MUD_SLAP, player);
+        HP_BAR(opponent);
+        MESSAGE("It's super effective!");
+    }
+}
+
+SINGLE_BATTLE_TEST("Inverse battle does not remove the Ground immunity granted by Levitate")
+{
+    GIVEN {
+        FLAG_SET(B_FLAG_INVERSE_BATTLE);
+        PLAYER(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_LUNATONE) { Ability(ABILITY_LEVITATE); }
+    } WHEN {
+        TURN { MOVE(player, MOVE_MUD_SLAP); }
+    } SCENE {
+        ABILITY_POPUP(opponent, ABILITY_LEVITATE);
+        MESSAGE("It doesn't affect the opposing Lunatone…");
+        NOT HP_BAR(opponent);
+    }
+}
+
+SINGLE_BATTLE_TEST("Inverse battle does not remove the Ground immunity granted by Air Balloon")
+{
+    enum Species species;
+    PARAMETRIZE { species = SPECIES_WOBBUFFET; }
+    PARAMETRIZE { species = SPECIES_TORNADUS; }
+    GIVEN {
+        FLAG_SET(B_FLAG_INVERSE_BATTLE);
+        ASSUME(gItemsInfo[ITEM_AIR_BALLOON].holdEffect == HOLD_EFFECT_AIR_BALLOON);
+        PLAYER(SPECIES_WOBBUFFET);
+        OPPONENT(species) { Item(ITEM_AIR_BALLOON); }
+    } WHEN {
+        TURN { MOVE(player, MOVE_MUD_SLAP); }
+    } SCENE {
+        NOT HP_BAR(opponent);
+    } THEN {
+        EXPECT_EQ(opponent->item, ITEM_AIR_BALLOON);
+        EXPECT_EQ(opponent->hp, opponent->maxHP);
+    }
+}
+
+SINGLE_BATTLE_TEST("Inverse battle does not remove the Ground immunity granted by Magnet Rise")
+{
+    GIVEN {
+        FLAG_SET(B_FLAG_INVERSE_BATTLE);
+        ASSUME(GetMoveEffect(MOVE_MAGNET_RISE) == EFFECT_MAGNET_RISE);
+        PLAYER(SPECIES_WOBBUFFET) { Speed(1); }
+        OPPONENT(SPECIES_TORNADUS) { Speed(2); }
+    } WHEN {
+        TURN { MOVE(opponent, MOVE_MAGNET_RISE); MOVE(player, MOVE_MUD_SLAP); }
+    } SCENE {
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_MAGNET_RISE, opponent);
+        NOT HP_BAR(opponent);
+    } THEN {
+        EXPECT_EQ(opponent->hp, opponent->maxHP);
+    }
+}
+
+SINGLE_BATTLE_TEST("Inverse battle reverses Wonder Guard's weaknesses")
+{
+    enum Move move;
+    bool32 hits;
+    PARAMETRIZE { move = MOVE_TACKLE; hits = TRUE; }  // Normal vs Bug/Ghost: 1x * 2x
+    PARAMETRIZE { move = MOVE_EMBER;  hits = FALSE; } // Fire vs Bug/Ghost: 0.5x * 1x
+    GIVEN {
+        FLAG_SET(B_FLAG_INVERSE_BATTLE);
+        PLAYER(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_SHEDINJA) { Ability(ABILITY_WONDER_GUARD); }
+    } WHEN {
+        TURN { MOVE(player, move); }
+    } SCENE {
+        if (hits) {
+            MESSAGE("It's super effective!");
+            MESSAGE("The opposing Shedinja fainted!");
+        } else {
+            ABILITY_POPUP(opponent, ABILITY_WONDER_GUARD);
+            MESSAGE("It doesn't affect the opposing Shedinja…");
+        }
+    }
+}
+
+SINGLE_BATTLE_TEST("Inverse battle reverses Stealth Rock damage")
+{
+    enum Species species;
+    u32 divisor;
+
+    PARAMETRIZE { species = SPECIES_CHARIZARD; divisor = 32; } // Fire / Flying: 0.5x * 0.5x
+    PARAMETRIZE { species = SPECIES_PIDGEOT;   divisor = 16; } // Normal / Flying: 1x * 0.5x
+    PARAMETRIZE { species = SPECIES_RATICATE;  divisor = 8; }  // Normal: 1x
+    PARAMETRIZE { species = SPECIES_GOLEM;     divisor = 4; }  // Rock / Ground: 1x * 2x
+    PARAMETRIZE { species = SPECIES_STEELIX;   divisor = 2; }  // Steel / Ground: 2x * 2x
+
+    GIVEN {
+        FLAG_SET(B_FLAG_INVERSE_BATTLE);
+        ASSUME(GetMoveEffect(MOVE_STEALTH_ROCK) == EFFECT_STEALTH_ROCK);
+        PLAYER(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(species);
+    } WHEN {
+        TURN { MOVE(player, MOVE_STEALTH_ROCK); }
+        TURN { SWITCH(opponent, 1); }
+    } SCENE {
+        s32 maxHP = GetMonData(&OPPONENT_PARTY[1], MON_DATA_MAX_HP);
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_STEALTH_ROCK, player);
+        HP_BAR(opponent, damage: maxHP / divisor);
+    }
+}
