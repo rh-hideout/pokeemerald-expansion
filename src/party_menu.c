@@ -237,7 +237,6 @@ EWRAM_DATA bool8 gLinkBattleTeamSelectionActive = FALSE;
 static MainCallback sLinkBattlePartySelectionCallback;
 static MainCallback sLinkBattlePartySelectionResultCallback;
 static u8 sLinkBattlePartySelectionCount;
-static u8 sLinkBattleOpponentWindowIds[PARTY_SIZE];
 static u8 sLinkBattleHeaderWindowIds[2];
 static EWRAM_DATA u16 sPartyMenuItemId = 0;
 EWRAM_DATA u8 gBattlePartyCurrentOrder[PARTY_SIZE / 2] = {0}; // bits 0-3 are the current pos of Slot 1, 4-7 are Slot 2, and so on
@@ -315,7 +314,9 @@ static bool8 PartyBoxPal_ParnterOrDisqualifiedInArena(u8);
 static u8 GetPartyIdFromBattleSlot(u8);
 static void Task_ClosePartyMenuAndSetCB2(u8);
 static void UpdatePartyToFieldOrder(void);
+static void MoveCursorToNextEligibleMon(void);
 static void MoveCursorToConfirm(void);
+static bool8 RemoveLastLinkBattleTeamSelection(u8);
 static void HandleChooseMonCancel(u8, s8 *);
 static void HandleChooseMonSelection(u8, s8 *);
 static u16 PartyMenuButtonHandler(s8 *);
@@ -454,7 +455,7 @@ static void Task_ValidateChosenHalfParty(u8);
 static void CB2_ExchangeLinkBattleParty(void);
 static void CB2_LinkBattlePartySelectorExit(void);
 static void RenderLinkBattlePartyMenuBox(u8);
-static void DrawLinkBattleOpponentPreview(void);
+static void DrawLinkBattlePreviewHeaders(void);
 static void CreateLinkBattlePreviewIcons(void);
 static void CreateLinkBattlePreviewTypeIcons(u16, u8, bool8);
 static void CreateLinkBattlePreviewTypeIcon(u8, s16, s16);
@@ -1568,7 +1569,10 @@ void Task_HandleChooseMonInput(u8 taskId)
             HandleChooseMonSelection(taskId, slotPtr);
             break;
         case B_BUTTON: // Selected Cancel / pressed B
-            HandleChooseMonCancel(taskId, slotPtr);
+            if ((JOY_NEW(A_BUTTON) && *slotPtr == PARTY_SIZE + 1)
+                || !gLinkBattleTeamSelectionActive
+                || !RemoveLastLinkBattleTeamSelection(taskId))
+                HandleChooseMonCancel(taskId, slotPtr);
             break;
         case START_BUTTON:
             if (sPartyMenuInternal->chooseHalf)
@@ -1579,6 +1583,27 @@ void Task_HandleChooseMonInput(u8 taskId)
             break;
         }
     }
+}
+
+static bool8 RemoveLastLinkBattleTeamSelection(u8 taskId)
+{
+    u8 i = GetMaxBattleEntries();
+
+    while (i != 0)
+    {
+        u8 selectedSlot = gSelectedOrderFromParty[--i];
+
+        if (selectedSlot != 0)
+        {
+            AnimatePartySlot(gPartyMenu.slotId, 0);
+            gPartyMenu.slotId = selectedSlot - 1;
+            AnimatePartySlot(gPartyMenu.slotId, 1);
+            CursorCb_NoEntry(taskId);
+            return TRUE;
+        }
+    }
+
+    return FALSE;
 }
 
 static s8 *GetCurrentPartySlotPtr(void)
@@ -2414,8 +2439,6 @@ static u8 CanTeachMove(struct Pokemon *mon, u16 move)
 
 static void InitPartyMenuWindows(u8 layout)
 {
-    u8 i;
-
     switch (layout)
     {
     case PARTY_LAYOUT_SINGLE:
@@ -2429,8 +2452,6 @@ static void InitPartyMenuWindows(u8 layout)
         break;
     case PARTY_LAYOUT_LINK_PREVIEW:
         InitWindows(sLinkBattlePartyMenuWindowTemplate);
-        for (i = 0; i < PARTY_SIZE; i++)
-            sLinkBattleOpponentWindowIds[i] = AddWindow(&sLinkBattleOpponentWindowTemplates[i]);
         sLinkBattleHeaderWindowIds[0] = AddWindow(&sLinkBattleTeamHeaderWindowTemplates[0]);
         sLinkBattleHeaderWindowIds[1] = AddWindow(&sLinkBattleTeamHeaderWindowTemplates[1]);
         break;
@@ -2440,10 +2461,10 @@ static void InitPartyMenuWindows(u8 layout)
     }
     LoadPartyMenuWindows();
     if (layout == PARTY_LAYOUT_LINK_PREVIEW)
-        DrawLinkBattleOpponentPreview();
+        DrawLinkBattlePreviewHeaders();
 }
 
-static void DrawLinkBattleOpponentPreview(void)
+static void DrawLinkBattlePreviewHeaders(void)
 {
     u8 i;
 
@@ -2454,15 +2475,6 @@ static void DrawLinkBattleOpponentPreview(void)
 
         FillWindowPixelBuffer(windowId, PIXEL_FILL(0));
         AddTextPrinterParameterized3(windowId, FONT_SMALL, 2, 0, sFontColorTable[0], TEXT_SKIP_DRAW, text);
-        PutWindowTilemap(windowId);
-        CopyWindowToVram(windowId, COPYWIN_FULL);
-    }
-
-    for (i = 0; i < PARTY_SIZE; i++)
-    {
-        u8 windowId = sLinkBattleOpponentWindowIds[i];
-
-        FillWindowPixelBuffer(windowId, PIXEL_FILL(0));
         PutWindowTilemap(windowId);
         CopyWindowToVram(windowId, COPYWIN_FULL);
     }
@@ -4131,6 +4143,8 @@ static void CursorCb_Enter(u8 taskId)
                 DisplayPartyPokemonDescriptionText(i + PARTYBOX_DESC_FIRST, &sPartyMenuBoxes[gPartyMenu.slotId], 1);
             if (i == (maxBattlers - 1))
                 MoveCursorToConfirm();
+            else if (gLinkBattleTeamSelectionActive)
+                MoveCursorToNextEligibleMon();
             DisplayPartyMenuStdMessage(PARTY_MSG_CHOOSE_MON);
             gTasks[taskId].func = Task_HandleChooseMonInput;
             return;
@@ -4141,6 +4155,27 @@ static void CursorCb_Enter(u8 taskId)
     PlaySE(SE_FAILURE);
     DisplayPartyMenuMessage(gStringVar4, TRUE);
     gTasks[taskId].func = Task_ReturnToChooseMonAfterText;
+}
+
+static void MoveCursorToNextEligibleMon(void)
+{
+    u8 i;
+    u8 currentSlot = gPartyMenu.slotId;
+
+    for (i = 1; i < PARTY_SIZE; i++)
+    {
+        u8 slot = (currentSlot + i) % PARTY_SIZE;
+
+        if (GetPartySlotEntryStatus(slot) == 0)
+        {
+            AnimatePartySlot(gPartyMenu.slotId, 0);
+            gPartyMenu.slotId = slot;
+            AnimatePartySlot(gPartyMenu.slotId, 1);
+            return;
+        }
+    }
+
+    MoveCursorToConfirm();
 }
 
 static void MoveCursorToConfirm(void)
@@ -4622,6 +4657,11 @@ static void CreatePartyMonIconSpriteParameterized(u16 species, u32 pid, struct P
 
         menuBox->monSpriteId = CreateMonIcon(species, callback, menuBox->spriteCoords[0], menuBox->spriteCoords[1], 4, pid);
         gSprites[menuBox->monSpriteId].oam.priority = priority;
+        if (gPartyMenu.layout == PARTY_LAYOUT_LINK_PREVIEW)
+        {
+            gSprites[menuBox->monSpriteId].hFlip = TRUE;
+            SetSpriteOamFlipBits(&gSprites[menuBox->monSpriteId], FALSE, FALSE);
+        }
     }
 }
 
