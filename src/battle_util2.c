@@ -2,6 +2,7 @@
 #include "battle.h"
 #include "battle_anim.h"
 #include "battle_controllers.h"
+#include "battle_interface.h"
 #include "malloc.h"
 #include "metamon_heap_trace.h"
 #include "metamon_trainer.h"
@@ -32,6 +33,7 @@ void CloseMainBattleScreen(void)
 {
     FreeBattleGfxResources();
     FreeAllWindowBuffers();
+    HideWeatherIndicator(TRUE);
 }
 
 void AllocateBattleResources(void)

@@ -313,7 +313,8 @@ bool32 EndOrContinueWeather(void)
     {
         gBattleCommunication[MULTISTRING_CHOOSER] = sBattleWeatherInfo[currBattleWeather].continuesMessage;
         gBattleScripting.animArg1 = sBattleWeatherInfo[currBattleWeather].animation;
-        if (GetConfig(B_QUIET_REPEAT_RESIDUALS) && gBattleStruct->weatherContinuesAnnounced == currBattleWeather + 1)
+        // With the weather indicator on screen, the "continues" line is never needed.
+        if (GetConfig(B_QUIET_REPEAT_RESIDUALS) && ((B_SHOW_WEATHER_INDICATOR && !TESTING) || gBattleStruct->weatherContinuesAnnounced == currBattleWeather + 1))
             BattleScriptCall(BattleScript_WeatherContinuesQuiet);
         else
             BattleScriptCall(BattleScript_WeatherContinues);

@@ -4,6 +4,8 @@
 * Charge: the player's POKeMON and a wild POKeMON (every move slot Charge)
   both use Charge for several turns; the battle must keep returning to the
   action menu (no hang in the effect script or the animation).
+* Weather indicator: after Sandstorm, the action menu shows the weather
+  indicator (B_SHOW_WEATHER_INDICATOR) instead of a per-turn weather line.
 """
 import struct
 import sys
@@ -56,12 +58,30 @@ def use_move_turns(g, move, turns, foe_move=None, timeout=6000):
     return done
 
 
+def weather_indicator_active(g):
+    func = g.syms['Task_WeatherIndicatorHandler'] | 1
+    for t in range(16):
+        task = g.syms['gTasks'] + t * 40
+        if g.u8(task + 4) and (g.u32(task) | 1) == func:
+            return True
+    return False
+
+
 def main():
     g = game()
     charge = const('MOVE_CHARGE', 'moves.h')
     start_wild(g, const('SPECIES_PIKACHU', 'species.h'), 30)
     turns = use_move_turns(g, charge, 4)
     print(f'PASS Charge used by player and wild foe for {turns} turns without hanging', flush=True)
+
+    g = game()
+    start_wild(g, const('SPECIES_PIKACHU', 'species.h'), 30)
+    use_move_turns(g, const('MOVE_SANDSTORM', 'moves.h'), 2, foe_move=charge)
+    assert g.u32(g.syms['gBattleWeather']), 'Sandstorm did not set battle weather'
+    g.frame(40)  # let the indicator slide in
+    shot(g, 'battle_weather_indicator')
+    assert weather_indicator_active(g), 'no weather indicator on the action menu during Sandstorm'
+    print('PASS weather indicator shown on the action menu during Sandstorm', flush=True)
 
 
 if __name__ == '__main__':
