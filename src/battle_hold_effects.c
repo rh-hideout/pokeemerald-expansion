@@ -504,9 +504,8 @@ static enum ItemEffect DamagedStatBoostBerryEffect(enum BattlerId battlerDef, en
 static enum ItemEffect TryShellBell(enum BattlerId battlerAtk)
 {
     enum ItemEffect effect = ITEM_NO_EFFECT;
-    u32 accumulatedDamage = GetAccumulatedDamage();
 
-    if (accumulatedDamage > 0
+    if (gBattleStruct->accumulatedDamage > 0
      && !gBattleStruct->unableToUseMove
      && GetMoveEffect(gCurrentMove) != EFFECT_FUTURE_SIGHT
      && gBattleStruct->battlerState[battlerAtk].originalBattlerPartyId == PARTY_SIZE
@@ -515,7 +514,7 @@ static enum ItemEffect TryShellBell(enum BattlerId battlerAtk)
     {
         if (EmergencyExitCanBeTriggered(battlerAtk, GetBattlerAbility(battlerAtk)))
             gSpecialStatuses[battlerAtk].shellBellEmergencyExit = TRUE;
-        SetHealAmount(battlerAtk, accumulatedDamage / GetBattlerHoldEffectParam(battlerAtk));
+        SetHealAmount(battlerAtk, gBattleStruct->accumulatedDamage / GetBattlerHoldEffectParam(battlerAtk));
         BattleScriptCall(BattleScript_ItemHealHP_Ret);
         effect = ITEM_HP_CHANGE;
     }
@@ -1213,8 +1212,12 @@ enum ItemEffect ItemBattleEffects(enum BattlerId itemBattler, enum BattlerId bat
     {
         gLastUsedItem = item;
         gBattleScripting.battler = gPotentialItemEffectBattler = itemBattler;
-        if (gItemsInfo[item].pocket == POCKET_BERRIES)
-            GetBattlerPartyState(itemBattler)->ateBerry = TRUE;
+    }
+
+    if (GetItemPocket(item) == POCKET_BERRIES && (effect || gBattleScripting.overrideBerryRequirements > 0))
+    {
+        GetBattlerPartyState(itemBattler)->belchActive = TRUE;
+        gSpecialStatuses[itemBattler].ateBerry = TRUE;
     }
 
     return effect;

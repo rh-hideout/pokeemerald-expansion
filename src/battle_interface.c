@@ -3151,12 +3151,6 @@ void TryToAddBattleStatusHint(void)
     }
 }
 
-void TryToHideBattleStatusHint(void)
-{
-    if (gBattleStruct->battleStatusHintSpriteId != MAX_SPRITES)
-        gSprites[gBattleStruct->battleStatusHintSpriteId].sHide = TRUE;
-}
-
 static void DestroyMoveInfoWinGfx(struct Sprite *sprite)
 {
     FreeSpriteTilesByTag(MOVE_INFO_WINDOW_TAG);
@@ -3276,13 +3270,22 @@ static void TryHideOrRestoreLastUsedBall(u8 caseId)
         ArrowsChangeColorLastBallCycle(0); //Default the arrows to be invisible
 }
 
-void TryHideLastUsedBall(void)
+static void TryHideBattleInfoMenu()
+{
+    if (gBattleStruct->battleStatusHintSpriteId != MAX_SPRITES)
+        gSprites[gBattleStruct->battleStatusHintSpriteId].sHide = TRUE;
+}
+
+void TryHideLastUsedBallAndBattleInfoMenu(void)
 {
     if (B_LAST_USED_BALL_BUTTON == L_BUTTON && gSaveBlock2Ptr->optionsButtonMode == OPTIONS_BUTTON_MODE_L_EQUALS_A)
         return;
 
     if (B_LAST_USED_BALL == TRUE)
         TryHideOrRestoreLastUsedBall(0);
+
+    if (B_INFO_ENABLED == TRUE)
+        TryHideBattleInfoMenu();
 }
 
 void TryRestoreLastUsedBall(void)
@@ -3561,6 +3564,15 @@ void ShowWeatherIndicator(bool32 instant)
     u32 weather = GetWeather();
     if (weather == B_WEATHER_NONE)
         return;
+
+    assertf (GetBattleWeather(weather) <= NELEMS(sSpriteSheet_WeatherIndicators)
+             && sSpriteSheet_WeatherIndicators[(GetBattleWeather(weather) - 1)].size != 0,
+             "Battle Weather %d has no indicator sprite",
+             GetBattleWeather(weather))
+    {
+
+        return;
+    }
 
     u32 taskId = FindTaskIdByFunc(Task_WeatherIndicatorHandler);
     if (taskId == TASK_NONE)

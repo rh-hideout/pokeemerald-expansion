@@ -3396,11 +3396,12 @@ void SetFinalChosenTarget(enum BattlerId battler, bool32 checkPartner)
 
     gBattlerTarget = chosenTarget;
 
-    enum Gimmick usableGimmick = gBattleStruct->gimmick.usableGimmick[battler];
+    enum Gimmick usableGimmick = GetUsableGimmick(battler);
     bool32 isAIUsingGimmick = gAiBattleData->aiUsingGimmick & (1u << battler);
+    
     if (usableGimmick != GIMMICK_NONE && isAIUsingGimmick && !HasTrainerUsedGimmick(battler, usableGimmick))
     {
-        gBattleStruct->gimmick.toActivate |= 1u << battler;
+        gBattleStruct->gimmick.toActivate[battler] = usableGimmick;
         BtlController_EmitTwoReturnValues(battler, B_COMM_TO_ENGINE, B_ACTION_EXEC_SCRIPT, (chosenMoveIndex) | (RET_GIMMICK) | (chosenTarget << 8));
     }
     else
