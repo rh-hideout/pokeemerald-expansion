@@ -2436,7 +2436,7 @@ static u32 CheckTypeEffectiveness(enum BattlerId battlerAtk, enum BattlerId batt
     ctx.abilities[ctx.battlerAtk] = GetBattlerAbility(battlerAtk);
     ctx.holdEffects[ctx.battlerAtk] = GetBattlerHoldEffect(battlerAtk);
 
-    bool32 alwaysConsider = IsBattlerAlly(battlerAtk, battlerDef) || IsAiFlagPresent(AI_FLAG_OMNISCIENT);
+    bool32 alwaysConsider = IsBattlerAlly(battlerAtk, battlerDef) || HasAnyTrainerAiFlag(AI_FLAG_OMNISCIENT);
 
     if (GetRecordedPartyMonData(battlerDef)->ability != ABILITY_NONE || alwaysConsider)
     {
