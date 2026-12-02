@@ -281,7 +281,7 @@ PoxLeague_Advice::
 	end
 
 PoxLeague_Text_Advice::
-	.string "WALLACE keeps a tempo. STEVEN\nkeeps cover. LANCE commits. BLUE\lwatches you do all of it.\pFour examiners, four questions.\nNobody out here has seen the\lroom after that.$"
+	.string "Nobody who comes back down will\nsay who sits in those rooms.\lThey only say each one asks\lsomething different.\pFour examiners, four questions.\nNobody out here has seen the\lroom after that.$"
 
 PoxLeague_AdviceCleared::
 	msgbox PoxLeague_Text_AdviceCleared, MSGBOX_DEFAULT
