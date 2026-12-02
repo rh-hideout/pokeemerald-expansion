@@ -407,6 +407,10 @@
 #define FLAG_POX_DARKCAVE_NORTH_BIGMUSHROOM (POX_EXT_FLAGS_START + 38)
 #define FLAG_POX_DARKCAVE_NORTH_REVIVE (POX_EXT_FLAGS_START + 39)
 
+// Pokémon League: set from the entry save until the run ends. Locks the field
+// Bag, Save, and party Switch/Item while the challenge is live.
+#define FLAG_POX_LEAGUE_CHALLENGE (POX_EXT_FLAGS_START + 40)
+
 // Lavender / Pokemon Tower (plastic_ox/alpha/lavender.py).
 // Pokemon Tower 7F: FUJI walked home after the three grunts.
 #define FLAG_POX_FUJI_RESCUED (POX_EXT_FLAGS_START + 0)
