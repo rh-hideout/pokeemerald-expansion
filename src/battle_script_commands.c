@@ -3823,7 +3823,9 @@ FEATURE_FLAG_ASSERT(I_EXP_SHARE_FLAG, YouNeedToSetTheExpShareFlagToAnUnusedFlag)
 
 static bool32 BattleTypeAllowsExp(void)
 {
-    if (RECORDED_WILD_BATTLE)
+    if (FlagGet(FLAG_POX_LEAGUE_CHALLENGE)) // Plastic Ox: no exp during the League run
+        return FALSE;
+    else if (RECORDED_WILD_BATTLE)
         return TRUE;
     else if (gBattleTypeFlags &
               ( BATTLE_TYPE_LINK

@@ -2014,6 +2014,8 @@ bool32 TryChangeBattleWeather(enum BattlerId battler, u32 battleWeatherId, enum 
     if (GetConfig(B_ABILITY_WEATHER) < GEN_6 && ability != ABILITY_NONE)
     {
         gBattleWeather = sBattleWeatherInfo[battleWeatherId].flag;
+        // Ability weather is permanent; clear any duration left over from move-set weather
+        gBattleStruct->weatherDuration = 0;
     }
     else
     {
