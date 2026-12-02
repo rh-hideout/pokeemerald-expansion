@@ -638,11 +638,12 @@ static void CopyBattlerDataToAIParty(u32 bPosition, enum BattleTrainer trainer)
 
 void Ai_InitPartyStruct(void)
 {
-    bool32 isOmniscient = HasTrainerAiFlag(B_BATTLER_1, AI_FLAG_OMNISCIENT) || HasTrainerAiFlag(B_BATTLER_3, AI_FLAG_OMNISCIENT);
-    bool32 isAbilityOmniscient = HasTrainerAiFlag(B_BATTLER_1, AI_FLAG_ABILITY_OMNISCIENCE) || HasTrainerAiFlag(B_BATTLER_3, AI_FLAG_ABILITY_OMNISCIENCE);
-    bool32 isItemOmniscient = HasTrainerAiFlag(B_BATTLER_1, AI_FLAG_ITEM_OMNISCIENCE) || HasTrainerAiFlag(B_BATTLER_3, AI_FLAG_ITEM_OMNISCIENCE);
-    bool32 isMoveOmniscient = HasTrainerAiFlag(B_BATTLER_1, AI_FLAG_MOVE_OMNISCIENCE) || HasTrainerAiFlag(B_BATTLER_3, AI_FLAG_MOVE_OMNISCIENCE);
-    bool32 hasPartyKnowledge = HasTrainerAiFlag(B_BATTLER_1, AI_FLAG_KNOW_OPPONENT_PARTY) || HasTrainerAiFlag(B_BATTLER_3, AI_FLAG_KNOW_OPPONENT_PARTY);
+    bool32 isOmniscient = HasAnyTrainerAiFlag(AI_FLAG_OMNISCIENT);
+    bool32 isAbilityOmniscient = HasAnyTrainerAiFlag(AI_FLAG_ABILITY_OMNISCIENCE);
+    bool32 isItemOmniscient = HasAnyTrainerAiFlag(AI_FLAG_ITEM_OMNISCIENCE);
+    bool32 isMoveOmniscient = HasAnyTrainerAiFlag(AI_FLAG_MOVE_OMNISCIENCE);
+    bool32 hasPartyKnowledge = HasAnyTrainerAiFlag(AI_FLAG_KNOW_OPPONENT_PARTY);
+
     struct Pokemon *mon;
 
     for (enum BattleTrainer trainer = B_TRAINER_PLAYER; trainer < MAX_BATTLE_TRAINERS; trainer++)
