@@ -58,7 +58,7 @@ DOUBLE_BATTLE_TEST("Stalwart stops Lightning Rod and Storm Drain from redirectin
     }
 }
 
-SINGLE_BATTLE_TEST("Stalwart bypasses the opponent's Substitute (post-Champs 1.3.0)")
+SINGLE_BATTLE_TEST("Stalwart bypasses the opponent's Substitute (Champions)")
 {
     u32 config;
 

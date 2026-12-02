@@ -29,7 +29,7 @@ SINGLE_BATTLE_TEST("Flash Fire boosts fire type moves by 50% but no subsequent i
     }
 }
 
-DOUBLE_BATTLE_TEST("Flash Fire boost wears off upon Mega Evolution (pre-Champs 1.3.0)")
+DOUBLE_BATTLE_TEST("Flash Fire boost wears off upon Mega Evolution (Gen9-)")
 {
     GIVEN {
         WITH_CONFIG(B_FLASH_FIRE_PERSISTS, GEN_LATEST);
@@ -49,7 +49,7 @@ DOUBLE_BATTLE_TEST("Flash Fire boost wears off upon Mega Evolution (pre-Champs 1
     }
 }
 
-DOUBLE_BATTLE_TEST("Flash Fire boost does not wear off upon Mega Evolution (post-Champs 1.3.0)")
+DOUBLE_BATTLE_TEST("Flash Fire boost does not wear off upon Mega Evolution (Champions)")
 {
     GIVEN {
         WITH_CONFIG(B_FLASH_FIRE_PERSISTS, GEN_CHAMPIONS);
