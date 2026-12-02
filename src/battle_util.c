@@ -3435,15 +3435,12 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
             }
             break;
         case ABILITY_SPECIAL_ORDER:
-            if (shouldAbilityTrigger)
+            if (shouldAbilityTrigger && CompareStat(battler, STAT_SPATK, MAX_STAT_STAGE, CMP_LESS_THAN, gLastUsedAbility))
             {
-                if (CompareStat(battler, STAT_SPATK, MAX_STAT_STAGE, CMP_LESS_THAN, gLastUsedAbility))
-                {
-                    gEffectBattler = gBattlerAbility = battler;
-                    SetStatChange(battler, STAT_SPATK, 1);
-                    BattleScriptCall(BattleScript_AbilityStatChange);
-                    effect++;
-                }
+                gEffectBattler = gBattlerAbility = battler;
+                SetStatChange(battler, STAT_SPATK, 1);
+                BattleScriptCall(BattleScript_AbilityStatChange);
+                effect++;
             }
             break;
         default:
@@ -8890,8 +8887,7 @@ bool32 TryBattleFormChange(enum BattlerId battler, enum FormChanges method, enum
         gBattleMons[battler].species = targetSpecies;
         if (GetConfig(B_AUTOTOMIZE_FORM_CHANGE) >= GEN_6)
             gBattleMons[battler].volatiles.autotomizeCount = 0;
-        if (GetConfig(B_FLASH_FIRE_PERSISTS) != GEN_CHAMPIONS
-             && (method == FORM_CHANGE_BATTLE_MEGA_EVOLUTION_ITEM || method == FORM_CHANGE_BATTLE_MEGA_EVOLUTION_MOVE))
+        if (GetConfig(B_FLASH_FIRE_PERSISTS) < GEN_CHAMPIONS)
             gBattleMons[battler].volatiles.flashFireBoosted = FALSE;
         RecalcBattlerStats(battler, mon, method == FORM_CHANGE_BATTLE_GIGANTAMAX);
         UpdateTruantToggleForAbilityChange(battler, oldAbility);
