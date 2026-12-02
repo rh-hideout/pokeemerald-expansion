@@ -20,14 +20,14 @@ Saffron's north road. It replaced the empty Kanto Route 5 on the way to Meteor F
 
 ## Plot points
 
-1. **The road opens with the city.** Both ends are gated on `FLAG_POX_STORY_SPACE_CENTER`, the flag that opens Saffron: the guard in Saffron's north gate room (`PoxRegion_saffron_route34_Guard`, region_v7 `GATE_ROOMS`) and the seam trigger `PoxRegion_route34_route115_a` on the north edge (`SEAM_TRAILS`, connection offset 6). Bruno and Silph never gate this road.
+1. **The road opens with the city.** Both ends are gated on `FLAG_POX_STORY_SILPH` (Silph must be resolved first; target rule, see Follow-ups): the guard in Saffron's north gate room (`PoxRegion_saffron_route34_Guard`, region_v7 `GATE_ROOMS`) and the seam trigger `PoxRegion_route34_route115_a` on the north edge (`SEAM_TRAILS`, connection offset 6). Bruno never gates this road; Silph does.
 2. **The old Act I door is shut.** `Route116` no longer has an `up` connection or a warp into Route 34. Route 34 is reached only from Saffron, so its OU encounters can't leak into Act I.
 3. **The south strip is cut off.** Below the gatehouse, rows 77–89 (`x 20–29`) are a separate pocket: water and trees separate it from the road. Its objects (three cooltrainers `(20,84)`, `(22,87)`, `(25,84)` and the talking ball `(29,84)`) are now unreachable. Move them up or delete them.
 4. **The day-care is real (done).** Route 117 is not in the region, so its interior `Route117_PokemonDayCare` is now Route 34's day-care: the door at `(33,31)` leads in and its exits return there. The old man at `(31,34)` (`LOCALID_ROUTE34_DAYCAREMAN`) runs `Route34_EventScript_DaycareMan`: his own idle line, then the engine's shared day-care man script (compatibility, egg hand-over). Sign 2 "DAY-CARE: now serving both regions" is now true.
 5. **The signs describe the donor map.** `(29,8)` says "North: ILEX FOREST. South: anywhere." and `(33,65)` says "GOLDENROD CITY straight ahead." The real neighbours are Route 115 north and Saffron south. `(23,50)` promises trainers on a map with none.
 6. **Item balls talk.** `(26,53)` and `(33,21)` use `OBJ_EVENT_GFX_POKE_BALL` for hiker lines and share a line. Replace the sprites and split the voices.
 
-**Must not:** assume Silph is resolved; mention Silph, the League, the system or Bill; claim the route reaches Ilex Forest or Goldenrod; let the keeper explain breeding mechanics; explain the convergence; give the border joke to a fourth NPC.
+**Must not:** recap Silph; mention Silph, the League, the system or Bill; claim the route reaches Ilex Forest or Goldenrod; let the keeper explain breeding mechanics; explain the convergence; give the border joke to a fourth NPC.
 
 ## Key interactions
 

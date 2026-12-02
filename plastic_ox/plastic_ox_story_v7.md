@@ -38,9 +38,9 @@ Major changes from the prior story draft:
 
 # Main-Story Progression
 
-After the Space Center opens Saffron, Bruno, Silph, and the approach to Clair
-are available in open order. The numbering below describes the regions and
-Badge identities, not prerequisites between those OU objectives.
+After the Space Center opens Saffron, Silph Co. comes first: it must be resolved
+before the player can battle Bruno or leave Saffron by the north road toward
+Clair. The numbering below describes the regions and Badge identities.
 
 1. **Pallet Town**
 2. **Oldale / early route network**
@@ -632,9 +632,9 @@ Saffron contains two major objectives:
 1. **Fighting Dojo — Bruno**
 2. **Silph Co. — Team Rocket / Giovanni**
 
-They can be completed in either order, before or after exploring Meteor Falls
-and challenging Clair. The whole late-game region is OU; neither Saffron
-objective is a prerequisite for reaching or battling the eighth Gym.
+Silph comes first. Bruno will not battle, and the north road stays closed,
+until the Silph core is resolved (`FLAG_POX_STORY_SILPH`). The whole late-game
+region is OU; Meteor Falls and Clair always follow Silph.
 
 Both are OU-level challenges.
 
@@ -692,8 +692,8 @@ The creator remains unnamed.
 
 # Act V — Back to Pokémon
 
-Saffron's north gate opens with the rest of the city after the Space Center.
-**Bruno and Silph are not prerequisites** for the northern OU region or Clair.
+Saffron's north gate opens once Silph is resolved.
+**Silph is a prerequisite** for Bruno, the northern OU region and Clair.
 
 Progression:
 
@@ -706,8 +706,8 @@ closed.
 
 Meteor Falls functions as the final mountain dungeon and the replacement for Ice Path in the Blackthorn approach.
 
-The player may take this stretch before or after resolving Silph. Keep it focused
-on Trainer progression; dialogue must not assume the story crisis is already resolved.
+The player always takes this stretch after resolving Silph. Keep it focused
+on Trainer progression; dialogue may assume the crisis is over but should not recap it.
 
 ## Meteor Falls — Jirachi
 
@@ -816,9 +816,8 @@ This is a deliberate exception to staging Ubers on the postgame islands. The sce
 
 # Final Reveal Ladder — Version 7
 
-The research reveals retain their order through Silph, but Blackthorn exploration
-and Clair's challenge may happen before Bruno or Silph. They contain no required
-mystery reveal and must not assume Silph is complete.
+The research reveals retain their order through Silph. Bruno, Blackthorn and
+Clair always come after Silph; they contain no required mystery reveal.
 
 1. **Opening world** — Kanto, Johto, and Hoenn have converged.
 2. **Sea Cottage** — Bill exists as ordinary character texture; player receives first Eevee.
