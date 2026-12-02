@@ -232,6 +232,7 @@
 #define B_EMERGENCY_EXIT                GEN_LATEST // In Champions, multiple instances of Emergency Exit can activate in a single move instance rather than one.
 #define B_FLASH_FIRE_PERSISTS           GEN_LATEST // In Champions, Flash Fire boost stays upon Mega Evolution.
 #define B_STALWART_SUBSTITUTE           GEN_LATEST // In Champions, Stalwart ignores Substitute.
+#define B_TOXIC_BOOST                   GEN_LATEST // In Champions, Toxic Boost boosts the base power of physical moves by 2x. In earlier gens, this boost is 1.5x.
 
 // Various volatile timers
 #define B_CONFUSION_TURNS    5
