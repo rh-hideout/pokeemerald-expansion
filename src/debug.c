@@ -3230,6 +3230,7 @@ static bool32 DebugSelection_GiveSimplePokemon_OnComplete(u8 taskId)
 {
     ScriptGiveMon(DebugSelection_GetData(taskId, 0), DebugSelection_GetData(taskId, 1), ITEM_NONE);
     DebugSelectionStep_ReturnToGiveMenu(taskId);
+    FlagSet(FLAG_SYS_POKEMON_GET);
     PlaySE(SE_SUCCESS);
     return TRUE;
 }
@@ -3492,6 +3493,7 @@ static bool32 DebugSelection_GiveComplexPokemon_OnComplete(u8 taskId)
 
     CalculateMonStats(&mon);
     GiveScriptedMonToPlayer(&mon, PARTY_SIZE);
+    FlagSet(FLAG_SYS_POKEMON_GET);
     DebugSelectionStep_ReturnToGiveMenu(taskId);
     return TRUE;
 }
