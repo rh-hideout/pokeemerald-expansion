@@ -23,12 +23,12 @@ A grey, dense city centre that has been shut for most of the game and now stands
 ## Plot points
 
 1. **The city opens.** Every surface crossing (`(61,27)`, `(2,26)`, `(32,44)`, `(30,6)`) checks `FLAG_POX_STORY_SPACE_CENTER`; completing Mossdeep is the only key. Reveal-ladder **step 12**: the sealed centre becomes the late-game hub, and the roads the player has been routing around finally meet.
-2. **Silph first.** The Silph door `(33,30)` must be resolved (`FLAG_POX_STORY_SILPH`) before Bruno at the Dojo `(45,12)` will battle and before the north road opens.
-3. **Gym 7 — Bruno.** The wooden hall at `(45,12)` is `SaffronCity_Dojo_Frlg`. `Pox_Bruno` at `(6,5)` requires Badge 6 and `FLAG_POX_STORY_SILPH`, refuses to begin while the party breaks an ADV OU clause, then awards Badge 7 and offers one of two prize fighters. Bruno is a former Elite Four member and a world-class Trainer, not a villain and not a gatekeeper for the plot.
+2. **Silph first.** Giovanni must be beaten at Silph (`FLAG_POX_HIDE_SILPH_GIOVANNI`) before Bruno at the Dojo `(45,12)` will battle (`PoxSaffron_BrunoRocket` refusal) and before the SILPH scientist in the north gatehouse lets the player through.
+3. **Gym 7 — Bruno.** The wooden hall at `(45,12)` is `SaffronCity_Dojo_Frlg`. `Pox_Bruno` at `(6,5)` requires Badge 6, the Space Center flag and `FLAG_POX_HIDE_SILPH_GIOVANNI`, refuses to begin while the party breaks an ADV OU clause, then awards Badge 7 and offers one of two prize fighters. Bruno is a former Elite Four member and a world-class Trainer, not a villain and not a gatekeeper for the plot.
 4. **Rocket III — Silph.** Three Rockets in order: a grunt at the lobby lift `SilphCo_1F_Frlg (22,4)`, then the two EXECUTIVES the player has already beaten once: JESSIE (Lavender's tower) in the east corridor `SilphCo_11F_Frlg (16,12)`, and JAMES (Mt. Moon) in the west corridor `(0,12)`. Each walks off when beaten. VALE, the Silph researcher from the Weather Institute, is held in the 11F lift lobby and admits the model on this floor is not one Silph built. Then Giovanni in the boardroom `(6,11)`, then the President's terminal `(5,7)`. **Step 13:** Rocket did not cause the convergence; it followed the noise and Mr. Fuji's notes. **Step 14:** the adaptive Trainer system caused it while optimising training conditions; the creator is never named.
 5. **The world stays merged.** The terminal ends with `EXISTING GEOGRAPHY: RETAINED` and the boundaries no longer moving. Nothing un-merges, in the tower or on the street.
-6. **The north road.** `(30,6)` opens after Silph (not Bruno), and leads to `Route34_hns` (arriving at `(31,65)`), then Route 115 and Blackthorn (see `route34-hns.md`). It used to lead to the empty `Route5_hns`, now retired.
-7. **Must not:** name Bill anywhere in this city, say Rocket created the convergence, name or hint at the system's creator, have civilians know what is inside Silph before the player does, or let Bruno battle before Silph is resolved.
+6. **The north road.** `(30,6)` opens after Giovanni is beaten (not Bruno); a SILPH scientist blocks the gatehouse until then, and leads to `Route34_hns` (arriving at `(31,65)`), then Route 115 and Blackthorn (see `route34-hns.md`). It used to lead to the empty `Route5_hns`, now retired.
+7. **Must not:** name Bill anywhere in this city, say Rocket created the convergence, name or hint at the system's creator, have civilians know what is inside Silph before the player does, or let Bruno battle before Giovanni is beaten.
 
 ## Key interactions
 
@@ -47,7 +47,7 @@ A grey, dense city centre that has been shut for most of the game and now stands
 | Dojo desk | `SaffronCity_Dojo_Frlg` `(8,13)` `PoxSaffron_DojoDesk` | `CheckSaffronGymOURules`; `FLAG_BADGE07_GET` | welcomes, states the OU clauses, names the first banned move or item in the party; after the badge, the logbook line |
 | Black Belts | `(1,10)` KENJI, `(11,10)` NOB | sight 3 | optional: the middle of the mat (x 5–7) is clear, their halves are not |
 | Students | `(1,8)`, `(11,8)` | always | etiquette lines, no battle |
-| Gym battle | `(6,5)` `Pox_Bruno` | Badge 6 + `FLAG_POX_STORY_SILPH`; OU clauses clean; `FLAG_BADGE07_GET` unset | OU single battle, Badge 7, then the prize offer |
+| Gym battle | `(6,5)` `Pox_Bruno` | Badge 6 + Space Center + `FLAG_POX_HIDE_SILPH_GIOVANNI`; OU clauses clean; `FLAG_BADGE07_GET` unset | OU single battle, Badge 7, then the prize offer |
 | Prize fighters | item balls `(5,3)` HITMONLEE, `(7,3)` HITMONCHAN | `FLAG_BADGE07_GET`; `FLAG_POX_DOJO_PRIZE` | one of the two at Lv. 45; taking either hides both |
 | Lobby desk | `SilphCo_1F_Frlg` `(3,7)` `PoxSaffron_LobbyDesk` | `FLAG_POX_STORY_SILPH` | hid under the desk; heals the party before and after |
 | Lobby people | lookout `(18,17)` (wanders), worker `(11,5)`, technician `(27,12)` | lookout hidden by `FLAG_POX_STORY_SILPH`; the other two switch lines on it | a Rocket on lobby watch who has queued at the desk twice; a worker living on exact change; a hardware man whose terminal logged in as nobody |

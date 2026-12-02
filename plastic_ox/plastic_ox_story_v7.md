@@ -38,9 +38,9 @@ Major changes from the prior story draft:
 
 # Main-Story Progression
 
-After the Space Center opens Saffron, Silph Co. comes first: it must be resolved
-before the player can battle Bruno or leave Saffron by the north road toward
-Clair. The numbering below describes the regions and Badge identities.
+After the Space Center opens Saffron, Silph Co. comes first: Giovanni must be
+beaten before the player can battle Bruno or leave Saffron by the north road
+toward Clair, where a Silph scientist holds the gatehouse. The numbering below describes the regions and Badge identities.
 
 1. **Pallet Town**
 2. **Oldale / early route network**
@@ -633,7 +633,8 @@ Saffron contains two major objectives:
 2. **Silph Co. — Team Rocket / Giovanni**
 
 Silph comes first. Bruno will not battle, and the north road stays closed,
-until the Silph core is resolved (`FLAG_POX_STORY_SILPH`). The whole late-game
+until Giovanni is beaten (`FLAG_POX_HIDE_SILPH_GIOVANNI`); a Silph scientist
+holds the north gatehouse until then. The whole late-game
 region is OU; Meteor Falls and Clair always follow Silph.
 
 Both are OU-level challenges.
@@ -692,7 +693,8 @@ The creator remains unnamed.
 
 # Act V — Back to Pokémon
 
-Saffron's north gate opens once Silph is resolved.
+Saffron's north gate opens once Giovanni is beaten; until then a Silph
+scientist blocks it.
 **Silph is a prerequisite** for Bruno, the northern OU region and Clair.
 
 Progression:
