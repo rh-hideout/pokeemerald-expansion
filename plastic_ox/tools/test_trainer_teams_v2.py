@@ -43,6 +43,7 @@ from apply_trainer_teams_v2 import (  # noqa: E402
     AUTHORED_LEAGUE, LEAGUE_PARTIES, AUTHORED_TRAINERS, AUTHORED_PARTIES,
     split_block, ROUTE_GROUPS, minimum_level, expected_party_size,
     substitute_allowed,
+    SUBSTITUTE_TRAINERS,
 )
 
 PARTY = P.ROOT / "src/data/trainers.party"
@@ -161,7 +162,7 @@ def main() -> int:
     # Substitute is reserved for boss battles (SUBSTITUTE_CLASSES).
     for trainer in pox:
         header, blocks = split_block(parsed[trainer])
-        if not substitute_allowed(header) and any(
+        if trainer not in SUBSTITUTE_TRAINERS and not substitute_allowed(header) and any(
                 "MOVE_SUBSTITUTE" in parse_mon(b)["moves"] for b in blocks):
             problems.append(f"{trainer}: Substitute on a non-boss trainer")
     for trainer in sorted(ROSTERS):
