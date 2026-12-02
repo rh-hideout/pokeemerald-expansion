@@ -1283,7 +1283,7 @@ bool32 ShouldSwitchIfLoses1v1(struct SwitchAiContext *switchContext)
 {
     if (IsDoubleBattle())
         return FALSE;
-    if (HasTrainerAiFlag(switchContext->battler, AI_FLAG_SMART_SWITCHING)
+    if (HasTrainerAiFlag(switchContext->battler, AI_FLAG_SMART_SWITCHING))
         return FALSE;
     if (gAiLogicData->mostSuitableMonId[switchContext->battler] == PARTY_SLOT_NONE)
         return FALSE;
