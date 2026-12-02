@@ -391,10 +391,10 @@ PoxLeague_WallaceAfter::
 	end
 
 PoxLeague_Text_Wallace::
-	.string "WALLACE: Welcome. I came up from\nSOOTOPOLIS, where the water\lkeeps time against the crater\lwalls.\pEvery battle has a beat like\nthat. I will keep mine steady,\land you will have to break it.$"
+	.string "WALLACE: For a long season I\ntrained against an opponent that\lread my rhythm before I found\lit. I barely left SOOTOPOLIS\lwhile the water around it was\lchanging.\pI regret that now. But it made\nmy beat steadier than it has\lever been. You will have to\lbreak it.$"
 
 PoxLeague_Text_WallaceDefeat::
-	.string "WALLACE: You found the rhythm\nbefore I did. Like the tide, it\lbelongs to whoever moves with\lit.$"
+	.string "WALLACE: You found the rhythm\nbefore I did. No amount of\lpractice against a machine\lprepared me for that.$"
 
 PoxLeague_Text_WallaceAfter::
 	.string "WALLACE: The next room is yours.\nIts keeper does not wait for\lanyone, so let your team catch\lits breath here.$"
@@ -451,10 +451,10 @@ PoxLeague_LeagueLanceAfter::
 	end
 
 PoxLeague_Text_LeagueLance::
-	.string "LANCE: The dragons of BLACKTHORN\nwere never taught to wait.\lNeither was I.\pI will not talk long. When the\nopening comes, commit to it. So\lwill I.$"
+	.string "LANCE: I spent too long sparring\nwith something that never tired.\lThe roads moved while I was busy\lgetting sharper.\pI will not talk long. When the\nopening comes, commit to it. So\lwill I.$"
 
 PoxLeague_Text_LeagueLanceDefeat::
-	.string "LANCE: You committed first. That\nwas the whole difference. The\ldragons felt it before I did.$"
+	.string "LANCE: You committed first. All\nthose sessions, and you still\lbeat me to it.$"
 
 PoxLeague_Text_LeagueLanceAfter::
 	.string "LANCE: Go. STEVEN is next, and\nhe plays the long game. Patience\lwill cost you more than it did\lhere.$"
@@ -513,13 +513,13 @@ PoxLeague_StevenAfter::
 	end
 
 PoxLeague_Text_Steven::
-	.string "STEVEN: I travel a lot, and the\ntrainers I remember are never\lthe ones with the strongest\lsingle POKéMON.\pSix strong POKéMON are not a\nteam until each one covers the\lothers. Find the turn where I\lhave to step out from behind my\lcover.$"
+	.string "STEVEN: Every battle I fought in\nthat program fed its next\lprediction. It taught me more\labout cover than any cave did.\pSix strong POKéMON are not a\nteam until each one covers the\lothers. Find the turn where I\lhave to step out from behind\lmine.$"
 
 PoxLeague_Text_StevenDefeat::
-	.string "STEVEN: You covered every seam.\nI looked for the gap all match\land never found it.$"
+	.string "STEVEN: You covered every seam.\nIt never predicted a team like\lyours.$"
 
 PoxLeague_Text_StevenAfter::
-	.string "STEVEN: The door ahead opened\nthe moment you won. Your team\lheld together under pressure,\lwhich is rarer than it sounds.$"
+	.string "STEVEN: The door ahead is open.\nI will tell you this much: the\lone who built what we trained\lagainst is waiting in the last\lroom.\pWho it is, you will see for\nyourself.$"
 
 PoxLeague_StevenNext::
 	lockall
@@ -577,13 +577,13 @@ PoxLeague_BlueAfter::
 	end
 
 PoxLeague_Text_Blue::
-	.string "BLUE: LANCE never let you\nbreathe. STEVEN never let you\lin. I watched both from that\ldoor.\pI grew up in PALLET, same as a\nlot of people who end up here. I\llearned by copying whoever beat\lme.\pSo I am not going to copy either\nof them. Figure out what I am\ldoing instead. Let's go!$"
+	.string "BLUE: We all trained against it.\nThat is where the four of us\lwere while you were out walking\lthe roads.\pLANCE never let you breathe.\nSTEVEN never let you in. I\lwatched both, and I am not\lcopying either. Let's go!$"
 
 PoxLeague_Text_BlueDefeat::
-	.string "BLUE: I adapted. You adapted\nfaster. I'll remember this one\lproperly.$"
+	.string "BLUE: I adapted. You adapted\nfaster, and you learned it out\lthere, not in a training room.$"
 
 PoxLeague_Text_BlueAfter::
-	.string "BLUE: Go on, the CHAMPION is\nwaiting. Don't make me regret\llosing.$"
+	.string "BLUE: Go on, the CHAMPION is\nwaiting. Out of all of us,\lnobody put more hours into that\lprogram. Don't make me regret\llosing.$"
 
 PoxLeague_BlueNext::
 	lockall

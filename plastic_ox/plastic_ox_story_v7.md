@@ -756,7 +756,7 @@ The Elite Four remain:
 3. **Steven**
 4. **Blue**
 
-They are not villains. They are among the strongest Trainers who trained against the adaptive system.
+They are not villains. They are among the strongest Trainers who trained against the adaptive system. That training is why none of them were available to help while the region moved. They know Bill built it and keep that to themselves; Steven only tells the player the builder waits in the last room.
 
 Each represents a different high-level style of play.
 
