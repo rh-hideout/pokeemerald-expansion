@@ -16,21 +16,14 @@
 
 #include "data/gimmicks.h"
 
-// Populates gBattleStruct->gimmick.usableGimmick for each battler.
-void AssignUsableGimmicks(void)
+enum Gimmick GetUsableGimmick(enum BattlerId battler)
 {
-    for (enum BattlerId battler = 0; battler < gBattlersCount; ++battler)
+    for (enum Gimmick gimmick = 0; gimmick < GIMMICKS_COUNT; gimmick++)
     {
-        gBattleStruct->gimmick.usableGimmick[battler] = GIMMICK_NONE;
-        for (enum Gimmick gimmick = 0; gimmick < GIMMICKS_COUNT; ++gimmick)
-        {
-            if (CanActivateGimmick(battler, gimmick))
-            {
-                gBattleStruct->gimmick.usableGimmick[battler] = gimmick;
-                break;
-            }
-        }
+        if (CanActivateGimmick(battler, gimmick))
+            return gimmick;
     }
+    return GIMMICK_NONE;
 }
 
 // Returns whether a battler is able to use a gimmick. Checks consumption and gimmick specific functions.
@@ -44,9 +37,9 @@ bool32 IsGimmickSelected(enum BattlerId battler, enum Gimmick gimmick)
 {
     // There's no player select in tests, but some gimmicks need to test choice before they are fully activated.
     #if TESTING
-    return (gBattleStruct->gimmick.toActivate & (1u << battler)) && gBattleStruct->gimmick.usableGimmick[battler] == gimmick;
+    return gBattleStruct->gimmick.toActivate[battler] == gimmick && GetUsableGimmick(battler) == gimmick;
     #else
-    return gBattleStruct->gimmick.usableGimmick[battler] == gimmick && gBattleStruct->gimmick.playerSelect;
+    return GetUsableGimmick(battler) == gimmick && gBattleStruct->gimmick.playerSelect;
     #endif
 }
 
@@ -91,7 +84,7 @@ bool32 HasTrainerUsedGimmick(enum BattlerId battler, enum Gimmick gimmick)
     {
         enum BattlerId partner = GetPartnerBattler(battler);
         if (gBattleStruct->gimmick.activated[partner][gimmick]
-         || ((gBattleStruct->gimmick.toActivate & (1u << partner)) && gBattleStruct->gimmick.usableGimmick[partner] == gimmick))
+         || gBattleStruct->gimmick.toActivate[partner] == gimmick)
             return TRUE;
     }
 
@@ -127,13 +120,15 @@ void ChangeGimmickTriggerSprite(u32 spriteId, u32 animId)
 
 void CreateGimmickTriggerSprite(enum BattlerId battler)
 {
-    const struct GimmickInfo * gimmick = &gGimmicksInfo[gBattleStruct->gimmick.usableGimmick[battler]];
+    enum Gimmick usableGimmick = GetUsableGimmick(battler);
+
+    const struct GimmickInfo * gimmick = &gGimmicksInfo[usableGimmick];
 
     // Exit if there shouldn't be a sprite produced.
     if (!IsOnPlayerSide(battler)
-     || gBattleStruct->gimmick.usableGimmick[battler] == GIMMICK_NONE
+     || usableGimmick == GIMMICK_NONE
      || gimmick->triggerSheet == NULL
-     || HasTrainerUsedGimmick(battler, gBattleStruct->gimmick.usableGimmick[battler]))
+     || HasTrainerUsedGimmick(battler, usableGimmick))
     {
         return;
     }

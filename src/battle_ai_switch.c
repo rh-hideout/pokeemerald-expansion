@@ -88,7 +88,7 @@ static void InitializeSwitchinCandidate(enum BattlerId switchinBattler, enum Par
 
     for (enum BattlerId battlerIndex = 0; battlerIndex < gBattlersCount; battlerIndex++)
     {
-        // NOTE: at time of writing, no AI switch logic is dependent up battler -> ally and/or ally -> battler damage being updated 
+        // NOTE: at time of writing, no AI switch logic is dependent up battler -> ally and/or ally -> battler damage being updated
         if (switchinBattler == battlerIndex || IsBattlerAlly(switchinBattler, battlerIndex) || !IsBattlerAlive(battlerIndex))
             continue;
         SetBattlerStatStagesForSwitchin(switchinBattler, battlerIndex, switchinTerrain);
@@ -140,7 +140,7 @@ static void GetIncomingHealInfo(enum BattlerId battler, struct IncomingHealInfo 
     }
 
     // Z-Parting Shot / Z-Memento heal after hazards on switch-in
-    if (gBattleStruct->zmove.healReplacement)
+    if (gBattleStruct->battlerState[battler].zMoveHealReplacement)
     {
         healInfo->hasHealing = TRUE;
         healInfo->healAfterHazards = TRUE;
