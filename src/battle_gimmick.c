@@ -16,21 +16,14 @@
 
 #include "data/gimmicks.h"
 
-// Populates gBattleStruct->gimmick.usableGimmick for each battler.
-void AssignUsableGimmicks(void)
+enum Gimmick GetUsableGimmick(enum BattlerId battler)
 {
-    for (enum BattlerId battler = 0; battler < gBattlersCount; ++battler)
+    for (enum Gimmick gimmick = 0; gimmick < GIMMICKS_COUNT; gimmick++)
     {
-        gBattleStruct->gimmick.usableGimmick[battler] = GIMMICK_NONE;
-        for (enum Gimmick gimmick = 0; gimmick < GIMMICKS_COUNT; ++gimmick)
-        {
-            if (CanActivateGimmick(battler, gimmick))
-            {
-                gBattleStruct->gimmick.usableGimmick[battler] = gimmick;
-                break;
-            }
-        }
+        if (CanActivateGimmick(battler, gimmick))
+            return gimmick;
     }
+    return GIMMICK_NONE;
 }
 
 // Returns whether a battler is able to use a gimmick. Checks consumption and gimmick specific functions.
@@ -44,9 +37,9 @@ bool32 IsGimmickSelected(enum BattlerId battler, enum Gimmick gimmick)
 {
     // There's no player select in tests, but some gimmicks need to test choice before they are fully activated.
     #if TESTING
-    return (gBattleStruct->gimmick.toActivate & (1u << battler)) && gBattleStruct->gimmick.usableGimmick[battler] == gimmick;
+    return gBattleStruct->gimmick.toActivate[battler] == gimmick && GetUsableGimmick(battler) == gimmick;
     #else
-    return gBattleStruct->gimmick.usableGimmick[battler] == gimmick && gBattleStruct->gimmick.playerSelect;
+    return GetUsableGimmick(battler) == gimmick && gBattleStruct->gimmick.playerSelect;
     #endif
 }
 
@@ -62,15 +55,15 @@ enum Gimmick GetActiveGimmick(enum BattlerId battler)
     return gBattleStruct->gimmick.activeGimmick[GetBattlerTrainer(battler)][gBattlerPartyIndexes[battler]];
 }
 
-// Returns whether a trainer mon is intended to use an unrestrictive gimmick via .useGimmick (i.e Tera).
 bool32 ShouldTrainerBattlerUseGimmick(enum BattlerId battler, enum Gimmick gimmick)
 {
     // There are no trainer party settings in battles, but the AI needs to know which gimmick to use.
     #if TESTING
     return gimmick == TestRunner_Battle_GetChosenGimmick(GetBattlerTrainer(battler), gBattlerPartyIndexes[battler]);
     #else
+
     // The player can bypass these checks because they can choose through the controller.
-    if (IsOnPlayerSide(battler) && !((gBattleTypeFlags & BATTLE_TYPE_MULTI) && GetBattlerPosition(battler) == B_POSITION_PLAYER_RIGHT))
+    if (IsOnPlayerSide(battler) && !(HasAnyBattleFlags(BATTLE_TYPE_MULTI) && GetBattlerPosition(battler) == B_POSITION_PLAYER_RIGHT))
         return TRUE;
 
     // When reading trainer party data, we load invalid values in struct Pokemon to indicate the gimmick should not be used
@@ -91,7 +84,7 @@ bool32 HasTrainerUsedGimmick(enum BattlerId battler, enum Gimmick gimmick)
     {
         enum BattlerId partner = GetPartnerBattler(battler);
         if (gBattleStruct->gimmick.activated[partner][gimmick]
-         || ((gBattleStruct->gimmick.toActivate & (1u << partner)) && gBattleStruct->gimmick.usableGimmick[partner] == gimmick))
+         || gBattleStruct->gimmick.toActivate[partner] == gimmick)
             return TRUE;
     }
 
@@ -101,6 +94,7 @@ bool32 HasTrainerUsedGimmick(enum BattlerId battler, enum Gimmick gimmick)
 // Sets a gimmick as used by a trainer with checks for Multi Battles.
 void SetGimmickAsActivated(enum BattlerId battler, enum Gimmick gimmick)
 {
+    gBattleStruct->gimmick.activatedThisTurn |= 1u << battler;
     gBattleStruct->gimmick.activated[battler][gimmick] = TRUE;
     if (IsDoubleBattle() && (IsPartnerMonFromSameTrainer(battler) || (gimmick == GIMMICK_DYNAMAX)))
         gBattleStruct->gimmick.activated[GetPartnerBattler(battler)][gimmick] = TRUE;
@@ -126,13 +120,15 @@ void ChangeGimmickTriggerSprite(u32 spriteId, u32 animId)
 
 void CreateGimmickTriggerSprite(enum BattlerId battler)
 {
-    const struct GimmickInfo * gimmick = &gGimmicksInfo[gBattleStruct->gimmick.usableGimmick[battler]];
+    enum Gimmick usableGimmick = GetUsableGimmick(battler);
+
+    const struct GimmickInfo * gimmick = &gGimmicksInfo[usableGimmick];
 
     // Exit if there shouldn't be a sprite produced.
     if (!IsOnPlayerSide(battler)
-     || gBattleStruct->gimmick.usableGimmick[battler] == GIMMICK_NONE
+     || usableGimmick == GIMMICK_NONE
      || gimmick->triggerSheet == NULL
-     || HasTrainerUsedGimmick(battler, gBattleStruct->gimmick.usableGimmick[battler]))
+     || HasTrainerUsedGimmick(battler, usableGimmick))
     {
         return;
     }
@@ -305,6 +301,13 @@ const u32 *GetIndicatorSpriteSrc(enum BattlerId battler)
     return NULL;
 }
 
+const u32 *GetTeraIndicatorSpriteSrc(enum Type type)
+{
+    if (type >= ARRAY_COUNT(sTeraIndicatorDataPtrs))
+        type = TYPE_NORMAL;
+    return (const u32 *)sTeraIndicatorDataPtrs[type];
+}
+
 u32 GetIndicatorPalTag(enum BattlerId battler)
 {
     enum Gimmick gimmick = GetActiveGimmick(battler);
@@ -390,6 +393,24 @@ void CreateIndicatorSprite(enum BattlerId battler)
     gSprites[spriteId].tBattler = battler;
     gSprites[spriteId].tPosX = x;
     gSprites[spriteId].invisible = FALSE;
+}
+
+bool32 HasPlayerUnlockedGimmick(enum Gimmick gimmick)
+{
+    switch (gimmick)
+    {
+    default:
+        return FALSE;
+    case GIMMICK_MEGA:
+        return CheckBagHasItem(ITEM_MEGA_RING, 1);
+    case GIMMICK_ULTRA_BURST:
+    case GIMMICK_Z_MOVE:
+        return CheckBagHasItem(ITEM_Z_POWER_RING, 1);
+    case GIMMICK_DYNAMAX:
+        return CheckBagHasItem(ITEM_DYNAMAX_BAND, 1);
+    case GIMMICK_TERA:
+        return CheckBagHasItem(ITEM_TERA_ORB, 1);
+    }
 }
 
 #undef tBattler

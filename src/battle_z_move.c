@@ -117,12 +117,12 @@ bool32 CanUseZMove(enum BattlerId battler)
 
     // Check if Player has Z-Power Ring.
     if (!TESTING && (position == B_POSITION_PLAYER_LEFT
-        || (!(gBattleTypeFlags & BATTLE_TYPE_MULTI) && position == B_POSITION_PLAYER_RIGHT))
-        && !CheckBagHasItem(ITEM_Z_POWER_RING, 1))
+        || (!HasAnyBattleFlags(BATTLE_TYPE_MULTI) && position == B_POSITION_PLAYER_RIGHT))
+        && !HasPlayerUnlockedGimmick(GIMMICK_Z_MOVE))
         return FALSE;
 
     // Add '| BATTLE_TYPE_FRONTIER' to below if issues occur
-    if (gBattleTypeFlags & (BATTLE_TYPE_SAFARI | BATTLE_TYPE_CATCH_TUTORIAL))
+    if (HasAnyBattleFlags(BATTLE_TYPE_SAFARI | BATTLE_TYPE_CATCH_TUTORIAL))
         return FALSE;
 
     // Check if Trainer has already used a Z-Move.
@@ -172,7 +172,7 @@ bool32 IsViableZMove(enum BattlerId battler, enum Move move)
 
     item = gBattleMons[battler].item;
 
-    if (gBattleStruct->gimmick.usableGimmick[battler] != GIMMICK_Z_MOVE)
+    if (GetUsableGimmick(battler) != GIMMICK_Z_MOVE)
         return FALSE;
 
     for (moveSlotIndex = 0; moveSlotIndex < MAX_MON_MOVES; moveSlotIndex++)
@@ -183,8 +183,8 @@ bool32 IsViableZMove(enum BattlerId battler, enum Move move)
 
     enum BattlerPosition position = GetBattlerPosition(battler);
     // Check if Player has Z-Power Ring.
-    if ((position == B_POSITION_PLAYER_LEFT || (!(gBattleTypeFlags & BATTLE_TYPE_MULTI) && position == B_POSITION_PLAYER_RIGHT))
-        && !CheckBagHasItem(ITEM_Z_POWER_RING, 1))
+    if ((position == B_POSITION_PLAYER_LEFT || (!HasAnyBattleFlags(BATTLE_TYPE_MULTI) && position == B_POSITION_PLAYER_RIGHT))
+        && !HasPlayerUnlockedGimmick(GIMMICK_Z_MOVE))
     {
         return FALSE;
     }
@@ -203,27 +203,16 @@ bool32 IsViableZMove(enum BattlerId battler, enum Move move)
     return FALSE;
 }
 
-void AssignUsableZMoves(enum BattlerId battler, enum Move *moves)
+bool32 TryChangeZTrigger(enum BattlerId battler, enum MoveSlot moveSlot)
 {
-    u32 i;
-    gBattleStruct->zmove.possibleZMoves[battler] = 0;
-    for (i = 0; i < MAX_MON_MOVES; i++)
-    {
-        if (moves[i] != MOVE_NONE && IsViableZMove(battler, moves[i]))
-            gBattleStruct->zmove.possibleZMoves[battler] |= 1u << i;
-    }
-}
+    bool32 viableZMove = IsViableZMove(battler, gBattleMons[battler].moves[moveSlot]);
 
-bool32 TryChangeZTrigger(enum BattlerId battler, u32 moveIndex)
-{
-    bool32 viableZMove = (gBattleStruct->zmove.possibleZMoves[battler] & (1u << moveIndex)) != 0;
-
-    if (gBattleStruct->zmove.viable && !viableZMove)
+    if (gBattleStruct->zMoveViable && !viableZMove)
         HideGimmickTriggerSprite();   // Was a viable z move, now is not -> slide out
-    else if (!gBattleStruct->zmove.viable && viableZMove)
+    else if (!gBattleStruct->zMoveViable && viableZMove)
         CreateGimmickTriggerSprite(battler);   // Was not a viable z move, now is -> slide back in
 
-    gBattleStruct->zmove.viable = viableZMove;
+    gBattleStruct->zMoveViable = viableZMove;
 
     return viableZMove;
 }
@@ -266,7 +255,7 @@ bool32 MoveSelectionDisplayZMove(enum Move zmove, enum BattlerId battler)
     enum Move move = moveInfo->moves[gMoveSelectionCursor[battler]];
 
     PlaySE(SE_SELECT);
-    gBattleStruct->zmove.viewing = TRUE;
+    gBattleStruct->zMoveViewing = TRUE;
     if (zmove != MOVE_NONE)
     {
         // Clear move slots
@@ -489,9 +478,9 @@ void SetZEffect(const u8 *nextInstr)
         break;
     }
     case Z_EFFECT_BOOST_CRITS:
-        if (!(gBattleMons[gBattlerAttacker].volatiles.dragonCheer || gBattleMons[gBattlerAttacker].volatiles.focusEnergy))
+        if (!gBattleMons[gBattlerAttacker].volatiles.criticalHitBoost)
         {
-            gBattleMons[gBattlerAttacker].volatiles.focusEnergy = TRUE;
+            gBattleMons[gBattlerAttacker].volatiles.criticalHitBoost = CRIT_BOOST_TWO_STAGES;
             gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_Z_BOOST_CRITS;
             BattleScriptPush(nextInstr);
             gBattlescriptCurrInstr = BattleScript_ZEffectPrintString;
@@ -522,7 +511,7 @@ void SetZEffect(const u8 *nextInstr)
         }
         break;
     case Z_EFFECT_RESTORE_REPLACEMENT_HP:
-        gBattleStruct->zmove.healReplacement |= 1u << gBattlerAttacker;
+        gBattleStruct->battlerState[gBattlerAttacker].zMoveHealReplacement = TRUE;
         BattleScriptPush(nextInstr);
         gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_Z_HP_TRAP;
         gBattlescriptCurrInstr = BattleScript_ZEffectPrintString;

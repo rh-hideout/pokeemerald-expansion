@@ -49,10 +49,6 @@ enum MoveComparisonResult
 #define SET_SCORE(battler, movesetIndex, val) \
     do \
     { \
-        if (TESTING) \
-        { \
-            TestRunner_Battle_AISetScore(__FILE__, __LINE__, battler, movesetIndex, val); \
-        } \
         gAiThinkingStruct->score[movesetIndex] = val; \
     } while (0) \
 
@@ -61,7 +57,7 @@ enum MoveComparisonResult
     { \
         if (TESTING) \
         { \
-            TestRunner_Battle_AIAdjustScore(__FILE__, __LINE__, battlerAtk, gAiThinkingStruct->movesetIndex, val); \
+            TestRunner_Battle_AIAdjustScore(__FILE__, __LINE__, battlerAtk, gAiThinkingStruct->movesetIndex, battlerDef, val); \
         } \
         score += val; \
     } while (0) \
@@ -71,7 +67,7 @@ enum MoveComparisonResult
     { \
     if (TESTING) \
         { \
-            TestRunner_Battle_AIAdjustScore(__FILE__, __LINE__, battlerAtk, gAiThinkingStruct->movesetIndex, val); \
+            TestRunner_Battle_AIAdjustScore(__FILE__, __LINE__, battlerAtk, gAiThinkingStruct->movesetIndex, battlerDef, val); \
         } \
         score += val; \
         return score; \
@@ -82,7 +78,7 @@ enum MoveComparisonResult
     { \
         if (TESTING) \
         { \
-            TestRunner_Battle_AIAdjustScore(__FILE__, __LINE__, battlerAtk, gAiThinkingStruct->movesetIndex, val); \
+            TestRunner_Battle_AIAdjustScore(__FILE__, __LINE__, battlerAtk, gAiThinkingStruct->movesetIndex, battlerDef, val); \
         } \
         (*score) += val; \
     } while (0) \
@@ -103,7 +99,7 @@ void BattleAI_SetupAIData(u8 defaultScoreMoves, enum BattlerId battler);
 void BattleAI_SetupItems(void);
 void BattleAI_SetupFlags(void);
 void ComputeAiBattlerDecisions(enum BattlerId battler);
-u32 BattleAI_ChooseMoveIndex(enum BattlerId battler);
+enum MoveSlot BattleAI_ChooseMoveIndex(enum BattlerId battler);
 void Ai_InitPartyStruct(void);
 void Ai_UpdateSwitchInData(enum BattlerId battler);
 void Ai_UpdateFaintData(enum BattlerId battler);
@@ -114,5 +110,6 @@ struct AiCalcValues;
 void SimulateAiMovesData(struct AiCalcValues *aiCalc, struct AiLogicData *aiData, enum BattlerId battlerAtk, enum BattlerId battlerDef);
 void AIDebugTimerStart(void);
 void AIDebugTimerEnd(void);
+u64 GetAiFlags(u16 trainerId, enum BattlerId battler);
 
 #endif // GUARD_BATTLE_AI_MAIN_H
