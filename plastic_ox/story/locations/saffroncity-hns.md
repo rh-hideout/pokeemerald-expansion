@@ -57,7 +57,7 @@ A grey, dense city centre that has been shut for most of the game and now stands
 | VALE | held `(9,5)` (east half, `FLAG_POX_STORY_SILPH`); after the core `(6,8)` (`LOCALID_POX_SILPH_VALE`, staff flag) | before / after the terminal | "the model on this floor is not one we built"; afterwards, the roads have stopped moving |
 | Warp pad | `(16,19)` ↔ `(2,5)` | always | joins the lift side of 11F to the boardroom side |
 | Giovanni | `(6,11)` `Pox_Giovanni`; triggers `(5,14)`, `(6,14)` | after grunt 3 | stepping into the boardroom walks the player up to him; he denies moving anything, names Fuji's notes, battles, turns his back to the window and leaves |
-| Silph core | terminal `(5,7)` `Pox_SilphCore` | after Giovanni; sets `FLAG_POX_STORY_SILPH` | status read-out naming the ADAPTIVE TRAINER SYSTEM; a yes/no isolates the environmental controls; the geography is retained |
+| Silph core | terminal `(5,7)` `Pox_SilphCore` | after Giovanni; sets `FLAG_POX_STORY_SILPH` | when GIOVANNI walks off, a shutter (Silph card-key barrier) seals the boardroom doorway `(5-6,16-17)` and the terminal logs the battle unprompted (`PoxSaffron_Text_CoreWatched`); status read-out naming the ADAPTIVE TRAINER SYSTEM; a yes/no isolates the environmental controls and lifts the shutter; the geography is retained. `PoxSaffron_BoardOnLoad` re-seals it on reload until `FLAG_POX_STORY_SILPH` |
 | President | `(9,9)`, secretary `(11,9)` | `FLAG_POX_HIDE_SILPH_STAFF` cleared by the core | MASTER BALL, once (`FLAG_POX_SILPH_MASTER_BALL`); he does not ask what was on his terminal |
 | Retired rooms | `PlasticOx_BrunoGym`, `PlasticOx_Silph` | — | empty placeholders that keep their map numbers; each has a door back to its real building for a save made inside |
 

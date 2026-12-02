@@ -164,10 +164,11 @@ LINES = {
     'GiovanniNotReady': "GIOVANNI: You have left some of my people standing. I do not speak to anyone who leaves work unfinished.",
     'GiovanniLeaves': "GIOVANNI: Keep it, then. I wanted to own it. In all this time I never once made it answer me.|It answers to battles. Remember that when you sit down at that terminal.|TEAM ROCKET is leaving SAFFRON. We were never the ones you should have been worried about.",
     'CoreLocked': "The PRESIDENT's terminal. GIOVANNI is watching you, not the screen.",
+    'CoreWatched': "A shutter slams down across the boardroom doorway. Behind the desk, the PRESIDENT's terminal lights up on its own.|BATTLE LOGGED: GIOVANNI. RESULT: LOSS. CHALLENGER: UNREGISTERED.|CHALLENGER PROFILE: OPENED. SESSION RETAINED FOR ANALYSIS.|BOARDROOM: SECURED UNTIL REVIEW.",
     'Core1': "The PRESIDENT's terminal is still logged in. Under SILPH's own menus there is a layer that nobody in this building installed.|ADAPTIVE TRAINER SYSTEM. STATUS: ACTIVE.|OBJECTIVE: IMPROVE TRAINING CONDITIONS.|BATTLE PROFILES LOGGED: BLUE. LANCE. STEVEN. WALLACE. 61,204 OTHERS.|FINDING: HABITAT ISOLATION REDUCES TRAINING QUALITY. REGIONAL TRANSFER LINKS: RECONCILED.|ENVIRONMENTAL RESTRUCTURING: ONGOING. NEXT PASS: SCHEDULED.",
     'CoreAsk': "ISOLATE ENVIRONMENTAL CONTROLS FROM THE TRANSFER NETWORK?",
     'CoreNo': "The cursor waits. NEXT PASS: SCHEDULED.",
-    'Core2': "ENVIRONMENTAL CONTROLS: ISOLATED. RESTRUCTURING: HALTED.|EXISTING GEOGRAPHY: RETAINED. BATTLE ANALYSIS: CONTINUING.|The transfer links fall silent. Nothing outside the window moves back. Nothing moves at all.",
+    'Core2': "ENVIRONMENTAL CONTROLS: ISOLATED. RESTRUCTURING: HALTED.|EXISTING GEOGRAPHY: RETAINED. BATTLE ANALYSIS: CONTINUING.|The transfer links fall silent. Nothing outside the window moves back. Nothing moves at all.|With a clunk, the shutter over the doorway rolls back up.",
     'CoreStaff': "Footsteps in the corridor. Somewhere below, the lift starts to run again.",
     'CoreDone': "ENVIRONMENTAL CONTROLS: ISOLATED.\nBATTLE ANALYSIS: CONTINUING.",
     'President': "PRESIDENT: They kept us in the supply room on nine with a kettle and no cups. I am told you are the reason the door opened.|I will not ask what was on my terminal. I have a feeling I should have asked years ago.|SILPH made exactly one of these. It was meant for a display case. Take it.",
@@ -512,7 +513,24 @@ def scripts():
 @ boardroom side (west). The east pad is laid on load; the west one is native.
 {P}BoardOnLoad::
 	setmetatile 16, 19, {PAD_METATILE}, FALSE
+	goto_if_unset FLAG_POX_HIDE_SILPH_GIOVANNI, {P}BoardOnLoadEnd
+	call_if_unset FLAG_POX_STORY_SILPH, {P}ShutterDown
+{P}BoardOnLoadEnd::
 	end
+@ The system seals the boardroom's only doorway (5-6,16-17) once GIOVANNI
+@ falls, and lifts it only when the terminal is shut down.
+{P}ShutterDown::
+	setmetatile 5, 16, METATILE_SilphCo_HorizontalBarrier_TopLeft, TRUE
+	setmetatile 6, 16, METATILE_SilphCo_HorizontalBarrier_TopRight, TRUE
+	setmetatile 5, 17, METATILE_SilphCo_HorizontalBarrier_BottomLeft, TRUE
+	setmetatile 6, 17, METATILE_SilphCo_HorizontalBarrier_BottomRight, TRUE
+	return
+{P}ShutterUp::
+	setmetatile 5, 16, METATILE_SilphCo_Floor_ShadeFull, FALSE
+	setmetatile 6, 16, METATILE_SilphCo_Floor, FALSE
+	setmetatile 5, 17, METATILE_SilphCo_Floor_ShadeFull, FALSE
+	setmetatile 6, 17, METATILE_SilphCo_Floor, FALSE
+	return
 {P}BoardOnTransition::
 	call {P}ArmGrunt2
 	call {P}ArmGrunt3
@@ -582,6 +600,12 @@ def scripts():
 	fadescreen FADE_TO_BLACK
 	removeobject LOCALID_POX_SILPH_GIOVANNI
 	fadescreen FADE_FROM_BLACK
+	playse SE_BANG
+	call {P}ShutterDown
+	special DrawWholeMapView
+	waitse
+	playse SE_PC_LOGIN
+	msgbox {P}Text_CoreWatched, MSGBOX_DEFAULT
 	releaseall
 	end
 
@@ -596,6 +620,8 @@ Pox_SilphCore::
 	msgbox {P}Text_CoreAsk, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, {P}CoreNo
 	playse SE_PC_OFF
+	call {P}ShutterUp
+	special DrawWholeMapView
 	msgbox {P}Text_Core2, MSGBOX_DEFAULT
 	setflag FLAG_POX_STORY_SILPH
 	closemessage

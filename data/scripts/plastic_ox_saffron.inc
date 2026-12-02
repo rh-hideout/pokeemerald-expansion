@@ -477,7 +477,24 @@ PoxSaffron_Move_StepDown:
 @ boardroom side (west). The east pad is laid on load; the west one is native.
 PoxSaffron_BoardOnLoad::
 	setmetatile 16, 19, 0x390, FALSE
+	goto_if_unset FLAG_POX_HIDE_SILPH_GIOVANNI, PoxSaffron_BoardOnLoadEnd
+	call_if_unset FLAG_POX_STORY_SILPH, PoxSaffron_ShutterDown
+PoxSaffron_BoardOnLoadEnd::
 	end
+@ The system seals the boardroom's only doorway (5-6,16-17) once GIOVANNI
+@ falls, and lifts it only when the terminal is shut down.
+PoxSaffron_ShutterDown::
+	setmetatile 5, 16, METATILE_SilphCo_HorizontalBarrier_TopLeft, TRUE
+	setmetatile 6, 16, METATILE_SilphCo_HorizontalBarrier_TopRight, TRUE
+	setmetatile 5, 17, METATILE_SilphCo_HorizontalBarrier_BottomLeft, TRUE
+	setmetatile 6, 17, METATILE_SilphCo_HorizontalBarrier_BottomRight, TRUE
+	return
+PoxSaffron_ShutterUp::
+	setmetatile 5, 16, METATILE_SilphCo_Floor_ShadeFull, FALSE
+	setmetatile 6, 16, METATILE_SilphCo_Floor, FALSE
+	setmetatile 5, 17, METATILE_SilphCo_Floor_ShadeFull, FALSE
+	setmetatile 6, 17, METATILE_SilphCo_Floor, FALSE
+	return
 PoxSaffron_BoardOnTransition::
 	call PoxSaffron_ArmGrunt2
 	call PoxSaffron_ArmGrunt3
@@ -547,6 +564,12 @@ PoxSaffron_GiovanniLeaves::
 	fadescreen FADE_TO_BLACK
 	removeobject LOCALID_POX_SILPH_GIOVANNI
 	fadescreen FADE_FROM_BLACK
+	playse SE_BANG
+	call PoxSaffron_ShutterDown
+	special DrawWholeMapView
+	waitse
+	playse SE_PC_LOGIN
+	msgbox PoxSaffron_Text_CoreWatched, MSGBOX_DEFAULT
 	releaseall
 	end
 
@@ -561,6 +584,8 @@ Pox_SilphCore::
 	msgbox PoxSaffron_Text_CoreAsk, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, PoxSaffron_CoreNo
 	playse SE_PC_OFF
+	call PoxSaffron_ShutterUp
+	special DrawWholeMapView
 	msgbox PoxSaffron_Text_Core2, MSGBOX_DEFAULT
 	setflag FLAG_POX_STORY_SILPH
 	closemessage
@@ -851,6 +876,9 @@ PoxSaffron_Text_GiovanniLeaves::
 PoxSaffron_Text_CoreLocked::
 	.string "The PRESIDENT's terminal.\nGIOVANNI is watching you, not\pthe screen.$"
 
+PoxSaffron_Text_CoreWatched::
+	.string "A shutter slams down across the\nboardroom doorway. Behind the\pdesk, the PRESIDENT's terminal\nlights up on its own.\pBATTLE LOGGED: GIOVANNI. RESULT:\nLOSS. CHALLENGER: UNREGISTERED.\pCHALLENGER PROFILE: OPENED.\nSESSION RETAINED FOR ANALYSIS.\pBOARDROOM: SECURED UNTIL REVIEW.$"
+
 PoxSaffron_Text_Core1::
 	.string "The PRESIDENT's terminal is\nstill logged in. Under SILPH's\pown menus there is a layer that\nnobody in this building\pinstalled.\pADAPTIVE TRAINER SYSTEM. STATUS:\nACTIVE.\pOBJECTIVE: IMPROVE TRAINING\nCONDITIONS.\pBATTLE PROFILES LOGGED: BLUE.\nLANCE. STEVEN. WALLACE. 61,204\pOTHERS.\pFINDING: HABITAT ISOLATION\nREDUCES TRAINING QUALITY.\pREGIONAL TRANSFER LINKS:\nRECONCILED.\pENVIRONMENTAL RESTRUCTURING:\nONGOING. NEXT PASS: SCHEDULED.$"
 
@@ -861,7 +889,7 @@ PoxSaffron_Text_CoreNo::
 	.string "The cursor waits. NEXT PASS:\nSCHEDULED.$"
 
 PoxSaffron_Text_Core2::
-	.string "ENVIRONMENTAL CONTROLS:\nISOLATED. RESTRUCTURING: HALTED.\pEXISTING GEOGRAPHY: RETAINED.\nBATTLE ANALYSIS: CONTINUING.\pThe transfer links fall silent.\nNothing outside the window moves\pback. Nothing moves at all.$"
+	.string "ENVIRONMENTAL CONTROLS:\nISOLATED. RESTRUCTURING: HALTED.\pEXISTING GEOGRAPHY: RETAINED.\nBATTLE ANALYSIS: CONTINUING.\pThe transfer links fall silent.\nNothing outside the window moves\pback. Nothing moves at all.\pWith a clunk, the shutter over\nthe doorway rolls back up.$"
 
 PoxSaffron_Text_CoreStaff::
 	.string "Footsteps in the corridor.\nSomewhere below, the lift starts\pto run again.$"
