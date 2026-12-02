@@ -119,3 +119,29 @@ DOUBLE_BATTLE_TEST("Download raises Sp.Attack if enemies have lower total Sp. De
         EXPECT_MUL_EQ(results[0].damage, Q_4_12(1.5), results[1].damage);
     }
 }
+
+SINGLE_BATTLE_TEST("Download activates when Skill Swapped to another target")
+{
+    GIVEN {
+        PLAYER(SPECIES_WOBBUFFET) { Defense(1); SpDefense(2); };
+        OPPONENT(SPECIES_PORYGON_Z) { Ability(ABILITY_DOWNLOAD); Defense(1); SpDefense(2); }
+    } WHEN {
+        TURN {
+            MOVE(player, MOVE_SKILL_SWAP);
+            MOVE(opponent, MOVE_SKILL_SWAP);
+        }
+    } SCENE {
+        ABILITY_POPUP(opponent, ABILITY_DOWNLOAD);
+        ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponent);
+        MESSAGE("The opposing Porygon-Z's Attack rose!");
+        ABILITY_POPUP(player, ABILITY_DOWNLOAD);
+        ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, player);
+        MESSAGE("Wobbuffet's Attack rose!");
+        ABILITY_POPUP(opponent, ABILITY_DOWNLOAD);
+        ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponent);
+        MESSAGE("The opposing Porygon-Z's Attack rose!");
+    } THEN {
+        EXPECT_EQ(player->statStages[STAT_ATK], DEFAULT_STAT_STAGE + 1);
+        EXPECT_EQ(opponent->statStages[STAT_ATK], DEFAULT_STAT_STAGE + 2);
+    }
+}
