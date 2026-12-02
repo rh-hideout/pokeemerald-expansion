@@ -9,7 +9,7 @@ import textwrap
 from pathlib import Path
 
 BASE = Path(__file__).with_suffix('')
-MEMBERS = ['Wallace', 'Steven', 'LeagueLance', 'Blue', 'Bill']
+MEMBERS = ['Wallace', 'LeagueLance', 'Steven', 'Blue', 'Bill']
 FLAGS = ['FLAG_POX_LEAGUE_' + n.upper() for n in MEMBERS]
 BADGES = [f'FLAG_BADGE{i:02}_GET' for i in range(1, 9)]
 
@@ -136,8 +136,10 @@ def install(read, put):
     # the challenge (and its menu lock) always restarts from the lobby.
     emit('PoxLeague_LobbyLoad::\n\tsetrespawn HEAL_LOCATION_POX_INDIGO\n\tclearflag FLAG_POX_LEAGUE_CHALLENGE\n\tcall PoxLeague_Reset\n\tend')
     put('data/maps/IndigoPlateau_PokemonCenter_hns/scripts.inc','IndigoPlateau_PokemonCenter_hns_MapScripts::\n\tmap_script MAP_SCRIPT_ON_TRANSITION, PoxLeague_LobbyLoad\n\tmap_script MAP_SCRIPT_ON_RESUME, PoxLeague_LobbyResume\n\t.byte 0\n')
-    # Continue from the entry save resumes here without a transition.
-    emit('PoxLeague_LobbyResume::\n\tclearflag FLAG_POX_LEAGUE_CHALLENGE\n\tend')
+    # Continue from the entry save resumes here without a transition. The flag
+    # is only ever saved set by the sign-in desk, so finding it set on resume
+    # means the player reloaded that save mid-run: it counts as a whiteout.
+    emit('PoxLeague_LobbyResume::\n\tgoto_if_unset FLAG_POX_LEAGUE_CHALLENGE, PoxLeague_LobbyResumeDone\n\tincrementgamestat GAME_STAT_WHITEOUTS\n\tclearflag FLAG_POX_LEAGUE_CHALLENGE\nPoxLeague_LobbyResumeDone::\n\tend')
     emit('PoxLeague_Nurse::\n\tlock\n\tfaceplayer\n\tsetrespawn HEAL_LOCATION_POX_INDIGO\n\tcall Common_EventScript_OutOfCenterPartyHeal\n\tmsgbox PoxLeague_Text_Nurse, MSGBOX_DEFAULT\n\trelease\n\tend')
     text('Nurse','Your team is fully rested. I have patched up everyone in this queue today. Good luck in there.')
     emit('PoxLeague_Shop::\n\tlock\n\tfaceplayer\n\tmessage gText_HowMayIServeYou\n\twaitmessage\n\tpokemart PoxLeague_Stock\n\tmsgbox gText_PleaseComeAgain, MSGBOX_DEFAULT\n\trelease\n\tend\n\t.align 2\nPoxLeague_Stock:\n\t.2byte ITEM_FULL_RESTORE\n\t.2byte ITEM_MAX_POTION\n\t.2byte ITEM_HYPER_POTION\n\t.2byte ITEM_REVIVE\n\t.2byte ITEM_FULL_HEAL\n\t.2byte ITEM_ETHER\n\t.2byte ITEM_MAX_REPEL\n\t.2byte ITEM_ULTRA_BALL\n\t.2byte ITEM_NONE')
@@ -151,23 +153,23 @@ def install(read, put):
     emit('PoxLeague_Release::\n\treleaseall\n\tend')
 
     speeches=[
-        'WALLACE: A battle has a beat. I will keep it, and you will have to break it.',
-        'STEVEN: Six strong POKéMON are not a team until each one covers the others.|I will keep my cover up. Find the turn where I have to step out from behind it.',
-        'LANCE: I will not talk long. When the opening comes, commit to it. So will I.',
-        'BLUE: STEVEN kept his wall up. LANCE never let you breathe. I watched both.|I am going to do neither, and you will have to notice which. Let\'s go!',
+        'WALLACE: You shut down the system under SILPH. I spent a long season training against it, and it read my rhythm before I found it. I barely left SOOTOPOLIS while the water around it was changing.|I regret that now. But it made my beat steadier than it has ever been. You will have to break it.',
+        'LANCE: I spent too long sparring with that system. It never tired, and the roads moved while I was busy getting sharper. You were the one out there fixing it.|I will not talk long. When the opening comes, commit to it. So will I.',
+        'STEVEN: Every battle I fought against the system fed its next prediction. It taught me more about cover than any cave did, and I never looked up to see what it was costing the region.|Six strong POKéMON are not a team until each one covers the others. Find the turn where I have to step out from behind mine.',
+        'BLUE: We all trained against the system. That is where the four of us were while you were walking the roads and breaking into SILPH.|LANCE never let you breathe. STEVEN never let you in. I watched both, and I am not copying either. Let\'s go!',
         'CHAMPION BILL would like to battle.'
     ]
     E4_AFTER = {
-        'Wallace': 'WALLACE: The next room is yours. Let your team catch its breath first.',
-        'Steven': 'STEVEN: Go on. The door ahead opened the moment you won.',
-        'LeagueLance': 'LANCE: One room left before the CHAMPION. Steady yourself.',
-        'Blue': 'BLUE: Go on, the CHAMPION is waiting. Don\'t make me regret losing.',
+        'Wallace': 'WALLACE: The next room is yours. Its keeper does not wait for anyone, so let your team catch its breath here.',
+        'LeagueLance': 'LANCE: Go. STEVEN is next, and he plays the long game. Patience will cost you more than it did here.',
+        'Steven': 'STEVEN: The door ahead is open. I will tell you this much: the one who built what we trained against is waiting in the last room.|Who it is, you will see for yourself.',
+        'Blue': 'BLUE: Go on, the CHAMPION is waiting. Out of all of us, nobody put more hours into that system. Don\'t make me regret losing.',
     }
     DEFEAT_LINES = {
-        'Wallace': 'WALLACE: You found the rhythm before I did. It is yours now.',
-        'Steven': 'STEVEN: You covered every seam. I could not find the gap.',
-        'LeagueLance': 'LANCE: You committed first. That was the whole difference.',
-        'Blue': "BLUE: I adapted. You still won. I'll remember that.",
+        'Wallace': 'WALLACE: You found the rhythm before I did. No amount of practice against the system prepared me for that.',
+        'LeagueLance': 'LANCE: You committed first. All those sessions, and you still beat me to it.',
+        'Steven': 'STEVEN: You covered every seam. The system never predicted a team like yours.',
+        'Blue': "BLUE: I adapted. You adapted faster, and you learned it out there, not in a training room.",
         'Bill': "BILL: ...Ha. That's it, then. You won, fair and square.",
     }
     for i,n in enumerate(MEMBERS):

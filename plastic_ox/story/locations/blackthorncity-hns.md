@@ -29,7 +29,7 @@ A 59 × 60 valley city that is the last stop on the northern road: arrived from 
 5. **The one line that must change state.** `Pox_LeagueRoad` at `(25,27)` tells every visitor "The LEAGUE gate is west of ECRUTEAK. Bring all eight BADGES." — including the player who just collected the eighth. Branch it on `FLAG_BADGE08_GET` (and on the seventh badge flag) so the town acknowledges the ending it is standing next to.
 6. **The downhill exit.** The south road (x 20–23) runs straight onto Route 45 through its native HNS map connection (`region_v7.SEAM_TRAILS['blackthorn_route45']`, offset −6). The bottom row carries `PoxRegion_blackthorn_route45_a` triggers that step the player back before the Space Center flag and fall through after it. This is the fast return into the early world and the only exit that is not Meteor Falls.
 
-**Must not:** stage a Rocket appearance, a reactivated machine, or a post-Silph recap; require Bruno before Clair or assume Silph is finished; name Bill or the adaptive system; say "convergence"; tell the player the League gate is Clair's reward rather than the eighth badge's.
+**Must not:** stage a Rocket appearance, a reactivated machine, or a post-Silph recap; require Bruno before Clair or recap Silph (it is always finished by now); name Bill or the adaptive system; say "convergence"; tell the player the League gate is Clair's reward rather than the eighth badge's.
 
 ## Key interactions
 
