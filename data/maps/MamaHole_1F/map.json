@@ -19,8 +19,8 @@
       "x": 10,
       "y": 25,
       "elevation": 0,
-      "dest_map": "MAP_MAMA_DEEP_CAVE_1F",
-      "dest_warp_id": "1"
+      "dest_map": "MAP_ROUTE113",
+      "dest_warp_id": "3"
     }
   ],
   "coord_events": [],
