@@ -608,7 +608,7 @@ static enum CancelerResult CancelerCallSubmove(struct BattleCalcValues *cv)
         if (GetActiveGimmick(cv->battlerAtk) == GIMMICK_Z_MOVE && !IsBattleMoveStatus(calledMove))
             calledMove = GetTypeBasedZMove(calledMove);
         if (cv->moveEffect == EFFECT_COPYCAT && IsMaxMove(calledMove))
-            calledMove = gBattleStruct->dynamax.lastUsedBaseMove;
+            calledMove = gBattleStruct->lastUsedBaseMove;
 
         gBattleStruct->submoveAnnouncement = SUBMOVE_SUCCESS;
         gCalledMove = calledMove;
@@ -1393,7 +1393,7 @@ static enum CancelerResult CancelerMoveFailure(struct BattleCalcValues *cv)
             battleScript = BattleScript_ButItFailed;
         break;
     case EFFECT_BELCH:
-        if (!GetBattlerPartyState(cv->battlerAtk)->ateBerry)
+        if (!GetBattlerPartyState(cv->battlerAtk)->belchActive)
             battleScript = BattleScript_BelchFails;
         break;
     case EFFECT_BEAK_BLAST:
@@ -2227,8 +2227,10 @@ static enum CancelerResult CancelerTargetFailure(struct BattleCalcValues *cv)
 
             if (ShouldSkipFailureCheckOnBattler(cv->battlerDef))
                 continue;
+            if (IsSemiInvulnerable(cv->battlerDef, CHECK_ALL))
+                continue;
 
-            if (!IsSemiInvulnerable(cv->battlerDef, CHECK_ALL) && CanBattlerBounceBackMove(cv))
+            if (CanBattlerBounceBackMove(cv))
             {
                 AddBattlerMoveResultFlag(cv->battlerDef, MOVE_RESULT_FAILED);
                 gLastLandedMoves[cv->battlerDef] = 0;
@@ -2456,7 +2458,11 @@ static enum CancelerResult CancelerMultihitMoves(struct BattleCalcValues *cv)
 
 static enum CancelerResult CancelerSubstitute(struct BattleCalcValues *cv)
 {
+    enum MoveTarget moveTarget = GetBattlerMoveTargetType(cv->battlerAtk, cv->move);
+
     if (!cv->isStatusMove
+     || moveTarget == TARGET_OPPONENTS_FIELD
+     || moveTarget == TARGET_FIELD
      || IsStatChangeMove(cv->battlerAtk, cv->move)
      || (cv->moveEffect == EFFECT_TRANSFORM && GetConfig(B_TRANSFORM_SUBSTITUTE_FAIL) < GEN_5))
         return CANCELER_RESULT_SUCCESS;
@@ -4346,7 +4352,8 @@ static enum MoveEndResult MoveEndDamagedEffectsBlock(struct BattleCalcValues *cv
                 {
                     gBattleScripting.battler = battlerDef;
                     gLastUsedItem = gBattleMons[battlerDef].item;
-                    GetBattlerPartyState(battlerDef)->ateBerry = TRUE;
+                    GetBattlerPartyState(battlerDef)->belchActive = TRUE;
+                    gSpecialStatuses[battlerDef].ateBerry = TRUE;
                     gSpecialStatuses[battlerDef].berryReducedMessagePrinted = TRUE;
                     BattleScriptCall(BattleScript_BerryReduceDmg);
                     result = MOVEEND_RESULT_RUN_SCRIPT;
@@ -4585,7 +4592,7 @@ static enum MoveEndResult MoveEndUpdateLastMoves(struct BattleCalcValues *cv)
             {
                 gLastUsedMove = cv->move;
                 if (IsMaxMove(cv->move))
-                    gBattleStruct->dynamax.lastUsedBaseMove = gBattleStruct->dynamax.baseMoves[cv->battlerAtk];
+                    gBattleStruct->lastUsedBaseMove = gBattleStruct->baseMoves[cv->battlerAtk];
             }
 
             if (cv->battlerAtk == battlerDef || IsBattlerMoveResultSet(battlerDef, MOVE_RESULT_NOT_TARGETED))
@@ -6026,9 +6033,11 @@ static enum MoveEndResult MoveEndClearBits(struct BattleCalcValues *cv)
         RestoreAttacker();
         RestoreTarget();
         gBattleStruct->bouncedMoveIsUsed = FALSE;
-        gBattleScripting.moveendState = MOVEEND_BOUNCED_MOVE;
         for (enum BattlerId battler = B_BATTLER_0; battler < gBattlersCount; battler++)
+        {
             gBattleStruct->moveResultFlags[battler] = gBattleStruct->savedMoveResultFlags[battler];
+        }
+        gBattleScripting.moveendState = MOVEEND_BOUNCED_MOVE;
         return MOVEEND_RESULT_RUN_SCRIPT;
     }
 
