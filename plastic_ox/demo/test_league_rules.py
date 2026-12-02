@@ -5,7 +5,6 @@ import struct
 from test_league import (prepare, start_battle, finish_battle, settle, current,
                          trainer_flag, save_continue, shot, MEMBERS, FLAGS, BADGES,
                          ROOT, K, Geometry, navigate, GATE)
-from test_sudowoodo_v1 import pocket, bag, POCKET_ITEMS
 
 
 def ordering():
@@ -31,30 +30,35 @@ def ordering():
         print('PASS: actual '+str(order)+' battles/callbacks, gate denies seventh badge and accepts eighth without Silph',flush=True)
 
 
-def bag_use():
-    g=prepare(('PlasticOx_StevenRoom',6,11));g.flag(FLAGS[0],True)
-    mon=g.syms['gParties'];stride=g.sizes['gParties']//24
-    g.write(mon+stride-14,1,2)
-    slots,count=pocket(g,POCKET_ITEMS)
-    xor=next(g.u16(slots+4*j+2) for j in range(count) if g.u16(slots+4*j)==0)
-    g.write(slots,28,2);g.write(slots+2,1^xor,2)
-    # Open the actual Start menu and choose Bag using its populated action list.
+MENU_ACTION_BAG,MENU_ACTION_SAVE=2,5
+
+
+def start_actions(g):
     g.tap(K.KEY_START,wait=60)
     actions=g.syms['sCurrentStartMenuActions'];num=g.u8(g.syms['sNumStartMenuActions'])
-    index=next(i for i in range(num) if g.u8(actions+i)==2)
-    for _ in range(index):g.tap(K.KEY_DOWN,wait=12)
-    g.tap(K.KEY_A,wait=90)
-    pos=g.syms['gBagPosition']
-    # The fixture has no earlier bag visit: Items, cursor zero is the default.
-    assert g.u8(pos+5)==0
-    g.tap(K.KEY_A,wait=30);g.tap(K.KEY_A,wait=90);g.tap(K.KEY_A,wait=90)
-    for _ in range(10):g.tap(K.KEY_A,wait=12)
-    assert g.u16(mon+stride-14)>1,('potion did not heal',g.u16(mon+stride-14))
-    assert bag(g,28,POCKET_ITEMS)==0
-    shot(g,'between_battles_potion')
-    for _ in range(20):g.tap(K.KEY_B,wait=20)
-    assert current(g)=='PlasticOx_StevenRoom' and g.flag(FLAGS[0])
-    print('PASS: Start → Bag → Potion → party use between League fights consumes one item and heals',flush=True)
+    out={g.u8(actions+i) for i in range(num)}
+    g.tap(K.KEY_B,wait=30)
+    return out
+
+
+def challenge_rules():
+    # The Gym Guy signs the player in, force-saves in the lobby, then locks
+    # the field Bag and Save for the whole run.
+    g=prepare(('IndigoPlateau_PokemonCenter_hns',32,4))
+    assert MENU_ACTION_BAG in start_actions(g)
+    g.tap(K.KEY_UP,hold=2,wait=12);g.tap(K.KEY_A,wait=20);settle(g)
+    assert current(g)=='PlasticOx_WallaceRoom',g.describe()
+    assert g.flag('FLAG_POX_LEAGUE_CHALLENGE')
+    acts=start_actions(g)
+    assert MENU_ACTION_BAG not in acts and MENU_ACTION_SAVE not in acts,acts
+    shot(g,'challenge_start_menu')
+    # Soft reset mid-run: Continue returns to the entry save in the lobby.
+    g.core.reset();g.frame(400);g.tap(K.KEY_START,wait=100);g.tap(K.KEY_A,wait=500)
+    assert current(g)=='IndigoPlateau_PokemonCenter_hns',g.describe()
+    assert not g.flag('FLAG_POX_LEAGUE_CHALLENGE')
+    acts=start_actions(g)
+    assert MENU_ACTION_BAG in acts and MENU_ACTION_SAVE in acts,acts
+    print('PASS: Gym Guy entry force-saves; Bag and Save hidden in challenge; reset resumes in lobby unlocked',flush=True)
 
 
 def ledges():
@@ -131,4 +135,4 @@ def ordinary_game_clear():
 
 
 if __name__=='__main__':
-    ordering();bag_use();ledges();sight();entry_and_doors();ordinary_game_clear()
+    ordering();challenge_rules();ledges();sight();entry_and_doors();ordinary_game_clear()

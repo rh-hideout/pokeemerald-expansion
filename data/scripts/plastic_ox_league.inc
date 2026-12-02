@@ -230,7 +230,12 @@ PoxLeague_Reset::
 
 PoxLeague_LobbyLoad::
 	setrespawn HEAL_LOCATION_POX_INDIGO
+	clearflag FLAG_POX_LEAGUE_CHALLENGE
 	call PoxLeague_Reset
+	end
+
+PoxLeague_LobbyResume::
+	clearflag FLAG_POX_LEAGUE_CHALLENGE
 	end
 
 PoxLeague_Nurse::
@@ -295,7 +300,7 @@ PoxLeague_Welcome::
 	end
 
 PoxLeague_Text_Welcome::
-	.string "The PC is beside the healing\ncounter, and the shop is on the\lleft. The official in the\lnortheast signs you in.\pBag items work between matches.\nInside, the doors only open\lforward, and a loss starts the\lchallenge again from here.$"
+	.string "The PC is beside the healing\ncounter, and the shop is on the\lleft. The official in the\lnortheast signs you in.\pOnce you are signed in, nobody\ntouches a bag or reorders a\lteam, and a loss starts the\lchallenge again from here.$"
 
 PoxLeague_WelcomeCleared::
 	msgbox PoxLeague_Text_WelcomeCleared, MSGBOX_DEFAULT
@@ -321,20 +326,28 @@ PoxLeague_EntryAnswer::
 	goto_if_eq VAR_RESULT, NO, PoxLeague_Release
 	setrespawn HEAL_LOCATION_POX_INDIGO
 	call PoxLeague_Reset
+	setflag FLAG_POX_LEAGUE_CHALLENGE
+	msgbox PoxLeague_Text_EntrySave, MSGBOX_DEFAULT
+	call Common_EventScript_SaveGame
+	playse SE_SAVE
+	waitse
 	warp MAP_PLASTIC_OX_WALLACE_ROOM, 6, 11
 	waitstate
 	releaseall
 	end
 
 PoxLeague_Text_Entry::
-	.string "Eight BADGES verified. Four\nmatches, then the CHAMPION. Your\lbag goes in with you; nothing\lelse does.\pIf you fall, the book opens\nagain and we start from the top.\lThat is the rule, not a\lpunishment.\pShall I sign you in?$"
+	.string "Yo! Champ in the making! Eight\nBADGES, I counted. Four matches,\lthen the CHAMPION.\pInside, your bag stays shut and\nyour team stays in the order it\lwalks in. No swaps, no saves.\pLose once and you start over\nfrom this lobby. Shall I sign\lyou in?$"
+
+PoxLeague_Text_EntrySave::
+	.string "Then I will record your progress\nhere. This is your last save\luntil it is over.$"
 
 PoxLeague_EntryCleared::
 	msgbox PoxLeague_Text_EntryCleared, MSGBOX_YESNO
 	goto PoxLeague_EntryAnswer
 
 PoxLeague_Text_EntryCleared::
-	.string "Your name is already in the HALL\nbook. The challenge still runs\lin full: four matches, then the\lCHAMPION.\pShall I sign you in again?$"
+	.string "Yo, CHAMPION! Same rules as last\ntime: bag shut, team order\llocked, one save at this desk.\pShall I sign you in again?$"
 
 PoxLeague_Release::
 	releaseall
@@ -625,6 +638,7 @@ PoxLeague_BillAfter::
 	goto_if_set FLAG_SYS_GAME_CLEAR, PoxLeague_BillAgain
 	msgbox PoxLeague_Text_BillAfter, MSGBOX_DEFAULT
 PoxLeague_BillToHall::
+	clearflag FLAG_POX_LEAGUE_CHALLENGE
 	warp MAP_PLASTIC_OX_HALL_OF_FAME, 7, 12
 	waitstate
 	releaseall
