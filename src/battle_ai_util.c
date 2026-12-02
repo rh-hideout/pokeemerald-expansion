@@ -190,7 +190,7 @@ bool32 AI_RandLessThan(u32 val)
 // The correct functionality of the flag is only guaranteed if it's applied on all trainers
 bool32 HasAnyTrainerAiFlag(u64 flag)
 {
-    for (enum BattlerId battler = 0; battler < MAX_BATTLERS_COUNT; battler++)
+    for (enum BattlerId battler = 0; battler < gBattlersCount; battler++)
     {
         if (gAiThinkingStruct->aiFlags[battler] & flag)
             return TRUE;
@@ -204,6 +204,14 @@ bool32 HasTrainerAiFlag(enum BattlerId battler, u64 flag)
     if (gAiThinkingStruct->aiFlags[battler] & flag)
         return TRUE;
     return FALSE;
+}
+
+bool32 IsAiBattlerAware(enum BattlerId battlerId)
+{
+    if (HasAnyTrainerAiFlag(AI_FLAG_OMNISCIENT))
+        return TRUE;
+
+    return BattlerHasAi(battlerId);
 }
 
 bool32 IsBattlerPredictedToSwitch(enum BattlerId battler)
@@ -1777,7 +1785,7 @@ enum Ability AI_DecideKnownAbilityForTurn(enum BattlerId battlerId)
         return gBattleMons[battlerId].volatiles.overwrittenAbility;
 
     // The AI knows its own ability, and omniscience handling
-    if (BattlerHasAi(battlerId) || HasAnyTrainerAiFlag(AI_FLAG_OMNISCIENT) || (HasAnyTrainerAiFlag(AI_FLAG_ASSUME_STAB) && ASSUME_STAB_SEES_ABILITY) || HasAnyTrainerAiFlag(AI_FLAG_ABILITY_OMNISCIENCE))
+    if (IsAiBattlerAware(battlerId) || (HasAnyTrainerAiFlag(AI_FLAG_ASSUME_STAB) && ASSUME_STAB_SEES_ABILITY) || HasAnyTrainerAiFlag(AI_FLAG_ABILITY_OMNISCIENCE))
         return knownAbility;
 
     // Check neutralizing gas, gastro acid
@@ -1818,7 +1826,7 @@ enum HoldEffect AI_DecideHoldEffectForTurn(enum BattlerId battlerId)
     if (gBattleMons[battlerId].item == ITEM_NONE) // Failsafe for when user recorded an item but it was consumed
         return holdEffect;
 
-    if (!BattlerHasAi(battlerId) && !HasAnyTrainerAiFlag(AI_FLAG_OMNISCIENT) && !HasAnyTrainerAiFlag(AI_FLAG_ITEM_OMNISCIENCE))
+    if (!IsAiBattlerAware(battlerId) && !HasAnyTrainerAiFlag(AI_FLAG_ITEM_OMNISCIENCE))
         holdEffect = GetRecordedPartyMonData(battlerId)->holdEffect;
     else
         holdEffect = GetBattlerHoldEffectIgnoreNegation(battlerId);
@@ -2565,7 +2573,7 @@ bool32 CanIndexMoveFaintTarget(enum BattlerId battlerAtk, enum BattlerId battler
 
 enum Move *GetMovesArray(enum BattlerId battler)
 {
-    if (BattlerHasAi(battler) || BattlerHasAi(GetPartnerBattler(battler)) || HasAnyTrainerAiFlag(AI_FLAG_OMNISCIENT) || HasAnyTrainerAiFlag(AI_FLAG_MOVE_OMNISCIENCE))
+    if (IsAiBattlerAware(battler) || IsAiBattlerAware(GetPartnerBattler(battler)) || HasAnyTrainerAiFlag(AI_FLAG_MOVE_OMNISCIENCE))
         return gBattleMons[battler].moves;
     else
         return gBattleHistory->usedMoves[battler];

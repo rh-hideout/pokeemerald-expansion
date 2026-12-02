@@ -107,6 +107,7 @@ enum Ability AI_GetMoldBreakerSanitizedAbility(enum BattlerId battlerAtk, enum A
 u32 AI_GetDamage(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum MoveSlot moveIndex, enum DamageCalcContext calcContext, struct AiLogicData *aiData);
 bool32 HasAnyTrainerAiFlag(u64 flag);
 bool32 HasTrainerAiFlag(enum BattlerId battler, u64 flag);
+bool32 IsAiBattlerAware(enum BattlerId battlerId);
 bool32 ShouldRecordStatusMove(enum Move move);
 void SaveBattlerData(enum BattlerId battlerId);
 void SetBattlerData(enum BattlerId battlerId);

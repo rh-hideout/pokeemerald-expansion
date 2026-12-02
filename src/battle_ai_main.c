@@ -466,7 +466,7 @@ static void SetAllyMove(u32 battler)
     enum BattlerId partnerBattler = GetPartnerBattler(battler);
     gAiLogicData->partnerMove = MOVE_NONE; // Make sure no garbage is stored for simulation
 
-    if (!IsBattlerAlive(partnerBattler) || !HasAnyTrainerAiFlag(AI_FLAG_OMNISCIENT))
+    if (!IsBattlerAlive(partnerBattler) || !IsAiBattlerAware(partnerBattler))
     {
         gAiLogicData->partnerMove = MOVE_NONE;
     }
@@ -3049,7 +3049,7 @@ static s32 AI_CheckBadMove(enum BattlerId battlerAtk, enum BattlerId battlerDef,
         break;
     case EFFECT_SUCKER_PUNCH:
         if ((HasMoveWithCategory(battlerDef, DAMAGE_CATEGORY_STATUS) && RandomPercentage(RNG_AI_SUCKER_PUNCH, SUCKER_PUNCH_CHANCE)) // Player has a status move
-        || (IsBattleMoveStatus(incomingMove) && RandomPercentage(RNG_AI_SUCKER_PUNCH, SUCKER_PUNCH_PREDICTION_CHANCE) && (HasTrainerAiFlag(battlerAtk, AI_FLAG_PREDICT_MOVE))) // AI actively predicting incoming status move
+        || (IsBattleMoveStatus(incomingMove) && RandomPercentage(RNG_AI_SUCKER_PUNCH, SUCKER_PUNCH_PREDICTION_CHANCE) && HasTrainerAiFlag(battlerAtk, AI_FLAG_PREDICT_MOVE)) // AI actively predicting incoming status move
         || AI_IsSlower(battlerAtk, battlerDef, move, predictedMove, CONSIDER_PRIORITY)) // Opponent going first
             ADJUST_SCORE(-10);
         break;
