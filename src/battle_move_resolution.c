@@ -2525,6 +2525,9 @@ static bool32 CanRedirectToPartner(enum BattlerId battlerAtk, enum BattlerId bat
 {
     enum BattlerId partner = GetPartnerBattler(battlerDef);
 
+    if (GetConfig(B_COMMANDER) >= GEN_CHAMPIONS && gBattleStruct->battlerState[battlerDef].commandingDondozo == TRUE)
+        return TRUE;
+
     if (GetBattlerMoveTargetType(battlerAtk, move) != TARGET_SMART)
         return FALSE;
 

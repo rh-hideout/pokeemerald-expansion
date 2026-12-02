@@ -8109,6 +8109,7 @@ void BS_SwitchinAbilities(void)
     NATIVE_ARGS(u8 battler);
     enum BattlerId battler = GetBattlerForBattleScript(cmd->battler);
     enum Ability ability = GetBattlerAbility(battler);
+    DebugPrintf("skill swap battler: %d", battler);
     gBattlescriptCurrInstr = cmd->nextInstr;
     if (AbilityBattleEffects(ABILITYEFFECT_TERA_SHIFT, battler, ability, MOVE_NONE, TRUE)
      || AbilityBattleEffects(ABILITYEFFECT_NEUTRALIZINGGAS, battler, ability, MOVE_NONE, TRUE)

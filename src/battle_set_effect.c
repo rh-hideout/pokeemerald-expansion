@@ -879,6 +879,9 @@ static void HandleSetEffectOrderUp(struct BattleCalcValues *cv, struct SetEffect
         break;
     }
 
+    if (GetConfig(B_COMMANDER) >= GEN_CHAMPIONS && !gBattleStruct->battlerState[GetPartnerBattler(se->effectBattler)].commandingDondozo)
+        commanderAffected = FALSE;
+
     if (commanderAffected)
     {
         SetStatChange(se->effectBattler, stat, 1);
