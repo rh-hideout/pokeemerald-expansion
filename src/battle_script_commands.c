@@ -891,13 +891,6 @@ static void Cmd_attackcanceler(void)
     assertf(gBattlerAttacker < MAX_BATTLERS_COUNT, "invalid gBattlerAttacker: %d\nmove: %S", gBattlerAttacker, GetMoveName(gCurrentMove));
     assertf(gBattlerTarget < MAX_BATTLERS_COUNT, "invalid gBattlerTarget: %d\nmove: %S", gBattlerTarget, GetMoveName(gCurrentMove));
 
-    if (gBattleStruct->battlerState[gBattlerAttacker].usedEjectItem)
-    {
-        gBattleStruct->battlerState[gBattlerAttacker].usedEjectItem = FALSE;
-        gCurrentActionFuncId = B_ACTION_TRY_FINISH;
-        return;
-    }
-
     if (gBattleOutcome != 0)
     {
         gCurrentActionFuncId = B_ACTION_FINISHED;
