@@ -4140,6 +4140,7 @@ static void HandleTurnActionSelectionState(void)
                 MmHeapMark(MM_HEAP_DECISION_END);
             // fallthrough
         case STATE_BEFORE_ACTION_CHOSEN: // Choose an action.
+            ShowWeatherIndicator(B_INSTANT_WEATHER_INDICATORS);
             gBattleStruct->monToSwitchIntoId[battler] = PARTY_SIZE;
             if (gBattleTypeFlags & BATTLE_TYPE_MULTI
                 || (position & BIT_FLANK) == B_FLANK_LEFT
@@ -4633,6 +4634,7 @@ static void HandleTurnActionSelectionState(void)
     // Check if everyone chose actions.
     if (gBattleCommunication[ACTIONS_CONFIRMED_COUNT] == gBattlersCount)
     {
+        HideWeatherIndicator(B_INSTANT_WEATHER_INDICATORS);
         RecordedBattle_CheckMovesetChanges(B_RECORD_MODE_RECORDING);
 
         if (WILD_DOUBLE_BATTLE
