@@ -153,22 +153,22 @@ def install(read, put):
     emit('PoxLeague_Release::\n\treleaseall\n\tend')
 
     speeches=[
-        'WALLACE: For a long season I trained against an opponent that read my rhythm before I found it. I barely left SOOTOPOLIS while the water around it was changing.|I regret that now. But it made my beat steadier than it has ever been. You will have to break it.',
-        'LANCE: I spent too long sparring with something that never tired. The roads moved while I was busy getting sharper.|I will not talk long. When the opening comes, commit to it. So will I.',
-        'STEVEN: Every battle I fought in that program fed its next prediction. It taught me more about cover than any cave did.|Six strong POKéMON are not a team until each one covers the others. Find the turn where I have to step out from behind mine.',
-        'BLUE: We all trained against it. That is where the four of us were while you were out walking the roads.|LANCE never let you breathe. STEVEN never let you in. I watched both, and I am not copying either. Let\'s go!',
+        'WALLACE: You shut down the system under SILPH. I spent a long season training against it, and it read my rhythm before I found it. I barely left SOOTOPOLIS while the water around it was changing.|I regret that now. But it made my beat steadier than it has ever been. You will have to break it.',
+        'LANCE: I spent too long sparring with that system. It never tired, and the roads moved while I was busy getting sharper. You were the one out there fixing it.|I will not talk long. When the opening comes, commit to it. So will I.',
+        'STEVEN: Every battle I fought against the system fed its next prediction. It taught me more about cover than any cave did, and I never looked up to see what it was costing the region.|Six strong POKéMON are not a team until each one covers the others. Find the turn where I have to step out from behind mine.',
+        'BLUE: We all trained against the system. That is where the four of us were while you were walking the roads and breaking into SILPH.|LANCE never let you breathe. STEVEN never let you in. I watched both, and I am not copying either. Let\'s go!',
         'CHAMPION BILL would like to battle.'
     ]
     E4_AFTER = {
         'Wallace': 'WALLACE: The next room is yours. Its keeper does not wait for anyone, so let your team catch its breath here.',
         'LeagueLance': 'LANCE: Go. STEVEN is next, and he plays the long game. Patience will cost you more than it did here.',
         'Steven': 'STEVEN: The door ahead is open. I will tell you this much: the one who built what we trained against is waiting in the last room.|Who it is, you will see for yourself.',
-        'Blue': 'BLUE: Go on, the CHAMPION is waiting. Out of all of us, nobody put more hours into that program. Don\'t make me regret losing.',
+        'Blue': 'BLUE: Go on, the CHAMPION is waiting. Out of all of us, nobody put more hours into that system. Don\'t make me regret losing.',
     }
     DEFEAT_LINES = {
-        'Wallace': 'WALLACE: You found the rhythm before I did. No amount of practice against a machine prepared me for that.',
+        'Wallace': 'WALLACE: You found the rhythm before I did. No amount of practice against the system prepared me for that.',
         'LeagueLance': 'LANCE: You committed first. All those sessions, and you still beat me to it.',
-        'Steven': 'STEVEN: You covered every seam. It never predicted a team like yours.',
+        'Steven': 'STEVEN: You covered every seam. The system never predicted a team like yours.',
         'Blue': "BLUE: I adapted. You adapted faster, and you learned it out there, not in a training room.",
         'Bill': "BILL: ...Ha. That's it, then. You won, fair and square.",
     }

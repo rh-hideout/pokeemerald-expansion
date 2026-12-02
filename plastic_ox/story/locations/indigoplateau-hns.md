@@ -29,7 +29,7 @@ The last dry mile: the player crests the north end of `PlasticOx_VictoryRoad` at
 5. **Champion Bill — reveal-ladder step 17.** `PlasticOx_BillRoom`, `(6,5)`, `PoxLeague_Bill`, gated on the previous four flags. The banner line must be the flat announcement *CHAMPION BILL would like to battle* — no speech before it. Only `PoxLeague_Text_BillAfter` (which runs after the win and immediately warps to the Hall) is allowed to connect him to the transfer network and the adaptive system, and it must land as a confession of consequence, not a plan.
 6. **The record.** `PlasticOx_HallOfFame`'s frame table fires `PoxLeague_Hall` on `VAR_TEMP_1 == 0`: Hall of Fame effect, `setrespawn`, `GameClear`, which sets `FLAG_SYS_GAME_CLEAR` and opens the Lavender south ferry. Bill's body at `(6,7)` (`PoxLeague_HallGuide`) speaks one line afterwards.
 
-**Must not:** let any League staff member explain the convergence, Silph, the Weather Institute, or Bill's infrastructure before the Champion battle is won; make the Elite Four villains or conspirators; let Team Rocket appear; open Lavender south inside this node (only `FLAG_SYS_GAME_CLEAR` downstream of `GameClear` does that); turn the plateau into a temple, a ruin, or a mystery.
+**Must not:** let any League staff member explain the convergence, the Weather Institute, or Bill's infrastructure before the Champion battle is won; make the Elite Four villains or conspirators; let Team Rocket appear; open Lavender south inside this node (only `FLAG_SYS_GAME_CLEAR` downstream of `GameClear` does that); turn the plateau into a temple, a ruin, or a mystery.
 
 ## Key interactions
 
@@ -56,7 +56,7 @@ The last dry mile: the player crests the north end of `PlasticOx_VictoryRoad` at
 - **League staff speak in procedure.** Queue, badges verified, bag items, where the counter is. They are not awed by the player; they are near the end of a shift.
 - **The attendant** is a driver with a timetable: wind, light, the last descent, who is still up on the ridge. She is the only person on the map who talks about the weather as a job.
 - **The official** is a registrar. He counts, he confirms, he records outcomes. When the player loses, he does not comfort — he re-opens the book.
-- **The Elite Four** each own one idea and should not borrow each other's: Wallace rhythm, Steven coverage, Lance commitment, Blue observation. Each member trained against the adaptive system instead of helping while the region moved, and says so in plain training terms ("that program", "sessions"), never "the system" or "convergence". They know Bill built it and never name him; STEVEN's after line points to the last room. Lines must read correctly whether or not Silph is done.
+- **The Elite Four** each own one idea and should not borrow each other's: Wallace rhythm, Steven coverage, Lance commitment, Blue observation. Each member trained against the adaptive system instead of helping while the region moved, and says so openly: Silph is always resolved before the League, so they may say "the system" and "Silph". They know Bill built it and never name him; STEVEN's after line points to the last room. Never "convergence".
 - **Bill before the battle** is ordinary, slightly awkward, pleased to see a face from the road — the Sea Cottage neighbour, not a boss. **Bill after** is precise, tired, and speaks in causes and consequences.
 - After `FLAG_SYS_GAME_CLEAR`, the building's register drops: staff talk about closing up, and nobody re-explains the rules.
 
@@ -70,7 +70,7 @@ The last dry mile: the player crests the north end of `PlasticOx_VictoryRoad` at
 
 > BILL: I built the foundations everyone trains on. Then the thing I built started moving ground I never touched. I have wanted to say that to someone who walked here.
 
-- **Do not:** name Silph, the Weather Institute, or the adaptive system before the Champion is beaten; give Bill a villain's diction; let the Elite Four hint at a conspiracy; use "convergence"; explain why the plateau is where it is; write a heroic send-off in the Hall.
+- **Do not:** let staff name the Weather Institute or Bill's role before the Champion is beaten (the Elite Four may mention Silph and the system); give Bill a villain's diction; let the Elite Four hint at a conspiracy; use "convergence"; explain why the plateau is where it is; write a heroic send-off in the Hall.
 
 ## Inspiration
 
