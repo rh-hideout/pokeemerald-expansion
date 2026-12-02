@@ -6414,11 +6414,9 @@ static inline u32 CalcMoveBasePower(struct DamageContext *ctx)
     case EFFECT_ELECTRO_BALL:
         {
             u32 targetSpeed = GetBattlerTotalSpeedStat(battlerDef, ctx->abilities[battlerDef], ctx->holdEffects[battlerDef]);
-            if (targetSpeed == 0)
-            {
-                basePower = 40;
-            }
-            else
+
+            basePower = 40;
+            if (targetSpeed != 0)
             {
                 speed = GetBattlerTotalSpeedStat(battlerAtk, ctx->abilities[battlerAtk], ctx->holdEffects[battlerAtk]) / targetSpeed;
                 if (speed >= ARRAY_COUNT(sSpeedDiffPowerTable))
@@ -6430,11 +6428,9 @@ static inline u32 CalcMoveBasePower(struct DamageContext *ctx)
     case EFFECT_GYRO_BALL:
         {
             u32 attackerSpeed = GetBattlerTotalSpeedStat(battlerAtk, ctx->abilities[battlerAtk], ctx->holdEffects[battlerAtk]);
-            if (attackerSpeed == 0)
-            {
-                basePower = 1;
-            }
-            else
+
+            basePower = 1;
+            if (attackerSpeed != 0)
             {
                 basePower = ((25 * GetBattlerTotalSpeedStat(battlerDef, ctx->abilities[ctx->battlerDef], ctx->holdEffects[ctx->battlerDef])) / attackerSpeed) + 1;
                 if (basePower > 150)
