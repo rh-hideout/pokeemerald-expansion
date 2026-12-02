@@ -3197,7 +3197,7 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
             }
             break;
         case ABILITY_PRESSURE:
-            if (shouldAbilityTrigger)
+            if (B_ANNOUNCE_PRESSURE && shouldAbilityTrigger)
             {
                 gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_SWITCHIN_PRESSURE;
                 BattleScriptCall(BattleScript_SwitchInAbilityMsg);
