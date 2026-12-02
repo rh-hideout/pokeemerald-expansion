@@ -133,7 +133,7 @@ CHECKPOINTS = [
                                 ["MAP_ROUTE34_HNS", "MAP_ROUTE115"]),  # Silph; Saffron -> Route 34 -> Route 115
     ("blackthorn",  "OU",   60, ["gPoxUUDarkCaveNorthSideHns#"], []),  # Clair; Dark Cave north half (UU Lv 33-37)
     ("victoryroad", "OU",   60, [], []),
-    ("league",      "OU",   62, [], []),          # Wallace, Steven, Lance
+    ("league",      "OU",   62, [], []),          # Wallace, Lance, Steven
     ("postgame",    "OU",   64, [], []),          # Blue, Bill
 ]
 

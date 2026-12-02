@@ -102,7 +102,7 @@ No final test selects zero crossings or suppresses a failing assertion.
   are unchanged. The global upward level scaling and held-item restoration are
   preserved; Basic Trainer/Smart Switching/PP Stall Prevention remain configured
   fallback flags, not the active policy during these ordinary singles.
-- Wallace → Steven → Lance → Blue → Bill progresses via opened forward doors;
+- Wallace → Lance → Steven → Blue → Bill progresses via opened forward doors;
   HP, burn and depleted PP carry between fights; consumed held items restore.
   Normal Bag-menu Potion use succeeds. All five injected losses take the normal
   blackout/nurse path, clear temporary progression, and restart at Wallace.

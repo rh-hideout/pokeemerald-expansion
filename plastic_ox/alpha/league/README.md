@@ -25,7 +25,7 @@ regional topology v7 remain authoritative elsewhere.
 - Existing `IndigoPlateau_hns` exterior and Pokémon Center are retained.
   The lobby retains its working PC metatile, gets a shop and League official,
   and uses a fixed exterior exit instead of an uninitialized dynamic warp.
-- Wallace, Steven, Lance and Blue reuse Emerald's Sidney/Phoebe/Glacia/Drake
+- Wallace, Lance, Steven and Blue reuse Emerald's Sidney/Phoebe/Glacia/Drake
   rooms, with their proper character sprites. Bill reuses the Champion room
   and Bill's existing overworld sprite. Hall of Fame reuses Emerald's layout.
   Bill uses the existing FRLG Scientist battle portrait; no Bill battle portrait

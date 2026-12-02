@@ -752,8 +752,8 @@ The playable implementation, fixed League rosters, challenge rules and verificat
 The Elite Four remain:
 
 1. **Wallace**
-2. **Steven**
-3. **Lance**
+2. **Lance**
+3. **Steven**
 4. **Blue**
 
 They are not villains. They are among the strongest Trainers who trained against the adaptive system.
