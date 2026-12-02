@@ -6160,16 +6160,37 @@ u32 GetMoveTargetCount(struct DamageContext *ctx)
     switch (GetBattlerMoveTargetType(ctx->battlerAtk, ctx->move))
     {
     case TARGET_BOTH:
-        return CountTrue(
-            IsBattlerAlive(ctx->battlerDef),
-            IsBattlerAlive(GetPartnerBattler(ctx->battlerDef))
-        );
+        if (GetConfig(B_COMMANDER) >= GEN_CHAMPIONS)
+        {
+            return CountTrue(
+                IsBattlerAlive(ctx->battlerDef) && !IsCommanderActive(ctx->battlerDef),
+                IsBattlerAlive(GetPartnerBattler(ctx->battlerDef)) && !IsCommanderActive(GetPartnerBattler(ctx->battlerDef))
+            );
+        }
+        else
+        {
+            return CountTrue(
+                IsBattlerAlive(ctx->battlerDef),
+                IsBattlerAlive(GetPartnerBattler(ctx->battlerDef))
+            );
+        }
     case TARGET_FOES_AND_ALLY:
-        return CountTrue(
-            IsBattlerAlive(ctx->battlerDef),
-            IsBattlerAlive(GetPartnerBattler(ctx->battlerDef)),
-            IsBattlerAlive(GetPartnerBattler(ctx->battlerAtk))
-        );
+        if (GetConfig(B_COMMANDER) >= GEN_CHAMPIONS)
+        {
+            return CountTrue(
+                IsBattlerAlive(ctx->battlerDef) && !IsCommanderActive(ctx->battlerDef),
+                IsBattlerAlive(GetPartnerBattler(ctx->battlerDef)) && !IsCommanderActive(GetPartnerBattler(ctx->battlerDef)),
+                IsBattlerAlive(GetPartnerBattler(ctx->battlerAtk))
+            );
+        }
+        else
+        {
+            return CountTrue(
+                IsBattlerAlive(ctx->battlerDef),
+                IsBattlerAlive(GetPartnerBattler(ctx->battlerDef)),
+                IsBattlerAlive(GetPartnerBattler(ctx->battlerAtk))
+            );
+        }
     case TARGET_OPPONENTS_FIELD:
         return 1;
     case TARGET_DEPENDS:

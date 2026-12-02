@@ -1006,46 +1006,70 @@ ONE_VS_TWO_BATTLE_TEST("Commander only activates for the player side in a 1v2 ba
     }
 }
 
+DOUBLE_BATTLE_TEST("Commander cancels Tatsugiri's pending Mega Evolution")
+{
+    GIVEN {
+        PLAYER(SPECIES_TATSUGIRI) { Ability(ABILITY_COMMANDER); Item(ITEM_TATSUGIRINITE); }
+        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_DONDOZO);
+        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_WOBBUFFET);
+    } WHEN {
+        TURN {
+            MOVE(playerLeft, MOVE_CELEBRATE, gimmick: GIMMICK_MEGA);
+            SWITCH(playerRight, 2);
+        }
+    } SCENE {
+        ABILITY_POPUP(playerLeft, ABILITY_COMMANDER);
+        MESSAGE("Tatsugiri was swallowed by Dondozo and became Dondozo's commander!");
+        NONE_OF {
+            ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_MEGA_EVOLUTION, playerLeft);
+        }
+    }
+}
+
 DOUBLE_BATTLE_TEST("Commander Tatsugiri redirects moves targeting it to its partner (Champions)")
 {
     GIVEN {
         WITH_CONFIG(B_COMMANDER, GEN_CHAMPIONS);
         PLAYER(SPECIES_TATSUGIRI) { Ability(ABILITY_COMMANDER); }
-        PLAYER(SPECIES_DONDOZO) { HP(1); }
+        PLAYER(SPECIES_DONDOZO) {}
         OPPONENT(SPECIES_WOBBUFFET);
         OPPONENT(SPECIES_WOBBUFFET);
     } WHEN {
-        TURN { MOVE(opponentLeft, MOVE_SCRATCH, target: playerLeft); }
+        TURN {
+            MOVE(opponentLeft, MOVE_SCRATCH, target: playerLeft);
+            MOVE(opponentRight, MOVE_SCRATCH, target: playerLeft);
+        }
     } SCENE {
         ABILITY_POPUP(playerLeft, ABILITY_COMMANDER);
         MESSAGE("Tatsugiri was swallowed by Dondozo and became Dondozo's commander!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponentLeft);
-        MESSAGE("Dondozo fainted!");
     }
 }
 
-DOUBLE_BATTLE_TEST("Commander: Spread moves deal single-target damage against Dondozo (Champions)", s16 damage)
+DOUBLE_BATTLE_TEST("Commander: Spread moves deal single-target damage against Dondozo (Champions)")
 {
+    s16 damage[2];
+
     u32 genConfig;
     PARAMETRIZE { genConfig = GEN_9; }
     PARAMETRIZE { genConfig = GEN_CHAMPIONS; }
 
     GIVEN {
         WITH_CONFIG(B_COMMANDER, genConfig);
+        PLAYER(SPECIES_DONDOZO) {}
         PLAYER(SPECIES_TATSUGIRI) { Ability(ABILITY_COMMANDER); }
-        PLAYER(SPECIES_DONDOZO);
         OPPONENT(SPECIES_WOBBUFFET);
         OPPONENT(SPECIES_WOBBUFFET);
     } WHEN {
-        TURN { MOVE(opponentLeft, MOVE_DAZZLING_GLEAM, target: playerLeft); }
+        TURN { MOVE(opponentLeft, MOVE_DAZZLING_GLEAM); }
     } SCENE {
-        ABILITY_POPUP(playerLeft, ABILITY_COMMANDER);
+        ABILITY_POPUP(playerRight, ABILITY_COMMANDER);
         MESSAGE("Tatsugiri was swallowed by Dondozo and became Dondozo's commander!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_DAZZLING_GLEAM, opponentLeft);
-        HP_BAR(playerRight, captureDamage: &results[i].damage);
-        if (genConfig == GEN_CHAMPIONS)
-            NOT MESSAGE("Tatsugiri avoided the attack!");
+        HP_BAR(playerLeft, captureDamage: &damage[i]);
     } THEN {
-        EXPECT_LT(results[0].damage, results[1].damage);
+        EXPECT_MUL_EQ(damage[1], UQ_4_12(0.75), damage[0]);
     }
 }

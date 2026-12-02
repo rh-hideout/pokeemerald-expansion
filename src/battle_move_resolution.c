@@ -889,6 +889,15 @@ static bool32 HandleMoveTargetRedirection(struct BattleCalcValues *cv, enum Move
         return TRUE;
     }
 
+    if (GetConfig(B_COMMANDER) >= GEN_CHAMPIONS
+     && IsCommanderActive(gBattleStruct->moveTarget[cv->battlerAtk])
+     && (moveTarget == TARGET_SELECTED || moveTarget == TARGET_SMART || moveTarget == TARGET_RANDOM || cv->moveEffect == EFFECT_REFLECT_DAMAGE)
+     && !IsBattlerAlly(cv->battlerAtk, cv->battlerDef))
+    {
+        gBattleStruct->moveTarget[cv->battlerAtk] = cv->battlerDef = GetPartnerBattler(gBattleStruct->moveTarget[cv->battlerAtk]); // follow me moxie fix
+        return TRUE;
+    }
+
     enum Type moveType = GetBattleMoveType(cv->move);
     enum Ability ability = cv->abilities[cv->battlerDef];
     bool32 currTargetCantAbsorb = ((ability != ABILITY_LIGHTNING_ROD && moveType == TYPE_ELECTRIC)
