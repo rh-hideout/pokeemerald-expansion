@@ -3008,7 +3008,9 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
                     && !IsSemiInvulnerable(diagonalBattler, EXCLUDE_COMMANDER))
                 {
                     gEffectBattler = battler;
+                    gBattlerAttacker = battler;
                     gBattleScripting.battler = diagonalBattler;
+                    gBattlerTarget = diagonalBattler;
                     BattleScriptCall(BattleScript_ImposterActivates);
                     effect++;
                 }
