@@ -225,7 +225,7 @@ This is one of the most coherent native-feeling sections of the region and shoul
 
 ## Route 36 South — Ruins of Alph (optional)
 
-Route 36's south path ends at a gatehouse into the Ruins of Alph dig site. A researcher holds the gate until the Pokémon Mansion archives are read (`FLAG_POX_STORY_MANSION`), then moves to the gatehouse desk.
+Route 36's south path ends at a gatehouse into the Ruins of Alph dig site. A researcher holds the gate until the Cinnabar Lab fossil scientist, spoken to after Blaine's badge, sends the old dig records back (`FLAG_POX_RUINS_DIG_OPEN`), then moves to the gatehouse desk.
 
 - Joined by warps only: Route 36 → gatehouse → dig site. There is no seam, and no Route 32 or Union Cave side; the east gatehouse is shuttered.
 - The dig site holds four chambers, the research centre and a stair down to the statue hall beneath them.
