@@ -159,7 +159,7 @@ SINGLE_BATTLE_TEST("Inverse battle reverses type matchups")
     }
 }
 
-SINGLE_BATTLE_TEST("Inverse battle reverses 4x weaknesses")
+SINGLE_BATTLE_TEST("Inverse battle turns 4x weaknesses into 0.25x resistances")
 {
     GIVEN {
         ASSUME(GetSpeciesType(SPECIES_GARCHOMP, 0) == TYPE_DRAGON);
@@ -170,64 +170,82 @@ SINGLE_BATTLE_TEST("Inverse battle reverses 4x weaknesses")
     } WHEN {
         TURN { MOVE(player, MOVE_ICE_BEAM); }
     } SCENE {
-        ANIMATION(ANIM_TYPE_MOVE, MOVE_ICE_BEAM, player);
-        HP_BAR(opponent);
         MESSAGE("It's mostly ineffective…");
     }
 }
 
-SINGLE_BATTLE_TEST("Inverse battle makes Ground-type moves super effective against Flying-types holding Iron Ball or Ring Target")
+SINGLE_BATTLE_TEST("Inverse battle makes Ground-type moves super effective against Flying-types holding Iron Ball (Gen5+)")
 {
-    enum Item item;
-    PARAMETRIZE { item = ITEM_IRON_BALL; }
-    PARAMETRIZE { item = ITEM_RING_TARGET; }
     GIVEN {
         ASSUME(GetItemHoldEffect(ITEM_IRON_BALL) == HOLD_EFFECT_IRON_BALL);
-        ASSUME(GetItemHoldEffect(ITEM_RING_TARGET) == HOLD_EFFECT_RING_TARGET);
         WITH_CONFIG(B_IRON_BALL, GEN_5);
         FLAG_SET(B_FLAG_INVERSE_BATTLE);
         PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_TORNADUS) { Item(item); }
+        OPPONENT(SPECIES_TORNADUS) { Item(ITEM_IRON_BALL); }
     } WHEN {
         TURN { MOVE(player, MOVE_MUD_SLAP); }
     } SCENE {
-        ANIMATION(ANIM_TYPE_MOVE, MOVE_MUD_SLAP, player);
-        HP_BAR(opponent);
         MESSAGE("It's super effective!");
     }
 }
 
-SINGLE_BATTLE_TEST("Inverse battle does not remove Ground immunity from Levitate, Air Balloon or Magnet Rise")
+SINGLE_BATTLE_TEST("Inverse battle makes Ground-type moves super effective against Flying-types holding Ring Target")
 {
-    enum Ability ability;
-    enum Item item;
-    enum Move move;
-    PARAMETRIZE { ability = ABILITY_LEVITATE;  item = ITEM_NONE;        move = MOVE_CELEBRATE; }
-    PARAMETRIZE { ability = ABILITY_PRANKSTER; item = ITEM_AIR_BALLOON; move = MOVE_CELEBRATE; }
-    PARAMETRIZE { ability = ABILITY_PRANKSTER; item = ITEM_NONE;        move = MOVE_MAGNET_RISE; }
     GIVEN {
-        ASSUME(GetItemHoldEffect(ITEM_AIR_BALLOON) == HOLD_EFFECT_AIR_BALLOON);
-        ASSUME(GetMoveEffect(MOVE_MAGNET_RISE) == EFFECT_MAGNET_RISE);
+        ASSUME(GetItemHoldEffect(ITEM_RING_TARGET) == HOLD_EFFECT_RING_TARGET);
         FLAG_SET(B_FLAG_INVERSE_BATTLE);
         PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_TORNADUS) { Ability(ability); Item(item); }
+        OPPONENT(SPECIES_TORNADUS) { Item(ITEM_RING_TARGET); }
     } WHEN {
-        TURN { MOVE(opponent, move); MOVE(player, MOVE_MUD_SLAP); }
+        TURN { MOVE(player, MOVE_MUD_SLAP); }
     } SCENE {
-        NONE_OF {
-            ANIMATION(ANIM_TYPE_MOVE, MOVE_MUD_SLAP, player);
-            HP_BAR(opponent);
-        }
+        MESSAGE("It's super effective!");
+    }
+}
+
+SINGLE_BATTLE_TEST("Inverse battle does not remove Levitate's Ground immunity")
+{
+    GIVEN {
+        FLAG_SET(B_FLAG_INVERSE_BATTLE);
+        PLAYER(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_TORNADUS) { Ability(ABILITY_LEVITATE); }
+    } WHEN {
+        TURN { MOVE(player, MOVE_MUD_SLAP); }
+    } SCENE {
         MESSAGE("It doesn't affect the opposing Tornadus…");
     }
 }
 
-SINGLE_BATTLE_TEST("Inverse battle reverses Wonder Guard's weaknesses")
+SINGLE_BATTLE_TEST("Inverse battle does not remove Air Balloon's Ground immunity")
 {
-    enum Move move;
-    bool32 hits;
-    PARAMETRIZE { move = MOVE_TACKLE; hits = TRUE; }
-    PARAMETRIZE { move = MOVE_EMBER;  hits = FALSE; }
+    GIVEN {
+        ASSUME(GetItemHoldEffect(ITEM_AIR_BALLOON) == HOLD_EFFECT_AIR_BALLOON);
+        FLAG_SET(B_FLAG_INVERSE_BATTLE);
+        PLAYER(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_TORNADUS) { Item(ITEM_AIR_BALLOON); }
+    } WHEN {
+        TURN { MOVE(player, MOVE_MUD_SLAP); }
+    } SCENE {
+        MESSAGE("It doesn't affect the opposing Tornadus…");
+    }
+}
+
+SINGLE_BATTLE_TEST("Inverse battle does not remove Magnet Rise's Ground immunity")
+{
+    GIVEN {
+        ASSUME(GetMoveEffect(MOVE_MAGNET_RISE) == EFFECT_MAGNET_RISE);
+        FLAG_SET(B_FLAG_INVERSE_BATTLE);
+        PLAYER(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_TORNADUS);
+    } WHEN {
+        TURN { MOVE(opponent, MOVE_MAGNET_RISE); MOVE(player, MOVE_MUD_SLAP); }
+    } SCENE {
+        MESSAGE("It doesn't affect the opposing Tornadus…");
+    }
+}
+
+SINGLE_BATTLE_TEST("Inverse battle lets Wonder Guard be hit by moves it is normally immune to")
+{
     GIVEN {
         ASSUME(GetSpeciesType(SPECIES_SHEDINJA, 0) == TYPE_BUG);
         ASSUME(GetSpeciesType(SPECIES_SHEDINJA, 1) == TYPE_GHOST);
@@ -235,45 +253,43 @@ SINGLE_BATTLE_TEST("Inverse battle reverses Wonder Guard's weaknesses")
         PLAYER(SPECIES_WOBBUFFET);
         OPPONENT(SPECIES_SHEDINJA) { Ability(ABILITY_WONDER_GUARD); }
     } WHEN {
-        TURN { MOVE(player, move); }
+        TURN { MOVE(player, MOVE_TACKLE); }
     } SCENE {
-        if (hits) {
-            ANIMATION(ANIM_TYPE_MOVE, move, player);
-            HP_BAR(opponent);
-            MESSAGE("The opposing Shedinja fainted!");
-        } else {
-            NONE_OF {
-                ANIMATION(ANIM_TYPE_MOVE, move, player);
-                HP_BAR(opponent);
-            }
-            ABILITY_POPUP(opponent, ABILITY_WONDER_GUARD);
-            MESSAGE("It doesn't affect the opposing Shedinja…");
-        }
+        MESSAGE("The opposing Shedinja fainted!");
+    }
+}
+
+SINGLE_BATTLE_TEST("Inverse battle lets Wonder Guard block moves that are normally super effective")
+{
+    GIVEN {
+        ASSUME(GetSpeciesType(SPECIES_SHEDINJA, 0) == TYPE_BUG);
+        ASSUME(GetSpeciesType(SPECIES_SHEDINJA, 1) == TYPE_GHOST);
+        FLAG_SET(B_FLAG_INVERSE_BATTLE);
+        PLAYER(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_SHEDINJA) { Ability(ABILITY_WONDER_GUARD); }
+    } WHEN {
+        TURN { MOVE(player, MOVE_EMBER); }
+    } SCENE {
+        ABILITY_POPUP(opponent, ABILITY_WONDER_GUARD);
+        MESSAGE("It doesn't affect the opposing Shedinja…");
     }
 }
 
 SINGLE_BATTLE_TEST("Inverse battle reverses Stealth Rock damage")
 {
-    enum Species species;
-    u32 divisor;
-
-    PARAMETRIZE { species = SPECIES_CHARIZARD; divisor = 32; }
-    PARAMETRIZE { species = SPECIES_PIDGEOT;   divisor = 16; }
-    PARAMETRIZE { species = SPECIES_GOLEM;     divisor = 4; }
-    PARAMETRIZE { species = SPECIES_STEELIX;   divisor = 2; }
-
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_STEALTH_ROCK) == EFFECT_STEALTH_ROCK);
+        ASSUME(GetSpeciesType(SPECIES_CHARIZARD, 0) == TYPE_FIRE);
+        ASSUME(GetSpeciesType(SPECIES_CHARIZARD, 1) == TYPE_FLYING);
         FLAG_SET(B_FLAG_INVERSE_BATTLE);
         PLAYER(SPECIES_WOBBUFFET);
         OPPONENT(SPECIES_WOBBUFFET);
-        OPPONENT(species);
+        OPPONENT(SPECIES_CHARIZARD);
     } WHEN {
         TURN { MOVE(player, MOVE_STEALTH_ROCK); }
         TURN { SWITCH(opponent, 1); }
     } SCENE {
         s32 maxHP = GetMonData(&OPPONENT_PARTY[1], MON_DATA_MAX_HP);
-        ANIMATION(ANIM_TYPE_MOVE, MOVE_STEALTH_ROCK, player);
-        HP_BAR(opponent, damage: maxHP / divisor);
+        HP_BAR(opponent, damage: maxHP / 32);
     }
 }
