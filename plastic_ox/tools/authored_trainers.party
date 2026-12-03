@@ -18,70 +18,71 @@ Music: Intense
 Double Battle: No
 AI: Basic Trainer / Smart Switching / PP Stall Prevention
 
-Breloom @ Leftovers
+Blaziken @ Leftovers
 Level: 55
-Ability: Effect Spore
-IVs: 31 HP / 30 Atk / 31 Def / 31 SpA / 30 SpD / 31 Spe
-EVs: 4 HP / 252 Atk / 252 Spe
-Jolly Nature
-- Spore
-- Stun Spore
-- Hidden Power
+Ability: Blaze
+EVs: 12 Atk / 252 SpA / 244 Spe
+Hasty Nature
+IVs: 31 HP / 31 Atk / 30 Def / 30 SpA / 31 SpD / 31 Spe
+- Fire Blast
 - Sky Uppercut
-
-Zapdos @ Leftovers
-Level: 53
-Ability: Pressure
-IVs: 31 HP / 2 Atk / 30 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 252 HP / 20 SpA / 100 SpD / 136 Spe
-Modest Nature
-- Substitute
-- Thunderbolt
 - Hidden Power
-- Baton Pass
+- Toxic
+
+Sceptile @ Petaya Berry
+Level: 55
+Ability: Overgrow
+EVs: 252 SpA / 4 SpD / 252 Spe
+Timid Nature
+IVs: 30 HP / 31 Atk / 30 Def / 31 SpA / 31 SpD / 31 Spe
+- Substitute
+- Endeavor
+- Leaf Blade
+- Hidden Power
 
 Snorlax @ Leftovers
-Level: 54
+Level: 55
 Ability: Immunity
-EVs: 32 HP / 176 Atk / 108 Def / 172 SpD / 20 Spe
+EVs: 216 Atk / 136 Def / 140 SpD / 16 Spe
 Adamant Nature
-- Body Slam
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Curse
 - Shadow Ball
-- Focus Punch
+- Return
 - Self-Destruct
 
-Metagross @ Leftovers
+Tyranitar @ Leftovers
 Level: 55
-Ability: Clear Body
-IVs: 30 HP / 31 Atk / 31 Def / 30 SpA / 31 SpD / 31 Spe
-EVs: 168 HP / 16 Def / 252 SpA / 72 Spe
-Rash Nature
-- Meteor Mash
-- Thunder Punch
-- Hidden Power
-- Explosion
-
-Suicune @ Leftovers
-Level: 54
-Ability: Pressure
-IVs: 31 HP / 0 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 252 HP / 192 SpA / 64 Spe
-Modest Nature
-- Calm Mind
-- Surf
-- Ice Beam
-- Rain Dance
+Ability: Sand Stream
+EVs: 192 HP / 64 Atk / 252 Spe
+Adamant Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Dragon Dance
+- Rock Slide
+- Earthquake
+- Sunny Day
 
 Heracross @ Salac Berry
-Level: 54
+Level: 55
 Ability: Swarm
-IVs: 30 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 252 Atk / 4 Def / 252 Spe
+EVs: 252 Atk / 4 SpD / 252 Spe
 Adamant Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Substitute
+- Endure
+- Reversal
 - Megahorn
-- Rock Slide
-- Focus Punch
+
+Vaporeon @ Leftovers
+Level: 55
+Ability: Water Absorb
+EVs: 28 HP / 168 Def / 176 SpA / 136 Spe
+Modest Nature
+IVs: 31 HP / 0 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Surf
+- Ice Beam
+- Substitute
+- Baton Pass
 
 
 === TRAINER_PLASTIC_OX_TATELIZA ===
@@ -241,70 +242,71 @@ Music: Male
 Double Battle: No
 AI: Basic Trainer / Smart Switching / PP Stall Prevention
 
+Flygon @ Choice Band
+Level: 55
+Ability: Levitate
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+IVs: 31 HP / 30 Atk / 31 Def / 31 SpA / 30 SpD / 31 Spe
+- Screech
+- Earthquake
+- Rock Slide
+- Hidden Power
+
 Tyranitar @ Leftovers
 Level: 55
 Ability: Sand Stream
+EVs: 248 HP / 8 Def / 252 SpA
+Modest Nature
 IVs: 31 HP / 0 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 248 HP / 252 SpA / 8 SpD
-Modest Nature
 - Crunch
-- Fire Blast
 - Pursuit
-- Ice Beam
-
-Magneton @ Magnet
-Level: 55
-Ability: Magnet Pull
-IVs: 31 HP / 2 Atk / 31 Def / 30 SpA / 31 SpD / 31 Spe
-EVs: 64 HP / 252 SpA / 192 Spe
-Modest Nature
-- Thunderbolt
-- Hidden Power
-- Toxic
-- Sunny Day
-
-Dugtrio @ Choice Band
-Level: 55
-Ability: Arena Trap
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 30 SpD / 30 Spe
-EVs: 252 Atk / 28 SpA / 228 Spe
-Hasty Nature
-- Earthquake
-- Hidden Power
-- Aerial Ace
-- Pursuit
-
-Gyarados @ Leftovers
-Level: 54
-Ability: Intimidate
-IVs: 31 HP / 31 Atk / 30 Def / 31 SpA / 30 SpD / 30 Spe
-EVs: 216 HP / 16 Atk / 88 SpD / 188 Spe
-Adamant Nature
-- Hidden Power
-- Earthquake
-- Dragon Dance
-- Rest
-
-Snorlax @ Leftovers
-Level: 53
-Ability: Immunity
-EVs: 48 HP / 144 Atk / 132 Def / 184 SpD
-Careful Nature
-- Body Slam
-- Earthquake
-- Curse
-- Rest
-
-Steelix @ Leftovers
-Level: 54
-Ability: Rock Head
-IVs: 31 HP / 31 Atk / 30 Def / 31 SpA / 30 SpD / 30 Spe
-EVs: 252 HP / 4 Atk / 252 SpD
-Careful Nature
-- Earthquake
-- Hidden Power
-- Rest
+- Flamethrower
 - Roar
+
+Forretress @ Leftovers
+Level: 55
+Ability: Sturdy
+EVs: 252 HP / 4 SpA / 252 SpD
+Calm Nature
+IVs: 31 HP / 2 Atk / 31 Def / 30 SpA / 31 SpD / 30 Spe
+- Spikes
+- Rapid Spin
+- Toxic
+- Hidden Power
+
+Blissey (F) @ Leftovers
+Level: 55
+Ability: Natural Cure
+EVs: 248 HP / 252 Def / 8 Spe
+Impish Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Soft-Boiled
+- Wish
+- Thunder Wave
+- Seismic Toss
+
+Armaldo @ Leftovers
+Level: 55
+Ability: Battle Armor
+EVs: 252 HP / 36 Atk / 220 SpD
+Careful Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 30 SpD / 30 Spe
+- Rest
+- Swords Dance
+- Hidden Power
+- Knock Off
+
+Quagsire @ Leftovers
+Level: 55
+Ability: Water Absorb
+EVs: 252 HP / 216 Def / 40 SpD
+Relaxed Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Rest
+- Curse
+- Earthquake
+- Ice Beam
 
 
 === TRAINER_PLASTIC_OX_PU_ROUTE35 ===

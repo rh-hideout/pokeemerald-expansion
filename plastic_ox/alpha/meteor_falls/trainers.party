@@ -7,68 +7,68 @@ Music: Male
 Double Battle: No
 AI: Basic Trainer / Smart Switching / PP Stall Prevention
 
-Milotic @ Leftovers
+Breloom @ Leftovers
 Level: 55
-Ability: Marvel Scale
-IVs: 31 HP / 0 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 248 HP / 252 Def / 8 Spe
-Bold Nature
-- Recover
-- Refresh
+Ability: Effect Spore
+EVs: 252 HP / 20 Atk / 236 SpD
+Adamant Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Spore
+- Leech Seed
 - Toxic
-- Surf
+- Sky Uppercut
 
-Skarmory
+Tyranitar @ Leftovers
 Level: 55
-Ability: Keen Eye
-IVs: 31 HP / 0 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 248 HP / 252 SpD / 8 Spe
-Careful Nature
-- Spikes
-- Thief
-- Drill Peck
-- Roar
-
-Claydol @ Leftovers
-Level: 55
-Ability: Levitate
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 252 HP / 112 Def / 136 SpD / 8 Spe
-Sassy Nature
-- Rapid Spin
-- Rest
-- Psychic
-- Explosion
-
-Blissey (F) @ Leftovers
-Level: 55
-Ability: Natural Cure
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 248 HP / 252 Def / 8 Spe
-Impish Nature
-- Soft-Boiled
-- Aromatherapy
-- Thunder Wave
-- Seismic Toss
+Ability: Sand Stream
+EVs: 188 HP / 240 SpA / 80 Spe
+Modest Nature
+IVs: 31 HP / 2 Atk / 31 Def / 30 SpA / 31 SpD / 31 Spe
+- Pursuit
+- Fire Blast
+- Crunch
+- Hidden Power
 
 Jirachi @ Leftovers
 Level: 55
 Ability: Serene Grace
+EVs: 252 HP / 92 Def / 140 SpD / 24 Spe
+Calm Nature
 IVs: 31 HP / 0 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 252 HP / 224 Def / 32 Spe
-Bold Nature
 - Wish
-- Calm Mind
+- Protect
+- Fire Punch
+- Toxic
+
+Skarmory @ Leftovers
+Level: 55
+Ability: Keen Eye
+EVs: 252 HP / 248 SpD / 8 Spe
+Careful Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Spikes
+- Whirlwind
+- Toxic
+- Protect
+
+Gardevoir @ Leftovers
+Level: 55
+Ability: Trace
+EVs: 252 HP / 48 Def / 196 SpA / 12 Spe
+Modest Nature
+IVs: 31 HP / 0 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Ice Punch
+- Will-O-Wisp
 - Fire Punch
 - Psychic
 
-Dugtrio @ Choice Band
+Starmie @ Leftovers
 Level: 55
-Ability: Arena Trap
-IVs: 31 HP / 30 Atk / 30 Def / 31 SpA / 30 SpD / 31 Spe
-EVs: 252 Atk / 4 Def / 252 Spe
-Jolly Nature
-- Earthquake
-- Hidden Power
-- Aerial Ace
-- Rock Slide
+Ability: Natural Cure
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+IVs: 31 HP / 0 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Hydro Pump
+- Ice Beam
+- Thunderbolt
+- Rapid Spin
