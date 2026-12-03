@@ -81,6 +81,7 @@
 #define PARTYBOX_DESC_LEARNED     10
 #define PARTYBOX_DESC_HAVE        11
 #define PARTYBOX_DESC_DONT_HAVE   12
+#define PARTYBOX_DESC_LOCKED      13 // Plastic Ox: evolution item works, but the target's tier needs more badges
 
 #define SELECTWINDOW_ACTIONS     0
 #define SELECTWINDOW_ITEM        1

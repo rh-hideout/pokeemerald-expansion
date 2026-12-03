@@ -106,6 +106,20 @@ TEST("Tier gating: party menu item usability hint (EVO_MODE_ITEM_CHECK) is gated
     EXPECT_EQ(GetEvolutionTargetSpecies(&mon, EVO_MODE_ITEM_CHECK, ITEM_WATER_STONE, NULL, &canStopEvo, CHECK_EVO), SPECIES_STARMIE);
 }
 
+TEST("Tier gating: party menu reports a badge-locked item evolution as locked, not useless")
+{
+    struct Pokemon mon;
+    SetBadges(5);
+    CreateMon(&mon, SPECIES_STARYU, 30, 0, OTID_STRUCT_PLAYER_ID);
+    EXPECT(IsItemEvolutionTierLocked(&mon, ITEM_WATER_STONE));  // Starmie is OU
+    EXPECT(!IsItemEvolutionTierLocked(&mon, ITEM_FIRE_STONE));  // wrong stone: plain "No use."
+    SetBadges(6);
+    EXPECT(!IsItemEvolutionTierLocked(&mon, ITEM_WATER_STONE)); // unlocked: usable
+    SetBadges(3);
+    CreateMon(&mon, SPECIES_POLIWHIRL, 30, 0, OTID_STRUCT_PLAYER_ID);
+    EXPECT(!IsItemEvolutionTierLocked(&mon, ITEM_WATER_STONE)); // Poliwrath (RU) already open
+}
+
 TEST("Tier gating: trade evolutions are gated (Kadabra -> Alakazam, UUBL)")
 {
     bool32 canStopEvo = TRUE;
