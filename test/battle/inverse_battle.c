@@ -159,7 +159,7 @@ SINGLE_BATTLE_TEST("Inverse battle reverses type matchups")
     }
 }
 
-SINGLE_BATTLE_TEST("Inverse battle turns a 4x weakness into a 0.25x resistance")
+SINGLE_BATTLE_TEST("Inverse battle reverses 4x weaknesses")
 {
     GIVEN {
         FLAG_SET(B_FLAG_INVERSE_BATTLE);
