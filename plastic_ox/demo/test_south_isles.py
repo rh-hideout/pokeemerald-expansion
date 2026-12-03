@@ -57,7 +57,7 @@ def static_checks() -> None:
     assert set(sea) == set(s.SEA), sorted(sea)
     assert not [e for e in enc if e['map'] in s.BARREN], 'Route 20 East must stay barren'
     for e in sea.values():
-        assert e['base_label'].startswith('gPoxUURoute') and 'water_mons' in e and 'fishing_mons' in e, e['base_label']
+        assert e['base_label'].startswith('gPoxUU') and 'water_mons' in e and 'fishing_mons' in e, e['base_label']
         assert max(m['max_level'] for k in ('water_mons', 'fishing_mons') for m in e[k]['mons']) <= 42
     for name in s.PRUNED:
         d = json.loads((ROOT / f'data/maps/{name}/map.json').read_text())

@@ -60,8 +60,12 @@ def static_checks():
     import pox_progression as p
     tiers = p.load_tiers()
     enc = json.loads((ROOT / 'src/data/wild_encounters.json').read_text())['wild_encounter_groups'][0]['encounters']
-    tables = [e for e in enc if e.get('map') == 'MAP_DARK_CAVE_NORTH_SIDE_HNS']
-    assert len(tables) == 3, tables
+    north = [e for e in enc if e.get('map') == 'MAP_DARK_CAVE_NORTH_SIDE_HNS']
+    # Morning/Day/Night tables, plus the rod-only sibling from alpha/fishing.py.
+    tables = [e for e in north if 'land_mons' in e]
+    rods = [e for e in north if 'land_mons' not in e]
+    assert len(tables) == 3 and [set(e) for e in rods] == [{'map', 'base_label', 'fishing_mons'}], north
+    assert all(33 <= m['min_level'] <= m['max_level'] <= 37 for m in rods[0]['fishing_mons']['mons']), rods
     for t in tables:
         for kind in ('land_mons', 'water_mons', 'rock_smash_mons'):
             for m in t[kind]['mons']:
