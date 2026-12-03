@@ -176,7 +176,7 @@ SINGLE_BATTLE_TEST("Inverse battle turns a 4x weakness into a 0.25x resistance")
     }
 }
 
-SINGLE_BATTLE_TEST("Inverse battle makes Ground-type moves super effective against Flying types holding Iron Ball (Gen5+)")
+SINGLE_BATTLE_TEST("Inverse battle makes Ground-type moves super effective against Flying-types holding Iron Ball (Gen 5)")
 {
     GIVEN {
         WITH_CONFIG(B_IRON_BALL, GEN_5);
@@ -193,7 +193,7 @@ SINGLE_BATTLE_TEST("Inverse battle makes Ground-type moves super effective again
     }
 }
 
-SINGLE_BATTLE_TEST("Inverse battle does not remove the Ground immunity granted by Levitate")
+SINGLE_BATTLE_TEST("Inverse battle does not remove Levitate's Ground immunity")
 {
     GIVEN {
         FLAG_SET(B_FLAG_INVERSE_BATTLE);
@@ -211,7 +211,7 @@ SINGLE_BATTLE_TEST("Inverse battle does not remove the Ground immunity granted b
     }
 }
 
-SINGLE_BATTLE_TEST("Inverse battle does not remove the Ground immunity granted by Air Balloon")
+SINGLE_BATTLE_TEST("Inverse battle does not remove Air Balloon's Ground immunity")
 {
     enum Species species;
     PARAMETRIZE { species = SPECIES_WOBBUFFET; }
@@ -236,7 +236,7 @@ SINGLE_BATTLE_TEST("Inverse battle does not remove the Ground immunity granted b
     }
 }
 
-SINGLE_BATTLE_TEST("Inverse battle does not remove the Ground immunity granted by Magnet Rise")
+SINGLE_BATTLE_TEST("Inverse battle does not remove Magnet Rise's Ground immunity")
 {
     GIVEN {
         FLAG_SET(B_FLAG_INVERSE_BATTLE);
@@ -260,7 +260,7 @@ SINGLE_BATTLE_TEST("Inverse battle reverses Wonder Guard's weaknesses")
     enum Move move;
     bool32 hits;
     PARAMETRIZE { move = MOVE_TACKLE; hits = TRUE; }
-    PARAMETRIZE { move = MOVE_EMBER; hits = FALSE; }
+    PARAMETRIZE { move = MOVE_EMBER;  hits = FALSE; }
     GIVEN {
         FLAG_SET(B_FLAG_INVERSE_BATTLE);
         PLAYER(SPECIES_WOBBUFFET);
@@ -290,10 +290,10 @@ SINGLE_BATTLE_TEST("Inverse battle reverses Stealth Rock damage")
     u32 divisor;
 
     PARAMETRIZE { species = SPECIES_CHARIZARD; divisor = 32; }
-    PARAMETRIZE { species = SPECIES_PIDGEOT; divisor = 16; }
-    PARAMETRIZE { species = SPECIES_RATICATE; divisor = 8; }
-    PARAMETRIZE { species = SPECIES_GOLEM; divisor = 4; }
-    PARAMETRIZE { species = SPECIES_STEELIX; divisor = 2; }
+    PARAMETRIZE { species = SPECIES_PIDGEOT;   divisor = 16; }
+    PARAMETRIZE { species = SPECIES_RATICATE;  divisor = 8; }
+    PARAMETRIZE { species = SPECIES_GOLEM;     divisor = 4; }
+    PARAMETRIZE { species = SPECIES_STEELIX;   divisor = 2; }
 
     GIVEN {
         FLAG_SET(B_FLAG_INVERSE_BATTLE);
