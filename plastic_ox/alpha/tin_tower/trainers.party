@@ -7,68 +7,68 @@ Music: Male
 Double Battle: No
 AI: Basic Trainer / Smart Switching / PP Stall Prevention
 
-Metagross @ Leftovers
+Tyranitar (M) @ Leftovers
 Level: 55
-Ability: Clear Body
-IVs: 31 HP / 30 Atk / 31 Def / 30 SpA / 31 SpD / 31 Spe
-EVs: 168 HP / 16 Def / 252 SpA / 72 Spe
-Rash Nature
-- Meteor Mash
-- Thunder Punch
-- Hidden Power
-- Explosion
-
-Skarmory @ Leftovers
-Level: 55
-Ability: Keen Eye
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 248 HP / 252 SpD / 8 Spe
-Careful Nature
-- Spikes
-- Protect
-- Drill Peck
-- Roar
-
-Starmie @ Leftovers
-Level: 55
-Ability: Natural Cure
-IVs: 31 HP / 0 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 252 HP / 8 Def / 40 SpA / 32 SpD / 176 Spe
-Timid Nature
-- Rapid Spin
-- Recover
-- Thunder Wave
-- Surf
-
-Blissey (F) @ Leftovers
-Level: 55
-Ability: Natural Cure
-IVs: 31 HP / 0 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 252 Def / 248 SpA / 8 Spe
+Ability: Sand Stream
+EVs: 4 HP / 252 SpA / 252 Spe
 Modest Nature
-- Soft-Boiled
-- Calm Mind
+IVs: 30 HP / 31 Atk / 31 Def / 30 SpA / 31 SpD / 31 Spe
+- Fire Blast
+- Hidden Power
 - Ice Beam
-- Thunderbolt
+- Sunny Day
 
-Flygon @ Leftovers
+Flygon (M) @ Leftovers
 Level: 55
 Ability: Levitate
+EVs: 96 Atk / 232 SpA / 180 Spe
+Mild Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 252 HP / 220 Def / 36 Spe
-Lax Nature
-- Protect
-- Toxic
+- Dragon Claw
 - Earthquake
-- Flamethrower
+- Fire Blast
+- Solar Beam
 
 Moltres @ Leftovers
 Level: 55
 Ability: Pressure
-IVs: 31 HP / 2 Atk / 31 Def / 30 SpA / 31 SpD / 31 Spe
-EVs: 252 SpA / 4 SpD / 252 Spe
-Timid Nature
-- Will-O-Wisp
-- Flamethrower
+EVs: 40 HP / 252 SpA / 216 Spe
+Modest Nature
+IVs: 30 HP / 31 Atk / 31 Def / 30 SpA / 31 SpD / 31 Spe
+- Fire Blast
 - Hidden Power
-- Roar
+- Morning Sun
+- Will-O-Wisp
+
+Metagross @ Choice Band
+Level: 55
+Ability: Clear Body
+EVs: 84 HP / 232 Atk / 192 Spe
+Adamant Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Earthquake
+- Explosion
+- Meteor Mash
+- Rock Slide
+
+Exeggutor (M) @ Leftovers
+Level: 55
+Ability: Chlorophyll
+EVs: 48 HP / 252 SpA / 208 Spe
+Modest Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Psychic
+- Sleep Powder
+- Solar Beam
+- Sunny Day
+
+Blissey (F) @ Leftovers
+Level: 55
+Ability: Natural Cure
+EVs: 252 HP / 252 Def / 4 Spe
+Bold Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Ice Beam
+- Protect
+- Seismic Toss
+- Wish

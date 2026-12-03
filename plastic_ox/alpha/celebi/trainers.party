@@ -7,68 +7,68 @@ Music: Male
 Double Battle: No
 AI: Basic Trainer / Smart Switching / PP Stall Prevention
 
-Breloom @ Leftovers
-Level: 55
-Ability: Effect Spore
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 252 Atk / 4 Def / 252 Spe
-Jolly Nature
-- Spore
-- Focus Punch
-- Sky Uppercut
-- Mach Punch
-
-Jumpluff @ Leftovers
-Level: 55
-Ability: Chlorophyll
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 188 HP / 104 SpD / 216 Spe
-Jolly Nature
-- Encore
-- Leech Seed
-- Giga Drain
-- Sleep Powder
-
-Heracross @ Leftovers
+Heracross (F) @ Chesto Berry
 Level: 55
 Ability: Guts
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 4 HP / 252 Atk / 252 Spe
+EVs: 180 HP / 252 Atk / 76 Spe
 Adamant Nature
+IVs: 31 HP / 30 Atk / 31 Def / 31 SpA / 30 SpD / 31 Spe
 - Megahorn
-- Rock Slide
 - Focus Punch
-- Swords Dance
+- Rock Slide
+- Hidden Power
 
-Ludicolo @ Leftovers
+Magneton @ Leftovers
 Level: 55
-Ability: Rain Dish
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 252 HP / 36 SpA / 220 SpD
-Calm Nature
-- Surf
-- Leech Seed
-- Toxic
-- Synthesis
-
-Venusaur @ Leftovers
-Level: 55
-Ability: Overgrow
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 252 HP / 84 Def / 148 SpD / 24 Spe
-Careful Nature
-- Sleep Powder
-- Leech Seed
-- Sludge Bomb
-- Synthesis
-
-Exeggutor @ Leftovers
-Level: 55
-Ability: Chlorophyll
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 52 HP / 252 SpA / 204 Spe
+Ability: Magnet Pull
+EVs: 104 HP / 252 SpA / 152 Spe
 Modest Nature
-- Sleep Powder
-- Psychic
-- Giga Drain
-- Explosion
+IVs: 31 HP / 30 Atk / 31 Def / 30 SpA / 31 SpD / 30 Spe
+- Thunderbolt
+- Hidden Power
+- Toxic
+- Protect
+
+Flygon @ Choice Band
+Level: 55
+Ability: Levitate
+EVs: 92 HP / 252 Atk / 164 Spe
+Jolly Nature
+IVs: 31 HP / 30 Atk / 31 Def / 31 SpA / 30 SpD / 31 Spe
+- Earthquake
+- Rock Slide
+- Hidden Power
+- Toxic
+
+Tyranitar @ Leftovers
+Level: 55
+Ability: Sand Stream
+EVs: 252 HP / 72 Atk / 184 Spe
+Adamant Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 30 SpD / 30 Spe
+- Dragon Dance
+- Earthquake
+- Rock Slide
+- Hidden Power
+
+Porygon2 @ Leftovers
+Level: 55
+Ability: Trace
+EVs: 252 HP / 244 Def / 12 Spe
+Bold Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Recover
+- Toxic
+- Thunder Wave
+- Ice Beam
+
+Celebi @ Leftovers
+Level: 55
+Ability: Natural Cure
+EVs: 252 HP / 184 Def / 72 Spe
+Bold Nature
+IVs: 30 HP / 31 Atk / 31 Def / 30 SpA / 31 SpD / 31 Spe
+- Leech Seed
+- Hidden Power
+- Recover
+- Baton Pass

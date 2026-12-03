@@ -618,6 +618,8 @@ def move_legal(species: str, move: str, level: int, gen3_only: bool = False) -> 
 GEN3_EVENT_MOVES = {
     "SPECIES_ZAPDOS": {"MOVE_BATON_PASS"},   # XD purification move
     "SPECIES_CLAYDOL": {"MOVE_REFRESH"},
+    "SPECIES_BLISSEY": {"MOVE_WISH"},       # Gen 3 Wish Chansey event (evolves into Blissey)
+    "SPECIES_CHANSEY": {"MOVE_WISH"},
 }
 
 
