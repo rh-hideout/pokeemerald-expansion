@@ -31993,14 +31993,20 @@
                 "min_level": 33,
                 "max_level": 37,
                 "species": "SPECIES_NIDOQUEEN"
+              },
+              {
+                "min_level": 33,
+                "max_level": 37,
+                "species": "SPECIES_DIGLETT"
               }
             ],
             "weights": [
-              35,
+              25,
               30,
               20,
               10,
-              5
+              5,
+              10
             ]
           },
           "water_mons": {
@@ -32094,14 +32100,20 @@
                 "min_level": 33,
                 "max_level": 37,
                 "species": "SPECIES_NIDOKING"
+              },
+              {
+                "min_level": 33,
+                "max_level": 37,
+                "species": "SPECIES_DIGLETT"
               }
             ],
             "weights": [
-              35,
+              25,
               30,
               20,
               10,
-              5
+              5,
+              10
             ]
           },
           "water_mons": {
@@ -32195,14 +32207,20 @@
                 "min_level": 33,
                 "max_level": 37,
                 "species": "SPECIES_NIDOQUEEN"
+              },
+              {
+                "min_level": 33,
+                "max_level": 37,
+                "species": "SPECIES_DIGLETT"
               }
             ],
             "weights": [
-              35,
+              25,
               30,
               20,
               10,
-              5
+              5,
+              10
             ]
           },
           "water_mons": {

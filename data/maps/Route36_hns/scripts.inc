@@ -133,13 +133,14 @@ Route36_EventScript_Alan_After:
 
 @ The Ruins of Alph researcher stands in the middle lane of the gate path
 @ (56,24); step triggers cover the lanes beside him. He turns the player back
-@ until the Cinnabar archives are read (FLAG_POX_STORY_MANSION), then walks into
+@ until the Cinnabar Lab fossil scientist ships the dig records after
+@ BLAINE's badge (FLAG_POX_RUINS_DIG_OPEN), then walks into
 @ the gatehouse for good. The check is live, so a save that already has the
 @ flag is let through the first time it comes here.
 Route36_EventScript_RuinsResearcher::
 	lock
 	faceplayer
-	goto_if_set FLAG_POX_STORY_MANSION, Route36_EventScript_RuinsResearcherOpens
+	goto_if_set FLAG_POX_RUINS_DIG_OPEN, Route36_EventScript_RuinsResearcherOpens
 	msgbox Route36_Text_RuinsDigClosed, MSGBOX_DEFAULT
 	release
 	end
@@ -149,7 +150,7 @@ Route36_EventScript_RuinsResearcherStep::
 	lockall
 	applymovement LOCALID_POX_RUINS_RESEARCHER, Common_Movement_FacePlayer
 	waitmovement 0
-	goto_if_set FLAG_POX_STORY_MANSION, Route36_EventScript_RuinsResearcherOpens
+	goto_if_set FLAG_POX_RUINS_DIG_OPEN, Route36_EventScript_RuinsResearcherOpens
 	msgbox Route36_Text_RuinsDigClosed, MSGBOX_DEFAULT
 	closemessage
 	applymovement OBJ_EVENT_ID_PLAYER, Route36_Movement_RuinsStepBack
@@ -187,7 +188,7 @@ Route36_Text_RuinsDigClosed:
 
 Route36_Text_RuinsDigOpen:
 	.string "Good timing. A crate came up from\n"
-	.string "CINNABAR this morning.\p"
+	.string "the CINNABAR LAB this morning.\p"
 	.string "Old site records out of the\n"
 	.string "MANSION. Dr. FUJI's hand, they say.\p"
 	.string "The team is on its way back, so\n"

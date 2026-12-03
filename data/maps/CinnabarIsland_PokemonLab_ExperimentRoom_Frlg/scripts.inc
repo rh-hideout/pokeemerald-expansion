@@ -42,6 +42,9 @@ CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_AlreadyTraded::
 CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_FossilScientist::
 	lock
 	faceplayer
+	goto_if_unset FLAG_BADGE05_GET, CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_FossilScientistMain
+	goto_if_unset FLAG_POX_RUINS_DIG_OPEN, CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_SendRuinsCrate
+CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_FossilScientistMain::
 	setvar VAR_RESULT, FALSE
 	call_if_set FLAG_REVIVED_AMBER, CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_CheckRevivedMtMoonFossil
 	goto_if_eq VAR_RESULT, TRUE, CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_RevivedAllFossils
@@ -55,6 +58,14 @@ CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_FossilScientist::
 	goto_if_eq VAR_RESULT, TRUE, CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_ChooseFossilAmber
 	msgbox CinnabarIsland_PokemonLab_ExperimentRoom_Text_HaveYouAFossilForMe
 	goto CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_DontShowFossil
+	end
+
+@ After BLAINE's badge: the scientist ships the old dig records to the Ruins
+@ of Alph, which lets the Route 36 researcher open the gate.
+CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_SendRuinsCrate::
+	msgbox CinnabarIsland_PokemonLab_ExperimentRoom_Text_SendRuinsCrate
+	setflag FLAG_POX_RUINS_DIG_OPEN
+	release
 	end
 
 CinnabarIsland_PokemonLab_ExperimentRoom_EventScript_CheckAddHelixFossilToList::
@@ -304,6 +315,15 @@ Text_MetronomeTaught::
 	.string "That's the sound of a METRONOME.\p"
 	.string "It tweaks your POKéMON's brain into\n"
 	.string "using moves it doesn't even know.$"
+
+CinnabarIsland_PokemonLab_ExperimentRoom_Text_SendRuinsCrate::
+	.string "Ah! The VOLCANO BADGE!\n"
+	.string "BLAINE says I trust you, so I do.\p"
+	.string "This crate, very old dig notes.\n"
+	.string "From the RUINS OF ALPH, south of\l"
+	.string "ROUTE 36. They want them back.\p"
+	.string "I send it today. Dig team goes\n"
+	.string "home, gate opens. Very simple!$"
 
 CinnabarIsland_PokemonLab_ExperimentRoom_Text_HaveYouAFossilForMe::
 	.string "Hiya!\p"
