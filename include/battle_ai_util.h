@@ -82,11 +82,11 @@ enum AIConsiderWrapDamage
 struct AiCalcValues
 {
     uq4_12_t typeEffectiveness;
+    u32 weather;
     enum Move move:16;
-    u16 weather;
-    enum BattleTerrain terrain:8;
+    enum BattleTerrain terrain:3;
     u32 considerZMove:4;
-    u32 padding:28;
+    u32 padding:9;
 };
 
 static inline bool32 IsMoveUnusable(enum MoveSlot moveIndex, enum Move move, u32 moveLimitations)
@@ -180,7 +180,7 @@ u32 CountNegativeStatStages(enum BattlerId battlerId);
 // move checks
 bool32 Ai_IsPriorityBlocked(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move move, struct AiLogicData *aiData);
 bool32 AI_CanMoveBeBlockedByTarget(struct DamageContext *ctx);
-u32 AI_TryGimmick(enum BattlerId battler, enum Ability ability, enum Gimmick gimmick, bool32 *formChange);
+enum Gimmick AI_TryGimmick(enum BattlerId battler, enum Ability ability, enum Gimmick gimmick, bool32 *formChange);
 enum MoveComparisonResult CompareMoveEffects(enum Move move1, enum Move move2, enum BattlerId battlerAtk, enum BattlerId battlerDef, s32 noOfHitsToKo);
 struct SimulatedDamage AI_CalcDamageSaveBattlers(enum Move move, enum BattlerId battlerAtk, enum BattlerId battlerDef, uq4_12_t *typeEffectiveness);
 bool32 IsAdditionalEffectBlocked(enum BattlerId battlerAtk, enum Ability abilityAtk, enum BattlerId battlerDef, enum Ability abilityDef, enum Move move);

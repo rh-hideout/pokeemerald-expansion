@@ -531,7 +531,7 @@ bool32 AI_CanMoveBeBlockedByTarget(struct DamageContext *ctx)
     return CanMoveBeBlockedByTarget(ctx, GetBattleMovePriority(ctx->battlerAtk, ctx->abilities[ctx->battlerAtk], ctx->move));
 }
 
-u32 AI_TryGimmick(enum BattlerId battler, enum Ability ability, enum Gimmick gimmick, bool32 *formChange)
+enum Gimmick AI_TryGimmick(enum BattlerId battler, enum Ability ability, enum Gimmick gimmick, bool32 *formChange)
 {
     if (!BattlerHasAi(battler))
         return GIMMICK_NONE;

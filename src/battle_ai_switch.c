@@ -51,7 +51,6 @@ static bool32 CanIntimidateLowerOpponentAtk(enum BattlerId battler, enum Battler
 static bool32 ShouldSwitchIfIntimidateBenefit(struct SwitchAiContext *switchContext);
 static bool32 DoesMostSuitableSwitchinBenefitFromWish(enum BattlerId battler);
 static enum PartySlot GetSwitchinCandidate(u32 switchinCategory, struct SwitchAiContext *switchContext);
-// static u32 GetSwitchinCandidate(u32 switchinCategory, enum BattlerId battler, int lastId, enum SwitchType switchType);
 
 static enum Ability GetPartyMonAbilityForSwitchCalc(enum BattlerId battler, enum PartySlot monIndex, struct Pokemon *mon)
 {
@@ -88,8 +87,7 @@ static void InitializeSwitchinCandidate(enum BattlerId switchinBattler, enum Par
     }
     else if (gimmickSwitchIn == GIMMICK_NONE)
     {
-        formChange = TryBattleFormChange(switchinBattler, FORM_CHANGE_BATTLE_PRIMAL_REVERSION, ABILITY_NONE);
-        primalReversion = TRUE;
+        formChange = primalReversion = TryBattleFormChange(switchinBattler, FORM_CHANGE_BATTLE_PRIMAL_REVERSION, ABILITY_NONE);
     }
 
     // Setup switchin battler data
