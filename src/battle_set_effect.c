@@ -1761,7 +1761,10 @@ static void HandleSetEffectStealthRock(struct BattleCalcValues *cv, struct SetEf
 {
     enum BattleSide side = GetBattlerSide(se->effectBattler);
 
-    if (!cv->isStatusMove && !IsMaxMove(cv->move) && !IsBattlerAlive(cv->battlerAtk)) // Stone Axe doesn't activate if attacker fainted
+    if (!cv->isStatusMove
+     && !IsMaxMove(cv->move)
+     && !IsBattlerAlive(cv->battlerAtk)
+     && GetConfig(B_FAINT_MOVE_EFFECT_TIMING) < GEN_CHAMPIONS) // Stone Axe doesn't activate if attacker fainted pre-Champions
         return;
 
     if (IsHazardOnSide(side, HAZARDS_STEALTH_ROCK))
@@ -2054,7 +2057,9 @@ static void HandleSetEffectSpikes(struct BattleCalcValues *cv, struct SetEffect 
 {
     enum BattleSide side = GetBattlerSide(se->effectBattler);
 
-    if (!cv->isStatusMove && !IsBattlerAlive(cv->battlerAtk)) // Ceaseless Edge doesn't activate if attacker fainted
+    if (!cv->isStatusMove
+     && !IsBattlerAlive(cv->battlerAtk)
+     && GetConfig(B_FAINT_MOVE_EFFECT_TIMING) < GEN_CHAMPIONS) // Ceaseless Edge doesn't activate if attacker fainted pre-Champions
         return;
 
     if (gSideTimers[side].spikesAmount == 3)
@@ -4156,7 +4161,9 @@ static void HandleSetEffectDragonCheer(struct BattleCalcValues *cv, struct SetEf
 static void HandleSetEffectRemoveTerrain(struct BattleCalcValues *cv, struct SetEffect * se)
 {
     if (gFieldTimers.terrain == B_TERRAIN_NONE)
+    {
         SetEffectFail(BattleScript_ButItFailedRet, cv->isStatusMove);
+    }
 
     if (cv->onlyChecking || se->effectFailed)
         return;
@@ -4180,10 +4187,13 @@ static void HandleSetEffectSmackDown(struct BattleCalcValues *cv, struct SetEffe
     bool32 onAir = state == STATE_ON_AIR;
 
     if (state == STATE_SKY_DROP_ATTACKER || state == STATE_SKY_DROP_TARGET)
+    {
         SetEffectFail(BattleScript_ButItFailed, cv->isStatusMove);
-    else if (IsBattlerGrounded(se->effectBattler, cv->abilities[se->effectBattler], cv->holdEffects[se->effectBattler])
-     && !onAir)
+    }
+    else if (!onAir && IsBattlerGrounded(se->effectBattler, cv->abilities[se->effectBattler], cv->holdEffects[se->effectBattler]))
+    {
         SetEffectFail(BattleScript_ButItFailed, cv->isStatusMove);
+    }
 
     if (cv->onlyChecking || se->effectFailed)
         return;
@@ -4206,7 +4216,9 @@ static void HandleSetEffectHitSwitchTarget(struct BattleCalcValues *cv, struct S
     if (!IsBattlerAlive(cv->battlerAtk)
      || gBattleStruct->battlerState[se->effectBattler].commanderSpecies != SPECIES_NONE
      || cv->abilities[se->effectBattler] == ABILITY_GUARD_DOG)
+    {
         SetEffectFail(BattleScript_ButItFailed, cv->isStatusMove);
+    }
 
     if (cv->onlyChecking || se->effectFailed)
         return;
@@ -4238,7 +4250,9 @@ static void HandleSetEffectKnockOff(struct BattleCalcValues *cv, struct SetEffec
      || !CanBattlerGetOrLoseItem(se->effectBattler, cv->battlerAtk, gBattleMons[se->effectBattler].item)
      || NoAliveMonsForEitherParty()
      || (!IsBattlerAlive(cv->battlerAtk) && GetConfig(B_FAINT_MOVE_EFFECT_TIMING) < GEN_CHAMPIONS))
+    {
         SetEffectFail(BattleScript_ButItFailed, cv->isStatusMove);
+    }
 
     if (cv->onlyChecking || se->effectFailed)
         return;
@@ -4274,12 +4288,13 @@ static void HandleSetEffectKnockOff(struct BattleCalcValues *cv, struct SetEffec
 
 static void HandleSetEffectStealItem(struct BattleCalcValues *cv, struct SetEffect *se)
 {
-    if (!IsBattlerTurnDamaged(se->effectBattler, EXCLUDING_SUBSTITUTES)
-     || gBattleMons[cv->battlerAtk].item != ITEM_NONE
+    if (gBattleMons[cv->battlerAtk].item != ITEM_NONE
      || gBattleMons[se->effectBattler].item == ITEM_NONE
      || (!IsBattlerAlive(cv->battlerAtk) && GetConfig(B_FAINT_MOVE_EFFECT_TIMING) < GEN_CHAMPIONS)
      || !CanStealItem(cv->battlerAtk, se->effectBattler, gBattleMons[se->effectBattler].item))
+    {
         SetEffectFail(BattleScript_ButItFailed, cv->isStatusMove);
+    }
 
     if (cv->onlyChecking || se->effectFailed)
         return;
@@ -4313,10 +4328,13 @@ static void HandleSetEffectStealItem(struct BattleCalcValues *cv, struct SetEffe
         }
 
         if (IsBattlerAlive(cv->battlerAtk))
+        {
             BattleScriptPushAndSet(se->script, BattleScript_ItemSteal);
+        }
         else
+        {
             BattleScriptPushAndSet(se->script, BattleScript_ItemStealNoAnim);
-
+        }
     }
 }
 
@@ -4581,6 +4599,10 @@ static bool32 ShouldTryToApplyEffect(struct BattleCalcValues *cv, struct SetEffe
     if (!IsBattlerAlive(se->effectBattler) && !IgnoreTargetingForMoveEffect(se->moveEffect))
         return FALSE;
 
+    // Skip Substitute checks before damage is dealt
+    if (se->additionalEffect->timing == TIMING_EFFECT_BEFORE_ATTACK)
+        return TRUE;
+
     if (DoesSubstituteBlockMoveEffectOnTarget(cv->battlerAtk, se->effectBattler, se->moveEffect))
         return FALSE;
 
@@ -4659,15 +4681,25 @@ static inline bool32 IgnoreTargetingForMoveEffect(enum MoveEffect moveEffect) //
     }
 }
 
+static bool32 DoesMoveEffectBypassSubstitute(enum MoveEffect moveEffect)
+{
+    switch (moveEffect)
+    {
+    case MOVE_EFFECT_KNOCK_OFF:
+    case MOVE_EFFECT_BUG_BITE:
+    case MOVE_EFFECT_STEAL_ITEM:
+        return FALSE;
+    default:
+        return IgnoreTargetingForMoveEffect(moveEffect);
+    }
+}
+
 static bool32 DoesSubstituteBlockMoveEffectOnTarget(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum MoveEffect moveEffect)
 {
     if (battlerAtk == battlerDef)
         return FALSE;
 
-    if (moveEffect != MOVE_EFFECT_BUG_BITE && moveEffect != MOVE_EFFECT_KNOCK_OFF && IgnoreTargetingForMoveEffect(moveEffect))
-        return FALSE;
-
-    if (moveEffect == MOVE_EFFECT_BREAK_SCREEN)
+    if (DoesMoveEffectBypassSubstitute(moveEffect))
         return FALSE;
 
     if (DoesSubstituteBlockMove(battlerAtk, battlerDef, gCurrentMove) || gBattleStruct->battlerState[battlerDef].substituteBlocked)
