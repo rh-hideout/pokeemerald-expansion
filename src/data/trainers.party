@@ -19297,71 +19297,71 @@ Music: Male
 Double Battle: No
 AI: Basic Trainer / Smart Switching / PP Stall Prevention
 
-Metagross @ Leftovers
-Level: 62
-Ability: Clear Body
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 168 HP / 252 Atk / 88 Spe
-Adamant Nature
-- Agility
-- Meteor Mash
-- Earthquake
-- Explosion
-
-Skarmory @ Leftovers
+Skarmory (M) @ Leftovers
 Level: 62
 Ability: Keen Eye
 IVs: 31 HP / 0 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 EVs: 252 HP / 252 SpD / 4 Spe
 Careful Nature
-- Spikes
-- Roar
-- Toxic
 - Protect
+- Roar
+- Spikes
+- Toxic
 
-Jolteon @ Leftovers
+Gengar (M) @ Leftovers
+Level: 62
+Ability: Levitate
+IVs: 31 HP / 30 Atk / 31 Def / 30 SpA / 31 SpD / 31 Spe
+EVs: 40 HP / 252 SpA / 216 Spe
+Hasty Nature
+- Explosion
+- Fire Punch
+- Hidden Power
+- Ice Punch
+
+Jolteon (F) @ Leftovers
 Level: 62
 Ability: Volt Absorb
 IVs: 31 HP / 2 Atk / 31 Def / 30 SpA / 31 SpD / 31 Spe
 EVs: 4 HP / 252 SpA / 252 Spe
-Modest Nature
-- Thunderbolt
-- Toxic
-- Protect
-- Hidden Power
-
-Swampert @ Leftovers
-Level: 62
-Ability: Torrent
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 248 HP / 160 Def / 44 SpD / 56 Spe
-Relaxed Nature
-- Earthquake
-- Ice Beam
-- Protect
-- Hydro Pump
-
-Moltres @ Leftovers
-Level: 61
-Ability: Pressure
-IVs: 31 HP / 3 Atk / 31 Def / 30 SpA / 31 SpD / 31 Spe
-EVs: 252 SpA / 4 SpD / 252 Spe
-Modest Nature
-- Flamethrower
-- Hidden Power
-- Roar
-- Will-O-Wisp
-
-Gengar @ Leftovers
-Level: 61
-Ability: Levitate
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 248 HP / 44 Def / 8 SpA / 112 SpD / 96 Spe
 Timid Nature
-- Will-O-Wisp
-- Explosion
+- Baton Pass
+- Hidden Power
 - Thunderbolt
-- Ice Punch
+- Thunder Wave
+
+Metagross @ Choice Band
+Level: 62
+Ability: Clear Body
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 68 HP / 252 Atk / 188 Spe
+Adamant Nature
+- Earthquake
+- Explosion
+- Meteor Mash
+- Rock Slide
+
+Starmie @ Leftovers
+Level: 61
+Ability: Natural Cure
+IVs: 31 HP / 0 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Hydro Pump
+- Ice Beam
+- Psychic
+- Thunderbolt
+
+Tyranitar (M) @ Leftovers
+Level: 61
+Ability: Sand Stream
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 30 SpD / 30 Spe
+EVs: 252 HP / 252 Atk / 4 Def
+Adamant Nature
+- Earthquake
+- Focus Punch
+- Hidden Power
+- Rock Slide
 
 === TRAINER_PLASTIC_OX_LEAGUELANCE ===
 Name: LANCE

@@ -4744,6 +4744,31 @@ enum Species GetEvolutionTargetSpecies(struct Pokemon *mon, enum EvolutionMode m
     return targetSpecies;
 }
 
+// Plastic Ox: TRUE if this item would evolve the mon right now were the
+// target species' tier not still locked by the player's badge count. Lets the
+// party menu say "LOCKED" instead of "No use." for a stone that will work later.
+bool32 IsItemEvolutionTierLocked(struct Pokemon *mon, u16 evolutionItem)
+{
+    u32 i;
+    const struct Evolution *evolutions = GetSpeciesEvolutions(GetMonData(mon, MON_DATA_SPECIES, 0));
+
+    if (evolutions == NULL || GetMonData(mon, MON_DATA_IS_EGG))
+        return FALSE;
+
+    for (i = 0; evolutions[i].method != EVOLUTIONS_END; i++)
+    {
+        if (evolutions[i].method != EVO_ITEM || evolutions[i].param != evolutionItem)
+            continue;
+        if (!IsSpeciesInGen3Dex(evolutions[i].targetSpecies))
+            continue;
+        // Same first-match rule as GetEvolutionTargetSpecies.
+        if (DoesMonMeetAdditionalConditions(mon, evolutions[i].params, NULL, PARTY_SIZE, NULL, CHECK_EVO))
+            return !IsEvolutionTierUnlocked(evolutions[i].targetSpecies);
+    }
+
+    return FALSE;
+}
+
 bool8 IsMonPastEvolutionLevel(struct Pokemon *mon)
 {
     int i;
