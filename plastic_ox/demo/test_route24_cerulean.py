@@ -43,6 +43,23 @@ def static_checks() -> None:
     assert len(guard) == 1 and (guard[0]["x"], guard[0]["y"], guard[0]["flag"]) == (1, 13, "FLAG_SYS_GAME_CLEAR")
     rocket = [o for o in r24["object_events"] if o.get("local_id") == "LOCALID_ROUTE24_GRUNT"]
     assert rocket and rocket[0]["flag"] == "FLAG_TEMP_11", rocket
+    # The river only borrows Cerulean City's north pond: the map reads as more
+    # of Route 24 (same map section, so no "CERULEAN CITY" popup, and the same
+    # music), and everything the camera reaches from the water is rock or
+    # forest instead of houses, the bridge and townsfolk.
+    assert (cer["region_map_section"], cer["music"]) == (r24["region_map_section"], r24["music"]), cer["music"]
+    import struct
+    blocks = struct.unpack("<1920H", (ROOT / "data/layouts/CeruleanCity_Frlg/map.bin").read_bytes())
+    scenery = {0x071, 0x0DF, 0x001, 0x00E, 0x00F, 0x01E, 0x01F, 0x014, 0x015, 0x01C, 0x01D}
+    hidden = ([(x, y) for y in range(0, 12) for x in range(21, 29)]
+              + [(x, y) for y in range(6, 25) for x in range(8, 16)]
+              + [(x, y) for y in range(20, 25) for x in range(0, 8)])
+    city = [(x, y, hex(blocks[y * 48 + x] & 0x3FF)) for x, y in hidden
+            if blocks[y * 48 + x] & 0x3FF not in scenery]
+    assert not city, ("city tiles in view of the river", city[:8])
+    seen = [(o["x"], o["y"]) for o in cer["object_events"]
+            if o["x"] <= 15 and o["y"] <= 24 and (o["x"], o["y"]) != (1, 13)]
+    assert not seen, ("townsfolk in view of the river", seen)
     mistys = [(o["x"], o["y"]) for o in r25["object_events"] if o["graphics_id"] == "OBJ_EVENT_GFX_MISTY"]
     assert mistys == [(100, 17)], mistys
     print("  ok  Route 24 cave warp/guard gone; south edge -> Rustboro + Cerulean; Cerulean mouth <-> cave; one Misty")
