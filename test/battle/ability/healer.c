@@ -13,6 +13,7 @@ DOUBLE_BATTLE_TEST("Healer cures adjacent ally's status condition 30% of the tim
     PARAMETRIZE { status = STATUS1_FROSTBITE; }
     PASSES_RANDOMLY(30, 100, RNG_HEALER);
     GIVEN {
+        WITH_CONFIG(B_HEALER, GEN_9);
         PLAYER(SPECIES_WOBBUFFET);
         PLAYER(SPECIES_WOBBUFFET);
         OPPONENT(SPECIES_WOBBUFFET) { Status1(status); }
@@ -53,6 +54,7 @@ DOUBLE_BATTLE_TEST("Healer cures status condition before burn or poison damage i
     PARAMETRIZE { status = STATUS1_FROSTBITE; }
     PASSES_RANDOMLY(30, 100, RNG_HEALER);
     GIVEN {
+        WITH_CONFIG(B_HEALER, GEN_9);
         PLAYER(SPECIES_WOBBUFFET);
         PLAYER(SPECIES_WOBBUFFET);
         OPPONENT(SPECIES_WOBBUFFET) { HP(1); Status1(status); }
