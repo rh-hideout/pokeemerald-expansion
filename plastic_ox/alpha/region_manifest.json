@@ -417,26 +417,27 @@
       "seam": true
     },
     {
-      "id": "route45_route46_a",
-      "source": "Route45_hns",
-      "destination": "Route46_hns",
+      "id": "route46_route45_a",
+      "source": "Route46_hns",
+      "destination": "Route45_hns",
       "tile": [
-        15,
-        90
+        26,
+        12
       ],
       "approach": [
-        15,
-        89
+        25,
+        12
       ],
-      "direction": "S",
+      "direction": "E",
       "landing": [
-        12,
-        10
+        9,
+        48
       ],
       "requires": [
         "FLAG_POX_STORY_SPACE_CENTER"
       ],
-      "label": "Route46"
+      "label": "Route45",
+      "seam": true
     },
     {
       "id": "ecruteak_league_a",

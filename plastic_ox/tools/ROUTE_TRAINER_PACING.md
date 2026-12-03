@@ -11,7 +11,7 @@ Each route below has exactly one six-Pokémon boss. Other trainers use two or th
 | Route104 | ROUTE104 | 10–10 | Only trainer |
 | Route29_hns | ROUTE29 | 5–5 | 3 |
 | IlexForest_hns | ROUTE_ILEX | 9–9 | 2, 2 |
-| Route46_hns | ROUTE46 | 7–7 | 2 |
+| Route46_hns | ROUTE46 | 10–10 | 2 |
 | Route24_hns | ROUTE24_ROCKET | 12–12 | 3 |
 | Route25_hns | ROUTE25 | 12–12 | 3, 2, 3, 2, 3, 2 |
 | Route44_hns | ROUTE44 | 13–13 | 3, 2, 3, 2, 3, 2 |
@@ -24,6 +24,7 @@ Each route below has exactly one six-Pokémon boss. Other trainers use two or th
 | Route21_South_Frlg | CLAUDE | 42–42 | 3, 2, 3, 2 |
 | PlasticOx_Route20West | DEAN | 42–42 | 3, 2, 3 |
 | PlasticOx_Route20East | BARRY | 47–47 | 3, 2 |
+| Route45_hns | LENNY | 55–55 | 3, 2 |
 
 Route 103 has no six-Pokémon boss: every trainer there (Daisy the Lass, May, and the retained Emerald trainers) has two to four LC Pokémon at levels 5–7.
 
