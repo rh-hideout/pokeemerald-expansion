@@ -468,20 +468,18 @@ const u32 gFieldEffectObjectPic_ShinySparkle[] = INCGFX_U32("graphics/field_effe
 
 #if IS_FRLG
 
-const u16 gObjectEventPic_RedNormal[] = INCGFX_U16("graphics/object_events/pics/people/red/red_normal.png", ".4bpp", "-mwidth 2 -mheight 4");
-const u16 gObjectEventPic_RedBike[] = INCGFX_U16("graphics/object_events/pics/people/red/red_bike.png", ".4bpp", "-mwidth 4 -mheight 4");
-const u16 gObjectEventPic_RedSurf[] = INCGFX_U16("graphics/object_events/pics/people/red/red_surf.png", ".4bpp", "-mwidth 4 -mheight 4");
-const u16 gObjectEventPic_RedSurfRun[] = INCGFX_U16("graphics/object_events/pics/people/red/red_surf_run.png", ".4bpp", "-mwidth 2 -mheight 4");
-const u16 gObjectEventPic_RedFish[] = INCGFX_U16("graphics/object_events/pics/people/red/red_fish.png", ".4bpp", "-mwidth 4 -mheight 4");
-const u16 gObjectEventPic_RedItem[] = INCGFX_U16("graphics/object_events/pics/people/red/red_item.png", ".4bpp", "-mwidth 2 -mheight 4");
-const u16 gObjectEventPic_RedVSSeekerBike[] = INCGFX_U16("graphics/object_events/pics/people/red/red_vs_seeker_bike.png", ".4bpp", "-mwidth 4 -mheight 4");
-const u16 gObjectEventPic_GreenNormal[] = INCGFX_U16("graphics/object_events/pics/people/leaf/green_normal.png", ".4bpp", "-mwidth 2 -mheight 4");
-const u16 gObjectEventPic_GreenBike[] = INCGFX_U16("graphics/object_events/pics/people/leaf/green_bike.png", ".4bpp", "-mwidth 4 -mheight 4");
-const u16 gObjectEventPic_GreenSurf[] = INCGFX_U16("graphics/object_events/pics/people/leaf/green_surf.png", ".4bpp", "-mwidth 4 -mheight 4");
-const u16 gObjectEventPic_GreenSurfRun[] = INCGFX_U16("graphics/object_events/pics/people/leaf/green_surf_run.png", ".4bpp", "-mwidth 2 -mheight 4");
-const u16 gObjectEventPic_GreenFish[] = INCGFX_U16("graphics/object_events/pics/people/leaf/green_fish.png", ".4bpp", "-mwidth 4 -mheight 4");
-const u16 gObjectEventPic_GreenItem[] = INCGFX_U16("graphics/object_events/pics/people/leaf/green_item.png", ".4bpp", "-mwidth 2 -mheight 4");
-const u16 gObjectEventPic_GreenVSSeekerBike[] = INCGFX_U16("graphics/object_events/pics/people/leaf/green_vs_seeker_bike.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u16 gObjectEventPic_RedNormal[] = INCGFX_U16("graphics/object_events/pics/people/red/normal.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPic_RedBike[] = INCGFX_U16("graphics/object_events/pics/people/red/bike.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u16 gObjectEventPic_RedSurf[] = INCGFX_U16("graphics/object_events/pics/people/red/surfing.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPic_RedFish[] = INCGFX_U16("graphics/object_events/pics/people/red/fishing.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u16 gObjectEventPic_RedItem[] = INCGFX_U16("graphics/object_events/pics/people/red/field_move.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPic_RedVSSeekerBike[] = INCGFX_U16("graphics/object_events/pics/people/red/vs_seeker_bike.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u16 gObjectEventPic_GreenNormal[] = INCGFX_U16("graphics/object_events/pics/people/leaf/normal.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPic_GreenBike[] = INCGFX_U16("graphics/object_events/pics/people/leaf/bike.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u16 gObjectEventPic_GreenSurf[] = INCGFX_U16("graphics/object_events/pics/people/leaf/surfing.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPic_GreenFish[] = INCGFX_U16("graphics/object_events/pics/people/leaf/fishing.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u16 gObjectEventPic_GreenItem[] = INCGFX_U16("graphics/object_events/pics/people/leaf/field_move.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPic_GreenVSSeekerBike[] = INCGFX_U16("graphics/object_events/pics/people/leaf/vs_seeker_bike.png", ".4bpp", "-mwidth 4 -mheight 4");
 
 const u16 gObjectEventPal_PlayerFrlg[] = INCGFX_U16("graphics/object_events/palettes/player_frlg.pal", ".gbapal");
 const u16 gObjectEventPal_PlayerReflectionFrlg[] = INCGFX_U16("graphics/object_events/palettes/player_reflection_frlg.pal", ".gbapal");
