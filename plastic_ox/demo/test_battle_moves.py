@@ -25,7 +25,7 @@ def start_wild(g, species, level):
     raise AssertionError('wild battle did not start')
 
 
-def use_move_turns(g, move, turns, foe_move=None, timeout=6000):
+def use_move_turns(g, move, turns, foe_move=None, timeout=6000, hp=500, item=None):
     lay = [g.u32(g.syms['gMetamonTestLayout'] + i * 4) for i in range(16)]
     base = g.syms['gBattleMons']
     done, frames, waiting = 0, 0, True
@@ -39,7 +39,9 @@ def use_move_turns(g, move, turns, foe_move=None, timeout=6000):
                 for slot in range(4):
                     g.write(mon + lay[7] + slot * 2, m, 2)
                     g.write(mon + lay[12] + slot, 30)
-                g.write(mon + lay[10], 500, 2)
+                g.write(mon + lay[10], hp, 2)
+                if item is not None:
+                    g.write(mon + lay[8], item, 2)
                 g.write(mon + lay[11], 500, 2)
             if not waiting:
                 done += 1
@@ -67,6 +69,17 @@ def weather_indicator_active(g):
     return False
 
 
+def field_info_sprites(g):
+    """Sprite ids of the Spikes (player, foe) and Leftovers (player, foe) indicators; None when hidden."""
+    func = g.syms['Task_FieldInfoIndicators'] | 1
+    for t in range(16):
+        task = g.syms['gTasks'] + t * 40
+        if g.u8(task + 4) and (g.u32(task) | 1) == func:
+            ids = [g.u16(task + 8 + i * 2) for i in range(4)]
+            return [None if i == 64 else i for i in ids]
+    return [None] * 4
+
+
 def main():
     g = game()
     charge = const('MOVE_CHARGE', 'moves.h')
@@ -82,6 +95,29 @@ def main():
     shot(g, 'battle_weather_indicator')
     assert weather_indicator_active(g), 'no weather indicator on the action menu during Sandstorm'
     print('PASS weather indicator shown on the action menu during Sandstorm', flush=True)
+
+    g = game()
+    spikes, leftovers = const('MOVE_SPIKES', 'moves.h'), const('ITEM_LEFTOVERS', 'items.h')
+    start_wild(g, const('SPECIES_PIKACHU', 'species.h'), 30)
+    use_move_turns(g, charge, 2)
+    s = field_info_sprites(g)
+    print('before Spikes:', s, flush=True)
+    assert s[0] is None and s[1] is None and s[3] is None, f'indicators shown with no Spikes and no revealed foe item: {s}'
+    # Full HP: Leftovers never heals, so the foe's item stays hidden.
+    use_move_turns(g, spikes, 2, item=leftovers)
+    g.frame(10)
+    shot(g, 'battle_field_info_hidden_foe_item')
+    s = field_info_sprites(g)
+    assert s[0] is not None and s[1] is not None, f'Spikes indicators missing: {s}'
+    assert s[2] is not None, 'no Leftovers indicator for the player\'s own holder'
+    assert s[3] is None, 'foe Leftovers shown before it was revealed'
+    # Damaged: Leftovers heals at end of turn and becomes public.
+    use_move_turns(g, spikes, 3, item=leftovers, hp=300)
+    g.frame(10)
+    shot(g, 'battle_field_info_indicators')
+    s = field_info_sprites(g)
+    assert None not in s, f'expected Spikes on both sides and both Leftovers indicators: {s}'
+    print('PASS Spikes indicators on both sides; Leftovers shown for the player, for the foe once revealed', flush=True)
 
 
 if __name__ == '__main__':

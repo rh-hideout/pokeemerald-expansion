@@ -642,6 +642,8 @@ static enum ItemEffect TryLeftovers(enum BattlerId battler, enum HoldEffect hold
     {
         SetHealAmount(battler, GetNonDynamaxMaxHP(battler) / 16);
         RecordItemEffectBattle(battler, holdEffect);
+        if (holdEffect == HOLD_EFFECT_LEFTOVERS)
+            GetBattlerPartyState(battler)->leftoversRevealed = TRUE;
         if (GetConfig(B_QUIET_REPEAT_RESIDUALS) && gBattleStruct->battlerState[battler].leftoversAnnounced)
             BattleScriptCall(BattleScript_LeftoversHealQuiet_Ret);
         else

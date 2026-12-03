@@ -34,6 +34,7 @@ void CloseMainBattleScreen(void)
     FreeBattleGfxResources();
     FreeAllWindowBuffers();
     HideWeatherIndicator(TRUE);
+    HideFieldInfoIndicators();
 }
 
 void AllocateBattleResources(void)
