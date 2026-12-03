@@ -4637,6 +4637,10 @@ enum Species GetEvolutionTargetSpecies(struct Pokemon *mon, enum EvolutionMode m
                 if (evolutions[i].param == evolutionItem)
                     conditionsMet = TRUE;
                 break;
+            case EVO_TRADE: // Plastic Ox: no trading, so the Link Cord stands in for one (held-item trades included)
+                if (evolutionItem == ITEM_LINKING_CORD)
+                    conditionsMet = TRUE;
+                break;
             }
 
             if (conditionsMet && DoesMonMeetAdditionalConditions(mon, evolutions[i].params, NULL, PARTY_SIZE, canStopEvo, evoState))
@@ -4757,7 +4761,8 @@ bool32 IsItemEvolutionTierLocked(struct Pokemon *mon, u16 evolutionItem)
 
     for (i = 0; evolutions[i].method != EVOLUTIONS_END; i++)
     {
-        if (evolutions[i].method != EVO_ITEM || evolutions[i].param != evolutionItem)
+        if (!((evolutions[i].method == EVO_ITEM && evolutions[i].param == evolutionItem)
+           || (evolutions[i].method == EVO_TRADE && evolutionItem == ITEM_LINKING_CORD)))
             continue;
         if (!IsSpeciesInGen3Dex(evolutions[i].targetSpecies))
             continue;

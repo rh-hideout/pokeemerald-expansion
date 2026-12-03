@@ -16,12 +16,15 @@ MossdeepCity_Mart_Pokemart:
 	.2byte ITEM_ULTRA_BALL
 	.2byte ITEM_NET_BALL
 	.2byte ITEM_DIVE_BALL
+	.2byte ITEM_LURE_BALL
 	.2byte ITEM_HYPER_POTION
 	.2byte ITEM_FULL_HEAL
 	.2byte ITEM_REVIVE
 	.2byte ITEM_MAX_REPEL
 	.2byte ITEM_MOON_STONE
 	.2byte ITEM_WATER_STONE
+	.2byte ITEM_METAL_COAT
+	.2byte ITEM_DRAGON_SCALE
 	.2byte ITEM_LEFTOVERS
 	pokemartlistend
 

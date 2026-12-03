@@ -14,6 +14,7 @@ Mart_Johto_hns_EventScript_Clerk::
 	.align 2
 Mart_Johto_hns_Pokemart:
 	.2byte ITEM_POKE_BALL
+	.2byte ITEM_FRIEND_BALL
 	.2byte ITEM_POTION
 	.2byte ITEM_ANTIDOTE
 	.2byte ITEM_PARALYZE_HEAL
