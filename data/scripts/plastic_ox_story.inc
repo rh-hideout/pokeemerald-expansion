@@ -1529,7 +1529,7 @@ releaseall
 	end
 
 Pox_Text_Archive1::
-	.string "ARCHIVE, FILE 1. Typed, with\ncorrections in ink.\pWe are agreed on first\nprinciples. A stored POKéMON is\lnot a picture of one. It is the\lliving state, held.\pIf the state is not kept whole,\nwhat we return is not what was\lgiven to us. We have proved this\lonce and will not prove it\lagain.$"
+	.string "ARCHIVE, FILE 1. CINNABAR\nRESEARCH HOUSE. Typed, signed\lFUJI, corrected in ink.\pOur storage machine does not\nhold a photograph of a POKéMON.\lIt holds the whole POKéMON:\lbody, health, memory, all of it\lat once.\pOur first trial kept only part.\nThe RATTATA that came back did\lnot know its trainer.\pRule one: store everything, or\nstore nothing.$"
 
 Pox_Archive2::
 	goto_if_unset FLAG_POX_TRIGGERS_ENABLED, Pox_End
@@ -1549,7 +1549,7 @@ releaseall
 	end
 
 Pox_Text_Archive2::
-	.string "ARCHIVE, FILE 2.\pA state recorded in one place\ncan be reconciled with a state\lrecorded in another. We did not\lexpect this to work.\pWhat comes back resembles an\nearlier state. It is not a copy.\pWe stored them as states, not\nspecimens. That distinction cost\lus a year, and it is the only\lpart of this work I would\ldefend.$"
+	.string "ARCHIVE, FILE 2. FUJI's hand.\pWe sent one POKéMON from this\nhouse to the lab across the\lstreet and back again. It\lworked. None of us expected it\lto.\pThe same method can rebuild a\nFOSSIL into a living POKéMON.\lWhat comes back is close to what\llived, but it is not a copy.\pWe are keeping living POKéMON,\nnot specimens. That cost us a\lyear to learn. It is the one\lpart of this work I would\ldefend.$"
 
 Pox_Archive3::
 	goto_if_unset FLAG_POX_TRIGGERS_ENABLED, Pox_End
@@ -1569,7 +1569,7 @@ releaseall
 	end
 
 Pox_Text_Archive3::
-	.string "ARCHIVE, FILE 3. The last page.\pRecommendation, unanimous: the\ncontrols that rebuild a habitat\lmust never be joined to a\ltransfer network without limits.\pWe have seen what one room does.\nWe decline to imagine a region.\pPencilled in the margin, in\nnewer handwriting: ECRUTEAK. The\lBURNED TOWER. The same, and so\lmuch larger.\pClipped behind the page is a\nshipping slip. Remaining\linstruments sent east by sea,\lvia SEAFOAM, to the observatory\lat MOSSDEEP.$"
+	.string "ARCHIVE, FILE 3. The last page.\pWe can also rebuild a room's\nheat, water and plants to suit\lits POKéMON.\pNever connect that machine to a\nnetwork that sends POKéMON\lbetween places.\pPencilled in the margin:\nECRUTEAK. The BURNED TOWER. The\lsame, only far bigger.\pClipped behind the page is a\nshipping slip. Remaining\linstruments sent east by sea,\lvia SEAFOAM, to the observatory\lat MOSSDEEP.$"
 
 Pox_Entei::
 	goto PoxCinnabar_MansionGuide

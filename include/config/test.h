@@ -1,6 +1,10 @@
 #ifndef GUARD_CONFIG_TEST_H
 #define GUARD_CONFIG_TEST_H
 
+// Upstream tests count the per-turn weather/residual messages; tests opt in with WITH_CONFIG.
+#undef B_QUIET_REPEAT_RESIDUALS
+#define B_QUIET_REPEAT_RESIDUALS         FALSE
+
 #undef POKEMON_NAME_LENGTH
 #define POKEMON_NAME_LENGTH 12
 

@@ -7,71 +7,71 @@ Music: Male
 Double Battle: No
 AI: Basic Trainer / Smart Switching / PP Stall Prevention
 
-Jolteon @ Leftovers
+Milotic @ Leftovers
 Level: 55
-Ability: Volt Absorb
+Ability: Marvel Scale
+EVs: 248 HP / 252 Def / 8 Spe
+Bold Nature
 IVs: 31 HP / 0 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 4 HP / 252 SpA / 252 Spe
-Timid Nature
-- Thunderbolt
-- Agility
-- Baton Pass
-- Shadow Ball
-
-Metagross @ Leftovers
-Level: 55
-Ability: Clear Body
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 252 HP / 252 Atk / 4 SpD
-Adamant Nature
-- Meteor Mash
-- Earthquake
-- Explosion
-- Rock Slide
-
-Magneton @ Leftovers
-Level: 55
-Ability: Magnet Pull
-IVs: 31 HP / 0 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 252 HP / 252 SpA / 4 Spe
-Modest Nature
-- Thunderbolt
-- Thunder Wave
-- Rest
-- Toxic
-
-Swampert @ Leftovers
-Level: 55
-Ability: Torrent
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 252 HP / 4 Atk / 252 Def
-Relaxed Nature
-- Earthquake
 - Surf
-- Ice Beam
-- Protect
+- Toxic
+- Refresh
+- Recover
 
-Gengar @ Leftovers
+Misdreavus @ Leftovers
 Level: 55
 Ability: Levitate
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 4 HP / 252 SpA / 252 Spe
-Timid Nature
+EVs: 252 HP / 4 SpA / 252 SpD
+Calm Nature
+IVs: 31 HP / 0 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Thunderbolt
-- Ice Punch
-- Giga Drain
-- Explosion
+- Rest
+- Perish Song
+- Mean Look
+
+Cloyster @ Leftovers
+Level: 55
+Ability: Shell Armor
+EVs: 248 HP / 8 Def / 252 SpD
+Calm Nature
+IVs: 31 HP / 0 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Surf
+- Rest
+- Rapid Spin
+- Spikes
+
+Steelix @ Leftovers
+Level: 55
+Ability: Rock Head
+EVs: 248 HP / 144 Atk / 16 Def / 100 SpD
+Impish Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Earthquake
+- Roar
+- Toxic
+- Protect
 
 Zapdos @ Leftovers
 Level: 55
 Ability: Pressure
+EVs: 224 HP / 252 SpD / 32 Spe
+Calm Nature
 IVs: 31 HP / 0 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 4 HP / 252 SpA / 252 Spe
-Timid Nature
 - Thunderbolt
-- Drill Peck
-- Thunder Wave
-- Toxic
+- Rest
+- Roar
+- Sleep Talk
+
+Aerodactyl @ Choice Band
+Level: 55
+Ability: Rock Head
+EVs: 252 Atk / 4 SpD / 252 Spe
+Jolly Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 30 SpD / 30 Spe
+- Rock Slide
+- Earthquake
+- Double-Edge
+- Hidden Power
 
 === TRAINER_PLASTIC_OX_SUICUNE_SAGE ===
 Name: MORTY
@@ -82,68 +82,68 @@ Music: Male
 Double Battle: No
 AI: Basic Trainer / Smart Switching / PP Stall Prevention
 
-Gengar @ Leftovers
+Salamence @ Leftovers
 Level: 55
-Ability: Levitate
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 4 HP / 252 SpA / 252 Spe
-Timid Nature
-- Thunderbolt
-- Ice Punch
-- Psychic
-- Explosion
+Ability: Intimidate
+EVs: 252 Atk / 4 SpD / 252 Spe
+Jolly Nature
+IVs: 31 HP / 31 Atk / 31 Def / 30 SpA / 30 SpD / 30 Spe
+- Hidden Power
+- Earthquake
+- Rock Slide
+- Roar
 
-Dusclops @ Leftovers
-Level: 55
-Ability: Pressure
-IVs: 31 HP / 0 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 252 HP / 128 Def / 128 SpD
-Bold Nature
-- Will-O-Wisp
-- Seismic Toss
-- Rest
-- Sleep Talk
-
-Espeon @ Leftovers
-Level: 55
-Ability: Synchronize
-IVs: 31 HP / 0 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 4 HP / 252 SpA / 252 Spe
-Timid Nature
-- Psychic
-- Calm Mind
-- Baton Pass
-- Morning Sun
-
-Snorlax @ Leftovers
-Level: 55
-Ability: Immunity
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 252 HP / 4 Atk / 252 SpD
-Careful Nature
-- Body Slam
-- Curse
-- Rest
-- Shadow Ball
-
-Starmie @ Leftovers
+Blissey (F) @ Leftovers
 Level: 55
 Ability: Natural Cure
+EVs: 200 HP / 252 Def / 56 Spe
+Bold Nature
 IVs: 31 HP / 0 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 4 HP / 252 SpA / 252 Spe
-Timid Nature
-- Surf
-- Thunderbolt
-- Ice Beam
-- Recover
+- Seismic Toss
+- Toxic
+- Aromatherapy
+- Soft-Boiled
+
+Donphan @ Leftovers
+Level: 55
+Ability: Sturdy
+EVs: 252 HP / 252 SpD / 4 Spe
+Impish Nature
+IVs: 31 HP / 31 Atk / 30 Def / 31 SpA / 30 SpD / 30 Spe
+- Earthquake
+- Hidden Power
+- Rest
+- Rapid Spin
 
 Suicune @ Leftovers
 Level: 55
 Ability: Pressure
-IVs: 31 HP / 0 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 252 HP / 252 Def / 4 SpD
+EVs: 252 HP / 220 Def / 36 Spe
 Bold Nature
-- Calm Mind
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Surf
+- Ice Beam
+- Calm Mind
 - Rest
-- Sleep Talk
+
+Sableye @ Leftovers
+Level: 55
+Ability: Keen Eye
+EVs: 252 HP / 252 Def / 4 Spe
+Bold Nature
+IVs: 31 HP / 0 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Knock Off
+- Recover
+- Seismic Toss
+- Psych Up
+
+Forretress @ Leftovers
+Level: 55
+Ability: Sturdy
+EVs: 252 HP / 252 SpD / 4 Spe
+Careful Nature
+IVs: 31 HP / 30 Atk / 31 Def / 31 SpA / 30 SpD / 31 Spe
+- Spikes
+- Hidden Power
+- Explosion
+- Rapid Spin

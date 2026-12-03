@@ -326,6 +326,11 @@
 #define B_SHOW_TARGETS                      TRUE  // If set to TRUE, all available targets, for moves hitting 2 or 3 Pokémon, will be shown before selecting a move.
 #define B_SHOW_CATEGORY_ICON                TRUE  // If set to TRUE, it will show an icon in the summary and move relearner showing the move's category.
 #define B_HIDE_HEALTHBOX_IN_ANIMS           TRUE  // If set to TRUE, hides healthboxes during move animations.
+#define B_QUIET_REPEAT_RESIDUALS            TRUE  // Plastic Ox: if TRUE, sandstorm/hail damage and Leftovers/Black Sludge healing print their message only the first time for each battler since it switched in (later turns only move the HP bar; a weather tick that makes the battler faint always prints), and the "weather continues" message and animation play only on the first end of turn of each weather. FALSE in tests (include/config/test.h).
+#define B_ANNOUNCE_PRESSURE                 FALSE // Plastic Ox: Gen 3 never announced Pressure on switch-in; it only doubles PP use silently. TRUE restores the Gen 4+ "is exerting its Pressure!" message.
+#define B_SHOW_WEATHER_INDICATOR            TRUE  // If TRUE, shows an icon for the current weather while the player chooses an action (upstream PR #10911). With B_QUIET_REPEAT_RESIDUALS, the end-of-turn "weather continues" message is then never printed.
+#define B_SHOW_FIELD_INFO_INDICATORS         TRUE  // Plastic Ox: while the player chooses an action, shows Spikes layers on each side and a Leftovers icon beside holders (the foe's only once Leftovers has visibly healed).
+#define B_INSTANT_WEATHER_INDICATORS        FALSE // If TRUE, the weather indicator appears at once instead of sliding in.
 #define B_WAIT_TIME_MULTIPLIER              16    // This determines how long text pauses in battle last. Vanilla is 16. Lower values result in faster battles.
 #define B_QUICK_MOVE_CURSOR_TO_RUN          FALSE // If set to TRUE, pushing B in the battle options against a wild encounter will move the cursor to the run option
 #define B_RUN_TRAINER_BATTLE                TRUE  // If set to TRUE, players can run from Trainer battles. This is treated as a whiteout.

@@ -3189,3 +3189,292 @@ void CategoryIcons_LoadSpritesGfx(void)
     LoadCompressedSpriteSheet(&gSpriteSheet_CategoryIcons);
     LoadSpritePalette(&gSpritePal_CategoryIcons);
 }
+
+#define tState    data[0]
+#define tSpriteId data[1]
+#define tWeather  data[2]
+#define TAG_WEATHER_INDICATOR_GFX 0x7825
+#define TAG_WEATHER_INDICATOR_PAL 0x7825
+#define INDICATOR_STATE_DRAW_SPRITE 0
+#define INDICATOR_STATE_SLIDE_IN    1
+#define INDICATOR_STATE_SLIDE_END   2
+#define INDICATOR_STATE_WAIT        3
+#define INDICATOR_STATE_SLIDE_OUT   4
+#define INDICATOR_STATE_REMOVE      5
+
+static const u32 sWeatherIndicatorGfx[] = INCGFX_U32("graphics/battle_interface/weather_indicators.png", ".4bpp.smol");
+static const u16 sWeatherIndicatorPal[] = INCGFX_U16("graphics/battle_interface/weather_indicators.png", ".gbapal");
+
+static const struct CompressedSpriteSheet sSpriteSheet_WeatherIndicator =
+{
+    .data = sWeatherIndicatorGfx,
+    .size = 0x400,
+    .tag = TAG_WEATHER_INDICATOR_GFX,
+};
+
+static const struct SpritePalette sSpritePalette_WeatherIndicator =
+{
+    .data = sWeatherIndicatorPal,
+    .tag = TAG_WEATHER_INDICATOR_PAL,
+};
+
+static const struct OamData sOamData_WeatherIndicator =
+{
+    .y = -8,
+    .affineMode = ST_OAM_AFFINE_OFF,
+    .objMode = ST_OAM_OBJ_NORMAL,
+    .mosaic = FALSE,
+    .bpp = ST_OAM_4BPP,
+    .shape = SPRITE_SHAPE(32x16),
+    .x = 120,
+    .matrixNum = 0,
+    .size = SPRITE_SIZE(32x16),
+    .tileNum = 0,
+    .priority = 0,
+    .paletteNum = 0,
+    .affineParam = 0,
+};
+
+static const struct SpriteTemplate sSpriteTemplate_WeatherIndicator =
+{
+    .tileTag = TAG_WEATHER_INDICATOR_GFX,
+    .paletteTag = TAG_WEATHER_INDICATOR_GFX,
+    .oam = &sOamData_WeatherIndicator,
+    .anims = gDummySpriteAnimTable,
+    .callback = SpriteCallbackDummy,
+};
+
+static void Task_WeatherIndicatorHandler(u8 taskId)
+{
+    switch (gTasks[taskId].tState)
+    {
+    case INDICATOR_STATE_DRAW_SPRITE:
+        LoadCompressedSpriteSheet(&sSpriteSheet_WeatherIndicator);
+        LoadSpritePalette(&sSpritePalette_WeatherIndicator);
+        gTasks[taskId].tSpriteId = CreateSprite(&sSpriteTemplate_WeatherIndicator, 120, -8, 0);
+
+        //  Sun already has correct offset
+        if (gTasks[taskId].tWeather & B_WEATHER_RAIN)
+            gSprites[gTasks[taskId].tSpriteId].oam.tileNum += 8;
+        else if (gTasks[taskId].tWeather & B_WEATHER_SANDSTORM)
+            gSprites[gTasks[taskId].tSpriteId].oam.tileNum += 16;
+        else if (gTasks[taskId].tWeather & (B_WEATHER_SNOW | B_WEATHER_HAIL))
+            gSprites[gTasks[taskId].tSpriteId].oam.tileNum += 24;
+
+        gTasks[taskId].tState++;
+        break;
+    case INDICATOR_STATE_SLIDE_IN:
+        if (gSprites[gTasks[taskId].tSpriteId].y < 8)
+            gSprites[gTasks[taskId].tSpriteId].y += 1;
+        else
+            gTasks[taskId].tState++;
+        break;
+    case INDICATOR_STATE_SLIDE_END:
+        gSprites[gTasks[taskId].tSpriteId].y = 8;
+        gTasks[taskId].tState++;
+        break;
+    case INDICATOR_STATE_WAIT:
+        break;
+    case INDICATOR_STATE_SLIDE_OUT:
+        if (gSprites[gTasks[taskId].tSpriteId].y > -8)
+            gSprites[gTasks[taskId].tSpriteId].y -= 1;
+        else
+            gTasks[taskId].tState++;
+        break;
+    case INDICATOR_STATE_REMOVE:
+        DestroySprite(&gSprites[gTasks[taskId].tSpriteId]);
+        FreeSpriteTilesByTag(TAG_WEATHER_INDICATOR_GFX);
+        FreeSpritePaletteByTag(TAG_WEATHER_INDICATOR_PAL);
+
+        DestroyTask(taskId);
+        break;
+    }
+}
+
+void ShowWeatherIndicator(bool32 instant)
+{
+    if (TESTING || !B_SHOW_WEATHER_INDICATOR)
+        return;
+
+    u32 weather = GetWeather();
+    if (weather == B_WEATHER_NONE)
+        return;
+
+    u32 taskId = FindTaskIdByFunc(Task_WeatherIndicatorHandler);
+    if (taskId == TASK_NONE)
+    {
+        taskId = CreateTask(Task_WeatherIndicatorHandler, 1);
+        gTasks[taskId].tState = INDICATOR_STATE_DRAW_SPRITE;
+        gTasks[taskId].tSpriteId = SPRITE_NONE;
+        gTasks[taskId].tWeather = weather;
+        gTasks[taskId].func(taskId);
+        if (instant)
+        {
+            gTasks[taskId].tState = INDICATOR_STATE_SLIDE_END;
+            gTasks[taskId].func(taskId);
+        }
+    }
+}
+
+void HideWeatherIndicator(bool32 instant)
+{
+    if (TESTING || !B_SHOW_WEATHER_INDICATOR)
+        return;
+
+    u32 taskId = FindTaskIdByFunc(Task_WeatherIndicatorHandler);
+
+    if (taskId != TASK_NONE)
+    {
+        if (instant)
+        {
+            gTasks[taskId].tState = INDICATOR_STATE_REMOVE;
+            gTasks[taskId].func(taskId);
+        }
+        else
+        {
+            gTasks[taskId].tState = INDICATOR_STATE_SLIDE_OUT;
+        }
+    }
+}
+
+#undef tState
+#undef tSpriteId
+#undef tWeather
+#undef TAG_WEATHER_INDICATOR_GFX
+#undef TAG_WEATHER_INDICATOR_PAL
+#undef INDICATOR_STATE_DRAW_SPRITE
+#undef INDICATOR_STATE_SLIDE_IN
+#undef INDICATOR_STATE_SLIDE_END
+#undef INDICATOR_STATE_WAIT
+#undef INDICATOR_STATE_SLIDE_OUT
+#undef INDICATOR_STATE_REMOVE
+
+// Plastic Ox: Spikes and Leftovers indicators, shown with the weather indicator
+// while the player chooses an action. Spikes: one icon per side with as many
+// spikes as layers. Leftovers: an icon beside the holder's healthbox; the
+// player's own side always, the opposing side only once Leftovers has healed
+// in view of the player (PartyState.leftoversRevealed).
+#define TAG_FIELD_INFO_INDICATOR 0x7826
+#define FIELD_INFO_SPRITE_COUNT  (NUM_BATTLE_SIDES + MAX_BATTLERS_COUNT)
+#define FIELD_INFO_FRAME_LEFTOVERS 3
+
+static const u32 sFieldInfoIndicatorGfx[] = INCGFX_U32("graphics/battle_interface/field_info_indicators.png", ".4bpp.smol");
+static const u16 sFieldInfoIndicatorPal[] = INCGFX_U16("graphics/battle_interface/field_info_indicators.png", ".gbapal");
+
+static const struct CompressedSpriteSheet sSpriteSheet_FieldInfoIndicator =
+{
+    .data = sFieldInfoIndicatorGfx,
+    .size = 0x200,
+    .tag = TAG_FIELD_INFO_INDICATOR,
+};
+
+static const struct SpritePalette sSpritePalette_FieldInfoIndicator =
+{
+    .data = sFieldInfoIndicatorPal,
+    .tag = TAG_FIELD_INFO_INDICATOR,
+};
+
+static const struct OamData sOamData_FieldInfoIndicator =
+{
+    .affineMode = ST_OAM_AFFINE_OFF,
+    .objMode = ST_OAM_OBJ_NORMAL,
+    .bpp = ST_OAM_4BPP,
+    .shape = SPRITE_SHAPE(16x16),
+    .size = SPRITE_SIZE(16x16),
+    .priority = 0,
+};
+
+static const struct SpriteTemplate sSpriteTemplate_FieldInfoIndicator =
+{
+    .tileTag = TAG_FIELD_INFO_INDICATOR,
+    .paletteTag = TAG_FIELD_INFO_INDICATOR,
+    .oam = &sOamData_FieldInfoIndicator,
+    .anims = gDummySpriteAnimTable,
+    .callback = SpriteCallbackDummy,
+};
+
+// Only holds the sprite ids: data[side] for Spikes, data[NUM_BATTLE_SIDES + battler] for Leftovers.
+static void Task_FieldInfoIndicators(u8 taskId)
+{
+}
+
+static bool32 IsLeftoversIndicatorVisible(enum BattlerId battler)
+{
+    if (!IsBattlerAlive(battler) || gAbsentBattlerFlags & (1u << battler))
+        return FALSE;
+    if (GetItemHoldEffect(gBattleMons[battler].item) != HOLD_EFFECT_LEFTOVERS)
+        return FALSE;
+    return IsOnPlayerSide(battler) || GetBattlerPartyState(battler)->leftoversRevealed;
+}
+
+static void CreateFieldInfoIndicatorSprite(u8 *taskId, u32 slot, u32 frame, s32 x, s32 y)
+{
+    if (*taskId == TASK_NONE)
+    {
+        *taskId = CreateTask(Task_FieldInfoIndicators, 1);
+        for (u32 i = 0; i < FIELD_INFO_SPRITE_COUNT; i++)
+            gTasks[*taskId].data[i] = MAX_SPRITES;
+        LoadCompressedSpriteSheet(&sSpriteSheet_FieldInfoIndicator);
+        LoadSpritePalette(&sSpritePalette_FieldInfoIndicator);
+    }
+
+    u32 spriteId = CreateSprite(&sSpriteTemplate_FieldInfoIndicator, x, y, 0);
+    if (spriteId != MAX_SPRITES)
+        gSprites[spriteId].oam.tileNum += frame * 4;
+    gTasks[*taskId].data[slot] = spriteId;
+}
+
+void ShowFieldInfoIndicators(void)
+{
+    if (TESTING || !B_SHOW_FIELD_INFO_INDICATORS)
+        return;
+    if (gBattleTypeFlags & BATTLE_TYPE_SAFARI)
+        return;
+    if (FindTaskIdByFunc(Task_FieldInfoIndicators) != TASK_NONE)
+        return;
+
+    u8 taskId = TASK_NONE;
+    s16 x, y;
+    bool32 doubles = IsDoubleBattle();
+
+    for (enum BattleSide side = 0; side < NUM_BATTLE_SIDES; side++)
+    {
+        u32 layers = min(gSideTimers[side].spikesAmount, 3);
+        if (layers == 0)
+            continue;
+        // On the ground in front of the side's Pokémon, clear of the healthboxes.
+        if (side == B_SIDE_PLAYER)
+            GetBattlerHealthboxCoords(GetBattlerAtPosition(B_POSITION_PLAYER_LEFT), &x, &y), x -= 44, y -= 4;
+        else
+            GetBattlerHealthboxCoords(GetBattlerAtPosition(doubles ? B_POSITION_OPPONENT_RIGHT : B_POSITION_OPPONENT_LEFT), &x, &y), x += 92, y += 34;
+        CreateFieldInfoIndicatorSprite(&taskId, side, layers - 1, x, y);
+    }
+
+    for (enum BattlerId battler = 0; battler < gBattlersCount; battler++)
+    {
+        if (!IsLeftoversIndicatorVisible(battler))
+            continue;
+        GetBattlerHealthboxCoords(battler, &x, &y);
+        if (IsOnPlayerSide(battler))
+            x -= 44, y += 12;
+        else
+            x += 76, y += 4;
+        CreateFieldInfoIndicatorSprite(&taskId, NUM_BATTLE_SIDES + battler, FIELD_INFO_FRAME_LEFTOVERS, x, y);
+    }
+}
+
+void HideFieldInfoIndicators(void)
+{
+    u32 taskId = FindTaskIdByFunc(Task_FieldInfoIndicators);
+    if (taskId == TASK_NONE)
+        return;
+
+    for (u32 i = 0; i < FIELD_INFO_SPRITE_COUNT; i++)
+    {
+        if (gTasks[taskId].data[i] != MAX_SPRITES)
+            DestroySprite(&gSprites[gTasks[taskId].data[i]]);
+    }
+    FreeSpriteTilesByTag(TAG_FIELD_INFO_INDICATOR);
+    FreeSpritePaletteByTag(TAG_FIELD_INFO_INDICATOR);
+    DestroyTask(taskId);
+}

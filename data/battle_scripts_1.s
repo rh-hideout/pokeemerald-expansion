@@ -3184,6 +3184,7 @@ BattleScript_WeatherContinues::
 	printfromtable gWeatherTurnStringIds
 	waitmessage B_WAIT_TIME_LONG
 	playanimation_var BS_ATTACKER, sB_ANIM_ARG1
+BattleScript_WeatherContinuesQuiet::
 	setbyte gBattleCommunication, 0
 	call BattleScript_ActivateWeatherAbilities
 	return
@@ -3197,6 +3198,7 @@ BattleScript_WeatherFaded::
 BattleScript_DamagingWeather::
 	printfromtable gSandStormHailDmgStringIds
 	waitmessage B_WAIT_TIME_LONG
+BattleScript_DamagingWeatherQuiet::
 	effectivenesssound
 	hitanimation BS_ATTACKER
 	goto BattleScript_DoTurnDmg
@@ -5388,6 +5390,15 @@ BattleScript_ItemHealHP_Ret::
 	playanimation BS_ATTACKER, B_ANIM_HELD_ITEM_EFFECT
 	printstring STRINGID_PKMNSITEMRESTOREDHPALITTLE
 	waitmessage B_WAIT_TIME_LONG
+	healthbarupdate BS_ATTACKER, PASSIVE_HP_UPDATE
+	datahpupdate BS_ATTACKER, PASSIVE_HP_UPDATE
+	return
+
+@ Per-turn Leftovers / Black Sludge heal: no held-item animation (Shell Bell keeps BattleScript_ItemHealHP_Ret)
+BattleScript_LeftoversHeal_Ret::
+	printstring STRINGID_PKMNSITEMRESTOREDHPALITTLE
+	waitmessage B_WAIT_TIME_LONG
+BattleScript_LeftoversHealQuiet_Ret::
 	healthbarupdate BS_ATTACKER, PASSIVE_HP_UPDATE
 	datahpupdate BS_ATTACKER, PASSIVE_HP_UPDATE
 	return

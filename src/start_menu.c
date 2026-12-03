@@ -345,11 +345,13 @@ static void BuildNormalStartMenu(void)
     if (FlagGet(FLAG_SYS_POKEMON_GET) == TRUE)
         AddStartMenuAction(MENU_ACTION_POKEMON);
 
-    AddStartMenuAction(MENU_ACTION_BAG);
-
+    // Plastic Ox League challenge: no bag and no saving between members.
+    if (!FlagGet(FLAG_POX_LEAGUE_CHALLENGE))
+        AddStartMenuAction(MENU_ACTION_BAG);
 
     AddStartMenuAction(MENU_ACTION_PLAYER);
-    AddStartMenuAction(MENU_ACTION_SAVE);
+    if (!FlagGet(FLAG_POX_LEAGUE_CHALLENGE))
+        AddStartMenuAction(MENU_ACTION_SAVE);
     AddStartMenuAction(MENU_ACTION_OPTION);
     AddStartMenuAction(MENU_ACTION_EXIT);
 }

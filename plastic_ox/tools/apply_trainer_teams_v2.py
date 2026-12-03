@@ -364,6 +364,11 @@ ROSTERS: dict[str, tuple[str, list[tuple[str, int]]]] = {
         ("SPECIES_HITMONLEE", 52), ("SPECIES_GOLEM", 51), ("SPECIES_URSARING", 51)]),
     "TRAINER_PLASTIC_OX_DOJO_NOB": ("saffron", [
         ("SPECIES_HITMONCHAN", 52), ("SPECIES_POLIWRATH", 52), ("SPECIES_PRIMEAPE", 51)]),
+    # Dojo students by the wall: a step below KENJI and NOB.
+    "TRAINER_PLASTIC_OX_DOJO_RYOTA": ("saffron", [
+        ("SPECIES_MACHAMP", 51), ("SPECIES_MEDICHAM", 50)]),
+    "TRAINER_PLASTIC_OX_DOJO_DAISUKE": ("saffron", [
+        ("SPECIES_HARIYAMA", 51), ("SPECIES_BRELOOM", 50)]),
     "TRAINER_PLASTIC_OX_SILPHGRUNT1": ("saffron", [
         ("SPECIES_MACHAMP", 52), ("SPECIES_JYNX", 52), ("SPECIES_WEEZING", 51),
         ("SPECIES_HARIYAMA", 51), ("SPECIES_DUSCLOPS", 50), ("SPECIES_KADABRA", 52)]),
@@ -406,28 +411,21 @@ ROSTERS: dict[str, tuple[str, list[tuple[str, int]]]] = {
 
     # ---- Gym 8, Blackthorn, OU cap 60 ------------------------------------
     "TRAINER_PLASTIC_OX_CLAIR": ("blackthorn", [
-        ("SPECIES_GYARADOS", 59), ("SPECIES_JOLTEON", 58), ("SPECIES_SWAMPERT", 58),
-        ("SPECIES_TYRANITAR", 59), ("SPECIES_MEDICHAM", 58), ("SPECIES_FLYGON", 58)]),
+        ("SPECIES_CLOYSTER", 59), ("SPECIES_DUGTRIO", 58), ("SPECIES_REGICE", 58), ("SPECIES_METAGROSS", 59), ("SPECIES_GENGAR", 58), ("SPECIES_KINGDRA", 58)]),
     "TRAINER_PLASTIC_OX_VICTORYROAD": ("victoryroad", [
-        ("SPECIES_FLYGON", 58), ("SPECIES_CLOYSTER", 58), ("SPECIES_STARMIE", 58),
-        ("SPECIES_SWAMPERT", 58), ("SPECIES_FORRETRESS", 58), ("SPECIES_GENGAR", 58)]),
+        ("SPECIES_HITMONLEE", 58), ("SPECIES_SHARPEDO", 58), ("SPECIES_QUAGSIRE", 58), ("SPECIES_GRUMPIG", 58), ("SPECIES_NIDOKING", 58), ("SPECIES_SOLROCK", 58)]),
 
     # ---- League and post-game, OU cap 62-64 ------------------------------
     "TRAINER_PLASTIC_OX_WALLACE": ("league", [
-        ("SPECIES_SALAMENCE", 62), ("SPECIES_SWAMPERT", 62), ("SPECIES_TYRANITAR", 62),
-        ("SPECIES_METAGROSS", 61), ("SPECIES_FORRETRESS", 61), ("SPECIES_GENGAR", 61)]),
+        ("SPECIES_SALAMENCE", 62), ("SPECIES_CLAYDOL", 62), ("SPECIES_SNORLAX", 62), ("SPECIES_JIRACHI", 61), ("SPECIES_HARIYAMA", 61), ("SPECIES_MILOTIC", 61)]),
     "TRAINER_PLASTIC_OX_STEVEN": ("league", [
-        ("SPECIES_METAGROSS", 62), ("SPECIES_SALAMENCE", 62), ("SPECIES_FLYGON", 62),
-        ("SPECIES_AGGRON", 62), ("SPECIES_ARMALDO", 61), ("SPECIES_CLAYDOL", 61)]),
+        ("SPECIES_METAGROSS", 62), ("SPECIES_SKARMORY", 62), ("SPECIES_JOLTEON", 62), ("SPECIES_SWAMPERT", 62), ("SPECIES_MOLTRES", 61), ("SPECIES_GENGAR", 61)]),
     "TRAINER_PLASTIC_OX_LEAGUELANCE": ("league", [
-        ("SPECIES_GYARADOS", 62), ("SPECIES_STARMIE", 62), ("SPECIES_CHARIZARD", 62),
-        ("SPECIES_CLAYDOL", 61), ("SPECIES_MEDICHAM", 61), ("SPECIES_SWAMPERT", 62)]),
+        ("SPECIES_SWAMPERT", 62), ("SPECIES_TYRANITAR", 62), ("SPECIES_FORRETRESS", 62), ("SPECIES_REGISTEEL", 61), ("SPECIES_SALAMENCE", 61), ("SPECIES_AERODACTYL", 62)]),
     "TRAINER_PLASTIC_OX_BLUE": ("postgame", [
-        ("SPECIES_TYRANITAR", 64), ("SPECIES_SALAMENCE", 64), ("SPECIES_METAGROSS", 64),
-        ("SPECIES_GENGAR", 63), ("SPECIES_GYARADOS", 64), ("SPECIES_FORRETRESS", 63)]),
+        ("SPECIES_ZAPDOS", 64), ("SPECIES_CELEBI", 64), ("SPECIES_HERACROSS", 64), ("SPECIES_SWAMPERT", 63), ("SPECIES_METAGROSS", 64), ("SPECIES_CHARIZARD", 63)]),
     "TRAINER_PLASTIC_OX_BILL": ("postgame", [
-        ("SPECIES_METAGROSS", 64), ("SPECIES_STARMIE", 64), ("SPECIES_CLOYSTER", 63),
-        ("SPECIES_FLYGON", 63), ("SPECIES_SWAMPERT", 63), ("SPECIES_CHARIZARD", 64)]),
+        ("SPECIES_RAIKOU", 64), ("SPECIES_STARMIE", 64), ("SPECIES_DUGTRIO", 63), ("SPECIES_BLISSEY", 63), ("SPECIES_SUICUNE", 63), ("SPECIES_SNORLAX", 64)]),
 }
 
 # Left alone on purpose, with the reason recorded in the report.
@@ -868,6 +866,11 @@ def legalise_moves(species: str, level: int, moves: list[str],
 # champion, rivals and evil-team leaders/admins keep it. Everyone else gets a
 # same-role legal move instead (first legal candidate for the species, else
 # the best-ranked legal attack the set lacks, else Protect).
+# Victory Road and Ridge trainers run authored ADV OU sets (Substitute
+# included) even though their class is not a boss class.
+SUBSTITUTE_TRAINERS = {"TRAINER_PLASTIC_OX_VICTORYROAD"} | {
+    f"TRAINER_PLASTIC_OX_RIDGE_{s}" for s in ("RAIN", "SAND", "STALL", "OFFENSE", "BALANCE")}
+
 SUBSTITUTE_CLASSES = {
     "Leader", "Elite Four", "Elite Four Frlg", "Champion", "Rival",
     "Aqua Leader", "Aqua Admin", "Magma Leader", "Magma Admin",
@@ -1085,6 +1088,8 @@ LATE_SALTS.update({name: 3200 + 3 * i for i, name in enumerate([
     "TRAINER_PLASTIC_OX_BLACKTHORN_TOBIN", "TRAINER_PLASTIC_OX_BLACKTHORN_MAREN",
     "TRAINER_PLASTIC_OX_BLACKTHORN_KEIRAN", "TRAINER_PLASTIC_OX_BLACKTHORN_ANSEL",
     "TRAINER_PLASTIC_OX_BLACKTHORN_SERA", "TRAINER_NICOLAS_1", "TRAINER_JOHN_AND_JAY_1"])})
+# The Dojo students (2026-12-02) follow those.
+LATE_SALTS.update({"TRAINER_PLASTIC_OX_DOJO_RYOTA": 3221, "TRAINER_PLASTIC_OX_DOJO_DAISUKE": 3224})
 # The southern-sea trainers (Routes 20 and 21) arrived after that, in map order.
 LATE_SALTS.update({name: 3024 + 3 * i for i, name in enumerate([
     "TRAINER_WADE", "TRAINER_CARTER", "TRAINER_SPENCER", "TRAINER_BETH",

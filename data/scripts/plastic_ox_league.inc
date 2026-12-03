@@ -218,10 +218,10 @@ PoxLeague_Text_Shortcut::
 PoxLeague_Reset::
 	clearflag FLAG_POX_LEAGUE_WALLACE
 	cleartrainerflag TRAINER_PLASTIC_OX_WALLACE
-	clearflag FLAG_POX_LEAGUE_STEVEN
-	cleartrainerflag TRAINER_PLASTIC_OX_STEVEN
 	clearflag FLAG_POX_LEAGUE_LEAGUELANCE
 	cleartrainerflag TRAINER_PLASTIC_OX_LEAGUELANCE
+	clearflag FLAG_POX_LEAGUE_STEVEN
+	cleartrainerflag TRAINER_PLASTIC_OX_STEVEN
 	clearflag FLAG_POX_LEAGUE_BLUE
 	cleartrainerflag TRAINER_PLASTIC_OX_BLUE
 	clearflag FLAG_POX_LEAGUE_BILL
@@ -230,7 +230,15 @@ PoxLeague_Reset::
 
 PoxLeague_LobbyLoad::
 	setrespawn HEAL_LOCATION_POX_INDIGO
+	clearflag FLAG_POX_LEAGUE_CHALLENGE
 	call PoxLeague_Reset
+	end
+
+PoxLeague_LobbyResume::
+	goto_if_unset FLAG_POX_LEAGUE_CHALLENGE, PoxLeague_LobbyResumeDone
+	incrementgamestat GAME_STAT_WHITEOUTS
+	clearflag FLAG_POX_LEAGUE_CHALLENGE
+PoxLeague_LobbyResumeDone::
 	end
 
 PoxLeague_Nurse::
@@ -276,7 +284,7 @@ PoxLeague_Advice::
 	end
 
 PoxLeague_Text_Advice::
-	.string "WALLACE keeps a tempo. STEVEN\nkeeps cover. LANCE commits. BLUE\lwatches you do all of it.\pFour examiners, four questions.\nNobody out here has seen the\lroom after that.$"
+	.string "Nobody who comes back down will\nsay who sits in those rooms.\lThey only say each one asks\lsomething different.\pFour examiners, four questions.\nNobody out here has seen the\lroom after that.$"
 
 PoxLeague_AdviceCleared::
 	msgbox PoxLeague_Text_AdviceCleared, MSGBOX_DEFAULT
@@ -295,7 +303,7 @@ PoxLeague_Welcome::
 	end
 
 PoxLeague_Text_Welcome::
-	.string "The PC is beside the healing\ncounter, and the shop is on the\lleft. The official in the\lnortheast signs you in.\pBag items work between matches.\nInside, the doors only open\lforward, and a loss starts the\lchallenge again from here.$"
+	.string "The PC is beside the healing\ncounter, and the shop is on the\lleft. The official in the\lnortheast signs you in.\pOnce you are signed in, nobody\ntouches a bag or reorders a\lteam, and a loss starts the\lchallenge again from here.$"
 
 PoxLeague_WelcomeCleared::
 	msgbox PoxLeague_Text_WelcomeCleared, MSGBOX_DEFAULT
@@ -321,20 +329,28 @@ PoxLeague_EntryAnswer::
 	goto_if_eq VAR_RESULT, NO, PoxLeague_Release
 	setrespawn HEAL_LOCATION_POX_INDIGO
 	call PoxLeague_Reset
+	setflag FLAG_POX_LEAGUE_CHALLENGE
+	msgbox PoxLeague_Text_EntrySave, MSGBOX_DEFAULT
+	call Common_EventScript_SaveGame
+	playse SE_SAVE
+	waitse
 	warp MAP_PLASTIC_OX_WALLACE_ROOM, 6, 11
 	waitstate
 	releaseall
 	end
 
 PoxLeague_Text_Entry::
-	.string "Eight BADGES verified. Four\nmatches, then the CHAMPION. Your\lbag goes in with you; nothing\lelse does.\pIf you fall, the book opens\nagain and we start from the top.\lThat is the rule, not a\lpunishment.\pShall I sign you in?$"
+	.string "Yo! Champ in the making! Eight\nBADGES, I counted. Four matches,\lthen the CHAMPION.\pInside, your bag stays shut and\nyour team stays in the order it\lwalks in. No swaps, no saves.\pLose once and you start over\nfrom this lobby. Shall I sign\lyou in?$"
+
+PoxLeague_Text_EntrySave::
+	.string "Then I will record your progress\nhere. This is your last save\luntil it is over.$"
 
 PoxLeague_EntryCleared::
 	msgbox PoxLeague_Text_EntryCleared, MSGBOX_YESNO
 	goto PoxLeague_EntryAnswer
 
 PoxLeague_Text_EntryCleared::
-	.string "Your name is already in the HALL\nbook. The challenge still runs\lin full: four matches, then the\lCHAMPION.\pShall I sign you in again?$"
+	.string "Yo, CHAMPION! Same rules as last\ntime: bag shut, team order\llocked, one save at this desk.\pShall I sign you in again?$"
 
 PoxLeague_Release::
 	releaseall
@@ -375,13 +391,13 @@ PoxLeague_WallaceAfter::
 	end
 
 PoxLeague_Text_Wallace::
-	.string "WALLACE: A battle has a beat. I\nwill keep it, and you will have\lto break it.$"
+	.string "WALLACE: You shut down the\nsystem under SILPH. I spent a\llong season training against it,\land it read my rhythm before I\lfound it. I barely left\lSOOTOPOLIS while the water\laround it was changing.\pI regret that now. But it made\nmy beat steadier than it has\lever been. You will have to\lbreak it.$"
 
 PoxLeague_Text_WallaceDefeat::
-	.string "WALLACE: You found the rhythm\nbefore I did. It is yours now.$"
+	.string "WALLACE: You found the rhythm\nbefore I did. No amount of\lpractice against the system\lprepared me for that.$"
 
 PoxLeague_Text_WallaceAfter::
-	.string "WALLACE: The next room is yours.\nLet your team catch its breath\lfirst.$"
+	.string "WALLACE: The next room is yours.\nIts keeper does not wait for\lanyone, so let your team catch\lits breath here.$"
 
 PoxLeague_WallaceNext::
 	lockall
@@ -394,67 +410,6 @@ PoxLeague_WallaceNext::
 	goto_if_unset FLAG_BADGE07_GET, PoxLeague_Denied
 	goto_if_unset FLAG_BADGE08_GET, PoxLeague_Denied
 	goto_if_unset FLAG_POX_LEAGUE_WALLACE, PoxLeague_Denied
-	warp MAP_PLASTIC_OX_STEVEN_ROOM, 6, 11
-	waitstate
-	releaseall
-	end
-
-PoxLeague_StevenLoad::
-	call PokemonLeague_EliteFour_EventScript_CloseDoor
-	call_if_set FLAG_POX_LEAGUE_STEVEN, PoxLeague_StevenOpen
-	end
-
-PoxLeague_StevenOpen::
-	setmetatile 6, 1, METATILE_EliteFour_OpenDoor_Frame, FALSE
-	setmetatile 6, 2, METATILE_EliteFour_OpenDoor_Opening, FALSE
-	return
-
-PoxLeague_Steven::
-	lock
-	faceplayer
-	goto_if_unset FLAG_BADGE01_GET, PoxLeague_Denied
-	goto_if_unset FLAG_BADGE02_GET, PoxLeague_Denied
-	goto_if_unset FLAG_BADGE03_GET, PoxLeague_Denied
-	goto_if_unset FLAG_BADGE04_GET, PoxLeague_Denied
-	goto_if_unset FLAG_BADGE05_GET, PoxLeague_Denied
-	goto_if_unset FLAG_BADGE06_GET, PoxLeague_Denied
-	goto_if_unset FLAG_BADGE07_GET, PoxLeague_Denied
-	goto_if_unset FLAG_BADGE08_GET, PoxLeague_Denied
-	goto_if_unset FLAG_POX_LEAGUE_WALLACE, PoxLeague_Denied
-	goto_if_set FLAG_POX_LEAGUE_STEVEN, PoxLeague_StevenAfter
-	playbgm MUS_ENCOUNTER_ELITE_FOUR, FALSE
-	msgbox PoxLeague_Text_Steven, MSGBOX_DEFAULT
-	trainerbattle_no_intro TRAINER_PLASTIC_OX_STEVEN, PoxLeague_Text_StevenDefeat
-PoxLeague_StevenWon::
-	setflag FLAG_POX_LEAGUE_STEVEN
-	call PoxLeague_StevenOpen
-	special DrawWholeMapView
-PoxLeague_StevenAfter::
-	msgbox PoxLeague_Text_StevenAfter, MSGBOX_DEFAULT
-	releaseall
-	end
-
-PoxLeague_Text_Steven::
-	.string "STEVEN: Six strong POKéMON are\nnot a team until each one covers\lthe others.\pI will keep my cover up. Find\nthe turn where I have to step\lout from behind it.$"
-
-PoxLeague_Text_StevenDefeat::
-	.string "STEVEN: You covered every seam.\nI could not find the gap.$"
-
-PoxLeague_Text_StevenAfter::
-	.string "STEVEN: Go on. The door ahead\nopened the moment you won.$"
-
-PoxLeague_StevenNext::
-	lockall
-	goto_if_unset FLAG_BADGE01_GET, PoxLeague_Denied
-	goto_if_unset FLAG_BADGE02_GET, PoxLeague_Denied
-	goto_if_unset FLAG_BADGE03_GET, PoxLeague_Denied
-	goto_if_unset FLAG_BADGE04_GET, PoxLeague_Denied
-	goto_if_unset FLAG_BADGE05_GET, PoxLeague_Denied
-	goto_if_unset FLAG_BADGE06_GET, PoxLeague_Denied
-	goto_if_unset FLAG_BADGE07_GET, PoxLeague_Denied
-	goto_if_unset FLAG_BADGE08_GET, PoxLeague_Denied
-	goto_if_unset FLAG_POX_LEAGUE_WALLACE, PoxLeague_Denied
-	goto_if_unset FLAG_POX_LEAGUE_STEVEN, PoxLeague_Denied
 	warp MAP_PLASTIC_OX_LEAGUE_LANCE_ROOM, 6, 11
 	waitstate
 	releaseall
@@ -482,7 +437,6 @@ PoxLeague_LeagueLance::
 	goto_if_unset FLAG_BADGE07_GET, PoxLeague_Denied
 	goto_if_unset FLAG_BADGE08_GET, PoxLeague_Denied
 	goto_if_unset FLAG_POX_LEAGUE_WALLACE, PoxLeague_Denied
-	goto_if_unset FLAG_POX_LEAGUE_STEVEN, PoxLeague_Denied
 	goto_if_set FLAG_POX_LEAGUE_LEAGUELANCE, PoxLeague_LeagueLanceAfter
 	playbgm MUS_ENCOUNTER_ELITE_FOUR, FALSE
 	msgbox PoxLeague_Text_LeagueLance, MSGBOX_DEFAULT
@@ -497,13 +451,13 @@ PoxLeague_LeagueLanceAfter::
 	end
 
 PoxLeague_Text_LeagueLance::
-	.string "LANCE: I will not talk long.\nWhen the opening comes, commit\lto it. So will I.$"
+	.string "LANCE: I spent too long sparring\nwith that system. It never\ltired, and the roads moved while\lI was busy getting sharper. You\lwere the one out there fixing\lit.\pI will not talk long. When the\nopening comes, commit to it. So\lwill I.$"
 
 PoxLeague_Text_LeagueLanceDefeat::
-	.string "LANCE: You committed first. That\nwas the whole difference.$"
+	.string "LANCE: You committed first. All\nthose sessions, and you still\lbeat me to it.$"
 
 PoxLeague_Text_LeagueLanceAfter::
-	.string "LANCE: One room left before the\nCHAMPION. Steady yourself.$"
+	.string "LANCE: Go. STEVEN is next, and\nhe plays the long game. Patience\lwill cost you more than it did\lhere.$"
 
 PoxLeague_LeagueLanceNext::
 	lockall
@@ -516,8 +470,70 @@ PoxLeague_LeagueLanceNext::
 	goto_if_unset FLAG_BADGE07_GET, PoxLeague_Denied
 	goto_if_unset FLAG_BADGE08_GET, PoxLeague_Denied
 	goto_if_unset FLAG_POX_LEAGUE_WALLACE, PoxLeague_Denied
-	goto_if_unset FLAG_POX_LEAGUE_STEVEN, PoxLeague_Denied
 	goto_if_unset FLAG_POX_LEAGUE_LEAGUELANCE, PoxLeague_Denied
+	warp MAP_PLASTIC_OX_STEVEN_ROOM, 6, 11
+	waitstate
+	releaseall
+	end
+
+PoxLeague_StevenLoad::
+	call PokemonLeague_EliteFour_EventScript_CloseDoor
+	call_if_set FLAG_POX_LEAGUE_STEVEN, PoxLeague_StevenOpen
+	end
+
+PoxLeague_StevenOpen::
+	setmetatile 6, 1, METATILE_EliteFour_OpenDoor_Frame, FALSE
+	setmetatile 6, 2, METATILE_EliteFour_OpenDoor_Opening, FALSE
+	return
+
+PoxLeague_Steven::
+	lock
+	faceplayer
+	goto_if_unset FLAG_BADGE01_GET, PoxLeague_Denied
+	goto_if_unset FLAG_BADGE02_GET, PoxLeague_Denied
+	goto_if_unset FLAG_BADGE03_GET, PoxLeague_Denied
+	goto_if_unset FLAG_BADGE04_GET, PoxLeague_Denied
+	goto_if_unset FLAG_BADGE05_GET, PoxLeague_Denied
+	goto_if_unset FLAG_BADGE06_GET, PoxLeague_Denied
+	goto_if_unset FLAG_BADGE07_GET, PoxLeague_Denied
+	goto_if_unset FLAG_BADGE08_GET, PoxLeague_Denied
+	goto_if_unset FLAG_POX_LEAGUE_WALLACE, PoxLeague_Denied
+	goto_if_unset FLAG_POX_LEAGUE_LEAGUELANCE, PoxLeague_Denied
+	goto_if_set FLAG_POX_LEAGUE_STEVEN, PoxLeague_StevenAfter
+	playbgm MUS_ENCOUNTER_ELITE_FOUR, FALSE
+	msgbox PoxLeague_Text_Steven, MSGBOX_DEFAULT
+	trainerbattle_no_intro TRAINER_PLASTIC_OX_STEVEN, PoxLeague_Text_StevenDefeat
+PoxLeague_StevenWon::
+	setflag FLAG_POX_LEAGUE_STEVEN
+	call PoxLeague_StevenOpen
+	special DrawWholeMapView
+PoxLeague_StevenAfter::
+	msgbox PoxLeague_Text_StevenAfter, MSGBOX_DEFAULT
+	releaseall
+	end
+
+PoxLeague_Text_Steven::
+	.string "STEVEN: Every battle I fought\nagainst the system fed its next\lprediction. It taught me more\labout cover than any cave did,\land I never looked up to see\lwhat it was costing the region.\pSix strong POKéMON are not a\nteam until each one covers the\lothers. Find the turn where I\lhave to step out from behind\lmine.$"
+
+PoxLeague_Text_StevenDefeat::
+	.string "STEVEN: You covered every seam.\nThe system never predicted a\lteam like yours.$"
+
+PoxLeague_Text_StevenAfter::
+	.string "STEVEN: The door ahead is open.\nI will tell you this much: the\lone who built what we trained\lagainst is waiting in the last\lroom.\pWho it is, you will see for\nyourself.$"
+
+PoxLeague_StevenNext::
+	lockall
+	goto_if_unset FLAG_BADGE01_GET, PoxLeague_Denied
+	goto_if_unset FLAG_BADGE02_GET, PoxLeague_Denied
+	goto_if_unset FLAG_BADGE03_GET, PoxLeague_Denied
+	goto_if_unset FLAG_BADGE04_GET, PoxLeague_Denied
+	goto_if_unset FLAG_BADGE05_GET, PoxLeague_Denied
+	goto_if_unset FLAG_BADGE06_GET, PoxLeague_Denied
+	goto_if_unset FLAG_BADGE07_GET, PoxLeague_Denied
+	goto_if_unset FLAG_BADGE08_GET, PoxLeague_Denied
+	goto_if_unset FLAG_POX_LEAGUE_WALLACE, PoxLeague_Denied
+	goto_if_unset FLAG_POX_LEAGUE_LEAGUELANCE, PoxLeague_Denied
+	goto_if_unset FLAG_POX_LEAGUE_STEVEN, PoxLeague_Denied
 	warp MAP_PLASTIC_OX_BLUE_ROOM, 6, 11
 	waitstate
 	releaseall
@@ -545,8 +561,8 @@ PoxLeague_Blue::
 	goto_if_unset FLAG_BADGE07_GET, PoxLeague_Denied
 	goto_if_unset FLAG_BADGE08_GET, PoxLeague_Denied
 	goto_if_unset FLAG_POX_LEAGUE_WALLACE, PoxLeague_Denied
-	goto_if_unset FLAG_POX_LEAGUE_STEVEN, PoxLeague_Denied
 	goto_if_unset FLAG_POX_LEAGUE_LEAGUELANCE, PoxLeague_Denied
+	goto_if_unset FLAG_POX_LEAGUE_STEVEN, PoxLeague_Denied
 	goto_if_set FLAG_POX_LEAGUE_BLUE, PoxLeague_BlueAfter
 	playbgm MUS_ENCOUNTER_ELITE_FOUR, FALSE
 	msgbox PoxLeague_Text_Blue, MSGBOX_DEFAULT
@@ -561,13 +577,13 @@ PoxLeague_BlueAfter::
 	end
 
 PoxLeague_Text_Blue::
-	.string "BLUE: STEVEN kept his wall up.\nLANCE never let you breathe. I\lwatched both.\pI am going to do neither, and\nyou will have to notice which.\lLet's go!$"
+	.string "BLUE: We all trained against the\nsystem. That is where the four\lof us were while you were\lwalking the roads and breaking\linto SILPH.\pLANCE never let you breathe.\nSTEVEN never let you in. I\lwatched both, and I am not\lcopying either. Let's go!$"
 
 PoxLeague_Text_BlueDefeat::
-	.string "BLUE: I adapted. You still won.\nI'll remember that.$"
+	.string "BLUE: I adapted. You adapted\nfaster, and you learned it out\lthere, not in a training room.$"
 
 PoxLeague_Text_BlueAfter::
-	.string "BLUE: Go on, the CHAMPION is\nwaiting. Don't make me regret\llosing.$"
+	.string "BLUE: Go on, the CHAMPION is\nwaiting. Out of all of us,\lnobody put more hours into that\lsystem. Don't make me regret\llosing.$"
 
 PoxLeague_BlueNext::
 	lockall
@@ -580,8 +596,8 @@ PoxLeague_BlueNext::
 	goto_if_unset FLAG_BADGE07_GET, PoxLeague_Denied
 	goto_if_unset FLAG_BADGE08_GET, PoxLeague_Denied
 	goto_if_unset FLAG_POX_LEAGUE_WALLACE, PoxLeague_Denied
-	goto_if_unset FLAG_POX_LEAGUE_STEVEN, PoxLeague_Denied
 	goto_if_unset FLAG_POX_LEAGUE_LEAGUELANCE, PoxLeague_Denied
+	goto_if_unset FLAG_POX_LEAGUE_STEVEN, PoxLeague_Denied
 	goto_if_unset FLAG_POX_LEAGUE_BLUE, PoxLeague_Denied
 	warp MAP_PLASTIC_OX_BILL_ROOM, 6, 11
 	waitstate
@@ -610,8 +626,8 @@ PoxLeague_Bill::
 	goto_if_unset FLAG_BADGE07_GET, PoxLeague_Denied
 	goto_if_unset FLAG_BADGE08_GET, PoxLeague_Denied
 	goto_if_unset FLAG_POX_LEAGUE_WALLACE, PoxLeague_Denied
-	goto_if_unset FLAG_POX_LEAGUE_STEVEN, PoxLeague_Denied
 	goto_if_unset FLAG_POX_LEAGUE_LEAGUELANCE, PoxLeague_Denied
+	goto_if_unset FLAG_POX_LEAGUE_STEVEN, PoxLeague_Denied
 	goto_if_unset FLAG_POX_LEAGUE_BLUE, PoxLeague_Denied
 	goto_if_set FLAG_POX_LEAGUE_BILL, PoxLeague_BillAfter
 	playbgm MUS_ENCOUNTER_CHAMPION, FALSE
@@ -625,6 +641,7 @@ PoxLeague_BillAfter::
 	goto_if_set FLAG_SYS_GAME_CLEAR, PoxLeague_BillAgain
 	msgbox PoxLeague_Text_BillAfter, MSGBOX_DEFAULT
 PoxLeague_BillToHall::
+	clearflag FLAG_POX_LEAGUE_CHALLENGE
 	warp MAP_PLASTIC_OX_HALL_OF_FAME, 7, 12
 	waitstate
 	releaseall
@@ -657,8 +674,8 @@ PoxLeague_Hall::
 	goto_if_unset FLAG_BADGE07_GET, PoxLeague_Denied
 	goto_if_unset FLAG_BADGE08_GET, PoxLeague_Denied
 	goto_if_unset FLAG_POX_LEAGUE_WALLACE, PoxLeague_Denied
-	goto_if_unset FLAG_POX_LEAGUE_STEVEN, PoxLeague_Denied
 	goto_if_unset FLAG_POX_LEAGUE_LEAGUELANCE, PoxLeague_Denied
+	goto_if_unset FLAG_POX_LEAGUE_STEVEN, PoxLeague_Denied
 	goto_if_unset FLAG_POX_LEAGUE_BLUE, PoxLeague_Denied
 	goto_if_unset FLAG_POX_LEAGUE_BILL, PoxLeague_Denied
 	setvar VAR_TEMP_1, 1

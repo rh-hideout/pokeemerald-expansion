@@ -30,13 +30,16 @@ PC storage. The retired placeholder room has no duplicate Entei.
 `data/scripts/plastic_ox_legendary_sages.inc` defines:
 
 ```asm
-pox_legendary_sage EntryLabel, TRAINER_ID, SPECIES_ID, LEVEL, CAUGHT_FLAG, SAGE_LOCAL_ID, LEGENDARY_LOCAL_ID, IntroText, DefeatText
+pox_legendary_sage EntryLabel, TRAINER_ID, SPECIES_ID, LEVEL, CAUGHT_FLAG, SAGE_LOCAL_ID, LEGENDARY_LOCAL_ID, IntroText, DefeatText[, sage_stays]
 ```
 
 For another legendary:
 
 1. Add its authored trainer team and a unique trainer ID.
-2. Allocate a persistent caught flag, and give both objects that hide flag.
+2. Allocate a persistent caught flag and give the legendary that hide flag. Name the
+   Sage's trainer-win flag (`FLAG_POX_BEAT_*_SAGE` in `plastic_ox_flags.h`) and give the
+   Sage that hide flag: a beaten Sage leaves and stands in the Ecruteak sage office
+   (`tin_tower.py`). Pass `sage_stays=1` only for a Sage who waits until the catch (MORTY).
 3. Use `TRAINER_TYPE_NONE` for both objects, with `EntryLabel` as their script.
    The macro starts the trainer battle on interaction; it is not a sight script.
 4. Invoke the macro with that map's generated local-ID constants. Include the

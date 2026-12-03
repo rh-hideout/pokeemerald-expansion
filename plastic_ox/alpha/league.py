@@ -9,7 +9,7 @@ import textwrap
 from pathlib import Path
 
 BASE = Path(__file__).with_suffix('')
-MEMBERS = ['Wallace', 'Steven', 'LeagueLance', 'Blue', 'Bill']
+MEMBERS = ['Wallace', 'LeagueLance', 'Steven', 'Blue', 'Bill']
 FLAGS = ['FLAG_POX_LEAGUE_' + n.upper() for n in MEMBERS]
 BADGES = [f'FLAG_BADGE{i:02}_GET' for i in range(1, 9)]
 
@@ -126,43 +126,50 @@ def install(read, put):
     text('Shortcut','Downhill express to ECRUTEAK. Last descent is at dark, and the wind is picking up from the west.|Walk off the south edge instead and you are back on VICTORY ROAD, on foot.|Want a ride down?')
 
     lobby=load('IndigoPlateau_PokemonCenter_hns')
-    lobby['object_events']=[obj('Nurse',19,10,'NURSE',local_id='LOCALID_POX_LEAGUE_NURSE'),obj('Shop',10,10,'MART_EMPLOYEE'),obj('Entry',32,3,'BLACK_BELT'),obj('Advice',29,10,'COOLTRAINER_M'),obj('Welcome',7,15,'WOMAN_3')]
+    lobby['object_events']=[obj('Nurse',19,10,'NURSE',local_id='LOCALID_POX_LEAGUE_NURSE'),obj('Shop',10,10,'MART_EMPLOYEE'),obj('Entry',32,3,'GYM_GUY'),obj('Advice',29,10,'COOLTRAINER_M'),obj('Welcome',7,15,'WOMAN_3')]
     lobby['warp_events']=[warp(19,16,plateau['id'],0)]
     lobby['coord_events']=[trigger('Entry',x,2) for x in range(30,34)]
     save('IndigoPlateau_PokemonCenter_hns',lobby)
     reset=''.join(f'\tclearflag {f}\n\tcleartrainerflag TRAINER_PLASTIC_OX_{n.upper()}\n' for n,f in zip(MEMBERS,FLAGS))
     emit('PoxLeague_Reset::\n'+reset+'\treturn')
-    emit('PoxLeague_LobbyLoad::\n\tsetrespawn HEAL_LOCATION_POX_INDIGO\n\tcall PoxLeague_Reset\n\tend')
-    put('data/maps/IndigoPlateau_PokemonCenter_hns/scripts.inc','IndigoPlateau_PokemonCenter_hns_MapScripts::\n\tmap_script MAP_SCRIPT_ON_TRANSITION, PoxLeague_LobbyLoad\n\t.byte 0\n')
+    # A whiteout, a soft reset back to the entry save, or quitting all land here:
+    # the challenge (and its menu lock) always restarts from the lobby.
+    emit('PoxLeague_LobbyLoad::\n\tsetrespawn HEAL_LOCATION_POX_INDIGO\n\tclearflag FLAG_POX_LEAGUE_CHALLENGE\n\tcall PoxLeague_Reset\n\tend')
+    put('data/maps/IndigoPlateau_PokemonCenter_hns/scripts.inc','IndigoPlateau_PokemonCenter_hns_MapScripts::\n\tmap_script MAP_SCRIPT_ON_TRANSITION, PoxLeague_LobbyLoad\n\tmap_script MAP_SCRIPT_ON_RESUME, PoxLeague_LobbyResume\n\t.byte 0\n')
+    # Continue from the entry save resumes here without a transition. The flag
+    # is only ever saved set by the sign-in desk, so finding it set on resume
+    # means the player reloaded that save mid-run: it counts as a whiteout.
+    emit('PoxLeague_LobbyResume::\n\tgoto_if_unset FLAG_POX_LEAGUE_CHALLENGE, PoxLeague_LobbyResumeDone\n\tincrementgamestat GAME_STAT_WHITEOUTS\n\tclearflag FLAG_POX_LEAGUE_CHALLENGE\nPoxLeague_LobbyResumeDone::\n\tend')
     emit('PoxLeague_Nurse::\n\tlock\n\tfaceplayer\n\tsetrespawn HEAL_LOCATION_POX_INDIGO\n\tcall Common_EventScript_OutOfCenterPartyHeal\n\tmsgbox PoxLeague_Text_Nurse, MSGBOX_DEFAULT\n\trelease\n\tend')
     text('Nurse','Your team is fully rested. I have patched up everyone in this queue today. Good luck in there.')
     emit('PoxLeague_Shop::\n\tlock\n\tfaceplayer\n\tmessage gText_HowMayIServeYou\n\twaitmessage\n\tpokemart PoxLeague_Stock\n\tmsgbox gText_PleaseComeAgain, MSGBOX_DEFAULT\n\trelease\n\tend\n\t.align 2\nPoxLeague_Stock:\n\t.2byte ITEM_FULL_RESTORE\n\t.2byte ITEM_MAX_POTION\n\t.2byte ITEM_HYPER_POTION\n\t.2byte ITEM_REVIVE\n\t.2byte ITEM_FULL_HEAL\n\t.2byte ITEM_ETHER\n\t.2byte ITEM_MAX_REPEL\n\t.2byte ITEM_ULTRA_BALL\n\t.2byte ITEM_NONE')
-    talk('Advice','WALLACE keeps a tempo. STEVEN keeps cover. LANCE commits. BLUE watches you do all of it.|Four examiners, four questions. Nobody out here has seen the room after that.','I lost to WALLACE again. Still. I have the lobby chair warmed up for you whenever you want another run.')
-    talk('Welcome','The PC is beside the healing counter, and the shop is on the left. The official in the northeast signs you in.|Bag items work between matches. Inside, the doors only open forward, and a loss starts the challenge again from here.','We are closing up soon, CHAMPION. You know the rules by now; the official will sign you in again if you want.')
-    emit('PoxLeague_Entry::\n\tlockall\n'+checks(BADGES)+'\tgoto_if_set FLAG_SYS_GAME_CLEAR, PoxLeague_EntryCleared\n\tmsgbox PoxLeague_Text_Entry, MSGBOX_YESNO\nPoxLeague_EntryAnswer::\n\tgoto_if_eq VAR_RESULT, NO, PoxLeague_Release\n\tsetrespawn HEAL_LOCATION_POX_INDIGO\n\tcall PoxLeague_Reset\n\twarp MAP_PLASTIC_OX_WALLACE_ROOM, 6, 11\n\twaitstate\n\treleaseall\n\tend')
-    text('Entry','Eight BADGES verified. Four matches, then the CHAMPION. Your bag goes in with you; nothing else does.|If you fall, the book opens again and we start from the top. That is the rule, not a punishment.|Shall I sign you in?')
+    talk('Advice','Nobody who comes back down will say who sits in those rooms. They only say each one asks something different.|Four examiners, four questions. Nobody out here has seen the room after that.','I lost to WALLACE again. Still. I have the lobby chair warmed up for you whenever you want another run.')
+    talk('Welcome','The PC is beside the healing counter, and the shop is on the left. The official in the northeast signs you in.|Once you are signed in, nobody touches a bag or reorders a team, and a loss starts the challenge again from here.','We are closing up soon, CHAMPION. You know the rules by now; the official will sign you in again if you want.')
+    emit('PoxLeague_Entry::\n\tlockall\n'+checks(BADGES)+'\tgoto_if_set FLAG_SYS_GAME_CLEAR, PoxLeague_EntryCleared\n\tmsgbox PoxLeague_Text_Entry, MSGBOX_YESNO\nPoxLeague_EntryAnswer::\n\tgoto_if_eq VAR_RESULT, NO, PoxLeague_Release\n\tsetrespawn HEAL_LOCATION_POX_INDIGO\n\tcall PoxLeague_Reset\n\tsetflag FLAG_POX_LEAGUE_CHALLENGE\n\tmsgbox PoxLeague_Text_EntrySave, MSGBOX_DEFAULT\n\tcall Common_EventScript_SaveGame\n\tplayse SE_SAVE\n\twaitse\n\twarp MAP_PLASTIC_OX_WALLACE_ROOM, 6, 11\n\twaitstate\n\treleaseall\n\tend')
+    text('Entry','Yo! Champ in the making! Eight BADGES, I counted. Four matches, then the CHAMPION.|Inside, your bag stays shut and your team stays in the order it walks in. No swaps, no saves.|Lose once and you start over from this lobby. Shall I sign you in?')
+    text('EntrySave','Then I will record your progress here. This is your last save until it is over.')
     emit('PoxLeague_EntryCleared::\n\tmsgbox PoxLeague_Text_EntryCleared, MSGBOX_YESNO\n\tgoto PoxLeague_EntryAnswer')
-    text('EntryCleared','Your name is already in the HALL book. The challenge still runs in full: four matches, then the CHAMPION.|Shall I sign you in again?')
+    text('EntryCleared','Yo, CHAMPION! Same rules as last time: bag shut, team order locked, one save at this desk.|Shall I sign you in again?')
     emit('PoxLeague_Release::\n\treleaseall\n\tend')
 
     speeches=[
-        'WALLACE: A battle has a beat. I will keep it, and you will have to break it.',
-        'STEVEN: Six strong POKéMON are not a team until each one covers the others.|I will keep my cover up. Find the turn where I have to step out from behind it.',
-        'LANCE: I will not talk long. When the opening comes, commit to it. So will I.',
-        'BLUE: STEVEN kept his wall up. LANCE never let you breathe. I watched both.|I am going to do neither, and you will have to notice which. Let\'s go!',
+        'WALLACE: You shut down the system under SILPH. I spent a long season training against it, and it read my rhythm before I found it. I barely left SOOTOPOLIS while the water around it was changing.|I regret that now. But it made my beat steadier than it has ever been. You will have to break it.',
+        'LANCE: I spent too long sparring with that system. It never tired, and the roads moved while I was busy getting sharper. You were the one out there fixing it.|I will not talk long. When the opening comes, commit to it. So will I.',
+        'STEVEN: Every battle I fought against the system fed its next prediction. It taught me more about cover than any cave did, and I never looked up to see what it was costing the region.|Six strong POKéMON are not a team until each one covers the others. Find the turn where I have to step out from behind mine.',
+        'BLUE: We all trained against the system. That is where the four of us were while you were walking the roads and breaking into SILPH.|LANCE never let you breathe. STEVEN never let you in. I watched both, and I am not copying either. Let\'s go!',
         'CHAMPION BILL would like to battle.'
     ]
     E4_AFTER = {
-        'Wallace': 'WALLACE: The next room is yours. Let your team catch its breath first.',
-        'Steven': 'STEVEN: Go on. The door ahead opened the moment you won.',
-        'LeagueLance': 'LANCE: One room left before the CHAMPION. Steady yourself.',
-        'Blue': 'BLUE: Go on, the CHAMPION is waiting. Don\'t make me regret losing.',
+        'Wallace': 'WALLACE: The next room is yours. Its keeper does not wait for anyone, so let your team catch its breath here.',
+        'LeagueLance': 'LANCE: Go. STEVEN is next, and he plays the long game. Patience will cost you more than it did here.',
+        'Steven': 'STEVEN: The door ahead is open. I will tell you this much: the one who built what we trained against is waiting in the last room.|Who it is, you will see for yourself.',
+        'Blue': 'BLUE: Go on, the CHAMPION is waiting. Out of all of us, nobody put more hours into that system. Don\'t make me regret losing.',
     }
     DEFEAT_LINES = {
-        'Wallace': 'WALLACE: You found the rhythm before I did. It is yours now.',
-        'Steven': 'STEVEN: You covered every seam. I could not find the gap.',
-        'LeagueLance': 'LANCE: You committed first. That was the whole difference.',
-        'Blue': "BLUE: I adapted. You still won. I'll remember that.",
+        'Wallace': 'WALLACE: You found the rhythm before I did. No amount of practice against the system prepared me for that.',
+        'LeagueLance': 'LANCE: You committed first. All those sessions, and you still beat me to it.',
+        'Steven': 'STEVEN: You covered every seam. The system never predicted a team like yours.',
+        'Blue': "BLUE: I adapted. You adapted faster, and you learned it out there, not in a training room.",
         'Bill': "BILL: ...Ha. That's it, then. You won, fair and square.",
     }
     for i,n in enumerate(MEMBERS):
@@ -181,7 +188,7 @@ def install(read, put):
         champion='Champion' if i==4 else ''
         emit(f'PoxLeague_{n}Open::\n\tsetmetatile 6, 1, METATILE_EliteFour_OpenDoor{champion}_Frame, FALSE\n\tsetmetatile 6, 2, METATILE_EliteFour_OpenDoor{champion}_Opening, FALSE\n\treturn')
         prereq=BADGES+FLAGS[:i]
-        emit(f'PoxLeague_{n}::\n\tlock\n\tfaceplayer\n'+checks(prereq)+f'\tgoto_if_set {FLAGS[i]}, PoxLeague_{n}After\n\tplaybgm '+('MUS_ENCOUNTER_CHAMPION' if i==4 else 'MUS_ENCOUNTER_ELITE_FOUR')+f', FALSE\n\tmsgbox PoxLeague_Text_{n}, MSGBOX_DEFAULT\n\ttrainerbattle_no_intro TRAINER_PLASTIC_OX_{n.upper()}, PoxLeague_Text_{n}Defeat\nPoxLeague_{n}Won::\n\tsetflag {FLAGS[i]}\n\tcall PoxLeague_{n}Open\n\tspecial DrawWholeMapView\nPoxLeague_{n}After::\n'+('\tgoto_if_set FLAG_SYS_GAME_CLEAR, PoxLeague_BillAgain\n' if i==4 else '')+f'\tmsgbox PoxLeague_Text_{n}After, MSGBOX_DEFAULT\n'+('PoxLeague_BillToHall::\n' if i==4 else '')+ ('\twarp MAP_PLASTIC_OX_HALL_OF_FAME, 7, 12\n\twaitstate\n' if i==4 else '')+'\treleaseall\n\tend')
+        emit(f'PoxLeague_{n}::\n\tlock\n\tfaceplayer\n'+checks(prereq)+f'\tgoto_if_set {FLAGS[i]}, PoxLeague_{n}After\n\tplaybgm '+('MUS_ENCOUNTER_CHAMPION' if i==4 else 'MUS_ENCOUNTER_ELITE_FOUR')+f', FALSE\n\tmsgbox PoxLeague_Text_{n}, MSGBOX_DEFAULT\n\ttrainerbattle_no_intro TRAINER_PLASTIC_OX_{n.upper()}, PoxLeague_Text_{n}Defeat\nPoxLeague_{n}Won::\n\tsetflag {FLAGS[i]}\n\tcall PoxLeague_{n}Open\n\tspecial DrawWholeMapView\nPoxLeague_{n}After::\n'+('\tgoto_if_set FLAG_SYS_GAME_CLEAR, PoxLeague_BillAgain\n' if i==4 else '')+f'\tmsgbox PoxLeague_Text_{n}After, MSGBOX_DEFAULT\n'+('PoxLeague_BillToHall::\n' if i==4 else '')+ ('\tclearflag FLAG_POX_LEAGUE_CHALLENGE\n\twarp MAP_PLASTIC_OX_HALL_OF_FAME, 7, 12\n\twaitstate\n' if i==4 else '')+'\treleaseall\n\tend')
         text(n,speeches[i]);text(n+'Defeat',DEFEAT_LINES.get(n,'That was a battle to remember!'))
         text(n+'After',E4_AFTER.get(n,'The next room is yours. Take a moment to prepare.') if i<4 else 'BILL: I owe you an explanation. I built the foundations of the transfer network, and the tools that learn from battles.|The system was meant to improve training conditions. Then it began moving ground I never touched. I never asked for that, but I made it possible.|I thought better predictions would make me a better TRAINER. You learned from places, people, and your POKéMON instead.|That journey is yours. Come on, CHAMPION. Let us put it on record.')
         if i<4: portal(n+'Next',load('PlasticOx_'+MEMBERS[i+1]+'Room')['id'],6,11,prereq+[FLAGS[i]])
@@ -244,6 +251,10 @@ def install(read, put):
         if f'#define FLAG_POX_LEAGUE_REWARD_{i} ' not in s:
             s=s.replace('#endif // GUARD_CONSTANTS_PLASTIC_OX_FLAGS_H',f'#define FLAG_POX_LEAGUE_REWARD_{i} 0x{0xB15+i:X}\n#endif // GUARD_CONSTANTS_PLASTIC_OX_FLAGS_H')
     s=re.sub(r'(#define FLAG_POX_LEAGUE_REWARD_)([0-2]) [^\n]+', lambda m:m[1]+m[2]+' (POX_EVENT_FLAGS_START + '+str(21+int(m[2]))+')',s)
+    block='// Pokémon League: set from the entry save until the run ends. Locks the field\n// Bag, Save, and party Switch/Item while the challenge is live.\n#define FLAG_POX_LEAGUE_CHALLENGE (POX_EXT_FLAGS_START + 40)\n'
+    if 'FLAG_POX_LEAGUE_CHALLENGE' not in s:
+        anchor='// End Battle Frontier flags.\n'
+        s=s.replace(anchor,anchor+'\n'+block) if anchor in s else s.replace('#endif // GUARD_CONSTANTS_PLASTIC_OX_FLAGS_H','\n'+block+'\n#endif // GUARD_CONSTANTS_PLASTIC_OX_FLAGS_H')
     put(p,s)
     p='src/data/heal_locations.json';d=json.loads(read(p))
     d['heal_locations']=[h for h in d['heal_locations'] if h['id']!='HEAL_LOCATION_POX_INDIGO']

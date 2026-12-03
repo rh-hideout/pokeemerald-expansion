@@ -7,7 +7,7 @@ stage: "3 — Goldenrod to Ecruteak"
 depth: full
 wiki: route36-hns
 maps: [Route36_hns]
-flags: [FLAG_POX_SUDOWOODO_CLEARED, FLAG_POX_ROUTE36_SLEEPER_MOVED, FLAG_POX_HIDE_RUINS_RESEARCHER, FLAG_POX_STORY_MANSION]
+flags: [FLAG_POX_SUDOWOODO_CLEARED, FLAG_POX_ROUTE36_SLEEPER_MOVED, FLAG_POX_HIDE_RUINS_RESEARCHER, FLAG_POX_RUINS_DIG_OPEN]
 trainers: [TRAINER_PLASTIC_OX_PU_ROUTE36, TRAINER_PLASTIC_OX_JOHTO_ALAN]
 items: [ITEM_AWAKENING, ITEM_SQUIRT_BOTTLE]
 status: drafted
@@ -24,7 +24,7 @@ A crossroads rather than a corridor: the road down to Route 35, the road up to R
 1. **The junction reads as a junction.** Real connections `up` to `MAP_ROUTE37_HNS` and `down` to `MAP_ROUTE35_HNS`, a warp at `(16,20)` into `Gate_NationalPark_hns`, and the blocked eastern road. The player should see all four before touching any of them.
 2. **Sudowoodo, and the borrowed bottle.** `Pox_Sudowoodo` at `(39,19)` refuses until `FLAG_BADGE02_GET` and `ITEM_SQUIRT_BOTTLE` are both present; the waiting line points at "someone near WHITNEY's GYM", i.e. the `GoldenrodCity_FlowerShop_hns` giver. Spending the bottle starts a single wild Lv. 20 Sudowoodo; catch or defeat both set `FLAG_POX_SUDOWOODO_CLEARED`, remove the object and take the bottle back. One clean errand: talk, walk back, walk out.
 3. **The east road is closed on purpose.** A hiker is asleep across it at `(43,19)` (`Route36_EventScript_Sleeper`). Spoken to, he only mumbles about "the feather one" until the player holds Winona's badge (`FLAG_BADGE04_GET`); then he wakes, walks off and sets `FLAG_POX_ROUTE36_SLEEPER_MOVED`. Past him the road runs off the east edge as a real connection to Route 110's west spur (rows `18..22`), whose edge tiles still refuse without `FLAG_POX_REACHED_FORTREE`. He replaced the Snorlax and its Poké Flute lock.
-4. **The Ruins gate has one keeper and a real door.** A researcher stands in the middle lane of the south path at `(56,24)` (`Route36_EventScript_RuinsResearcher`); step triggers on `(55,24)` and `(57,24)` (`Route36_EventScript_RuinsResearcherStep`) cover the lanes beside him. Until the Cinnabar archives are read (`FLAG_POX_STORY_MANSION`) he says the dig is closed while the team is away and the player is turned back. After it he says a crate of old site records came up from Cinnabar, walks down into the gatehouse and sets `FLAG_POX_HIDE_RUINS_RESEARCHER`; the three lanes `(55,25)`–`(57,25)` then warp into `Gate_RuinsOfAlph_Route36_hns`, where he sits at the desk with a new line. The Mansion flag is checked when the player arrives, so a save that already finished Cinnabar is let through on its first visit. There is still no seam: the dig site is reached through the gatehouse only.
+4. **The Ruins gate has one keeper and a real door.** A researcher stands in the middle lane of the south path at `(56,24)` (`Route36_EventScript_RuinsResearcher`); step triggers on `(55,24)` and `(57,24)` (`Route36_EventScript_RuinsResearcherStep`) cover the lanes beside him. Until the Cinnabar Lab fossil scientist, spoken to after Blaine's badge, sends the dig records back (`FLAG_POX_RUINS_DIG_OPEN`) he says the dig is closed while the team is away and the player is turned back. After it he says a crate of old site records came up from Cinnabar, walks down into the gatehouse and sets `FLAG_POX_HIDE_RUINS_RESEARCHER`; the three lanes `(55,25)`–`(57,25)` then warp into `Gate_RuinsOfAlph_Route36_hns`, where he sits at the desk with a new line. The Mansion flag is checked when the player arrives, so a save that already finished Cinnabar is let through on its first visit. There is still no seam: the dig site is reached through the gatehouse only.
 5. **Reveal ladder: nothing here.** Step 4 at most, and unused. The east road is a geography tease, not a clue; the bible asks that this obstruction feel physical and ordinary.
 
 **Must not:** name Route 110, Fortree or Lavender on the sign or in refusal text; explain why the east road exists; let Sudowoodo talk; put a Rocket or a "strange signal" on this map; let the Ruins researcher say anything about why the land changed (he minds a gate and reads a delivery note).
@@ -40,8 +40,8 @@ A crossroads rather than a corridor: the road down to Route 35, the road up to R
 | Shortcut seam | east edge `(65,18..22)`, `PoxRegion_route36_shortcut_a` | `FLAG_POX_REACHED_FORTREE` | open: walk straight across into Route 110 `(0,67..71)`; closed: `PoxRegion_ClosedText` and a step back | replace the system register with a physical obstruction line |
 | PU trainer | `(24,24)`, `Pox_PU_ROUTE36` | unbeaten | `TRAINER_PLASTIC_OX_PU_ROUTE36`, six Lv. 21 | keep; his after-line about the moving tree is the map's best foreshadow |
 | Alan | `(31,23)`, `Route36_EventScript_Alan` | unbeaten | `TRAINER_PLASTIC_OX_JOHTO_ALAN`, Magnemite / Ponyta Lv. 21 | keep; his notebook already points at Sudowoodo |
-| Ruins researcher | `(56,24)`, triggers `(55,24)`/`(57,24)` | `FLAG_POX_STORY_MANSION` unset | "the dig is closed while the team is away"; the side lanes push the player back a step | keep; bored and institutional |
-| Ruins researcher opens | same | `FLAG_POX_STORY_MANSION` set | names the crate from Cinnabar, walks into the gatehouse, sets `FLAG_POX_HIDE_RUINS_RESEARCHER` | keep; he reappears at the gatehouse desk |
+| Ruins researcher | `(56,24)`, triggers `(55,24)`/`(57,24)` | `FLAG_POX_RUINS_DIG_OPEN` unset | "the dig is closed while the team is away"; the side lanes push the player back a step | keep; bored and institutional |
+| Ruins researcher opens | same | `FLAG_POX_RUINS_DIG_OPEN` set | names the crate from Cinnabar, walks into the gatehouse, sets `FLAG_POX_HIDE_RUINS_RESEARCHER` | keep; he reappears at the gatehouse desk |
 | Ruins gate | `(55,25)`–`(57,25)` south arrows | researcher gone | warp to `Gate_RuinsOfAlph_Route36_hns` `(7,1)`; the gatehouse returns to `(56,25)` | keep |
 | Wall repairman | `(46,20)`, `LOCALID_ROUTE36_ROCKSMASHGUY` | always | dry-stone wall monologue | keep; he should react once Sudowoodo is gone |
 | Orphan text | `Route36_EventScript_Npc4`, `Npc5` | no object uses them | bird and sketch lines sit unused in the script file | attach or delete; unused labels rot |
@@ -85,5 +85,5 @@ A crossroads rather than a corridor: the road down to Route 35, the road up to R
 ## Open questions
 
 - 2026-11-24: the Snorlax was replaced by the sleeping hiker at the owner's request; he moves for Winona's badge, not the Poké Flute.
-- 2026-11-27: resolved. The three clones are one researcher who holds the gate until `FLAG_POX_STORY_MANSION` and then moves to the gatehouse desk; the Ruins of Alph are in the build behind him (`ruinsofalph-outside-hns`).
+- 2026-11-27: resolved. The three clones are one researcher who holds the gate until `FLAG_POX_RUINS_DIG_OPEN` and then moves to the gatehouse desk; the Ruins of Alph are in the build behind him (`ruinsofalph-outside-hns`).
 - Does Route 36 need any Eevee / Bill-family texture (ladder step 4), or is that Goldenrod's alone? Recommendation: Goldenrod only.

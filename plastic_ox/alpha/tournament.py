@@ -35,7 +35,7 @@ def install(read, put):
         npc('TOURNAMENT_2', 'GENTLEMAN', 39, 2, 'PoxTournament_Round2'),
         npc('TOURNAMENT_3', 'COOLTRAINER_M', 42, 2, 'PoxTournament_Round3')])
     actors('NewMauville_Inside', [
-        npc('RAIKOU_SAGE', 'SAGE_HNS', 31, 6, 'PoxTournament_Raikou', 'FLAG_POX_CAUGHT_RAIKOU'),
+        npc('RAIKOU_SAGE', 'SAGE_HNS', 31, 6, 'PoxTournament_Raikou', 'FLAG_POX_BEAT_RAIKOU_SAGE'),
         npc('RAIKOU', 'RAIKOU', 31, 7, 'PoxTournament_Raikou', 'FLAG_POX_CAUGHT_RAIKOU')])
     actors('RustboroCity_DevonCorp_3F', [
         npc('STONE', 'OLD_MAN', 8, 3, 'PoxTournament_Stone')])

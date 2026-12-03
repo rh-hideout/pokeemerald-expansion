@@ -18287,70 +18287,71 @@ Music: Intense
 Double Battle: No
 AI: Basic Trainer / Smart Switching / PP Stall Prevention
 
-Breloom @ Leftovers
+Blaziken @ Leftovers
 Level: 55
-Ability: Effect Spore
-IVs: 31 HP / 30 Atk / 31 Def / 31 SpA / 30 SpD / 31 Spe
-EVs: 4 HP / 252 Atk / 252 Spe
-Jolly Nature
-- Spore
-- Stun Spore
-- Hidden Power
+Ability: Blaze
+EVs: 12 Atk / 252 SpA / 244 Spe
+Hasty Nature
+IVs: 31 HP / 31 Atk / 30 Def / 30 SpA / 31 SpD / 31 Spe
+- Fire Blast
 - Sky Uppercut
-
-Zapdos @ Leftovers
-Level: 53
-Ability: Pressure
-IVs: 31 HP / 2 Atk / 30 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 252 HP / 20 SpA / 100 SpD / 136 Spe
-Modest Nature
-- Substitute
-- Thunderbolt
 - Hidden Power
-- Baton Pass
+- Toxic
+
+Sceptile @ Petaya Berry
+Level: 55
+Ability: Overgrow
+EVs: 252 SpA / 4 SpD / 252 Spe
+Timid Nature
+IVs: 30 HP / 31 Atk / 30 Def / 31 SpA / 31 SpD / 31 Spe
+- Substitute
+- Endeavor
+- Leaf Blade
+- Hidden Power
 
 Snorlax @ Leftovers
-Level: 54
+Level: 55
 Ability: Immunity
-EVs: 32 HP / 176 Atk / 108 Def / 172 SpD / 20 Spe
+EVs: 216 Atk / 136 Def / 140 SpD / 16 Spe
 Adamant Nature
-- Body Slam
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Curse
 - Shadow Ball
-- Focus Punch
+- Return
 - Self-Destruct
 
-Metagross @ Leftovers
+Tyranitar @ Leftovers
 Level: 55
-Ability: Clear Body
-IVs: 30 HP / 31 Atk / 31 Def / 30 SpA / 31 SpD / 31 Spe
-EVs: 168 HP / 16 Def / 252 SpA / 72 Spe
-Rash Nature
-- Meteor Mash
-- Thunder Punch
-- Hidden Power
-- Explosion
-
-Suicune @ Leftovers
-Level: 54
-Ability: Pressure
-IVs: 31 HP / 0 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 252 HP / 192 SpA / 64 Spe
-Modest Nature
-- Calm Mind
-- Surf
-- Ice Beam
-- Rain Dance
+Ability: Sand Stream
+EVs: 192 HP / 64 Atk / 252 Spe
+Adamant Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Dragon Dance
+- Rock Slide
+- Earthquake
+- Sunny Day
 
 Heracross @ Salac Berry
-Level: 54
+Level: 55
 Ability: Swarm
-IVs: 30 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 252 Atk / 4 Def / 252 Spe
+EVs: 252 Atk / 4 SpD / 252 Spe
 Adamant Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Substitute
+- Endure
+- Reversal
 - Megahorn
-- Rock Slide
-- Focus Punch
+
+Vaporeon @ Leftovers
+Level: 55
+Ability: Water Absorb
+EVs: 28 HP / 168 Def / 176 SpA / 136 Spe
+Modest Nature
+IVs: 31 HP / 0 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Surf
+- Ice Beam
+- Substitute
+- Baton Pass
 
 
 === TRAINER_PLASTIC_OX_CLAIR ===
@@ -18362,71 +18363,71 @@ Music: Female
 Double Battle: No
 AI: Basic Trainer / Smart Switching / PP Stall Prevention
 
-Salamence @ Leftovers
+Cloyster @ Leftovers
 Level: 59
-Ability: Intimidate
-IVs: 31 HP / 31 Atk / 31 Def / 30 SpA / 30 SpD / 30 Spe
-EVs: 252 HP / 88 Atk / 44 Def / 56 SpD / 68 Spe
-Adamant Nature
-- Dragon Dance
-- Hidden Power
-- Earthquake
-- Rock Slide
+Ability: Shell Armor
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 72 HP / 8 SpA / 244 SpD / 184 Spe
+Timid Nature
+- Spikes
+- Surf
+- Rapid Spin
+- Explosion
 
-Shedinja @ Choice Band
+Dugtrio @ Choice Band
 Level: 58
-Ability: Wonder Guard
-IVs: 31 HP / 31 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
-EVs: 252 Atk / 4 SpD / 252 Spe
-Lonely Nature
-- Silver Wind
-- Shadow Ball
+Ability: Arena Trap
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 30 SpD / 30 Spe
+EVs: 244 Atk / 156 SpD / 108 Spe
+Jolly Nature
+- Earthquake
+- Beat Up
 - Hidden Power
 - Aerial Ace
 
-Claydol @ Leftovers
+Regice @ Leftovers
+Level: 58
+Ability: Clear Body
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 232 HP / 252 SpA / 24 Spe
+Modest Nature
+- Ice Beam
+- Thunderbolt
+- Explosion
+- Thunder Wave
+
+Metagross @ Leftovers
+Level: 59
+Ability: Clear Body
+IVs: 31 HP / 31 Atk / 30 Def / 30 SpA / 31 SpD / 30 Spe
+EVs: 184 HP / 224 SpA / 100 Spe
+Quiet Nature
+- Meteor Mash
+- Hidden Power
+- Psychic
+- Explosion
+
+Gengar @ Leftovers
 Level: 58
 Ability: Levitate
-EVs: 252 HP / 216 Def / 40 SpD
-Relaxed Nature
-- Rapid Spin
-- Earthquake
-- Psychic
-- Refresh
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 168 HP / 164 SpD / 176 Spe
+Jolly Nature
+- Night Shade
+- Will-O-Wisp
+- Rain Dance
+- Explosion
 
 Kingdra @ Leftovers
-Level: 59
+Level: 58
 Ability: Swift Swim
-IVs: 31 HP / 3 Atk / 31 Def / 30 SpA / 31 SpD / 31 Spe
-EVs: 104 HP / 252 SpA / 152 Spe
+IVs: 31 HP / 0 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 248 HP / 244 SpA / 16 Spe
 Modest Nature
-- Rain Dance
 - Surf
 - Ice Beam
-- Hidden Power
-
-Raikou @ Leftovers
-Level: 58
-Ability: Pressure
-IVs: 31 HP / 2 Atk / 31 Def / 30 SpA / 31 SpD / 31 Spe
-EVs: 252 SpA / 4 SpD / 252 Spe
-Timid Nature
+- Rain Dance
 - Substitute
-- Calm Mind
-- Thunderbolt
-- Hidden Power
-
-Gyarados @ Leftovers
-Level: 58
-Ability: Intimidate
-IVs: 31 HP / 31 Atk / 30 Def / 31 SpA / 30 SpD / 30 Spe
-EVs: 24 HP / 252 Atk / 232 Spe
-Jolly Nature
-- Dragon Dance
-- Taunt
-- Earthquake
-- Hidden Power
-
 
 === TRAINER_PLASTIC_OX_MOONGRUNT1 ===
 Name: GRUNT
@@ -19145,70 +19146,71 @@ Music: Male
 Double Battle: No
 AI: Basic Trainer / Smart Switching / PP Stall Prevention
 
+Flygon @ Choice Band
+Level: 55
+Ability: Levitate
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+IVs: 31 HP / 30 Atk / 31 Def / 31 SpA / 30 SpD / 31 Spe
+- Screech
+- Earthquake
+- Rock Slide
+- Hidden Power
+
 Tyranitar @ Leftovers
 Level: 55
 Ability: Sand Stream
+EVs: 248 HP / 8 Def / 252 SpA
+Modest Nature
 IVs: 31 HP / 0 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 248 HP / 252 SpA / 8 SpD
-Modest Nature
 - Crunch
-- Fire Blast
 - Pursuit
-- Ice Beam
-
-Magneton @ Magnet
-Level: 55
-Ability: Magnet Pull
-IVs: 31 HP / 2 Atk / 31 Def / 30 SpA / 31 SpD / 31 Spe
-EVs: 64 HP / 252 SpA / 192 Spe
-Modest Nature
-- Thunderbolt
-- Hidden Power
-- Toxic
-- Sunny Day
-
-Dugtrio @ Choice Band
-Level: 55
-Ability: Arena Trap
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 30 SpD / 30 Spe
-EVs: 252 Atk / 28 SpA / 228 Spe
-Hasty Nature
-- Earthquake
-- Hidden Power
-- Aerial Ace
-- Pursuit
-
-Gyarados @ Leftovers
-Level: 54
-Ability: Intimidate
-IVs: 31 HP / 31 Atk / 30 Def / 31 SpA / 30 SpD / 30 Spe
-EVs: 216 HP / 16 Atk / 88 SpD / 188 Spe
-Adamant Nature
-- Hidden Power
-- Earthquake
-- Dragon Dance
-- Rest
-
-Snorlax @ Leftovers
-Level: 53
-Ability: Immunity
-EVs: 48 HP / 144 Atk / 132 Def / 184 SpD
-Careful Nature
-- Body Slam
-- Earthquake
-- Curse
-- Rest
-
-Steelix @ Leftovers
-Level: 54
-Ability: Rock Head
-IVs: 31 HP / 31 Atk / 30 Def / 31 SpA / 30 SpD / 30 Spe
-EVs: 252 HP / 4 Atk / 252 SpD
-Careful Nature
-- Earthquake
-- Hidden Power
-- Rest
+- Flamethrower
 - Roar
+
+Forretress @ Leftovers
+Level: 55
+Ability: Sturdy
+EVs: 252 HP / 4 SpA / 252 SpD
+Calm Nature
+IVs: 31 HP / 2 Atk / 31 Def / 30 SpA / 31 SpD / 30 Spe
+- Spikes
+- Rapid Spin
+- Toxic
+- Hidden Power
+
+Blissey (F) @ Leftovers
+Level: 55
+Ability: Natural Cure
+EVs: 248 HP / 252 Def / 8 Spe
+Impish Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Soft-Boiled
+- Wish
+- Thunder Wave
+- Seismic Toss
+
+Armaldo @ Leftovers
+Level: 55
+Ability: Battle Armor
+EVs: 252 HP / 36 Atk / 220 SpD
+Careful Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 30 SpD / 30 Spe
+- Rest
+- Swords Dance
+- Hidden Power
+- Knock Off
+
+Quagsire @ Leftovers
+Level: 55
+Ability: Water Absorb
+EVs: 252 HP / 216 Def / 40 SpD
+Relaxed Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Rest
+- Curse
+- Earthquake
+- Ice Beam
 
 
 === TRAINER_PLASTIC_OX_WALLACE ===
@@ -19231,60 +19233,60 @@ Adamant Nature
 - Rock Slide
 - Brick Break
 
-Swampert @ Leftovers
+Claydol @ Leftovers
 Level: 62
-Ability: Torrent
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 240 HP / 216 Def / 52 SpA
-Relaxed Nature
-- Earthquake
-- Ice Beam
-- Surf
-- Protect
-
-Tyranitar @ Choice Band
-Level: 62
-Ability: Sand Stream
-IVs: 31 HP / 30 Atk / 30 Def / 31 SpA / 30 SpD / 31 Spe
-EVs: 4 HP / 252 Atk / 252 Spe
-Adamant Nature
-- Rock Slide
-- Earthquake
-- Brick Break
-- Hidden Power
-
-Metagross @ Leftovers
-Level: 61
-Ability: Clear Body
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 252 HP / 176 Atk / 80 Def
-Adamant Nature
-- Meteor Mash
-- Earthquake
-- Protect
-- Explosion
-
-Forretress @ Leftovers
-Level: 61
-Ability: Sturdy
-IVs: 31 HP / 30 Atk / 30 Def / 31 SpA / 30 SpD / 31 Spe
-EVs: 252 HP / 4 Def / 252 SpD
-Careful Nature
-- Spikes
-- Rapid Spin
-- Hidden Power
-- Explosion
-
-Gengar @ Leftovers
-Level: 61
 Ability: Levitate
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 4 HP / 252 SpA / 252 Spe
-Timid Nature
-- Thunderbolt
-- Ice Punch
-- Will-O-Wisp
-- Taunt
+EVs: 252 HP / 120 Atk / 112 Def / 16 SpD / 8 Spe
+Sassy Nature
+- Rapid Spin
+- Earthquake
+- Psychic
+- Explosion
+
+Snorlax @ Leftovers
+Level: 62
+Ability: Immunity
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 30 SpD / 31 Spe
+EVs: 204 HP / 116 Atk / 164 Def / 12 SpD / 12 Spe
+Adamant Nature
+- Rest
+- Curse
+- Body Slam
+- Hidden Power
+
+Jirachi @ Leftovers
+Level: 61
+Ability: Serene Grace
+IVs: 31 HP / 0 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 224 Def / 32 Spe
+Bold Nature
+- Wish
+- Calm Mind
+- Fire Punch
+- Psychic
+
+Hariyama @ Leftovers
+Level: 61
+Ability: Guts
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 30 SpD / 30 Spe
+EVs: 16 HP / 56 Atk / 248 Def / 128 SpD / 60 Spe
+Adamant Nature
+- Brick Break
+- Rock Slide
+- Hidden Power
+- Knock Off
+
+Milotic @ Leftovers
+Level: 61
+Ability: Marvel Scale
+IVs: 31 HP / 0 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 248 HP / 252 Def / 8 Spe
+Bold Nature
+- Recover
+- Refresh
+- Toxic
+- Surf
 
 === TRAINER_PLASTIC_OX_STEVEN ===
 Name: STEVEN
@@ -19299,67 +19301,67 @@ Metagross @ Leftovers
 Level: 62
 Ability: Clear Body
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 252 HP / 176 Atk / 80 Def
+EVs: 168 HP / 252 Atk / 88 Spe
 Adamant Nature
+- Agility
 - Meteor Mash
 - Earthquake
-- Protect
 - Explosion
 
-Salamence @ Leftovers
+Skarmory @ Leftovers
 Level: 62
-Ability: Intimidate
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 252 HP / 220 Def / 36 Spe
-Bold Nature
-- Wish
-- Protect
-- Flamethrower
-- Toxic
-
-Flygon @ Leftovers
-Level: 62
-Ability: Levitate
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 252 HP / 4 Atk / 252 Spe
-Jolly Nature
-- Earthquake
-- Rock Slide
+Ability: Keen Eye
+IVs: 31 HP / 0 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 SpD / 4 Spe
+Careful Nature
+- Spikes
+- Roar
 - Toxic
 - Protect
 
-Aggron @ Choice Band
+Jolteon @ Leftovers
 Level: 62
-Ability: Rock Head
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 140 HP / 252 Atk / 116 Spe
-Adamant Nature
-- Rock Slide
-- Double-Edge
-- Earthquake
-- Brick Break
-
-Armaldo @ Leftovers
-Level: 61
-Ability: Battle Armor
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 252 HP / 4 Atk / 252 Def
-Impish Nature
-- Rock Slide
-- Knock Off
+Ability: Volt Absorb
+IVs: 31 HP / 2 Atk / 31 Def / 30 SpA / 31 SpD / 31 Spe
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+- Thunderbolt
 - Toxic
-- Rapid Spin
+- Protect
+- Hidden Power
 
-Claydol @ Leftovers
-Level: 61
-Ability: Levitate
+Swampert @ Leftovers
+Level: 62
+Ability: Torrent
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 252 HP / 216 Def / 40 SpA
+EVs: 248 HP / 160 Def / 44 SpD / 56 Spe
 Relaxed Nature
 - Earthquake
 - Ice Beam
-- Rapid Spin
+- Protect
+- Hydro Pump
+
+Moltres @ Leftovers
+Level: 61
+Ability: Pressure
+IVs: 31 HP / 3 Atk / 31 Def / 30 SpA / 31 SpD / 31 Spe
+EVs: 252 SpA / 4 SpD / 252 Spe
+Modest Nature
+- Flamethrower
+- Hidden Power
+- Roar
+- Will-O-Wisp
+
+Gengar @ Leftovers
+Level: 61
+Ability: Levitate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 248 HP / 44 Def / 8 SpA / 112 SpD / 96 Spe
+Timid Nature
+- Will-O-Wisp
 - Explosion
+- Thunderbolt
+- Ice Punch
 
 === TRAINER_PLASTIC_OX_LEAGUELANCE ===
 Name: LANCE
@@ -19370,71 +19372,71 @@ Music: Male
 Double Battle: No
 AI: Basic Trainer / Smart Switching / PP Stall Prevention
 
-Gyarados @ Leftovers
-Level: 62
-Ability: Intimidate
-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 31 Spe
-EVs: 68 HP / 252 Atk / 188 Spe
-Adamant Nature
-- Dragon Dance
-- Hidden Power
-- Earthquake
-- Taunt
-
-Starmie @ Leftovers
-Level: 62
-Ability: Natural Cure
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 4 HP / 252 SpA / 252 Spe
-Timid Nature
-- Surf
-- Ice Beam
-- Thunderbolt
-- Recover
-
-Charizard @ Leftovers
-Level: 62
-Ability: Blaze
-IVs: 31 HP / 31 Atk / 30 Def / 30 SpA / 31 SpD / 31 Spe
-EVs: 4 Atk / 252 SpA / 252 Spe
-Hasty Nature
-- Fire Blast
-- Hidden Power
-- Dragon Claw
-- Brick Break
-
-Claydol @ Leftovers
-Level: 61
-Ability: Levitate
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 252 HP / 216 Def / 40 SpA
-Relaxed Nature
-- Earthquake
-- Ice Beam
-- Rapid Spin
-- Explosion
-
-Medicham @ Choice Band
-Level: 61
-Ability: Pure Power
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 4 HP / 252 Atk / 252 Spe
-Jolly Nature
-- Brick Break
-- Rock Slide
-- Shadow Ball
-- High Jump Kick
-
-Swampert @ Leftovers
+Swampert @ Salac Berry
 Level: 62
 Ability: Torrent
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 240 HP / 16 Atk / 252 SpA
-Quiet Nature
+IVs: 30 HP / 0 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 4 Def / 252 SpA / 252 Spe
+Timid Nature
+- Substitute
 - Hydro Pump
-- Earthquake
-- Ice Beam
 - Roar
+- Endeavor
+
+Tyranitar @ Leftovers
+Level: 62
+Ability: Sand Stream
+IVs: 31 HP / 30 Atk / 31 Def / 30 SpA / 31 SpD / 31 Spe
+EVs: 184 HP / 108 Atk / 216 Spe
+Brave Nature
+- Crunch
+- Rock Slide
+- Hidden Power
+- Focus Punch
+
+Forretress @ Leftovers
+Level: 62
+Ability: Sturdy
+IVs: 31 HP / 31 Atk / 30 Def / 31 SpA / 30 SpD / 31 Spe
+EVs: 252 HP / 4 Def / 252 SpD
+Careful Nature
+- Spikes
+- Rapid Spin
+- Hidden Power
+- Explosion
+
+Registeel @ Leftovers
+Level: 61
+Ability: Clear Body
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 36 SpA / 96 SpD / 124 Spe
+Sassy Nature
+- Thunder Wave
+- Seismic Toss
+- Superpower
+- Explosion
+
+Salamence @ Leftovers
+Level: 61
+Ability: Intimidate
+IVs: 31 HP / 31 Atk / 31 Def / 30 SpA / 30 SpD / 30 Spe
+EVs: 24 HP / 240 Atk / 64 SpD / 180 Spe
+Lonely Nature
+- Dragon Dance
+- Hidden Power
+- Brick Break
+- Fire Blast
+
+Aerodactyl @ Choice Band
+Level: 62
+Ability: Rock Head
+IVs: 31 HP / 30 Atk / 30 Def / 31 SpA / 30 SpD / 31 Spe
+EVs: 252 Atk / 4 SpD / 252 Spe
+Jolly Nature
+- Earthquake
+- Rock Slide
+- Hidden Power
+- Double-Edge
 
 === TRAINER_PLASTIC_OX_BLUE ===
 Name: BLUE
@@ -19445,71 +19447,71 @@ Music: Male
 Double Battle: No
 AI: Basic Trainer / Smart Switching / PP Stall Prevention
 
-Tyranitar @ Leftovers
+Zapdos @ Leftovers
 Level: 64
-Ability: Sand Stream
-IVs: 31 HP / 30 Atk / 30 Def / 31 SpA / 30 SpD / 31 Spe
-EVs: 4 HP / 252 Atk / 252 Spe
+Ability: Pressure
+IVs: 31 HP / 2 Atk / 31 Def / 30 SpA / 31 SpD / 31 Spe
+EVs: 192 SpA / 116 SpD / 200 Spe
+Modest Nature
+- Thunderbolt
+- Hidden Power
+- Protect
+- Baton Pass
+
+Celebi @ Leftovers
+Level: 64
+Ability: Natural Cure
+IVs: 31 HP / 2 Atk / 30 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 24 HP / 248 Def / 200 SpA / 36 Spe
+Modest Nature
+- Hidden Power
+- Calm Mind
+- Baton Pass
+- Giga Drain
+
+Heracross @ Salac Berry
+Level: 64
+Ability: Swarm
+IVs: 30 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 4 SpD / 252 Spe
 Adamant Nature
-- Dragon Dance
-- Rock Slide
+- Megahorn
+- Focus Punch
+- Substitute
+- Swords Dance
+
+Swampert @ Leftovers
+Level: 63
+Ability: Torrent
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 248 HP / 88 Def / 96 SpA / 32 SpD / 44 Spe
+Quiet Nature
+- Surf
+- Ice Beam
 - Earthquake
-- Hidden Power
+- Refresh
 
-Salamence @ Leftovers
-Level: 64
-Ability: Intimidate
-IVs: 31 HP / 31 Atk / 30 Def / 30 SpA / 31 SpD / 31 Spe
-EVs: 4 Atk / 252 SpA / 252 Spe
-Rash Nature
-- Dragon Claw
-- Fire Blast
-- Brick Break
-- Hidden Power
-
-Metagross @ Lum Berry
+Metagross @ Choice Band
 Level: 64
 Ability: Clear Body
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 168 HP / 252 Atk / 88 Spe
+IVs: 31 HP / 31 Atk / 30 Def / 31 SpA / 30 SpD / 30 Spe
+EVs: 196 HP / 252 Atk / 60 Spe
 Adamant Nature
-- Agility
 - Meteor Mash
 - Earthquake
-- Explosion
-
-Gengar @ Leftovers
-Level: 63
-Ability: Levitate
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 4 HP / 252 SpA / 252 Spe
-Timid Nature
-- Thunderbolt
-- Ice Punch
-- Will-O-Wisp
-- Taunt
-
-Gyarados @ Leftovers
-Level: 64
-Ability: Intimidate
-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 31 Spe
-EVs: 68 HP / 252 Atk / 188 Spe
-Adamant Nature
-- Dragon Dance
-- Hidden Power
-- Earthquake
-- Taunt
-
-Forretress @ Leftovers
-Level: 63
-Ability: Sturdy
-IVs: 31 HP / 30 Atk / 30 Def / 31 SpA / 30 SpD / 31 Spe
-EVs: 252 HP / 4 Def / 252 SpD
-Careful Nature
-- Spikes
-- Rapid Spin
 - Hidden Power
 - Explosion
+
+Charizard @ Leftovers
+Level: 63
+Ability: Blaze
+IVs: 31 HP / 30 Atk / 31 Def / 30 SpA / 31 SpD / 31 Spe
+EVs: 64 Atk / 192 SpA / 252 Spe
+Hasty Nature
+- Substitute
+- Fire Blast
+- Focus Punch
+- Hidden Power
 
 === TRAINER_PLASTIC_OX_BILL ===
 Name: BILL
@@ -19520,71 +19522,71 @@ Music: Male
 Double Battle: No
 AI: Basic Trainer / Smart Switching / PP Stall Prevention
 
-Metagross @ Lum Berry
+Raikou @ Leftovers
 Level: 64
-Ability: Clear Body
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 168 HP / 252 Atk / 88 Spe
-Adamant Nature
-- Agility
-- Meteor Mash
-- Earthquake
-- Explosion
+Ability: Pressure
+IVs: 31 HP / 30 Atk / 31 Def / 30 SpA / 31 SpD / 31 Spe
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+- Thunderbolt
+- Hidden Power
+- Substitute
+- Calm Mind
 
 Starmie @ Leftovers
 Level: 64
 Ability: Natural Cure
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 4 HP / 252 SpA / 252 Spe
+EVs: 252 HP / 40 Def / 8 SpA / 32 SpD / 176 Spe
 Timid Nature
-- Surf
-- Ice Beam
-- Thunderbolt
+- Thunder Wave
 - Rapid Spin
-
-Cloyster @ Leftovers
-Level: 63
-Ability: Shell Armor
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 252 HP / 4 Def / 252 SpD
-Bold Nature
-- Spikes
+- Recover
 - Surf
-- Ice Beam
-- Explosion
 
-Flygon @ Choice Band
+Dugtrio (M) @ Choice Band
 Level: 63
-Ability: Levitate
+Ability: Arena Trap
 IVs: 31 HP / 30 Atk / 30 Def / 31 SpA / 30 SpD / 31 Spe
-EVs: 4 HP / 252 Atk / 252 Spe
+EVs: 252 Atk / 4 SpD / 252 Spe
 Jolly Nature
 - Earthquake
+- Hidden Power
+- Aerial Ace
 - Rock Slide
-- Hidden Power
-- Double-Edge
 
-Swampert @ Leftovers
+Blissey (F) @ Leftovers
 Level: 63
-Ability: Torrent
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 240 HP / 216 Def / 52 SpA
-Relaxed Nature
-- Earthquake
+Ability: Natural Cure
+IVs: 31 HP / 0 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 Def / 252 SpA / 4 Spe
+Modest Nature
 - Ice Beam
-- Surf
-- Protect
+- Thunderbolt
+- Calm Mind
+- Soft-Boiled
 
-Charizard @ Leftovers
+Suicune @ Leftovers
+Level: 63
+Ability: Pressure
+IVs: 31 HP / 0 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 28 HP / 252 SpA / 228 Spe
+Modest Nature
+- Roar
+- Surf
+- Ice Beam
+- Calm Mind
+
+Snorlax (M) @ Leftovers
 Level: 64
-Ability: Blaze
-IVs: 31 HP / 31 Atk / 30 Def / 30 SpA / 31 SpD / 31 Spe
-EVs: 4 Atk / 252 SpA / 252 Spe
-Hasty Nature
-- Fire Blast
-- Hidden Power
-- Dragon Claw
-- Brick Break
+Ability: Thick Fat
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 44 HP / 132 Atk / 196 Def / 136 SpD
+Adamant Nature
+- Body Slam
+- Rest
+- Curse
+- Earthquake
 
 === TRAINER_PLASTIC_OX_VICTORYROAD ===
 Name: ACE
@@ -19595,71 +19597,71 @@ Music: Male
 Double Battle: No
 AI: Basic Trainer / Smart Switching / PP Stall Prevention
 
-Flygon @ Choice Band
+Hitmonlee (M) @ Choice Band
 Level: 58
-Ability: Levitate
-IVs: 31 HP / 30 Atk / 30 Def / 31 SpA / 30 SpD / 31 Spe
-EVs: 4 HP / 252 Atk / 252 Spe
+Ability: Limber
+IVs: 31 HP / 31 Atk / 30 Def / 31 SpA / 30 SpD / 31 Spe
+EVs: 252 Atk / 4 Def / 252 Spe
 Jolly Nature
-- Earthquake
-- Rock Slide
-- Hidden Power
 - Double-Edge
+- High Jump Kick
+- Hidden Power
+- Mach Punch
 
-Cloyster @ Leftovers
+Sharpedo (F) @ Salac Berry
 Level: 58
-Ability: Shell Armor
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 252 HP / 4 Def / 252 SpD
-Bold Nature
-- Spikes
-- Surf
-- Ice Beam
-- Explosion
-
-Starmie @ Leftovers
-Level: 58
-Ability: Natural Cure
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Ability: Rough Skin
+IVs: 31 HP / 31 Atk / 30 Def / 30 SpA / 31 SpD / 31 Spe
 EVs: 4 HP / 252 SpA / 252 Spe
 Timid Nature
-- Surf
-- Ice Beam
-- Thunderbolt
-- Recover
+- Crunch
+- Endure
+- Hidden Power
+- Hydro Pump
 
-Swampert @ Leftovers
+Quagsire (M) @ Leftovers
 Level: 58
-Ability: Torrent
+Ability: Water Absorb
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 240 HP / 216 Def / 52 SpA
-Relaxed Nature
+EVs: 252 HP / 88 Atk / 168 Def
+Brave Nature
+- Curse
 - Earthquake
 - Ice Beam
-- Surf
-- Protect
+- Rest
 
-Forretress @ Leftovers
+Grumpig (M) @ Leftovers
 Level: 58
-Ability: Sturdy
-IVs: 31 HP / 30 Atk / 30 Def / 31 SpA / 30 SpD / 31 Spe
-EVs: 252 HP / 4 Def / 252 SpD
-Careful Nature
-- Spikes
-- Rapid Spin
-- Hidden Power
-- Explosion
+Ability: Thick Fat
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 96 Def / 140 SpD / 20 Spe
+Calm Nature
+- Calm Mind
+- Psychic
+- Rest
+- Sleep Talk
 
-Gengar @ Leftovers
+Nidoking (M) @ Leftovers
+Level: 58
+Ability: Poison Point
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 4 HP / 252 Atk / 252 Spe
+Hasty Nature
+- Earthquake
+- Fire Blast
+- Ice Beam
+- Megahorn
+
+Solrock @ Leftovers
 Level: 58
 Ability: Levitate
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 4 HP / 252 SpA / 252 Spe
-Timid Nature
-- Thunderbolt
-- Ice Punch
-- Will-O-Wisp
-- Taunt
+EVs: 252 HP / 136 Atk / 120 Def
+Adamant Nature
+- Earthquake
+- Explosion
+- Reflect
+- Rock Slide
 
 === TRAINER_PLASTIC_OX_ROUTE101 ===
 Name: CAL
@@ -21766,71 +21768,71 @@ Music: Male
 Double Battle: No
 AI: Basic Trainer / Smart Switching / PP Stall Prevention
 
-Ludicolo @ Leftovers
+Kangaskhan (F) @ Leftovers
 Level: 58
-Ability: Swift Swim
+Ability: Early Bird
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 4 HP / 252 SpA / 252 Spe
-Modest Nature
-- Rain Dance
-- Surf
-- Ice Beam
-- Giga Drain
-
-Kingdra @ Leftovers
-Level: 58
-Ability: Swift Swim
-IVs: 31 HP / 31 Atk / 31 Def / 30 SpA / 31 SpD / 31 Spe
-EVs: 4 HP / 252 SpA / 252 Spe
-Modest Nature
-- Rain Dance
-- Surf
-- Ice Beam
-- Hidden Power
-
-Jolteon @ Leftovers
-Level: 58
-Ability: Volt Absorb
-IVs: 30 HP / 31 Atk / 30 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 4 HP / 252 SpA / 252 Spe
-Timid Nature
-- Thunderbolt
-- Hidden Power
-- Agility
-- Baton Pass
-
-Metagross @ Leftovers
-Level: 58
-Ability: Clear Body
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 252 HP / 176 Atk / 80 Def
+EVs: 160 HP / 252 Atk / 96 Spe
 Adamant Nature
-- Meteor Mash
+- Double-Edge
 - Earthquake
-- Protect
-- Explosion
+- Shadow Ball
+- Wish
 
-Swampert @ Leftovers
-Level: 58
-Ability: Torrent
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 240 HP / 216 Def / 52 SpA
-Relaxed Nature
-- Earthquake
-- Ice Beam
-- Surf
-- Protect
-
-Gengar @ Leftovers
+Lunatone @ Leftovers
 Level: 58
 Ability: Levitate
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 4 HP / 252 SpA / 252 Spe
+EVs: 252 HP / 40 Def / 216 Spe
+Bold Nature
+- Calm Mind
+- Ice Beam
+- Psychic
+- Baton Pass
+
+Omastar (M) @ Leftovers
+Level: 58
+Ability: Shell Armor
+IVs: 31 HP / 30 Atk / 31 Def / 30 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 136 Def / 8 Spe
+Bold Nature
+- Surf
+- Hidden Power
+- Spikes
+- Toxic
+
+Ninetales (F) @ Leftovers
+Level: 58
+Ability: Flash Fire
+IVs: 31 HP / 31 Atk / 30 Def / 30 SpA / 31 SpD / 31 Spe
+EVs: 72 HP / 184 Spe
 Timid Nature
-- Thunderbolt
-- Ice Punch
-- Will-O-Wisp
-- Taunt
+- Fire Blast
+- Hidden Power
+- Roar
+- Quick Attack
+
+Vileplume (F) @ Leftovers
+Level: 58
+Ability: Chlorophyll
+IVs: 31 HP / 31 Atk / 30 Def / 30 SpA / 31 SpD / 30 Spe
+EVs: 116 HP / 144 Spe
+Modest Nature
+- Sunny Day
+- Solar Beam
+- Sleep Powder
+- Hidden Power
+
+Tentacruel (M) @ Leftovers
+Level: 58
+Ability: Clear Body
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 184 Spe
+Hasty Nature
+- Swords Dance
+- Hydro Pump
+- Sludge Bomb
+- Substitute
 
 === TRAINER_PLASTIC_OX_RIDGE_SAND ===
 Name: DARIUS
@@ -21841,71 +21843,71 @@ Music: Male
 Double Battle: No
 AI: Basic Trainer / Smart Switching / PP Stall Prevention
 
-Tyranitar @ Choice Band
+Aggron @ Leftovers
 Level: 58
-Ability: Sand Stream
-IVs: 31 HP / 30 Atk / 30 Def / 31 SpA / 30 SpD / 31 Spe
-EVs: 4 HP / 252 Atk / 252 Spe
-Adamant Nature
-- Rock Slide
-- Earthquake
-- Brick Break
-- Hidden Power
-
-Skarmory @ Leftovers
-Level: 58
-Ability: Keen Eye
+Ability: Sturdy
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 252 HP / 252 Def / 4 Spe
+EVs: 228 HP / 252 Atk / 28 Spe
 Impish Nature
-- Spikes
-- Whirlwind
-- Drill Peck
+- Earthquake
+- Rock Slide
+- Focus Punch
+- Thunder Wave
+
+Cradily @ Leftovers
+Level: 58
+Ability: Suction Cups
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 164 Def / 92 SpD
+Careful Nature
+- Amnesia
+- Barrier
+- Toxic
 - Rest
 
-Flygon @ Choice Band
+Meganium @ Leftovers
 Level: 58
-Ability: Levitate
-IVs: 31 HP / 30 Atk / 30 Def / 31 SpA / 30 SpD / 31 Spe
-EVs: 4 HP / 252 Atk / 252 Spe
-Jolly Nature
-- Earthquake
-- Rock Slide
-- Hidden Power
-- Double-Edge
-
-Swampert @ Leftovers
-Level: 58
-Ability: Torrent
+Ability: Overgrow
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 240 HP / 216 Def / 52 SpA
-Relaxed Nature
-- Earthquake
-- Ice Beam
+EVs: 252 HP / 132 Def / 52 SpD / 72 Spe
+Calm Nature
+- Leech Seed
+- Synthesis
+- Counter
+- Light Screen
+
+Lanturn @ Leftovers
+Level: 58
+Ability: Volt Absorb
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 40 HP / 252 SpA / 216 SpD
+Calm Nature
+- Thunder Wave
+- Confuse Ray
 - Surf
-- Protect
-
-Gengar @ Leftovers
-Level: 58
-Ability: Levitate
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 4 HP / 252 SpA / 252 Spe
-Timid Nature
 - Thunderbolt
-- Ice Punch
-- Will-O-Wisp
-- Taunt
 
-Blissey @ Leftovers
+Altaria @ Leftovers
 Level: 58
 Ability: Natural Cure
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 252 HP / 252 Def / 4 SpD
-Bold Nature
-- Seismic Toss
-- Soft-Boiled
+EVs: 248 HP / 44 Def / 216 SpD
+Calm Nature
+- Heal Bell
 - Toxic
-- Ice Beam
+- Fire Blast
+- Rest
+
+Linoone @ Sitrus Berry
+Level: 58
+Ability: Pickup
+IVs: 31 HP / 31 Atk / 31 Def / 30 SpA / 30 SpD / 31 Spe
+EVs: 108 HP / 252 Atk / 12 Def / 136 Spe
+Adamant Nature
+- Belly Drum
+- Extreme Speed
+- Shadow Ball
+- Hidden Power
 
 === TRAINER_PLASTIC_OX_RIDGE_STALL ===
 Name: HELEN
@@ -21916,71 +21918,71 @@ Music: Male
 Double Battle: No
 AI: Basic Trainer / Smart Switching / PP Stall Prevention
 
-Skarmory @ Leftovers
+Fearow (M) @ Choice Band
 Level: 58
 Ability: Keen Eye
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 252 HP / 252 Def / 4 Spe
-Impish Nature
-- Spikes
-- Whirlwind
+IVs: 30 HP / 31 Atk / 31 Def / 30 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 4 Def / 252 Spe
+Naive Nature
+- Double-Edge
 - Drill Peck
-- Rest
+- Hidden Power
+- Quick Attack
 
-Blissey @ Leftovers
+Golduck (M) @ Leftovers
 Level: 58
-Ability: Natural Cure
+Ability: Cloud Nine
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 252 HP / 252 Def / 4 SpD
-Bold Nature
-- Seismic Toss
-- Soft-Boiled
-- Toxic
-- Ice Beam
-
-Milotic @ Leftovers
-Level: 58
-Ability: Marvel Scale
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 252 HP / 252 Def / 4 SpA
-Bold Nature
-- Surf
-- Ice Beam
-- Recover
-- Toxic
-
-Claydol @ Leftovers
-Level: 58
-Ability: Levitate
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 252 HP / 216 Def / 40 SpA
-Relaxed Nature
-- Earthquake
-- Ice Beam
-- Rapid Spin
-- Explosion
-
-Gengar @ Leftovers
-Level: 58
-Ability: Levitate
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 4 HP / 252 SpA / 252 Spe
+EVs: 16 HP / 176 SpA / 96 SpD / 220 Spe
 Timid Nature
-- Thunderbolt
-- Ice Punch
-- Will-O-Wisp
-- Taunt
+- Calm Mind
+- Psychic
+- Substitute
+- Surf
 
-Snorlax @ Leftovers
+Meganium (M) @ Leftovers
 Level: 58
-Ability: Thick Fat
+Ability: Overgrow
+IVs: 31 HP / 30 Atk / 31 Def / 30 SpA / 31 SpD / 31 Spe
+EVs: 204 HP / 128 Def / 176 SpD
+Bold Nature
+- Counter
+- Hidden Power
+- Leech Seed
+- Grass Whistle
+
+Misdreavus (M) @ Leftovers
+Level: 58
+Ability: Levitate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 30 Spe
+EVs: 236 HP / 68 Def / 124 SpA / 80 SpD
+Modest Nature
+- Hidden Power
+- Imprison
+- Thunder Wave
+- Thunderbolt
+
+Hypno (M) @ Leftovers
+Level: 58
+Ability: Insomnia
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 144 HP / 188 Def / 176 SpD
+EVs: 252 HP / 1 Atk / 1 Def / 252 SpD / 4 Spe
 Careful Nature
-- Curse
-- Body Slam
+- Psych Up
+- Seismic Toss
 - Shadow Ball
-- Rest
+- Thunder Wave
+
+Golem (M) @ Leftovers
+Level: 58
+Ability: Sturdy
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 204 HP / 252 Atk / 52 Def
+Impish Nature
+- Counter
+- Earthquake
+- Explosion
+- Rock Blast
 
 === TRAINER_PLASTIC_OX_RIDGE_OFFENSE ===
 Name: REX
@@ -21991,71 +21993,71 @@ Music: Male
 Double Battle: No
 AI: Basic Trainer / Smart Switching / PP Stall Prevention
 
-Aerodactyl @ Choice Band
+Porygon2 @ Leftovers
 Level: 58
-Ability: Rock Head
-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 31 Spe
-EVs: 4 HP / 252 Atk / 252 Spe
-Jolly Nature
-- Rock Slide
-- Earthquake
-- Double-Edge
-- Hidden Power
-
-Salamence @ Choice Band
-Level: 58
-Ability: Intimidate
-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 31 Spe
-EVs: 4 HP / 252 Atk / 252 Spe
-Adamant Nature
-- Hidden Power
-- Earthquake
-- Rock Slide
-- Brick Break
-
-Metagross @ Leftovers
-Level: 58
-Ability: Clear Body
+Ability: Trace
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 252 HP / 176 Atk / 80 Def
-Adamant Nature
-- Meteor Mash
-- Earthquake
-- Protect
-- Explosion
-
-Gyarados @ Leftovers
-Level: 58
-Ability: Intimidate
-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 31 Spe
-EVs: 68 HP / 252 Atk / 188 Spe
-Adamant Nature
-- Dragon Dance
-- Hidden Power
-- Earthquake
-- Taunt
-
-Breloom @ Leftovers
-Level: 58
-Ability: Effect Spore
-IVs: 31 HP / 31 Atk / 30 Def / 31 SpA / 30 SpD / 31 Spe
-EVs: 4 HP / 252 Atk / 252 Spe
-Adamant Nature
-- Spore
-- Mach Punch
-- Sky Uppercut
-- Hidden Power
-
-Starmie @ Leftovers
-Level: 58
-Ability: Natural Cure
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 4 HP / 252 SpA / 252 Spe
+EVs: 36 HP / 40 Def / 120 SpA / 138 SpD / 176 Spe
 Timid Nature
-- Surf
 - Ice Beam
-- Thunderbolt
+- Psychic
 - Recover
+- Thunderbolt
+
+Pinsir @ Leftovers
+Level: 58
+Ability: Hyper Cutter
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 30 SpD / 30 Spe
+EVs: 132 HP / 56 Atk / 104 Def / 112 SpD / 106 Spe
+Jolly Nature
+- Brick Break
+- Hidden Power
+- Earthquake
+- Swords Dance
+
+Cradily @ Leftovers
+Level: 58
+Ability: Suction Cups
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 28 HP / 184 Def / 114 SpA / 184 SpD
+Bold Nature
+- Confuse Ray
+- Giga Drain
+- Recover
+- Toxic
+
+Miltank @ Leftovers
+Level: 58
+Ability: Thick Fat
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 20 HP / 236 Def / 254 SpD
+Impish Nature
+- Heal Bell
+- Milk Drink
+- Shadow Ball
+- Thunder Wave
+
+Typhlosion @ Leftovers
+Level: 58
+Ability: Blaze
+IVs: 31 HP / 30 Atk / 31 Def / 30 SpA / 31 SpD / 31 Spe
+EVs: 28 HP / 76 Def / 136 SpA / 136 SpD / 134 Spe
+Calm Nature
+- Counter
+- Flamethrower
+- Hidden Power
+- Thunder Punch
+
+Lapras @ Leftovers
+Level: 58
+Ability: Water Absorb
+IVs: 31 HP / 0 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 64 HP / 28 Def / 252 SpA / 28 SpD / 136 Spe
+Modest Nature
+- Ice Beam
+- Roar
+- Surf
+- Thunderbolt
 
 === TRAINER_PLASTIC_OX_RIDGE_BALANCE ===
 Name: SAGE
@@ -22066,79 +22068,60 @@ Music: Male
 Double Battle: No
 AI: Basic Trainer / Smart Switching / PP Stall Prevention
 
-Jolteon @ Leftovers
+Armaldo @ Leftovers
 Level: 58
-Ability: Volt Absorb
-IVs: 30 HP / 31 Atk / 30 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 4 HP / 252 SpA / 252 Spe
-Timid Nature
-- Thunderbolt
-- Hidden Power
-- Agility
-- Baton Pass
-
-Swampert @ Leftovers
-Level: 58
-Ability: Torrent
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 240 HP / 216 Def / 52 SpA
-Relaxed Nature
-- Earthquake
-- Ice Beam
-- Surf
-- Protect
-
-Metagross @ Leftovers
-Level: 58
-Ability: Clear Body
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 252 HP / 176 Atk / 80 Def
+Ability: Battle Armor
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 30 SpD / 30 Spe
+EVs: 248 HP / 232 Atk / 28 Def
 Adamant Nature
-- Meteor Mash
+- Rock Slide
+- Hidden Power
 - Earthquake
-- Protect
-- Explosion
+- Rapid Spin
 
-Gengar @ Leftovers
+Dusclops @ Leftovers
 Level: 58
-Ability: Levitate
+Ability: Pressure
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 4 HP / 252 SpA / 252 Spe
-Timid Nature
-- Thunderbolt
-- Ice Punch
-- Will-O-Wisp
-- Taunt
-
-Snorlax @ Leftovers
-Level: 58
-Ability: Thick Fat
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 144 HP / 188 Def / 176 SpD
-Careful Nature
-- Curse
-- Body Slam
+EVs: 252 HP / 36 Atk / 220 Def
+Impish Nature
 - Shadow Ball
 - Rest
+- Imprison
+- Will-O-Wisp
 
-Salamence @ Choice Band
+Magneton @ Magnet
 Level: 58
-Ability: Intimidate
-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 31 Spe
-EVs: 4 HP / 252 Atk / 252 Spe
-Adamant Nature
+Ability: Magnet Pull
+IVs: 31 HP / 2 Atk / 31 Def / 30 SpA / 31 SpD / 30 Spe
+EVs: 4 HP / 252 SpA / 252 Spe
+Modest Nature
+- Thunderbolt
 - Hidden Power
-- Earthquake
-- Rock Slide
-- Brick Break
+- Toxic
+- Sunny Day
 
+Houndoom @ Leftovers
+Level: 58
+Ability: Flash Fire
+IVs: 31 HP / 0 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 56 HP / 252 SpA / 12 SpD / 188 Spe
+Timid Nature
+- Pursuit
+- Fire Blast
+- Sunny Day
+- Will-O-Wisp
 
-
-
-
-
-
-
+Dragonite @ Leftovers
+Level: 58
+Ability: Inner Focus
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 178 Atk / 252 SpA / 56 SpD / 24 Spe
+Brave Nature
+- Ice Beam
+- Focus Punch
+- Surf
+- Heal Bell
 
 === TRAINER_PLASTIC_OX_ECRUTEAK_KADO ===
 Name: KADO
@@ -22630,17 +22613,6 @@ Timid Nature
 - Will-O-Wisp
 - Taunt
 
-Snorlax @ Leftovers
-Level: 55
-Ability: Thick Fat
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 144 HP / 188 Def / 176 SpD
-Careful Nature
-- Curse
-- Body Slam
-- Shadow Ball
-- Rest
-
 Salamence @ Choice Band
 Level: 55
 Ability: Intimidate
@@ -22736,71 +22708,71 @@ Music: Male
 Double Battle: No
 AI: Basic Trainer / Smart Switching / PP Stall Prevention
 
-Skarmory @ Leftovers
+Blaziken (M) @ Salac Berry
 Level: 55
-Ability: Keen Eye
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 252 HP / 252 SpD / 4 Spe
-Careful Nature
-- Spikes
-- Roar
-- Drill Peck
-- Protect
-
-Swampert @ Leftovers
-Level: 55
-Ability: Torrent
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 248 HP / 216 Def / 44 SpD
-Relaxed Nature
-- Earthquake
-- Ice Beam
-- Protect
-- Hydro Pump
-
-Gengar @ Leftovers
-Level: 55
-Ability: Levitate
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 248 HP / 44 Def / 8 SpA / 112 SpD / 96 Spe
-Timid Nature
-- Will-O-Wisp
-- Taunt
-- Thunderbolt
-- Ice Punch
-
-Snorlax @ Leftovers
-Level: 55
-Ability: Immunity
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 204 HP / 224 Atk / 60 Def / 8 SpD / 12 Spe
-Adamant Nature
-- Curse
-- Body Slam
-- Shadow Ball
-- Earthquake
-
-Flygon @ Leftovers
-Level: 55
-Ability: Levitate
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 30 SpD / 30 Spe
-EVs: 4 HP / 252 Atk / 252 Spe
-Jolly Nature
-- Earthquake
-- Rock Slide
+Ability: Blaze
+EVs: 56 Atk / 252 SpA / 200 Spe
+Mild Nature
+IVs: 30 HP / 31 Atk / 31 Def / 30 SpA / 31 SpD / 31 Spe
+- Fire Blast
+- Sky Uppercut
+- Thunder Punch
 - Hidden Power
-- Dragon Claw
+
+Venusaur (M) @ Leftovers
+Level: 55
+Ability: Overgrow
+EVs: 252 HP / 144 Def / 112 SpD
+Sassy Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Razor Leaf
+- Sludge Bomb
+- Leech Seed
+- Sleep Powder
+
+Omastar (M) @ Mystic Water
+Level: 55
+Ability: Swift Swim
+EVs: 248 HP / 44 Def / 216 Spe
+Bold Nature
+IVs: 31 HP / 0 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Hydro Pump
+- Ice Beam
+- Spikes
+- Rain Dance
 
 Raikou @ Leftovers
 Level: 55
 Ability: Pressure
-IVs: 30 HP / 31 Atk / 31 Def / 30 SpA / 31 SpD / 31 Spe
-EVs: 4 HP / 252 SpA / 252 Spe
-Timid Nature
+EVs: 252 SpA / 4 SpD / 252 Spe
+Modest Nature
+IVs: 31 HP / 2 Atk / 30 Def / 31 SpA / 31 SpD / 31 Spe
 - Calm Mind
-- Thunderbolt
+- Thunder
 - Hidden Power
-- Reflect
+- Crunch
+
+Lunatone @ Leftovers
+Level: 55
+Ability: Levitate
+EVs: 252 HP / 240 Def / 16 SpA
+Bold Nature
+IVs: 31 HP / 0 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Calm Mind
+- Ice Beam
+- Hypnosis
+- Baton Pass
+
+Metagross @ Leftovers
+Level: 55
+Ability: Clear Body
+EVs: 252 HP / 80 Def / 176 Spe
+Rash Nature
+IVs: 31 HP / 30 Atk / 31 Def / 30 SpA / 31 SpD / 30 Spe
+- Meteor Mash
+- Psychic
+- Hidden Power
+- Explosion
 
 === TRAINER_PLASTIC_OX_REGIROCK_SAGE ===
 Name: GAKU
@@ -22925,17 +22897,6 @@ Timid Nature
 - Will-O-Wisp
 - Taunt
 
-Snorlax @ Leftovers
-Level: 55
-Ability: Thick Fat
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 144 HP / 188 Def / 176 SpD
-Careful Nature
-- Curse
-- Body Slam
-- Shadow Ball
-- Rest
-
 Regice @ Leftovers
 Level: 55
 Ability: Clear Body
@@ -22956,70 +22917,70 @@ Music: Male
 Double Battle: No
 AI: Basic Trainer / Smart Switching / PP Stall Prevention
 
-Jolteon @ Leftovers
+Arcanine @ Leftovers
 Level: 55
-Ability: Volt Absorb
-IVs: 30 HP / 31 Atk / 30 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 4 HP / 252 SpA / 252 Spe
-Timid Nature
-- Thunderbolt
+Ability: Intimidate
+EVs: 64 HP / 252 SpA / 192 Spe
+Modest Nature
+IVs: 30 HP / 31 Atk / 31 Def / 30 SpA / 31 SpD / 31 Spe
+- Fire Blast
+- Crunch
+- Extreme Speed
 - Hidden Power
-- Agility
-- Baton Pass
 
-Swampert @ Leftovers
-Level: 55
-Ability: Torrent
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 240 HP / 216 Def / 52 SpA
-Relaxed Nature
-- Earthquake
-- Ice Beam
-- Surf
-- Protect
-
-Metagross @ Leftovers
-Level: 55
-Ability: Clear Body
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 252 HP / 176 Atk / 80 Def
-Adamant Nature
-- Meteor Mash
-- Earthquake
-- Protect
-- Explosion
-
-Gengar @ Leftovers
+Claydol @ Leftovers
 Level: 55
 Ability: Levitate
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 4 HP / 252 SpA / 252 Spe
-Timid Nature
-- Thunderbolt
-- Ice Punch
-- Will-O-Wisp
-- Taunt
+EVs: 236 HP / 20 Def / 252 SpA
+Modest Nature
+IVs: 31 HP / 2 Atk / 31 Def / 30 SpA / 31 SpD / 30 Spe
+- Psychic
+- Ice Beam
+- Hidden Power
+- Rapid Spin
 
-Snorlax @ Leftovers
+Rhydon (F) @ Choice Band
 Level: 55
-Ability: Thick Fat
+Ability: Rock Head
+EVs: 128 HP / 252 Atk / 128 Spe
+Adamant Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 144 HP / 188 Def / 176 SpD
-Careful Nature
-- Curse
-- Body Slam
-- Shadow Ball
-- Rest
+- Rock Slide
+- Earthquake
+- Megahorn
+- Double-Edge
+
+Lapras @ Leftovers
+Level: 55
+Ability: Water Absorb
+EVs: 96 Def / 160 SpA / 252 SpD
+Calm Nature
+IVs: 31 HP / 0 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Surf
+- Ice Beam
+- Thunderbolt
+- Heal Bell
+
+Gyarados @ Leftovers
+Level: 55
+Ability: Intimidate
+EVs: 52 HP / 252 Atk / 204 Spe
+Adamant Nature
+IVs: 31 HP / 31 Atk / 31 Def / 30 SpA / 30 SpD / 30 Spe
+- Dragon Dance
+- Hidden Power
+- Earthquake
+- Thunder Wave
 
 Registeel @ Leftovers
 Level: 55
 Ability: Clear Body
+EVs: 252 HP / 140 Def / 60 SpD / 56 Spe
+Impish Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 252 HP / 212 SpD / 44 Spe
-Careful Nature
-- Thunder Wave
 - Seismic Toss
 - Counter
+- Thunder Wave
 - Explosion
 
 === TRAINER_PLASTIC_OX_TOWERGRUNT3 ===
@@ -23169,71 +23130,71 @@ Music: Male
 Double Battle: No
 AI: Basic Trainer / Smart Switching / PP Stall Prevention
 
-Metagross @ Leftovers
+Tyranitar (M) @ Leftovers
 Level: 55
-Ability: Clear Body
-IVs: 31 HP / 30 Atk / 31 Def / 30 SpA / 31 SpD / 31 Spe
-EVs: 168 HP / 16 Def / 252 SpA / 72 Spe
-Rash Nature
-- Meteor Mash
-- Thunder Punch
-- Hidden Power
-- Explosion
-
-Skarmory @ Leftovers
-Level: 55
-Ability: Keen Eye
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 248 HP / 252 SpD / 8 Spe
-Careful Nature
-- Spikes
-- Protect
-- Drill Peck
-- Roar
-
-Starmie @ Leftovers
-Level: 55
-Ability: Natural Cure
-IVs: 31 HP / 0 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 252 HP / 8 Def / 40 SpA / 32 SpD / 176 Spe
-Timid Nature
-- Rapid Spin
-- Recover
-- Thunder Wave
-- Surf
-
-Blissey (F) @ Leftovers
-Level: 55
-Ability: Natural Cure
-IVs: 31 HP / 0 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 252 Def / 248 SpA / 8 Spe
+Ability: Sand Stream
+EVs: 4 HP / 252 SpA / 252 Spe
 Modest Nature
-- Soft-Boiled
-- Calm Mind
+IVs: 30 HP / 31 Atk / 31 Def / 30 SpA / 31 SpD / 31 Spe
+- Fire Blast
+- Hidden Power
 - Ice Beam
-- Thunderbolt
+- Sunny Day
 
-Flygon @ Leftovers
+Flygon (M) @ Leftovers
 Level: 55
 Ability: Levitate
+EVs: 96 Atk / 232 SpA / 180 Spe
+Mild Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 252 HP / 220 Def / 36 Spe
-Lax Nature
-- Protect
-- Toxic
+- Dragon Claw
 - Earthquake
-- Flamethrower
+- Fire Blast
+- Solar Beam
 
 Moltres @ Leftovers
 Level: 55
 Ability: Pressure
-IVs: 31 HP / 2 Atk / 31 Def / 30 SpA / 31 SpD / 31 Spe
-EVs: 252 SpA / 4 SpD / 252 Spe
-Timid Nature
-- Will-O-Wisp
-- Flamethrower
+EVs: 40 HP / 252 SpA / 216 Spe
+Modest Nature
+IVs: 30 HP / 31 Atk / 31 Def / 30 SpA / 31 SpD / 31 Spe
+- Fire Blast
 - Hidden Power
-- Roar
+- Morning Sun
+- Will-O-Wisp
+
+Metagross @ Choice Band
+Level: 55
+Ability: Clear Body
+EVs: 84 HP / 232 Atk / 192 Spe
+Adamant Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Earthquake
+- Explosion
+- Meteor Mash
+- Rock Slide
+
+Exeggutor (M) @ Leftovers
+Level: 55
+Ability: Chlorophyll
+EVs: 48 HP / 252 SpA / 208 Spe
+Modest Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Psychic
+- Sleep Powder
+- Solar Beam
+- Sunny Day
+
+Blissey (F) @ Leftovers
+Level: 55
+Ability: Natural Cure
+EVs: 252 HP / 252 Def / 4 Spe
+Bold Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Ice Beam
+- Protect
+- Seismic Toss
+- Wish
 
 === TRAINER_PLASTIC_OX_JIRACHI_SAGE ===
 Name: EDMOND
@@ -23244,71 +23205,71 @@ Music: Male
 Double Battle: No
 AI: Basic Trainer / Smart Switching / PP Stall Prevention
 
-Milotic @ Leftovers
+Breloom @ Leftovers
 Level: 55
-Ability: Marvel Scale
-IVs: 31 HP / 0 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 248 HP / 252 Def / 8 Spe
-Bold Nature
-- Recover
-- Refresh
+Ability: Effect Spore
+EVs: 252 HP / 20 Atk / 236 SpD
+Adamant Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Spore
+- Leech Seed
 - Toxic
-- Surf
+- Sky Uppercut
 
-Skarmory
+Tyranitar @ Leftovers
 Level: 55
-Ability: Keen Eye
-IVs: 31 HP / 0 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 248 HP / 252 SpD / 8 Spe
-Careful Nature
-- Spikes
-- Thief
-- Drill Peck
-- Roar
-
-Claydol @ Leftovers
-Level: 55
-Ability: Levitate
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 252 HP / 112 Def / 136 SpD / 8 Spe
-Sassy Nature
-- Rapid Spin
-- Rest
-- Psychic
-- Explosion
-
-Blissey (F) @ Leftovers
-Level: 55
-Ability: Natural Cure
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 248 HP / 252 Def / 8 Spe
-Impish Nature
-- Soft-Boiled
-- Aromatherapy
-- Thunder Wave
-- Seismic Toss
+Ability: Sand Stream
+EVs: 188 HP / 240 SpA / 80 Spe
+Modest Nature
+IVs: 31 HP / 2 Atk / 31 Def / 30 SpA / 31 SpD / 31 Spe
+- Pursuit
+- Fire Blast
+- Crunch
+- Hidden Power
 
 Jirachi @ Leftovers
 Level: 55
 Ability: Serene Grace
+EVs: 252 HP / 92 Def / 140 SpD / 24 Spe
+Calm Nature
 IVs: 31 HP / 0 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 252 HP / 224 Def / 32 Spe
-Bold Nature
 - Wish
-- Calm Mind
+- Protect
+- Fire Punch
+- Toxic
+
+Skarmory @ Leftovers
+Level: 55
+Ability: Keen Eye
+EVs: 252 HP / 248 SpD / 8 Spe
+Careful Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Spikes
+- Whirlwind
+- Toxic
+- Protect
+
+Gardevoir @ Leftovers
+Level: 55
+Ability: Trace
+EVs: 252 HP / 48 Def / 196 SpA / 12 Spe
+Modest Nature
+IVs: 31 HP / 0 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Ice Punch
+- Will-O-Wisp
 - Fire Punch
 - Psychic
 
-Dugtrio @ Choice Band
+Starmie @ Leftovers
 Level: 55
-Ability: Arena Trap
-IVs: 31 HP / 30 Atk / 30 Def / 31 SpA / 30 SpD / 31 Spe
-EVs: 252 Atk / 4 Def / 252 Spe
-Jolly Nature
-- Earthquake
-- Hidden Power
-- Aerial Ace
-- Rock Slide
+Ability: Natural Cure
+EVs: 4 HP / 252 SpA / 252 Spe
+Timid Nature
+IVs: 31 HP / 0 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Hydro Pump
+- Ice Beam
+- Thunderbolt
+- Rapid Spin
 
 === TRAINER_PLASTIC_OX_CELEBI_SAGE ===
 Name: PING
@@ -23319,71 +23280,71 @@ Music: Male
 Double Battle: No
 AI: Basic Trainer / Smart Switching / PP Stall Prevention
 
-Breloom @ Leftovers
-Level: 55
-Ability: Effect Spore
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 252 Atk / 4 Def / 252 Spe
-Jolly Nature
-- Spore
-- Focus Punch
-- Sky Uppercut
-- Mach Punch
-
-Jumpluff @ Leftovers
-Level: 55
-Ability: Chlorophyll
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 188 HP / 104 SpD / 216 Spe
-Jolly Nature
-- Encore
-- Leech Seed
-- Giga Drain
-- Sleep Powder
-
-Heracross @ Leftovers
+Heracross (F) @ Chesto Berry
 Level: 55
 Ability: Guts
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 4 HP / 252 Atk / 252 Spe
+EVs: 180 HP / 252 Atk / 76 Spe
 Adamant Nature
+IVs: 31 HP / 30 Atk / 31 Def / 31 SpA / 30 SpD / 31 Spe
 - Megahorn
-- Rock Slide
 - Focus Punch
-- Swords Dance
+- Rock Slide
+- Hidden Power
 
-Ludicolo @ Leftovers
+Magneton @ Leftovers
 Level: 55
-Ability: Rain Dish
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 252 HP / 36 SpA / 220 SpD
-Calm Nature
-- Surf
-- Leech Seed
-- Toxic
-- Synthesis
-
-Venusaur @ Leftovers
-Level: 55
-Ability: Overgrow
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 252 HP / 84 Def / 148 SpD / 24 Spe
-Careful Nature
-- Sleep Powder
-- Leech Seed
-- Sludge Bomb
-- Synthesis
-
-Exeggutor @ Leftovers
-Level: 55
-Ability: Chlorophyll
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 52 HP / 252 SpA / 204 Spe
+Ability: Magnet Pull
+EVs: 104 HP / 252 SpA / 152 Spe
 Modest Nature
-- Sleep Powder
-- Psychic
-- Giga Drain
-- Explosion
+IVs: 31 HP / 30 Atk / 31 Def / 30 SpA / 31 SpD / 30 Spe
+- Thunderbolt
+- Hidden Power
+- Toxic
+- Protect
+
+Flygon @ Choice Band
+Level: 55
+Ability: Levitate
+EVs: 92 HP / 252 Atk / 164 Spe
+Jolly Nature
+IVs: 31 HP / 30 Atk / 31 Def / 31 SpA / 30 SpD / 31 Spe
+- Earthquake
+- Rock Slide
+- Hidden Power
+- Toxic
+
+Tyranitar @ Leftovers
+Level: 55
+Ability: Sand Stream
+EVs: 252 HP / 72 Atk / 184 Spe
+Adamant Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 30 SpD / 30 Spe
+- Dragon Dance
+- Earthquake
+- Rock Slide
+- Hidden Power
+
+Porygon2 @ Leftovers
+Level: 55
+Ability: Trace
+EVs: 252 HP / 244 Def / 12 Spe
+Bold Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Recover
+- Toxic
+- Thunder Wave
+- Ice Beam
+
+Celebi @ Leftovers
+Level: 55
+Ability: Natural Cure
+EVs: 252 HP / 184 Def / 72 Spe
+Bold Nature
+IVs: 30 HP / 31 Atk / 31 Def / 30 SpA / 31 SpD / 31 Spe
+- Leech Seed
+- Hidden Power
+- Recover
+- Baton Pass
 
 === TRAINER_PLASTIC_OX_ZAPDOS_SAGE ===
 Name: NEAL
@@ -23394,71 +23355,71 @@ Music: Male
 Double Battle: No
 AI: Basic Trainer / Smart Switching / PP Stall Prevention
 
-Jolteon @ Leftovers
+Milotic @ Leftovers
 Level: 55
-Ability: Volt Absorb
+Ability: Marvel Scale
+EVs: 248 HP / 252 Def / 8 Spe
+Bold Nature
 IVs: 31 HP / 0 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 4 HP / 252 SpA / 252 Spe
-Timid Nature
-- Thunderbolt
-- Agility
-- Baton Pass
-- Shadow Ball
-
-Metagross @ Leftovers
-Level: 55
-Ability: Clear Body
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 252 HP / 252 Atk / 4 SpD
-Adamant Nature
-- Meteor Mash
-- Earthquake
-- Explosion
-- Rock Slide
-
-Magneton @ Leftovers
-Level: 55
-Ability: Magnet Pull
-IVs: 31 HP / 0 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 252 HP / 252 SpA / 4 Spe
-Modest Nature
-- Thunderbolt
-- Thunder Wave
-- Rest
-- Toxic
-
-Swampert @ Leftovers
-Level: 55
-Ability: Torrent
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 252 HP / 4 Atk / 252 Def
-Relaxed Nature
-- Earthquake
 - Surf
-- Ice Beam
-- Protect
+- Toxic
+- Refresh
+- Recover
 
-Gengar @ Leftovers
+Misdreavus @ Leftovers
 Level: 55
 Ability: Levitate
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 4 HP / 252 SpA / 252 Spe
-Timid Nature
+EVs: 252 HP / 4 SpA / 252 SpD
+Calm Nature
+IVs: 31 HP / 0 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Thunderbolt
-- Ice Punch
-- Giga Drain
-- Explosion
+- Rest
+- Perish Song
+- Mean Look
+
+Cloyster @ Leftovers
+Level: 55
+Ability: Shell Armor
+EVs: 248 HP / 8 Def / 252 SpD
+Calm Nature
+IVs: 31 HP / 0 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Surf
+- Rest
+- Rapid Spin
+- Spikes
+
+Steelix @ Leftovers
+Level: 55
+Ability: Rock Head
+EVs: 248 HP / 144 Atk / 16 Def / 100 SpD
+Impish Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Earthquake
+- Roar
+- Toxic
+- Protect
 
 Zapdos @ Leftovers
 Level: 55
 Ability: Pressure
+EVs: 224 HP / 252 SpD / 32 Spe
+Calm Nature
 IVs: 31 HP / 0 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 4 HP / 252 SpA / 252 Spe
-Timid Nature
 - Thunderbolt
-- Drill Peck
-- Thunder Wave
-- Toxic
+- Rest
+- Roar
+- Sleep Talk
+
+Aerodactyl @ Choice Band
+Level: 55
+Ability: Rock Head
+EVs: 252 Atk / 4 SpD / 252 Spe
+Jolly Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 30 SpD / 30 Spe
+- Rock Slide
+- Earthquake
+- Double-Edge
+- Hidden Power
 
 === TRAINER_PLASTIC_OX_SUICUNE_SAGE ===
 Name: MORTY
@@ -23469,71 +23430,71 @@ Music: Male
 Double Battle: No
 AI: Basic Trainer / Smart Switching / PP Stall Prevention
 
-Gengar @ Leftovers
+Salamence @ Leftovers
 Level: 55
-Ability: Levitate
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 4 HP / 252 SpA / 252 Spe
-Timid Nature
-- Thunderbolt
-- Ice Punch
-- Psychic
-- Explosion
+Ability: Intimidate
+EVs: 252 Atk / 4 SpD / 252 Spe
+Jolly Nature
+IVs: 31 HP / 31 Atk / 31 Def / 30 SpA / 30 SpD / 30 Spe
+- Hidden Power
+- Earthquake
+- Rock Slide
+- Roar
 
-Dusclops @ Leftovers
-Level: 55
-Ability: Pressure
-IVs: 31 HP / 0 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 252 HP / 128 Def / 128 SpD
-Bold Nature
-- Will-O-Wisp
-- Seismic Toss
-- Rest
-- Sleep Talk
-
-Espeon @ Leftovers
-Level: 55
-Ability: Synchronize
-IVs: 31 HP / 0 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 4 HP / 252 SpA / 252 Spe
-Timid Nature
-- Psychic
-- Calm Mind
-- Baton Pass
-- Morning Sun
-
-Snorlax @ Leftovers
-Level: 55
-Ability: Immunity
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 252 HP / 4 Atk / 252 SpD
-Careful Nature
-- Body Slam
-- Curse
-- Rest
-- Shadow Ball
-
-Starmie @ Leftovers
+Blissey (F) @ Leftovers
 Level: 55
 Ability: Natural Cure
+EVs: 200 HP / 252 Def / 56 Spe
+Bold Nature
 IVs: 31 HP / 0 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 4 HP / 252 SpA / 252 Spe
-Timid Nature
-- Surf
-- Thunderbolt
-- Ice Beam
-- Recover
+- Seismic Toss
+- Toxic
+- Aromatherapy
+- Soft-Boiled
+
+Donphan @ Leftovers
+Level: 55
+Ability: Sturdy
+EVs: 252 HP / 252 SpD / 4 Spe
+Impish Nature
+IVs: 31 HP / 31 Atk / 30 Def / 31 SpA / 30 SpD / 30 Spe
+- Earthquake
+- Hidden Power
+- Rest
+- Rapid Spin
 
 Suicune @ Leftovers
 Level: 55
 Ability: Pressure
-IVs: 31 HP / 0 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 252 HP / 252 Def / 4 SpD
+EVs: 252 HP / 220 Def / 36 Spe
 Bold Nature
-- Calm Mind
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Surf
+- Ice Beam
+- Calm Mind
 - Rest
-- Sleep Talk
+
+Sableye @ Leftovers
+Level: 55
+Ability: Keen Eye
+EVs: 252 HP / 252 Def / 4 Spe
+Bold Nature
+IVs: 31 HP / 0 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Knock Off
+- Recover
+- Seismic Toss
+- Psych Up
+
+Forretress @ Leftovers
+Level: 55
+Ability: Sturdy
+EVs: 252 HP / 252 SpD / 4 Spe
+Careful Nature
+IVs: 31 HP / 30 Atk / 31 Def / 31 SpA / 30 SpD / 31 Spe
+- Spikes
+- Hidden Power
+- Explosion
+- Rapid Spin
 
 === TRAINER_PLASTIC_OX_DOJO_KENJI ===
 Name: KENJI
@@ -24285,3 +24246,60 @@ Adamant Nature
 - Earthquake
 - Rest
 
+=== TRAINER_PLASTIC_OX_DOJO_RYOTA ===
+Name: RYOTA
+Class: Black Belt
+Pic: Black Belt
+Gender: Male
+Music: Intense
+Double Battle: No
+AI: Basic Trainer / Smart Switching / PP Stall Prevention
+
+Machamp @ Choice Band
+Level: 51
+Ability: Guts
+EVs: 252 Atk / 4 Def / 252 Spe
+Adamant Nature
+- Cross Chop
+- Rock Slide
+- Focus Punch
+- Hidden Power
+
+Medicham @ Choice Band
+Level: 50
+Ability: Pure Power
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Brick Break
+- Shadow Ball
+- Rock Slide
+- Hyper Beam
+
+=== TRAINER_PLASTIC_OX_DOJO_DAISUKE ===
+Name: DAISUKE
+Class: Black Belt
+Pic: Black Belt
+Gender: Male
+Music: Intense
+Double Battle: No
+AI: Basic Trainer / Smart Switching / PP Stall Prevention
+
+Hariyama @ Leftovers
+Level: 51
+Ability: Thick Fat
+EVs: 4 Atk / 252 Def / 252 SpD
+Impish Nature
+- Knock Off
+- Brick Break
+- Rest
+- Hidden Power
+
+Breloom @ Leftovers
+Level: 50
+Ability: Effect Spore
+EVs: 252 Atk / 4 Def / 252 Spe
+Jolly Nature
+- Hyper Beam
+- Focus Punch
+- Sky Uppercut
+- Mach Punch

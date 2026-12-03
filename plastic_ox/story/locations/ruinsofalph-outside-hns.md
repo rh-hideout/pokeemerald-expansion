@@ -8,7 +8,7 @@ depth: supporting
 wiki: ruinsofalph-outside-hns
 maps: [RuinsOfAlph_Outside_hns]
 also_maps: [Gate_RuinsOfAlph_Route36_hns, RuinsOfAlph_Lab_hns]
-flags: [FLAG_POX_STORY_MANSION, FLAG_POX_HIDE_RUINS_RESEARCHER]
+flags: [FLAG_POX_RUINS_DIG_OPEN, FLAG_POX_HIDE_RUINS_RESEARCHER]
 status: implemented
 ---
 
@@ -20,7 +20,7 @@ A working dig site behind Route 36, reached only through the south gatehouse. Fo
 
 ## Plot points
 
-1. **Closed until Cinnabar.** The Route 36 researcher holds the gate until `FLAG_POX_STORY_MANSION`. What reopens the dig is a delivery: a crate of old site records from the Mansion. He then sits at the gatehouse desk `(3,5)` and mentions that the notes describe three walls that take a tablet. That is the only pointer the map gives toward the Regis.
+1. **Closed until Cinnabar.** The Route 36 researcher holds the gate until `FLAG_POX_RUINS_DIG_OPEN`. What reopens the dig is a delivery: after Blaine's badge, the fossil scientist in the Cinnabar Lab experiment room ships back a crate of old site records from the Mansion. He then sits at the gatehouse desk `(3,5)` and mentions that the notes describe three walls that take a tablet. That is the only pointer the map gives toward the Regis.
 2. **One chamber on foot, two across the pond.** From the gatehouse door `(20,6)` the main site reaches the north chamber `(28,11)` with no HM. The south terraces are across the pond `(24-32,33-37)`, so the south-east `(34,42)` and south-west `(7,40)` chambers need Surf, which the player has by this checkpoint. The surveyor on the north shore says so.
 3. **No traps.** The donor reached the west and south terraces only from Union Cave B1F. Here two east-facing ledge tiles are plain ground, `(22,40)` and `(18,38)`, so the south terraces are two-way, and the two Union Cave mouths `(13,25)` and `(14,36)` lead to each other, which joins the west terrace (tall grass, the fourth chamber) to the rest. From any tile the gatehouse can be reached again.
 4. **The research centre and the stair are real; the east gatehouse is not.** The research centre door `(36,16)` opens on `RuinsOfAlph_Lab_hns`: an archivist sorting the Cinnabar crates, a copyist of wall carvings, a table of plaster casts. There is no fossil reviver. The stair `(21,21)` goes down to the hall (`ruinsofalph-b1f-hns`). The east gatehouse `(38,27)` led to Route 32, which is not in this region; it is solid, with a sign that says the road east is washed out.

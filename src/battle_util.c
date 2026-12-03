@@ -291,11 +291,15 @@ bool32 EndOrContinueWeather(void)
     u32 currBattleWeather = GetCurrentBattleWeather();
 
     if (currBattleWeather == 0xFF)
+    {
+        gBattleStruct->weatherContinuesAnnounced = 0;
         return FALSE;
+    }
 
     if (gBattleStruct->weatherDuration > 0 && --gBattleStruct->weatherDuration == 0)
     {
         gBattleWeather = B_WEATHER_NONE;
+        gBattleStruct->weatherContinuesAnnounced = 0;
         for (enum BattlerId battler = 0; battler < gBattlersCount; battler++)
         {
             gBattleMons[battler].volatiles.weatherAbilityDone = FALSE;
@@ -309,7 +313,12 @@ bool32 EndOrContinueWeather(void)
     {
         gBattleCommunication[MULTISTRING_CHOOSER] = sBattleWeatherInfo[currBattleWeather].continuesMessage;
         gBattleScripting.animArg1 = sBattleWeatherInfo[currBattleWeather].animation;
-        BattleScriptCall(BattleScript_WeatherContinues);
+        // With the weather indicator on screen, the "continues" line is never needed.
+        if (GetConfig(B_QUIET_REPEAT_RESIDUALS) && ((B_SHOW_WEATHER_INDICATOR && !TESTING) || gBattleStruct->weatherContinuesAnnounced == currBattleWeather + 1))
+            BattleScriptCall(BattleScript_WeatherContinuesQuiet);
+        else
+            BattleScriptCall(BattleScript_WeatherContinues);
+        gBattleStruct->weatherContinuesAnnounced = currBattleWeather + 1;
         return TRUE;
     }
 
@@ -2005,6 +2014,8 @@ bool32 TryChangeBattleWeather(enum BattlerId battler, u32 battleWeatherId, enum 
     if (GetConfig(B_ABILITY_WEATHER) < GEN_6 && ability != ABILITY_NONE)
     {
         gBattleWeather = sBattleWeatherInfo[battleWeatherId].flag;
+        // Ability weather is permanent; clear any duration left over from move-set weather
+        gBattleStruct->weatherDuration = 0;
     }
     else
     {
@@ -2262,7 +2273,8 @@ bool32 CanAbilityAbsorbMove(struct DamageContext *ctx)
     switch (ctx->abilities[ctx->battlerDef])
     {
     case ABILITY_VOLT_ABSORB:
-        if (ctx->moveType == TYPE_ELECTRIC)
+        // Gen 3: Volt Absorb only absorbs damaging Electric moves (Thunder Wave still paralyzes).
+        if (ctx->moveType == TYPE_ELECTRIC && !IsBattleMoveStatus(ctx->move))
             battleScript = AbsorbedByDrainHpAbility(ctx->battlerDef);
         break;
     case ABILITY_WATER_ABSORB:
@@ -3187,7 +3199,7 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
             }
             break;
         case ABILITY_PRESSURE:
-            if (shouldAbilityTrigger)
+            if (B_ANNOUNCE_PRESSURE && shouldAbilityTrigger)
             {
                 gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_SWITCHIN_PRESSURE;
                 BattleScriptCall(BattleScript_SwitchInAbilityMsg);

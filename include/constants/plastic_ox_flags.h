@@ -371,13 +371,13 @@
 // Set on every such win and cleared when the Warden hands one over (repeatable).
 #define FLAG_POX_CONTEST_KANGASKHAN_PENDING (POX_EXT_FLAGS_START + 11)
 // Meteor Falls B1F 2R: JIRACHI caught after its sage (TRAINER_PLASTIC_OX_JIRACHI_SAGE).
-// Hides JIRACHI and the sage; the sage then stands in the Ecruteak sage office.
+// Hides JIRACHI.
 #define FLAG_POX_CAUGHT_JIRACHI (POX_EXT_FLAGS_START + 12)
 // Ilex Forest shrine: Celebi caught after its sage (TRAINER_PLASTIC_OX_CELEBI_SAGE, needs ITEM_GS_BALL).
-// Hides Celebi and the sage; the sage then stands in the Ecruteak sage office.
+// Hides Celebi.
 #define FLAG_POX_CAUGHT_CELEBI (POX_EXT_FLAGS_START + 13)
 // Goldenrod Radio Tower 5F: ZAPDOS caught after its sage (TRAINER_PLASTIC_OX_ZAPDOS_SAGE).
-// Hides ZAPDOS and the sage; the sage then stands in the Ecruteak sage office.
+// Hides ZAPDOS.
 #define FLAG_POX_CAUGHT_ZAPDOS (POX_EXT_FLAGS_START + 14)
 // Burned Tower B1F: SUICUNE caught after MORTY (TRAINER_PLASTIC_OX_SUICUNE_SAGE); MORTY returns to his gym.
 #define FLAG_POX_CAUGHT_SUICUNE (POX_EXT_FLAGS_START + 15)
@@ -386,9 +386,27 @@
 // Ilex Forest shrine: the GS BALL was handed to the Celebi sage (Celebi shows until caught).
 #define FLAG_POX_CELEBI_GS_BALL_GIVEN (POX_EXT_FLAGS_START + 17)
 
+// Names for the legendary sages' own trainer-win flags, TRAINER_FLAG(id) =
+// POX_SAGE_TRAINER_FLAGS_START + id - 938. Not new IDs: the battle sets them.
+// A beaten sage leaves their post (map-object hide flag) and stands in the
+// Ecruteak sage office; five of the first nine open the Tin Tower door.
+#define FLAG_POX_BEAT_ENTEI_SAGE     (POX_SAGE_TRAINER_FLAGS_START + 0)  // TRAINER_PLASTIC_OX_ENTEI_SAGE 938
+#define FLAG_POX_BEAT_ARTICUNO_SAGE  (POX_SAGE_TRAINER_FLAGS_START + 1)  // 939
+#define FLAG_POX_BEAT_RAIKOU_SAGE    (POX_SAGE_TRAINER_FLAGS_START + 11) // 949
+#define FLAG_POX_BEAT_REGIROCK_SAGE  (POX_SAGE_TRAINER_FLAGS_START + 12) // 950
+#define FLAG_POX_BEAT_REGICE_SAGE    (POX_SAGE_TRAINER_FLAGS_START + 13) // 951
+#define FLAG_POX_BEAT_REGISTEEL_SAGE (POX_SAGE_TRAINER_FLAGS_START + 14) // 952
+#define FLAG_POX_BEAT_MOLTRES_SAGE   (POX_SAGE_TRAINER_FLAGS_START + 21) // 959
+#define FLAG_POX_BEAT_JIRACHI_SAGE   (POX_SAGE_TRAINER_FLAGS_START + 24) // 962
+#define FLAG_POX_BEAT_CELEBI_SAGE    (POX_SAGE_TRAINER_FLAGS_START + 25) // 963
+#define FLAG_POX_BEAT_ZAPDOS_SAGE    (POX_SAGE_TRAINER_FLAGS_START + 26) // 964
+
 // Route 36: the Ruins of Alph researcher has walked into the gatehouse (he
-// lets the player through once FLAG_POX_STORY_MANSION is set). Hides him on the route.
+// lets the player through once FLAG_POX_RUINS_DIG_OPEN is set). Hides him on the route.
 #define FLAG_POX_HIDE_RUINS_RESEARCHER (POX_EXT_FLAGS_START + 23)
+// Cinnabar Lab: after BLAINE's badge the fossil scientist sent the dig records
+// to the Ruins of Alph. Opens the Route 36 gate.
+#define FLAG_POX_RUINS_DIG_OPEN (POX_EXT_FLAGS_START + 41)
 
 // Post-game Dragon's Den (plastic_ox/alpha/import_dragons_den.py).
 // Cavern shrine plaza: RAYQUAZA caught.
@@ -406,6 +424,10 @@
 #define FLAG_POX_DARKCAVE_NORTH_STARPIECE (POX_EXT_FLAGS_START + 37)
 #define FLAG_POX_DARKCAVE_NORTH_BIGMUSHROOM (POX_EXT_FLAGS_START + 38)
 #define FLAG_POX_DARKCAVE_NORTH_REVIVE (POX_EXT_FLAGS_START + 39)
+
+// Pokémon League: set from the entry save until the run ends. Locks the field
+// Bag, Save, and party Switch/Item while the challenge is live.
+#define FLAG_POX_LEAGUE_CHALLENGE (POX_EXT_FLAGS_START + 40)
 
 // Lavender / Pokemon Tower (plastic_ox/alpha/lavender.py).
 // Pokemon Tower 7F: FUJI walked home after the three grunts.

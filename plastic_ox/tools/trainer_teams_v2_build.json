@@ -12943,6 +12943,132 @@
      "flagged": false
     }
    ]
+  },
+  "TRAINER_PLASTIC_OX_DOJO_RYOTA": {
+   "checkpoint": "saffron",
+   "cap": 55,
+   "tier": "OU",
+   "monsters": [
+    {
+     "species": "SPECIES_MACHAMP",
+     "level": 51,
+     "moves": [
+      "MOVE_CROSS_CHOP",
+      "MOVE_ROCK_SLIDE",
+      "MOVE_FOCUS_PUNCH",
+      "MOVE_HIDDEN_POWER"
+     ],
+     "ability": "Guts",
+     "item": "Choice Band",
+     "nature": "Adamant",
+     "evs": {
+      "atk": 252,
+      "def": 4,
+      "spe": 252
+     },
+     "set_name": "Choice Band",
+     "set_source": "gen3_movesets.json",
+     "notes": [
+      "Hidden Power type Ghost dropped: trainerproc has no HP-type field in the .party format"
+     ],
+     "ivs": null,
+     "hp_type": "Ghost",
+     "why_available": "evolves from MACHOKE (trade)",
+     "tier": "UUBL",
+     "flagged": false
+    },
+    {
+     "species": "SPECIES_MEDICHAM",
+     "level": 50,
+     "moves": [
+      "MOVE_BRICK_BREAK",
+      "MOVE_SHADOW_BALL",
+      "MOVE_ROCK_SLIDE",
+      "MOVE_HYPER_BEAM"
+     ],
+     "ability": "Pure Power",
+     "item": "Choice Band",
+     "nature": "Adamant",
+     "evs": {
+      "hp": 4,
+      "atk": 252,
+      "spe": 252
+     },
+     "set_name": "Choice Band",
+     "set_source": "gen3_movesets.json",
+     "notes": [
+      "Fake Out -> Hyper Beam (egg or special-case only)"
+     ],
+     "ivs": null,
+     "hp_type": null,
+     "why_available": "evolves from Meditite at Lv37",
+     "tier": "OU",
+     "flagged": false
+    }
+   ]
+  },
+  "TRAINER_PLASTIC_OX_DOJO_DAISUKE": {
+   "checkpoint": "saffron",
+   "cap": 55,
+   "tier": "OU",
+   "monsters": [
+    {
+     "species": "SPECIES_HARIYAMA",
+     "level": 51,
+     "moves": [
+      "MOVE_KNOCK_OFF",
+      "MOVE_BRICK_BREAK",
+      "MOVE_REST",
+      "MOVE_HIDDEN_POWER"
+     ],
+     "ability": "Thick Fat",
+     "item": "Leftovers",
+     "nature": "Impish",
+     "evs": {
+      "atk": 4,
+      "def": 252,
+      "spd": 252
+     },
+     "set_name": "Defensive Knock Off",
+     "set_source": "gen3_movesets.json",
+     "notes": [
+      "Hidden Power type Bug dropped: trainerproc has no HP-type field in the .party format"
+     ],
+     "ivs": null,
+     "hp_type": "Bug",
+     "why_available": "wild / special acquisition",
+     "tier": "UUBL",
+     "flagged": false
+    },
+    {
+     "species": "SPECIES_BRELOOM",
+     "level": 50,
+     "moves": [
+      "MOVE_HYPER_BEAM",
+      "MOVE_FOCUS_PUNCH",
+      "MOVE_SKY_UPPERCUT",
+      "MOVE_MACH_PUNCH"
+     ],
+     "ability": "Effect Spore",
+     "item": "Leftovers",
+     "nature": "Jolly",
+     "evs": {
+      "atk": 252,
+      "def": 4,
+      "spe": 252
+     },
+     "set_name": "Spore",
+     "set_source": "gen3_movesets.json",
+     "notes": [
+      "Spore -> Hyper Beam (level-up move needs Lv54)"
+     ],
+     "ivs": null,
+     "hp_type": null,
+     "why_available": "signature exception",
+     "tier": "OU",
+     "flagged": false
+    }
+   ]
   }
  }
 }

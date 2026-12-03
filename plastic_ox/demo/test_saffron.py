@@ -273,8 +273,23 @@ def dojo(g):
 
     text, _ = say(g, (5, 4), 'UP')
     assert 'not yours to touch yet' in text and not g.flag('FLAG_POX_DOJO_PRIZE'), text
-    text, _ = say(g, (2, 8), 'LEFT')
-    assert 'Forty-one' in text, text
+    # The two students by the wall are trainers too: each spots the player on
+    # his row, battles once, then goes back to counting.
+    navigate(g, (2, 9), MAT)
+    texts, where = walk_until_spotted(g, 'UP')
+    assert where == (2, 8) and 'broke my count' in ' '.join(texts), (where, texts)
+    assert battle_id(g) == g.const('TRAINER_PLASTIC_OX_DOJO_RYOTA')
+    win(g)
+    text, r = say(g, (2, 8), 'LEFT')
+    assert 'Forty-one' in text and not r['battle'], (text, r)
+    navigate(g, (10, 9), MAT)
+    texts, where = walk_until_spotted(g, 'UP')
+    assert where == (10, 8) and 'another trainer' in ' '.join(texts), (where, texts)
+    assert battle_id(g) == g.const('TRAINER_PLASTIC_OX_DOJO_DAISUKE')
+    win(g)
+    text, r = say(g, (10, 8), 'RIGHT')
+    assert 'top of the' in text and not r['battle'], (text, r)
+    print('ok  Dojo students RYOTA and DAISUKE battle once, then talk', flush=True)
 
     navigate(g, (4, 11), MAT)
     texts, where = walk_until_spotted(g, 'UP')
@@ -387,14 +402,17 @@ def silph(g):
     g.frame(120)
     assert g.flag('FLAG_POX_HIDE_SILPH_GIOVANNI') and pos(g) == (6, 12), g.describe()
     navigate(g, (6, 14))                    # the trigger is spent
+    assert g.collision_at(5, 16)[0] and g.collision_at(6, 17)[0], 'shutter did not seal the boardroom'
+    shot(g, 'saffron_boardroom_shutter')
     navigate(g, (6, 12))
     assert not in_battle(g)
-    print('ok  JAMES, then GIOVANNI on stepping into the boardroom', flush=True)
+    print('ok  JAMES, then GIOVANNI on stepping into the boardroom; the shutter seals the doorway', flush=True)
 
     assert not g.flag('FLAG_POX_STORY_SILPH')
     text, _ = say(g, (5, 8), 'UP', max_taps=600)
     assert 'ADAPTIVE TRAINER SYSTEM' in text and 'RETAINED' in text and 'lift starts to run' in text, text
     assert g.flag('FLAG_POX_STORY_SILPH')
+    assert not g.collision_at(5, 16)[0] and not g.collision_at(6, 17)[0], 'shutter stayed down'
     shot(g, 'saffron_silph_core_done')
     text, _ = say(g, (5, 8), 'UP')
     assert 'BATTLE ANALYSIS: CONTINUING' in text, text

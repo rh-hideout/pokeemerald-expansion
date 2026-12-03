@@ -140,5 +140,9 @@ void TryToAddMoveInfoWindow(void);
 void TryToHideMoveInfoWindow(void);
 void TryAddPokeballIconToHealthbox(u8 healthboxSpriteId, bool8 noStatus);
 void UpdateNickInHealthbox(u8 healthboxSpriteId, struct Pokemon *mon);
+void ShowWeatherIndicator(bool32 instant);
+void HideWeatherIndicator(bool32 instant);
+void ShowFieldInfoIndicators(void);
+void HideFieldInfoIndicators(void);
 
 #endif // GUARD_BATTLE_INTERFACE_H

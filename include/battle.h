@@ -532,7 +532,10 @@ struct BattlerState
     u16 notOnField:1;
     u16 redCardSwitched:1;
     u16 isFirstTurn:2; // Starts at 2 on switch in and counts down during end turn
-    u16 padding:11;
+    u16 sandDmgAnnounced:1; // B_QUIET_REPEAT_RESIDUALS: cleared on switch in
+    u16 hailDmgAnnounced:1;
+    u16 leftoversAnnounced:1;
+    u16 padding:8;
     // End of Word
 };
 
@@ -548,7 +551,8 @@ struct PartyState
     u32 changedSpecies:11; // For forms when multiple mons can change into the same Pokémon.
     u32 sentOut:1;
     u32 isKnockedOff:1;
-    u32 padding:5;
+    u32 leftoversRevealed:1; // Plastic Ox: Leftovers has healed this mon in view of the player (battle UI indicator)
+    u32 padding:4;
     u16 usedHeldItem;
 };
 
@@ -585,6 +589,7 @@ struct BattleStruct
     u32 expShareExpValue;
     u32 expValue;
     u8 weatherDuration;
+    u8 weatherContinuesAnnounced; // B_QUIET_REPEAT_RESIDUALS: weather id + 1 whose "continues" message was already shown
     u8 expGettersOrder[PARTY_SIZE]; // First battlers which were sent out, then via exp-share
     u8 expGetterMonId;
     u8 expOrderId:3;

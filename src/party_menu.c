@@ -2969,7 +2969,8 @@ static void SetPartyMonFieldSelectionActions(struct Pokemon *mons, u8 slotId)
         }
     }
 
-    if (!InBattlePike())
+    // Plastic Ox League challenge: lead, order and held items stay fixed.
+    if (!InBattlePike() && !FlagGet(FLAG_POX_LEAGUE_CHALLENGE))
     {
         if (GetMonData(&mons[1], MON_DATA_SPECIES) != SPECIES_NONE)
             AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions, MENU_SWITCH);

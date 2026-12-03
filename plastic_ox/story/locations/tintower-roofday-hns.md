@@ -20,7 +20,7 @@ The open roof, where the last sage MORTY sent out has stayed with Moltres. The d
 
 ## Plot points
 
-1. **The Moltres sage.** The sage at `(10,10)` (`TRAINER_PLASTIC_OX_MOLTRES_SAGE`, Lv55 ADV OU team ending in Moltres) and Moltres at `(10,8)` share `PoxTinTower_MoltresSage` (`pox_legendary_sage`). Winning lets any ball catch Moltres; the catch sets `FLAG_POX_CAUGHT_MOLTRES` and both leave.
+1. **The Moltres sage.** The sage at `(10,10)` (`TRAINER_PLASTIC_OX_MOLTRES_SAGE`, Lv55 ADV OU team ending in Moltres) and Moltres at `(10,8)` share `PoxTinTower_MoltresSage` (`pox_legendary_sage`). Winning sends the sage home to the Ecruteak office (`FLAG_POX_BEAT_MOLTRES_SAGE`, his trainer flag, hides him here) and lets any ball catch Moltres; the catch sets `FLAG_POX_CAUGHT_MOLTRES` and Moltres leaves.
 
 **Must not:** say "convergence"; explain why the tower is short; let anyone reach the trail before five sages are home.
 
@@ -28,7 +28,7 @@ The open roof, where the last sage MORTY sent out has stayed with Moltres. The d
 
 | Interaction | Where | Trigger / state | Current behavior | Target behavior |
 | --- | --- | --- | --- | --- |
-| Moltres sage | `(10,10)` and Moltres `(10,8)` `PoxTinTower_MoltresSage` | `FLAG_POX_CAUGHT_MOLTRES` hides both | battle, then reward capture | keep |
+| Moltres sage | `(10,10)` and Moltres `(10,8)` `PoxTinTower_MoltresSage` | `FLAG_POX_BEAT_MOLTRES_SAGE` hides the sage, `FLAG_POX_CAUGHT_MOLTRES` hides Moltres | battle, then reward capture | keep |
 | Ladder down | `(10,14)` → `TinTower_1F_hns` `(9,4)` | always | ladder | keep |
 
 ## Dialogue guidance

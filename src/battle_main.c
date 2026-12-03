@@ -3240,6 +3240,9 @@ void SwitchInClearSetData(enum BattlerId battler, struct Volatiles *volatilesCop
 
     gBattleStruct->moveResultFlags[battler] = 0;
     gBattleStruct->battlerState[battler].isFirstTurn = 2;
+    gBattleStruct->battlerState[battler].sandDmgAnnounced = FALSE;
+    gBattleStruct->battlerState[battler].hailDmgAnnounced = FALSE;
+    gBattleStruct->battlerState[battler].leftoversAnnounced = FALSE;
     gBattleStruct->battlerState[battler].notOnField = FALSE;
     gBattleMons[battler].volatiles.truantSwitchInHack = volatilesCopy->truantSwitchInHack;
     gLastMoves[battler] = MOVE_NONE;
@@ -3355,6 +3358,9 @@ void FaintClearSetData(enum BattlerId battler)
     gSpecialStatuses[battler].shellBellEmergencyExit = FALSE;
 
     gBattleStruct->battlerState[battler].isFirstTurn = 2;
+    gBattleStruct->battlerState[battler].sandDmgAnnounced = FALSE;
+    gBattleStruct->battlerState[battler].hailDmgAnnounced = FALSE;
+    gBattleStruct->battlerState[battler].leftoversAnnounced = FALSE;
 
     gLastMoves[battler] = MOVE_NONE;
     gLastLandedMoves[battler] = MOVE_NONE;
@@ -4134,6 +4140,8 @@ static void HandleTurnActionSelectionState(void)
                 MmHeapMark(MM_HEAP_DECISION_END);
             // fallthrough
         case STATE_BEFORE_ACTION_CHOSEN: // Choose an action.
+            ShowWeatherIndicator(B_INSTANT_WEATHER_INDICATORS);
+            ShowFieldInfoIndicators();
             gBattleStruct->monToSwitchIntoId[battler] = PARTY_SIZE;
             if (gBattleTypeFlags & BATTLE_TYPE_MULTI
                 || (position & BIT_FLANK) == B_FLANK_LEFT
@@ -4627,6 +4635,8 @@ static void HandleTurnActionSelectionState(void)
     // Check if everyone chose actions.
     if (gBattleCommunication[ACTIONS_CONFIRMED_COUNT] == gBattlersCount)
     {
+        HideWeatherIndicator(B_INSTANT_WEATHER_INDICATORS);
+        HideFieldInfoIndicators();
         RecordedBattle_CheckMovesetChanges(B_RECORD_MODE_RECORDING);
 
         if (WILD_DOUBLE_BATTLE

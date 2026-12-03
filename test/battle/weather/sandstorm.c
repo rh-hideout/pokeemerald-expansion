@@ -17,6 +17,36 @@ SINGLE_BATTLE_TEST("Sandstorm deals 1/16 damage per turn")
    } THEN { EXPECT_EQ(sandstormDamage, opponent->maxHP / 16); }
 }
 
+SINGLE_BATTLE_TEST("Sandstorm messages print only the first time, and the damage one again on a KO (B_QUIET_REPEAT_RESIDUALS)")
+{
+    GIVEN {
+        WITH_CONFIG(B_QUIET_REPEAT_RESIDUALS, TRUE);
+        PLAYER(SPECIES_SANDSLASH);
+        OPPONENT(SPECIES_WOBBUFFET) { MaxHP(160); HP(25); }
+        OPPONENT(SPECIES_WYNAUT);
+    } WHEN {
+        TURN { MOVE(player, MOVE_SANDSTORM); }
+        TURN {}
+        TURN { SEND_OUT(opponent, 1); }
+    } SCENE {
+        MESSAGE("The sandstorm is raging.");
+        ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_SANDSTORM_CONTINUES);
+        MESSAGE("The opposing Wobbuffet is buffeted by the sandstorm!");
+        HP_BAR(opponent, damage: 10);
+        NONE_OF {
+            MESSAGE("The sandstorm is raging.");
+            ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_SANDSTORM_CONTINUES);
+            MESSAGE("The opposing Wobbuffet is buffeted by the sandstorm!");
+        }
+        HP_BAR(opponent, damage: 10);
+        // Third tick knocks it out, so the damage message returns
+        NOT MESSAGE("The sandstorm is raging.");
+        MESSAGE("The opposing Wobbuffet is buffeted by the sandstorm!");
+        HP_BAR(opponent);
+        MESSAGE("The opposing Wobbuffet fainted!");
+    }
+}
+
 SINGLE_BATTLE_TEST("Sandstorm multiplies the special defense of Rock-types by 1.5x (Gen4+)", s16 damage)
 {
     enum Move move;

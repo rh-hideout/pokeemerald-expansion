@@ -160,7 +160,8 @@ def test_static():
         objs = {o.get('local_id'): o for o in chambers['object_events']}
         regi, keeper = objs[f'LOCALID_POX_{upper}'], objs[f'LOCALID_POX_{upper}_SAGE']
         assert regi['script'] == keeper['script'] == 'PoxTournament_' + species
-        assert regi['flag'] == keeper['flag'] == 'FLAG_POX_CAUGHT_' + upper
+        assert regi['flag'] == 'FLAG_POX_CAUGHT_' + upper
+        assert keeper['flag'] == f'FLAG_POX_BEAT_{upper}_SAGE'   # a beaten sage goes home
         assert (keeper['x'], keeper['y']) == sage
     assert len(chambers['object_events']) == 6
     scripts = (ROOT / f'data/maps/{CHAMBERS}/scripts.inc').read_text()
@@ -282,7 +283,7 @@ def emulator():
 
     # --- Flag unset: the researcher holds all three lanes.
     g = new_game()
-    assert not g.flag('FLAG_POX_STORY_MANSION')
+    assert not g.flag('FLAG_POX_RUINS_DIG_OPEN')
     for lane in LANES:
         start(g, ROUTE36, lane, 22)
         assert researcher_id in visible(g), visible(g)
@@ -308,7 +309,7 @@ def emulator():
     # --- Flag set (also an old save that already has it): each lane opens.
     for lane in LANES:
         g = new_game()
-        g.flag('FLAG_POX_STORY_MANSION', True)
+        g.flag('FLAG_POX_RUINS_DIG_OPEN', True)
         start(g, ROUTE36, lane, 22)
         assert researcher_id in visible(g)
         g.clear_text()
@@ -330,6 +331,55 @@ def emulator():
     shot(g, 'route36_open')
     print('PASS: flag set: he names CINNABAR, walks into the gatehouse, hide flag set; lanes 55-57 reach the gate',
           flush=True)
+
+    # --- Cinnabar Lab: the fossil scientist ships the dig records only after
+    # --- BLAINE's badge (FLAG_BADGE05_GET), which sets FLAG_POX_RUINS_DIG_OPEN.
+    lab = 'CinnabarIsland_PokemonLab_ExperimentRoom_Frlg'
+    sci_id = next(i + 1 for i, o in enumerate(load_map(lab)['object_events'])
+                  if o['script'].endswith('_FossilScientist'))
+
+    def talk_to_scientist(g):
+        stride = g.sizes['gObjectEvents'] // 16
+        for _ in range(6):
+            for i in range(16):
+                base = g.syms['gObjectEvents'] + i * stride
+                if g.u8(base) & 1 and g.u8(base + 8) == sci_id:
+                    sx, sy = g.s16(base + 0x10) - 7, g.s16(base + 0x12) - 7
+                    break
+            else:
+                raise AssertionError('fossil scientist not on the map')
+            for (dx, dy), key in (((0, 1), K.KEY_UP), ((-1, 0), K.KEY_RIGHT),
+                                  ((1, 0), K.KEY_LEFT), ((0, -1), K.KEY_DOWN)):
+                try:
+                    navigate(g, (sx + dx, sy + dy))
+                except AssertionError:
+                    continue                    # counter or wall on that side
+                if pos(g) == (sx + dx, sy + dy):
+                    r = talk(g, key)
+                    if r['text']:
+                        return said(r)
+                break
+            settle(g)
+        raise AssertionError(('could not talk to the fossil scientist', g.describe()))
+
+    g_route = g                                 # the warp chain below continues from here
+    for count, opens in ((4, False), (5, True)):
+        g = new_game()
+        badges(g, count)
+        start(g, lab, 7, 8)
+        text = talk_to_scientist(g)
+        settle(g)
+        assert g.flag('FLAG_POX_RUINS_DIG_OPEN') == opens, (count, text)
+        assert ('RUINS OF ALPH' in text) == opens, (count, text)
+        if opens:
+            # The second visit is the ordinary fossil talk.
+            text = talk_to_scientist(g)
+            settle(g)
+            assert 'RUINS OF ALPH' not in text, text
+    shot(g, 'cinnabar_scientist')
+    print('PASS: Cinnabar fossil scientist: no dig records before BLAINE; after BLAINE he sends them '
+          'and FLAG_POX_RUINS_DIG_OPEN is set', flush=True)
+    g = g_route
 
     # --- Warp chain Route 36 -> gatehouse -> dig site and back, on the D-pad.
     navigate(g, (56, 23))

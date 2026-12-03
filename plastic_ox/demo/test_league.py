@@ -76,6 +76,8 @@ def static():
     g=Geometry('PlasticOx_VictoryRoad');c=g.component((27,48))
     assert g.layout['layout_version']=='hns' and (14,2) in c
     assert (27,48) in g.component((14,2)), 'return requires a one-way ledge'
+    # The landing lane must not spill west into a dead-end strip (import_layout.seal_landing_pocket).
+    assert not any((x,y) in c for x in range(19,25) for y in (49,50)), 'landing pocket west of (27,48) is open'
     assert g.data['map_type']=='MAP_TYPE_ROUTE' and not g.data['requires_flash']
     for o in g.data['object_events']:
         assert (o['x'],o['y']) in c,o
@@ -95,7 +97,7 @@ def static():
             assert len(m['moves'])==4 and len(set(m['moves']))==4
             assert set(m['moves'])<=P.load_gen3_moves(),m
             assert sum(m['evs'].values())<=510 and max(m['evs'].values())<=252
-            assert len(m['ivs'])==6 and min(m['ivs'].values())>=30
+            assert len(m['ivs'])==6 and all(0<=v<=31 for v in m['ivs'].values())
             assert m['item'] and m['nature'] and m['ability']
     print('PASS: dry bidirectional route, six reachable trainers, canonical rosters/levels, Gen III moves/EVs/IVs',flush=True)
 
@@ -269,7 +271,7 @@ def battles():
     g.tap({'N':K.KEY_UP,'S':K.KEY_DOWN,'E':K.KEY_RIGHT,'W':K.KEY_LEFT}[port['direction']],hold=16,wait=240)
     assert current(g)==port['destination'],'Champion save did not unlock ferry'
     shot(g,'postgame_ferry')
-    print('PASS: Wallace→Steven→Lance→Blue→Bill, six opponents each, persistent HP/status/PP, held items, HoF record/ribbon, credits, flash Continue at Indigo and unlocked ferry',flush=True)
+    print('PASS: Wallace→Lance→Steven→Blue→Bill, six opponents each, persistent HP/status/PP, held items, HoF record/ribbon, credits, flash Continue at Indigo and unlocked ferry',flush=True)
     # Lose at each stage. Earlier wins and all trainer flags must be cleared
     # when the nurse receives the blacked-out player.
     name_length=int(re.search(r'#define POKEMON_NAME_LENGTH (\d+)',(ROOT/'include/constants/global.h').read_text())[1])
@@ -408,6 +410,31 @@ def save_continue(g):
     assert g.u32(g.syms['gMain']+4)&~1==g.syms['CB2_Overworld']&~1
 
 
+def whiteouts(g):
+    # SaveBlock1.gameStats[GAME_STAT_WHITEOUTS] ^ SaveBlock2.encryptionKey
+    stat=int(re.search(r'#define GAME_STAT_WHITEOUTS\s+(\d+)',(ROOT/'include/constants/game_stat.h').read_text())[1])
+    sb1=g.u32(g.syms['gSaveBlock1Ptr']);sb2=g.u32(g.syms['gSaveBlock2Ptr'])
+    return g.u32(sb1+0x159C+4*stat)^g.u32(sb2+0xAC)
+
+
+def reload():
+    # Reloading the sign-in save mid-run is a loss: it lands in the lobby,
+    # ends the challenge and adds a whiteout to the trainer card.
+    g=prepare(('IndigoPlateau_PokemonCenter_hns',19,14))
+    before=whiteouts(g)
+    assert before<100,('implausible whiteout count; check gameStats offset',before)
+    g.run('PoxLeague_Entry');assert current(g)=='PlasticOx_WallaceRoom',g.describe()
+    assert g.flag('FLAG_POX_LEAGUE_CHALLENGE')
+    g.core.reset();g.frame(400);g.tap(K.KEY_START,wait=100);g.tap(K.KEY_A,wait=500)
+    assert current(g)=='IndigoPlateau_PokemonCenter_hns',('Continue',g.describe())
+    assert not g.flag('FLAG_POX_LEAGUE_CHALLENGE'),'challenge still live after reload'
+    assert whiteouts(g)==before+1,('reload not counted',before,whiteouts(g))
+    # An ordinary save/Continue in the lobby outside a run is not a loss.
+    save_continue(g)
+    assert whiteouts(g)==before+1,('lobby Continue counted as whiteout',before,whiteouts(g))
+    print('PASS: reloading the sign-in save counts one whiteout and ends the challenge; a plain lobby Continue does not',flush=True)
+
+
 def persistence():
     from test_sudowoodo_v1 import pocket,bag,POCKET_ITEMS
     for i,(x,y,key,reward) in enumerate([(10,34,K.KEY_LEFT,472),(15,29,K.KEY_UP,52),(20,12,K.KEY_UP,102)]):
@@ -445,7 +472,7 @@ def persistence():
 
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--static',action='store_true');p.add_argument('--travel',action='store_true');p.add_argument('--battles',action='store_true');p.add_argument('--route',action='store_true');p.add_argument('--ai',action='store_true');p.add_argument('--persistence',action='store_true');p.add_argument('--postgame',action='store_true');a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--static',action='store_true');p.add_argument('--travel',action='store_true');p.add_argument('--battles',action='store_true');p.add_argument('--route',action='store_true');p.add_argument('--ai',action='store_true');p.add_argument('--persistence',action='store_true');p.add_argument('--reload',action='store_true');p.add_argument('--postgame',action='store_true');a=p.parse_args()
     if a.static:static()
     if a.travel:travel()
     if a.battles:battles()
@@ -454,4 +481,5 @@ if __name__=='__main__':
     if a.ai:ai_turns()
 
     if a.persistence:persistence()
+    if a.reload:reload()
     if a.postgame:postgame()
