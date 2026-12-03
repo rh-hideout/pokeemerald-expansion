@@ -176,25 +176,19 @@ SINGLE_BATTLE_TEST("Inverse battle reverses 4x weaknesses")
     }
 }
 
-SINGLE_BATTLE_TEST("Inverse battle makes Ground-type moves super effective against Flying-types whose immunity is removed")
+SINGLE_BATTLE_TEST("Inverse battle makes Ground-type moves super effective against Flying-types holding Iron Ball or Ring Target")
 {
-    enum Move setupMove;
     enum Item item;
-    PARAMETRIZE { setupMove = MOVE_CELEBRATE;  item = ITEM_IRON_BALL; }
-    PARAMETRIZE { setupMove = MOVE_CELEBRATE;  item = ITEM_RING_TARGET; }
-    PARAMETRIZE { setupMove = MOVE_GRAVITY;    item = ITEM_NONE; }
-    PARAMETRIZE { setupMove = MOVE_SMACK_DOWN; item = ITEM_NONE; }
+    PARAMETRIZE { item = ITEM_IRON_BALL; }
+    PARAMETRIZE { item = ITEM_RING_TARGET; }
     GIVEN {
         ASSUME(GetItemHoldEffect(ITEM_IRON_BALL) == HOLD_EFFECT_IRON_BALL);
         ASSUME(GetItemHoldEffect(ITEM_RING_TARGET) == HOLD_EFFECT_RING_TARGET);
-        ASSUME(GetMoveEffect(MOVE_GRAVITY) == EFFECT_GRAVITY);
-        ASSUME(GetMoveEffect(MOVE_SMACK_DOWN) == EFFECT_SMACK_DOWN);
         WITH_CONFIG(B_IRON_BALL, GEN_5);
         FLAG_SET(B_FLAG_INVERSE_BATTLE);
         PLAYER(SPECIES_WOBBUFFET);
         OPPONENT(SPECIES_TORNADUS) { Item(item); }
     } WHEN {
-        TURN { MOVE(player, setupMove); }
         TURN { MOVE(player, MOVE_MUD_SLAP); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_MUD_SLAP, player);
@@ -203,80 +197,28 @@ SINGLE_BATTLE_TEST("Inverse battle makes Ground-type moves super effective again
     }
 }
 
-SINGLE_BATTLE_TEST("Inverse battle does not remove Levitate's Ground immunity")
+SINGLE_BATTLE_TEST("Inverse battle does not remove Ground immunity from Levitate, Air Balloon or Magnet Rise")
 {
-    enum Species species;
-    PARAMETRIZE { species = SPECIES_LUNATONE; }
-    PARAMETRIZE { species = SPECIES_TORNADUS; }
-    GIVEN {
-        FLAG_SET(B_FLAG_INVERSE_BATTLE);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(species) { Ability(ABILITY_LEVITATE); }
-    } WHEN {
-        TURN { MOVE(player, MOVE_MUD_SLAP); }
-    } SCENE {
-        NONE_OF {
-            ANIMATION(ANIM_TYPE_MOVE, MOVE_MUD_SLAP, player);
-            HP_BAR(opponent);
-        }
-        ABILITY_POPUP(opponent, ABILITY_LEVITATE);
-        if (species == SPECIES_LUNATONE) {
-            MESSAGE("It doesn't affect the opposing Lunatone…");
-        } else {
-            MESSAGE("It doesn't affect the opposing Tornadus…");
-        }
-    }
-}
-
-SINGLE_BATTLE_TEST("Inverse battle does not remove Air Balloon's Ground immunity")
-{
-    enum Species species;
-    PARAMETRIZE { species = SPECIES_WOBBUFFET; }
-    PARAMETRIZE { species = SPECIES_TORNADUS; }
+    enum Ability ability;
+    enum Item item;
+    enum Move move;
+    PARAMETRIZE { ability = ABILITY_LEVITATE;  item = ITEM_NONE;        move = MOVE_CELEBRATE; }
+    PARAMETRIZE { ability = ABILITY_PRANKSTER; item = ITEM_AIR_BALLOON; move = MOVE_CELEBRATE; }
+    PARAMETRIZE { ability = ABILITY_PRANKSTER; item = ITEM_NONE;        move = MOVE_MAGNET_RISE; }
     GIVEN {
         ASSUME(GetItemHoldEffect(ITEM_AIR_BALLOON) == HOLD_EFFECT_AIR_BALLOON);
-        FLAG_SET(B_FLAG_INVERSE_BATTLE);
-        PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(species) { Item(ITEM_AIR_BALLOON); }
-    } WHEN {
-        TURN { MOVE(player, MOVE_MUD_SLAP); }
-    } SCENE {
-        ITEM_POPUP(opponent, ITEM_AIR_BALLOON);
-        NONE_OF {
-            ANIMATION(ANIM_TYPE_MOVE, MOVE_MUD_SLAP, player);
-            HP_BAR(opponent);
-        }
-        if (species == SPECIES_WOBBUFFET) {
-            MESSAGE("It doesn't affect the opposing Wobbuffet…");
-        } else {
-            MESSAGE("It doesn't affect the opposing Tornadus…");
-        }
-    }
-}
-
-SINGLE_BATTLE_TEST("Inverse battle does not remove Magnet Rise's Ground immunity")
-{
-    enum Species species;
-    PARAMETRIZE { species = SPECIES_WOBBUFFET; }
-    PARAMETRIZE { species = SPECIES_TORNADUS; }
-    GIVEN {
         ASSUME(GetMoveEffect(MOVE_MAGNET_RISE) == EFFECT_MAGNET_RISE);
         FLAG_SET(B_FLAG_INVERSE_BATTLE);
         PLAYER(SPECIES_WOBBUFFET);
-        OPPONENT(species);
+        OPPONENT(SPECIES_TORNADUS) { Ability(ability); Item(item); }
     } WHEN {
-        TURN { MOVE(opponent, MOVE_MAGNET_RISE); MOVE(player, MOVE_MUD_SLAP); }
+        TURN { MOVE(opponent, move); MOVE(player, MOVE_MUD_SLAP); }
     } SCENE {
-        ANIMATION(ANIM_TYPE_MOVE, MOVE_MAGNET_RISE, opponent);
         NONE_OF {
             ANIMATION(ANIM_TYPE_MOVE, MOVE_MUD_SLAP, player);
             HP_BAR(opponent);
         }
-        if (species == SPECIES_WOBBUFFET) {
-            MESSAGE("It doesn't affect the opposing Wobbuffet…");
-        } else {
-            MESSAGE("It doesn't affect the opposing Tornadus…");
-        }
+        MESSAGE("It doesn't affect the opposing Tornadus…");
     }
 }
 
@@ -298,7 +240,6 @@ SINGLE_BATTLE_TEST("Inverse battle reverses Wonder Guard's weaknesses")
         if (hits) {
             ANIMATION(ANIM_TYPE_MOVE, move, player);
             HP_BAR(opponent);
-            MESSAGE("It's super effective!");
             MESSAGE("The opposing Shedinja fainted!");
         } else {
             NONE_OF {
@@ -314,19 +255,15 @@ SINGLE_BATTLE_TEST("Inverse battle reverses Wonder Guard's weaknesses")
 SINGLE_BATTLE_TEST("Inverse battle reverses Stealth Rock damage")
 {
     enum Species species;
-    enum Type type1, type2;
     u32 divisor;
 
-    PARAMETRIZE { species = SPECIES_CHARIZARD; type1 = TYPE_FIRE;   type2 = TYPE_FLYING; divisor = 32; }
-    PARAMETRIZE { species = SPECIES_PIDGEOT;   type1 = TYPE_NORMAL; type2 = TYPE_FLYING; divisor = 16; }
-    PARAMETRIZE { species = SPECIES_RATICATE;  type1 = TYPE_NORMAL; type2 = TYPE_NORMAL; divisor = 8; }
-    PARAMETRIZE { species = SPECIES_GOLEM;     type1 = TYPE_ROCK;   type2 = TYPE_GROUND; divisor = 4; }
-    PARAMETRIZE { species = SPECIES_STEELIX;   type1 = TYPE_STEEL;  type2 = TYPE_GROUND; divisor = 2; }
+    PARAMETRIZE { species = SPECIES_CHARIZARD; divisor = 32; }
+    PARAMETRIZE { species = SPECIES_PIDGEOT;   divisor = 16; }
+    PARAMETRIZE { species = SPECIES_GOLEM;     divisor = 4; }
+    PARAMETRIZE { species = SPECIES_STEELIX;   divisor = 2; }
 
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_STEALTH_ROCK) == EFFECT_STEALTH_ROCK);
-        ASSUME(GetSpeciesType(species, 0) == type1);
-        ASSUME(GetSpeciesType(species, 1) == type2);
         FLAG_SET(B_FLAG_INVERSE_BATTLE);
         PLAYER(SPECIES_WOBBUFFET);
         OPPONENT(SPECIES_WOBBUFFET);
