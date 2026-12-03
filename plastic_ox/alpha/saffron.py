@@ -66,6 +66,10 @@ EXT_FLAGS = [
 DOJO_TRAINERS = [
     ('TRAINER_PLASTIC_OX_DOJO_KENJI', 966, 'KENJI', 'Hitmonlee\nLevel: 52\n- Brick Break\n'),
     ('TRAINER_PLASTIC_OX_DOJO_NOB', 967, 'NOB', 'Hitmonchan\nLevel: 52\n- Brick Break\n'),
+    # The two students counting forms by the wall (2026-12-02): ids after
+    # Blackthorn's staff, wins in POX_KANTO_TRAINER_FLAGS.
+    ('TRAINER_PLASTIC_OX_DOJO_RYOTA', 992, 'RYOTA', 'Machamp\nLevel: 51\n- Cross Chop\n'),
+    ('TRAINER_PLASTIC_OX_DOJO_DAISUKE', 993, 'DAISUKE', 'Hariyama\nLevel: 51\n- Cross Chop\n'),
 ]
 
 # Two registers. The street is loud and knows nothing; the Dojo is etiquette;
@@ -107,7 +111,11 @@ LINES = {
     'DeskBatonPass': "One moment. Your {STR_VAR_1} has BATON PASS with {STR_VAR_2}. That pairing isn't allowed on this floor.|Change its moves and the MASTER will see you.",
     'DeskBoostPasser': "One moment. Your {STR_VAR_1} would pass {STR_VAR_2} boosts too. One boost passer per team on this floor.|Change one of their moves. I don't mind which.",
     'DeskAfter': "You're in the book now. Seventh line, in the MASTER's own handwriting. He doesn't usually write them himself.",
+    'StudentLeftIntro': "...Forty-one. Forty-two. You broke my count. Now you have to give me a real round.",
+    'StudentLeftDefeat': "Forty-three. That one counts.",
     'StudentLeft': "...Forty-one. Forty-two. Hands lower. Forty-three.|Sorry. If I stop counting I have to start again.",
+    'StudentRightIntro': "The MASTER says a form only means something once it meets another trainer. Let's find out if mine does.",
+    'StudentRightDefeat': "Ah. Mine needs work. Again, then.",
     'StudentRight': "The MASTER gave up a room at the top of the LEAGUE to come back and sweep this one.|I asked him why. He said, 'Again,' so I did the form again. I think that was the answer.",
     'KenjiIntro': "You stepped onto my half of the mat. That is a request. I accept.",
     'KenjiDefeat': "Clean. I have nothing to correct.",
@@ -181,7 +189,7 @@ LINES = {
 # FLAG_POX_STORY_SILPH; 'sign' is a MSGBOX_SIGN; everything else is text only.
 SIMPLE = {
     'npc': ['Queue', 'Grocer', 'Courier', 'Schoolkid', 'TrainKid', 'Overtime', 'OldHall',
-            'HouseSister', 'HouseBrother', 'Pianist', 'StudentLeft', 'StudentRight', 'Secretary',
+            'HouseSister', 'HouseBrother', 'Pianist', 'Secretary',
             'LobbyLookout', 'ValeHeld', 'ValeAfter'],
     'silph': ['Clerk', 'LobbyWorker', 'LobbyTech'],
     'sign': ['DojoSign', 'OldHallSign', 'SilphSign', 'StationSign', 'OldHallDoor', 'StationDoor',
@@ -307,6 +315,14 @@ def scripts():
 {P}Nob::
 	trainerbattle_single TRAINER_PLASTIC_OX_DOJO_NOB, {P}Text_NobIntro, {P}Text_NobDefeat
 	msgbox {P}Text_NobAfter, MSGBOX_AUTOCLOSE
+	end
+{P}StudentLeftBattle::
+	trainerbattle_single TRAINER_PLASTIC_OX_DOJO_RYOTA, {P}Text_StudentLeftIntro, {P}Text_StudentLeftDefeat
+	msgbox {P}Text_StudentLeft, MSGBOX_AUTOCLOSE
+	end
+{P}StudentRightBattle::
+	trainerbattle_single TRAINER_PLASTIC_OX_DOJO_DAISUKE, {P}Text_StudentRightIntro, {P}Text_StudentRightDefeat
+	msgbox {P}Text_StudentRight, MSGBOX_AUTOCLOSE
 	end
 
 @ BRUNO's story battle (plastic_ox_story.inc) jumps to these.
@@ -777,8 +793,8 @@ def install(read, put):
                  npc('OBJ_EVENT_GFX_WORKER_F', 8, 13, P + 'DojoDesk', movement='MOVEMENT_TYPE_FACE_LEFT'),
                  npc('OBJ_EVENT_GFX_BLACK_BELT_FRLG', 1, 10, P + 'Kenji', movement='MOVEMENT_TYPE_FACE_RIGHT', sight=3),
                  npc('OBJ_EVENT_GFX_BLACK_BELT_FRLG', 11, 10, P + 'Nob', movement='MOVEMENT_TYPE_FACE_LEFT', sight=3),
-                 npc('OBJ_EVENT_GFX_BLACK_BELT_FRLG', 1, 8, P + 'StudentLeft', movement='MOVEMENT_TYPE_FACE_RIGHT'),
-                 npc('OBJ_EVENT_GFX_BLACK_BELT_FRLG', 11, 8, P + 'StudentRight', movement='MOVEMENT_TYPE_FACE_LEFT'),
+                 npc('OBJ_EVENT_GFX_BLACK_BELT_FRLG', 1, 8, P + 'StudentLeftBattle', movement='MOVEMENT_TYPE_FACE_RIGHT', sight=3),
+                 npc('OBJ_EVENT_GFX_BLACK_BELT_FRLG', 11, 8, P + 'StudentRightBattle', movement='MOVEMENT_TYPE_FACE_LEFT', sight=3),
                  npc('OBJ_EVENT_GFX_ITEM_BALL', 5, 3, P + 'PrizeLee', flag='FLAG_POX_DOJO_PRIZE'),
                  npc('OBJ_EVENT_GFX_ITEM_BALL', 7, 3, P + 'PrizeChan', flag='FLAG_POX_DOJO_PRIZE'),
              ],

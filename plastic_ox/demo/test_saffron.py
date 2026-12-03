@@ -273,8 +273,23 @@ def dojo(g):
 
     text, _ = say(g, (5, 4), 'UP')
     assert 'not yours to touch yet' in text and not g.flag('FLAG_POX_DOJO_PRIZE'), text
-    text, _ = say(g, (2, 8), 'LEFT')
-    assert 'Forty-one' in text, text
+    # The two students by the wall are trainers too: each spots the player on
+    # his row, battles once, then goes back to counting.
+    navigate(g, (2, 9), MAT)
+    texts, where = walk_until_spotted(g, 'UP')
+    assert where == (2, 8) and 'broke my count' in ' '.join(texts), (where, texts)
+    assert battle_id(g) == g.const('TRAINER_PLASTIC_OX_DOJO_RYOTA')
+    win(g)
+    text, r = say(g, (2, 8), 'LEFT')
+    assert 'Forty-one' in text and not r['battle'], (text, r)
+    navigate(g, (10, 9), MAT)
+    texts, where = walk_until_spotted(g, 'UP')
+    assert where == (10, 8) and 'another trainer' in ' '.join(texts), (where, texts)
+    assert battle_id(g) == g.const('TRAINER_PLASTIC_OX_DOJO_DAISUKE')
+    win(g)
+    text, r = say(g, (10, 8), 'RIGHT')
+    assert 'top of the' in text and not r['battle'], (text, r)
+    print('ok  Dojo students RYOTA and DAISUKE battle once, then talk', flush=True)
 
     navigate(g, (4, 11), MAT)
     texts, where = walk_until_spotted(g, 'UP')
