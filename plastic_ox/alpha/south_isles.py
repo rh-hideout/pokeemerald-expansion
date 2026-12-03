@@ -709,9 +709,15 @@ def _mons(rows):
     return [dict(min_level=lo, max_level=hi, species='SPECIES_' + s) for s, lo, hi in rows]
 
 
+SEA_SURF = [('TENTACRUEL', 37, 40), ('PELIPPER', 37, 40), ('TENTACRUEL', 38, 41), ('LANTURN', 38, 41), ('PELIPPER', 39, 41)]
+# CINNABAR's shore and ROUTE 19 (MOSSDEEP north to the SAFFRON gatehouse) are
+# the same water. Their FRLG donor tables (sCinnabarIsland_FireRed, ...) are
+# `#ifdef FIRERED` in the generated header and never reach the ROM, which left
+# both maps with no Surf or rod encounters at all.
 SEA = {
-    'MAP_ROUTE20': ('gPoxUURoute20', 4, [
-        ('TENTACRUEL', 37, 40), ('PELIPPER', 37, 40), ('TENTACRUEL', 38, 41), ('LANTURN', 38, 41), ('PELIPPER', 39, 41)]),
+    'MAP_ROUTE20': ('gPoxUURoute20', 4, SEA_SURF),
+    'MAP_CINNABAR_ISLAND': ('gPoxUUCinnabarIsland', 1, SEA_SURF),
+    'MAP_ROUTE19': ('gPoxUURoute19', 4, SEA_SURF),
 }
 BARREN = ('MAP_PLASTIC_OX_ROUTE20_WEST', 'MAP_PLASTIC_OX_ROUTE20_EAST')
 SEA_FISHING = [('MAGIKARP', 36, 38), ('SEAKING', 36, 39), ('KINGLER', 37, 40), ('SEAKING', 37, 40), ('OCTILLERY', 38, 40),

@@ -1344,6 +1344,9 @@ from region_v7 import apply_region
 apply_region(read, put)
 import blackthorn
 blackthorn.install(read, put)
+# Last: it reads the rod tables the modules above have written.
+import fishing
+fishing.install(read, put)
 
 
 def keep_stable_trainer_layout():
