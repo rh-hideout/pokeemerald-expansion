@@ -2560,21 +2560,6 @@ void ConvertIntToDecimalString(u8 varIdx, int value)
     ConvertIntToDecimalStringN(GetStringVar(varIdx), value, STR_CONV_MODE_LEFT_ALIGN, nDigits);
 }
 
-size_t CountDigits(int value)
-{
-    u32 count = 0;
-
-    if (value == 0)
-        return 1;
-
-    while (value > 0)
-    {
-        value /= 10;
-        count++;
-    }
-    return count;
-}
-
 static void SmartShopper_BufferPurchaseTotal(u8 varIdx, TVShow *show)
 {
     u8 i;
