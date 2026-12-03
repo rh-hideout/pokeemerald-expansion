@@ -551,7 +551,8 @@ struct PartyState
     u32 changedSpecies:11; // For forms when multiple mons can change into the same Pokémon.
     u32 sentOut:1;
     u32 isKnockedOff:1;
-    u32 padding:5;
+    u32 leftoversRevealed:1; // Plastic Ox: Leftovers has healed this mon in view of the player (battle UI indicator)
+    u32 padding:4;
     u16 usedHeldItem;
 };
 
