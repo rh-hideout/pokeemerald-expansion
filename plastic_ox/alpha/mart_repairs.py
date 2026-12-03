@@ -5,18 +5,20 @@ from pathlib import Path
 from local_dialogue import replace
 ROOT=Path(__file__).resolve().parents[2]
 
-# Extra stock per pokemart label. Balls go after the last ball already on the
+# Extra stock per pokemart label. The Johto apricorn balls (priced in
+# src/data/items.h) lean toward the Johto shops; Goldenrod's are in goldenrod/services.inc. Balls go after the last ball already on the
 # shelf, everything else just before Leftovers. Evolution items follow
 # pox_progression.ITEM_CHECKPOINT; the Link Cord (Cinnabar) is what actually
 # triggers a trade evolution, held item or not.
 EXTRA_STOCK={
+    'Mart_Johto_hns_Pokemart':['ITEM_FRIEND_BALL'],
     'RustboroCity_Mart_Pokemart_Basic':['ITEM_NEST_BALL'],
     'RustboroCity_Mart_Pokemart_Expanded':['ITEM_NEST_BALL'],
-    'FortreeCity_Mart_Pokemart':['ITEM_NET_BALL','ITEM_KINGS_ROCK'],
+    'FortreeCity_Mart_Pokemart':['ITEM_NET_BALL','ITEM_LURE_BALL','ITEM_KINGS_ROCK'],
     'LavenderTown_Mart_Items':['ITEM_REPEAT_BALL'],
     'CinnabarIsland_Mart_Items':['ITEM_DIVE_BALL','ITEM_LINKING_CORD','ITEM_DEEP_SEA_TOOTH','ITEM_DEEP_SEA_SCALE'],
-    'MossdeepCity_Mart_Pokemart':['ITEM_METAL_COAT','ITEM_DRAGON_SCALE'],
-    'BlackthornCity_Mart_Pokemart':['ITEM_TIMER_BALL','ITEM_REPEAT_BALL'],
+    'MossdeepCity_Mart_Pokemart':['ITEM_LURE_BALL','ITEM_METAL_COAT','ITEM_DRAGON_SCALE'],
+    'BlackthornCity_Mart_Pokemart':['ITEM_TIMER_BALL','ITEM_REPEAT_BALL','ITEM_HEAVY_BALL','ITEM_LEVEL_BALL'],
 }
 # Clerks with no stock of their own: Ecruteak keeps the shared regional shelf,
 # Saffron gets its own so Silph's Up-Grade is sold next door to Silph.
@@ -80,7 +82,7 @@ def install(read,put):
             s=re.sub(r'('+label+r':+\n)((?:\s*\.2byte[^\n]+\n)+)',stock,s)
         put(p,s)
     p='data/scripts/plastic_ox_regional_mart.inc'
-    put(p,shelf('PoxRegionalMart','PoxRegionalMart_Stock',add_extra(''.join(f'\t.2byte {i}\n' for i in REGIONAL),['ITEM_TIMER_BALL']).replace('\t.2byte ','').split())
+    put(p,shelf('PoxRegionalMart','PoxRegionalMart_Stock',add_extra(''.join(f'\t.2byte {i}\n' for i in REGIONAL),['ITEM_TIMER_BALL','ITEM_FAST_BALL','ITEM_LEVEL_BALL']).replace('\t.2byte ','').split())
         +'\n'+shelf('PoxSaffronMart','PoxSaffronMart_Stock',add_extra(''.join(f'\t.2byte {i}\n' for i in REGIONAL),['ITEM_LUXURY_BALL','ITEM_TIMER_BALL','ITEM_UPGRADE']).replace('\t.2byte ','').split()))
     p='data/event_scripts.s';s=read(p);line='\t.include "data/scripts/plastic_ox_regional_mart.inc"\n'
     if line not in s:put(p,s+'\n'+line)

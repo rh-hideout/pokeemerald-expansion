@@ -29,23 +29,27 @@ ROOT = Path(__file__).resolve().parents[2]
 REGIONAL = 'data/scripts/plastic_ox_regional_mart.inc'
 # map dir -> (clerk script, stock source file, stock label, items that must be on the shelf)
 MARTS = {
+    'Mart_Johto_hns': ('Mart_Johto_hns_EventScript_Clerk', None, 'Mart_Johto_hns_Pokemart', ['ITEM_FRIEND_BALL']),
     'RustboroCity_Mart': ('RustboroCity_Mart_EventScript_Clerk', None, 'RustboroCity_Mart_Pokemart_Basic',
                           ['ITEM_NEST_BALL']),
-    'EcruteakCity_Mart_hns': ('PoxRegionalMart', REGIONAL, 'PoxRegionalMart_Stock', ['ITEM_TIMER_BALL']),
+    'EcruteakCity_Mart_hns': ('PoxRegionalMart', REGIONAL, 'PoxRegionalMart_Stock',
+                              ['ITEM_TIMER_BALL', 'ITEM_FAST_BALL', 'ITEM_LEVEL_BALL']),
     'FortreeCity_Mart': ('FortreeCity_Mart_EventScript_Clerk', None, 'FortreeCity_Mart_Pokemart',
-                         ['ITEM_NET_BALL', 'ITEM_KINGS_ROCK']),
+                         ['ITEM_NET_BALL', 'ITEM_LURE_BALL', 'ITEM_KINGS_ROCK']),
     'LavenderTown_Mart_Frlg': ('LavenderTown_Mart_EventScript_Clerk', None, 'LavenderTown_Mart_Items',
                                ['ITEM_REPEAT_BALL']),
     'CinnabarIsland_Mart_Frlg': ('CinnabarIsland_Mart_EventScript_Clerk', None, 'CinnabarIsland_Mart_Items',
                                  ['ITEM_LINKING_CORD', 'ITEM_DIVE_BALL', 'ITEM_DEEP_SEA_TOOTH',
                                   'ITEM_DEEP_SEA_SCALE']),
     'MossdeepCity_Mart': ('MossdeepCity_Mart_EventScript_Clerk', None, 'MossdeepCity_Mart_Pokemart',
-                          ['ITEM_NET_BALL', 'ITEM_DIVE_BALL', 'ITEM_METAL_COAT', 'ITEM_DRAGON_SCALE']),
+                          ['ITEM_NET_BALL', 'ITEM_DIVE_BALL', 'ITEM_LURE_BALL', 'ITEM_METAL_COAT',
+                           'ITEM_DRAGON_SCALE']),
     'Mart_Kanto_hns': ('PoxSaffronMart', REGIONAL, 'PoxSaffronMart_Stock',
                        ['ITEM_LUXURY_BALL', 'ITEM_TIMER_BALL', 'ITEM_UPGRADE']),
     'BlackthornCity_Mart_hns': ('BlackthornCity_Mart_EventScript_Clerk', None, 'BlackthornCity_Mart_Pokemart',
-                                ['ITEM_TIMER_BALL', 'ITEM_REPEAT_BALL']),
+                                ['ITEM_TIMER_BALL', 'ITEM_REPEAT_BALL', 'ITEM_HEAVY_BALL', 'ITEM_LEVEL_BALL']),
 }
+JOHTO_BALLS = ['ITEM_%s_BALL' % b for b in ('FAST', 'LEVEL', 'LURE', 'HEAVY', 'LOVE', 'FRIEND', 'MOON')]
 STONES = ['ITEM_FIRE_STONE', 'ITEM_WATER_STONE', 'ITEM_THUNDER_STONE', 'ITEM_LEAF_STONE',
           'ITEM_MOON_STONE', 'ITEM_SUN_STONE']
 DEPT_4F = 'GoldenrodCity_DepartmentStore_4F_hns'
@@ -77,8 +81,16 @@ def static_checks():
     inc = (ROOT / 'data/scripts/plastic_ox_goldenrod.inc').read_text()
     shelf = re.search(r'PoxGoldenrod_Shop4F_Items:\n((?:\t\.2byte \w+\n)+)', inc)[1]
     assert not set(STONES) - set(re.findall(r'\.2byte (\w+)', shelf)), shelf
-    assert 'ITEM_LUXURY_BALL' in re.search(r'PoxGoldenrod_Shop2F_Items:\n((?:\t\.2byte \w+\n)+)', inc)[1]
-    print('ok  Goldenrod 4F sells all six stones; 2F sells the Luxury Ball')
+    shelf2 = re.search(r'PoxGoldenrod_Shop2F_Items:\n((?:\t\.2byte \w+\n)+)', inc)[1]
+    for ball in ('ITEM_LUXURY_BALL', 'ITEM_LOVE_BALL', 'ITEM_MOON_BALL'):
+        assert ball in shelf2, ball
+    print('ok  Goldenrod 4F sells all six stones; 2F sells the Luxury, Love and Moon Balls')
+    sold = set(re.findall(r'\.2byte (\w+)', shelf2)).union(*(stock(m) for m in MARTS))
+    for ball in JOHTO_BALLS:
+        price = re.search(r'\.price = ([^,]+),', items_h.split('[%s] =' % ball)[1])[1]
+        assert price == '1000', (ball, price)      # a 0 price would make the mart give it away
+        assert ball in sold, ball
+    print('ok  all seven Johto balls cost 1000 and are on a shelf somewhere')
     text = (ROOT / f'data/maps/{DEPT_4F}/scripts.inc').read_text().split(ADVICE + '_Text:')[1].split('$')[0]
     assert 'BADGES' in text and 'POKéDEX' in text and 'LOCKED' in text, text
     print('ok  Goldenrod 4F shopper mentions badges, LOCKED and the Pokedex')
