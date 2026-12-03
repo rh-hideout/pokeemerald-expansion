@@ -5,7 +5,7 @@ from pathlib import Path
 from local_dialogue import replace
 ROOT=Path(__file__).resolve().parents[2]
 
-# Extra stock per pokemart label. The Johto apricorn balls (priced in
+# Extra stock per pokemart label. The Johto apricorn balls (600 each, set in
 # src/data/items.h) lean toward the Johto shops; Goldenrod's are in goldenrod/services.inc. Balls go after the last ball already on the
 # shelf, everything else just before Leftovers. Evolution items follow
 # pox_progression.ITEM_CHECKPOINT; the Link Cord (Cinnabar) is what actually

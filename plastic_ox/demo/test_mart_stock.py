@@ -88,9 +88,9 @@ def static_checks():
     sold = set(re.findall(r'\.2byte (\w+)', shelf2)).union(*(stock(m) for m in MARTS))
     for ball in JOHTO_BALLS:
         price = re.search(r'\.price = ([^,]+),', items_h.split('[%s] =' % ball)[1])[1]
-        assert price == '1000', (ball, price)      # a 0 price would make the mart give it away
+        assert price == '600', (ball, price)       # 0 would be a giveaway; stays under the Ultra Ball's 800
         assert ball in sold, ball
-    print('ok  all seven Johto balls cost 1000 and are on a shelf somewhere')
+    print('ok  all seven Johto balls cost 600 and are on a shelf somewhere')
     text = (ROOT / f'data/maps/{DEPT_4F}/scripts.inc').read_text().split(ADVICE + '_Text:')[1].split('$')[0]
     assert 'BADGES' in text and 'POKéDEX' in text and 'LOCKED' in text, text
     print('ok  Goldenrod 4F shopper mentions badges, LOCKED and the Pokedex')
