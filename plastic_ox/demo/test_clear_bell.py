@@ -38,10 +38,11 @@ def text_of(r):
     return ' '.join(r['text']).replace('\n', ' ')
 
 
-def radio(g, generator_off, ou, caught=False):
+def radio(g, generator_off, ou, caught=False, beaten=False):
     g.setvar(var_id('VAR_NEW_MAUVILLE_STATE'), 2 if generator_off else 0)
     g.flag('FLAG_POX_STORY_SPACE_CENTER', ou)
     g.flag('FLAG_POX_CAUGHT_ZAPDOS', caught)
+    g.flag('FLAG_POX_BEAT_ZAPDOS_SAGE', caught or beaten)
     g.warp(RADIO, 29, 13)
     g.frame(120)
     return visible(g)
@@ -78,6 +79,8 @@ def test_zapdos_sage_battle():
 
 def test_zapdos_caught_bell_and_home():
     g = game()
+    ids = radio(g, True, True, beaten=True)
+    assert ZAPDOS in ids and ZAPDOS_SAGE not in ids, ids      # beaten sage went home
     ids = radio(g, True, True, caught=True)
     assert not ({ZAPDOS, ZAPDOS_SAGE} & ids), ids
     r = talk(g, K.KEY_RIGHT)
@@ -85,6 +88,7 @@ def test_zapdos_caught_bell_and_home():
     r = talk(g, K.KEY_RIGHT)
     assert 'whistle' in text_of(r), r      # second visit: already holds the bell
     home(g, 0)
+    g.flag('FLAG_POX_BEAT_ZAPDOS_SAGE', True)
     g.warp(OFFICE, 7, 5)
     g.frame(120)
     ids = visible(g)

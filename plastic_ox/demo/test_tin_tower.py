@@ -17,9 +17,14 @@ from test_sudowoodo_v1 import K, talk, settle, wait_for_battle, battle_mon, cons
 ROOT = Path(__file__).resolve().parents[2]
 OFFICE = 'EcruteakCity_SageOffice2_hns'
 # In the order of the office's object events (local ids 3..8); 1 = caretaker, 2 = keeper.
-SAGES = ['FLAG_POX_ENTEI', 'FLAG_POX_HIDE_ARTICUNO', 'FLAG_POX_CAUGHT_RAIKOU',
-         'FLAG_POX_CAUGHT_REGIROCK', 'FLAG_POX_CAUGHT_REGICE', 'FLAG_POX_CAUGHT_REGISTEEL']
+# A sage is home once beaten: these are the sages' own trainer flags.
+SAGES = ['FLAG_POX_BEAT_ENTEI_SAGE', 'FLAG_POX_BEAT_ARTICUNO_SAGE', 'FLAG_POX_BEAT_RAIKOU_SAGE',
+         'FLAG_POX_BEAT_REGIROCK_SAGE', 'FLAG_POX_BEAT_REGICE_SAGE', 'FLAG_POX_BEAT_REGISTEEL_SAGE']
+LATER = ['FLAG_POX_BEAT_JIRACHI_SAGE', 'FLAG_POX_BEAT_CELEBI_SAGE', 'FLAG_POX_BEAT_ZAPDOS_SAGE',
+         'FLAG_POX_BEAT_MOLTRES_SAGE']          # local ids 9..12
 KEEPER = 2
+HOME_MOLTRES = 12
+ROOF_MOLTRES, ROOF_SAGE = 1, 2
 
 
 def shot(g, name):
@@ -56,6 +61,8 @@ def wait_map(g, name, frames=600):
 def home(g, count):
     for i, flag in enumerate(SAGES):
         g.flag(flag, i < count)
+    for flag in LATER:
+        g.flag(flag, False)
 
 
 def test_route_connected():
@@ -88,6 +95,28 @@ def test_route_connected():
                 todo.append((m, nx, ny))
     assert ('MAP_TIN_TOWER_ROOF_DAY_HNS', 10, 11) in seen
     print('PASS: office door -> Bellchime Trail -> Tin Tower 1F -> roof is walkable', flush=True)
+
+
+def test_front_office_stair():
+    """The front office's stair to the back office is not blocked by an NPC."""
+    front = 'EcruteakCity_SageOffice1_hns'
+    data = json.loads((ROOT / f'data/maps/{front}/map.json').read_text())
+    stair = next(w for w in data['warp_events'] if w['dest_map'] == 'MAP_ECRUTEAK_CITY_SAGE_OFFICE2_HNS')
+    assert not any((o['x'], o['y']) == (stair['x'], stair['y'] + 1) for o in data['object_events']), \
+        'an NPC stands on the only tile in front of the stair'
+    assert len({o['graphics_id'] for o in data['object_events']}) == len(data['object_events']), 'cloned sages'
+    g = game()
+    g.warp(front, 13, 7)                     # just inside the street door
+    g.frame(120)
+    shot(g, 'front_office')
+    from test_region_walk import navigate
+    navigate(g, lambda x, y: (x, y) == (stair['x'], stair['y'] + 1))
+    hold(g, K.KEY_UP, 30)
+    assert wait_map(g, OFFICE), g.describe()
+    assert pos(g) == (4, 15), pos(g)
+    hold(g, K.KEY_DOWN, 30)
+    assert wait_map(g, front), g.describe()
+    print('PASS: front office walk reaches the stair; back office and return both work', flush=True)
 
 
 def test_office_shut():
@@ -135,6 +164,57 @@ def test_office_open():
     print('PASS: five sages home: keeper steps aside; office <-> Bellchime Trail <-> Tin Tower 1F', flush=True)
 
 
+def test_beaten_not_caught_counts():
+    """Beating a sage is enough: no legendary is caught, five are home, the door opens."""
+    g = game()
+    home(g, 5)
+    for flag in ('FLAG_POX_ENTEI', 'FLAG_POX_HIDE_ARTICUNO', 'FLAG_POX_CAUGHT_RAIKOU',
+                 'FLAG_POX_CAUGHT_REGIROCK', 'FLAG_POX_CAUGHT_REGICE'):
+        g.flag(flag, False)
+    g.warp(OFFICE, 7, 5)
+    g.frame(120)
+    ids = visible(g)
+    assert {3, 4, 5, 6, 7} <= ids and not ({8, 9, 10, 11, 12} & ids), ids
+    hold(g, K.KEY_RIGHT, 120)
+    assert wait_map(g, 'BellchimeTrail_hns'), g.describe()
+    print('PASS: five beaten sages (nothing caught) are home and the keeper opens the door', flush=True)
+
+
+def test_roof_sage_leaves():
+    """Once beaten the roof sage is in the office, not on the roof; Moltres alone offers the catch."""
+    g = game()
+    home(g, 5)
+    g.flag('FLAG_POX_BEAT_MOLTRES_SAGE', True)
+    g.flag('FLAG_POX_CAUGHT_MOLTRES', False)
+    g.warp('TinTower_RoofDay_hns', 10, 9)
+    g.frame(120)
+    ids = visible(g)
+    assert ROOF_MOLTRES in ids and ROOF_SAGE not in ids, ids
+    shot(g, 'roof_sage_gone')
+    g.tap(K.KEY_UP, hold=2, wait=16)
+    for _ in range(300):
+        if g.task('Task_HandleYesNoInput'):
+            break
+        g.tap(K.KEY_A, hold=1, wait=6)
+    assert g.task('Task_HandleYesNoInput'), 'Moltres must offer the capture without a rematch'
+    g.frame(30)
+    g.tap(K.KEY_B, hold=2, wait=30)
+    settle(g)
+    g.warp(OFFICE, 6, 7)
+    g.frame(120)
+    ids = visible(g)
+    assert HOME_MOLTRES in ids, ids
+    shot(g, 'office_moltres_home')
+    r = talk(g, K.KEY_UP)
+    text = ' '.join(r['text']).replace('\n', ' ')
+    assert 'roof' in text and not r['battle'], r
+    g.flag('FLAG_POX_BEAT_MOLTRES_SAGE', False)
+    g.warp(OFFICE, 7, 5)
+    g.frame(120)
+    assert HOME_MOLTRES not in visible(g), visible(g)
+    print('PASS: beaten roof sage is gone from the roof and home in the office; Moltres offers the catch', flush=True)
+
+
 def test_roof():
     g = game()
     home(g, 6)
@@ -157,7 +237,10 @@ def test_roof():
 
 if __name__ == '__main__':
     test_route_connected()
+    test_front_office_stair()
     test_office_shut()
     test_office_open()
+    test_beaten_not_caught_counts()
+    test_roof_sage_leaves()
     test_roof()
     print('Tin Tower: PASS', flush=True)

@@ -40,7 +40,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "PoxTournament_Regirock",
-      "flag": "FLAG_POX_CAUGHT_REGIROCK"
+      "flag": "FLAG_POX_BEAT_REGIROCK_SAGE"
     },
     {
       "local_id": "LOCALID_POX_REGISTEEL",
@@ -68,7 +68,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "PoxTournament_Registeel",
-      "flag": "FLAG_POX_CAUGHT_REGISTEEL"
+      "flag": "FLAG_POX_BEAT_REGISTEEL_SAGE"
     },
     {
       "local_id": "LOCALID_POX_REGICE",
@@ -96,7 +96,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "PoxTournament_Regice",
-      "flag": "FLAG_POX_CAUGHT_REGICE"
+      "flag": "FLAG_POX_BEAT_REGICE_SAGE"
     }
   ],
   "warp_events": [

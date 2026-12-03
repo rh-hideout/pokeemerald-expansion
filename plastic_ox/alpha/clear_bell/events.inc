@@ -9,9 +9,13 @@ PoxRadioTower_OnTransition::
 	call_if_set FLAG_POX_CAUGHT_ZAPDOS, PoxRadioTower_HideZapdos
 	call_if_unset FLAG_POX_STORY_SPACE_CENTER, PoxRadioTower_HideZapdos
 	call_if_ne VAR_NEW_MAUVILLE_STATE, 2, PoxRadioTower_HideZapdos
+	call_if_set FLAG_POX_BEAT_ZAPDOS_SAGE, PoxRadioTower_HideSage
 	end
+@ Temp flag 1 hides ZAPDOS, temp flag 2 its sage (gone home once beaten).
 PoxRadioTower_HideZapdos::
 	setflag FLAG_TEMP_1
+PoxRadioTower_HideSage::
+	setflag FLAG_TEMP_2
 	return
 
 pox_legendary_sage PoxRadioTower_ZapdosSage, TRAINER_PLASTIC_OX_ZAPDOS_SAGE, SPECIES_ZAPDOS, 55, FLAG_POX_CAUGHT_ZAPDOS, LOCALID_POX_ZAPDOS_SAGE, LOCALID_POX_ZAPDOS, PoxRadioTower_Text_ZapdosSage, PoxRadioTower_Text_ZapdosSageDefeat
@@ -159,7 +163,7 @@ PoxClearBell_SuicuneArrive:
 	jump_in_place_down
 	step_end
 
-pox_legendary_sage PoxClearBell_SuicuneSage, TRAINER_PLASTIC_OX_SUICUNE_SAGE, SPECIES_SUICUNE, 55, FLAG_POX_CAUGHT_SUICUNE, LOCALID_POX_SUICUNE_MORTY, LOCALID_POX_SUICUNE, PoxClearBell_Text_MortySage, PoxClearBell_Text_MortySageDefeat
+pox_legendary_sage PoxClearBell_SuicuneSage, TRAINER_PLASTIC_OX_SUICUNE_SAGE, SPECIES_SUICUNE, 55, FLAG_POX_CAUGHT_SUICUNE, LOCALID_POX_SUICUNE_MORTY, LOCALID_POX_SUICUNE, PoxClearBell_Text_MortySage, PoxClearBell_Text_MortySageDefeat, 1
 
 PoxClearBell_Text_MortyWaiting::
 	.string "MORTY: This is where it looked\n"

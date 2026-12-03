@@ -13,7 +13,8 @@ def install(read, put):
     bird.update(local_id='LOCALID_POX_ARTICUNO', script='PoxSeafoam_ArticunoSage',
                 movement_range_x=0, movement_range_y=0)
     sage = dict(bird, local_id='LOCALID_POX_ARTICUNO_SAGE',
-                graphics_id='OBJ_EVENT_GFX_SAGE_HNS', x=10, y=2)
+                graphics_id='OBJ_EVENT_GFX_SAGE_HNS', x=10, y=2,
+                flag='FLAG_POX_BEAT_ARTICUNO_SAGE')
     data['object_events'] = [o for o in data['object_events']
                              if o.get('local_id') != 'LOCALID_POX_ARTICUNO_SAGE'] + [sage]
     put(path, json.dumps(data, indent=2) + '\n')

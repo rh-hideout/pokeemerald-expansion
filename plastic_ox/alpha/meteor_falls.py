@@ -33,7 +33,7 @@ def install(read, put):
         npc('LOCALID_POX_JIRACHI', 'OBJ_EVENT_GFX_SPECIES(JIRACHI)', 6, 3,
             'PoxMeteorFalls_JirachiSage', 'FLAG_POX_CAUGHT_JIRACHI'),
         npc('LOCALID_POX_JIRACHI_SAGE', 'OBJ_EVENT_GFX_SAGE_HNS', 6, 4,
-            'PoxMeteorFalls_JirachiSage', 'FLAG_POX_CAUGHT_JIRACHI'),
+            'PoxMeteorFalls_JirachiSage', 'FLAG_POX_BEAT_JIRACHI_SAGE'),
     ]
     put(path, json.dumps(data, indent=2) + '\n')
 

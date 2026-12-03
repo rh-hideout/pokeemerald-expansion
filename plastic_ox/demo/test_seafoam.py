@@ -86,7 +86,10 @@ def test_encounter():
 
     fight(g, 'run')
     assert drain(g) and not g.flag(CAUGHT) and g.flag(VICTORY)
-    g.warp(MAP, 10, 3)
+    # The beaten sage (5) has gone home; Articuno (3) stays until caught.
+    assert 3 in visible_actor_ids(g) and 5 not in visible_actor_ids(g), visible_actor_ids(g)
+    shot(g, 'sage_gone_home')
+    g.warp(MAP, 9, 3)          # below Articuno; the sage's tile (10,2) is empty now
     g.frame(120)
     g.tap(K.KEY_UP, hold=2, wait=16)
     for _ in range(300):
@@ -99,7 +102,7 @@ def test_encounter():
     assert drain(g)
     save_reload(g)
     assert g.flag(VICTORY) and not g.flag(CAUGHT)
-    assert {3, 5} <= visible_actor_ids(g)
+    assert 3 in visible_actor_ids(g) and 5 not in visible_actor_ids(g), visible_actor_ids(g)
     assert talk(g, K.KEY_UP)['battle']
     assert wait_for_battle(g)
     assert not g.u32(g.syms['gBattleTypeFlags']) & 8
