@@ -21,4 +21,4 @@ PoxGoldenrod_GoldenrodCity_DepartmentStore_4F_hns_2::
 	msgbox PoxGoldenrod_GoldenrodCity_DepartmentStore_4F_hns_2_Text, MSGBOX_NPC
 	end
 PoxGoldenrod_GoldenrodCity_DepartmentStore_4F_hns_2_Text:
-	.string "Mom says WATER STONES come from\nFORTREE. None on the shelf yet.$"
+	.string "I held a WATER STONE up to my\nPOKéMON and the tag said LOCKED.\pSome POKéMON won't evolve until\nyou've earned enough BADGES.\pThe POKéDEX shows how many each\none needs. Look before you buy!$"

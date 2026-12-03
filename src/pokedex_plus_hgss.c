@@ -6578,7 +6578,7 @@ static void PrintEvolutionTargetSpeciesAndMethod(u8 taskId, enum Species species
                     StringAppend(gStringVar4, COMPOUND_STRING(", in battle"));
                 break;
             case EVO_TRADE:
-                StringExpandPlaceholders(gStringVar4, COMPOUND_STRING("Trading"));
+                StringExpandPlaceholders(gStringVar4, COMPOUND_STRING("Link Cord")); // Plastic Ox: the Link Cord replaces trading
                 break;
             case EVO_ITEM:
                 CopyItemName(evolutions[i].param, gStringVar2);

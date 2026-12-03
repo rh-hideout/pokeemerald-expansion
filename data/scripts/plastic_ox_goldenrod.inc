@@ -240,6 +240,7 @@ PoxGoldenrod_Shop2F_Text:
 PoxGoldenrod_Shop2F_Items:
 	.2byte ITEM_POKE_BALL
 	.2byte ITEM_GREAT_BALL
+	.2byte ITEM_LUXURY_BALL
 	.2byte ITEM_POTION
 	.2byte ITEM_SUPER_POTION
 	.2byte ITEM_ANTIDOTE
@@ -279,10 +280,13 @@ PoxGoldenrod_Shop4F::
 	release
 	end
 PoxGoldenrod_Shop4F_Text:
-	.string "EVOLUTION CORNER. Stones for the\nbig day, or one to wait a while.$"
+	.string "EVOLUTION CORNER. Every stone,\nfor the big day whenever it comes.$"
 	.align 2
 PoxGoldenrod_Shop4F_Items:
 	.2byte ITEM_FIRE_STONE
+	.2byte ITEM_WATER_STONE
+	.2byte ITEM_THUNDER_STONE
+	.2byte ITEM_LEAF_STONE
 	.2byte ITEM_MOON_STONE
 	.2byte ITEM_SUN_STONE
 	.2byte ITEM_EVERSTONE

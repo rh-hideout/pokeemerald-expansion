@@ -152,17 +152,18 @@ SPECIALS = {
                  "SPECIES_RELICANTH"],                                # Ecruteak House 2 trade (for Clamperl)
 }
 
-# Evolution items and the checkpoint that distributes them. The source document
-# that used to own this schedule, plastic_ox/plasticox_encounters_v1.md, has been
-# retired; the table is embedded here so the model stays self-contained.
+# Evolution items and the checkpoint whose mart sells them (see
+# plastic_ox/alpha/mart_repairs.py EXTRA_STOCK and the Goldenrod Dept. Store 4F).
+# Every stone is on the Goldenrod shelf; the badge tier, not the shelf, is what
+# holds an evolution back. A trade evolution also needs the Link Cord.
 ITEM_CHECKPOINT = {
     "ITEM_MOON_STONE": "gym2", "ITEM_SUN_STONE": "gym2",
-    "ITEM_FIRE_STONE": "route35", "ITEM_DEEP_SEA_TOOTH": "route35",
-    "ITEM_THUNDER_STONE": "fortree", "ITEM_WATER_STONE": "fortree",
-    "ITEM_LEAF_STONE": "fortree", "ITEM_KINGS_ROCK": "fortree",
+    "ITEM_FIRE_STONE": "route35", "ITEM_THUNDER_STONE": "route35",
+    "ITEM_WATER_STONE": "route35", "ITEM_LEAF_STONE": "route35",
+    "ITEM_KINGS_ROCK": "fortree", "ITEM_DEEP_SEA_TOOTH": "cinnabar",
     "ITEM_LINKING_CORD": "cinnabar", "ITEM_DEEP_SEA_SCALE": "cinnabar",
     "ITEM_METAL_COAT": "mossdeep", "ITEM_DRAGON_SCALE": "mossdeep",
-    "ITEM_UP_GRADE": "saffron",
+    "ITEM_UPGRADE": "saffron",   # the name the evolution data uses (ITEM_UP_GRADE is an alias)
 }
 
 CHECKPOINT_NAMES = [c[0] for c in CHECKPOINTS]
@@ -311,6 +312,8 @@ def obtainable_at(checkpoint: str) -> dict[str, str]:
                                   if f"ITEM_{i}" in ITEM_CHECKPOINT), None)
                     if gated and CHECKPOINT_INDEX[ITEM_CHECKPOINT[gated]] > upto:
                         continue               # stone not distributed yet
+                    if method == "EVO_TRADE" and CHECKPOINT_INDEX[ITEM_CHECKPOINT["ITEM_LINKING_CORD"]] > upto:
+                        continue               # no trading: needs the Link Cord
                     how = (gated.removeprefix("ITEM_").title() if gated
                            else method.removeprefix("EVO_").lower())
                     reason[target] = f"evolves from {source.removeprefix('SPECIES_')} ({how})"
