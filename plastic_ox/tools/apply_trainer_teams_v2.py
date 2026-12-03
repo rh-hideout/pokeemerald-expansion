@@ -104,12 +104,14 @@ ROSTERS: dict[str, tuple[str, list[tuple[str, int]]]] = {
     "TRAINER_PLASTIC_OX_ROUTE_ILEX_MAYA": ("ilex", [
         ("SPECIES_HOOTHOOT", 9), ("SPECIES_ODDISH", 8), ("SPECIES_EXEGGCUTE", 8),
         ("SPECIES_SUNKERN", 8), ("SPECIES_WOOPER", 8), ("SPECIES_SHUPPET", 9)]),
+    # Route 46's shelf is reached from Dark Cave after Route 2 North (Wade,
+    # Lv 9) and before Roxanne, so its pair sits at Lv 9-10.
     "TRAINER_PLASTIC_OX_ROUTE46": ("route46", [
-        ("SPECIES_MACHOP", 6), ("SPECIES_GEODUDE", 6), ("SPECIES_SANDSHREW", 6),
-        ("SPECIES_BAGON", 6), ("SPECIES_NUMEL", 5), ("SPECIES_PHANPY", 6)]),
+        ("SPECIES_MACHOP", 10), ("SPECIES_GEODUDE", 10), ("SPECIES_SANDSHREW", 9),
+        ("SPECIES_BAGON", 10), ("SPECIES_NUMEL", 9), ("SPECIES_PHANPY", 10)]),
     "TRAINER_PLASTIC_OX_ROUTE46_ERIN": ("route46", [
-        ("SPECIES_ONIX", 7), ("SPECIES_GEODUDE", 6), ("SPECIES_LARVITAR", 7),
-        ("SPECIES_MACHOP", 6), ("SPECIES_SANDSHREW", 6), ("SPECIES_BAGON", 6)]),
+        ("SPECIES_ONIX", 10), ("SPECIES_GEODUDE", 9), ("SPECIES_LARVITAR", 10),
+        ("SPECIES_MACHOP", 9), ("SPECIES_SANDSHREW", 9), ("SPECIES_BAGON", 9)]),
     "TRAINER_PLASTIC_OX_ROUTE104": ("route2north", [
         ("SPECIES_ONIX", 10), ("SPECIES_GEODUDE", 9), ("SPECIES_RHYHORN", 10),
         ("SPECIES_ARON", 9), ("SPECIES_SNORUNT", 9), ("SPECIES_ZUBAT", 9)]),
@@ -304,6 +306,15 @@ ROSTERS: dict[str, tuple[str, list[tuple[str, int]]]] = {
         ("SPECIES_GOREBYSS", 44), ("SPECIES_LANTURN", 44), ("SPECIES_JYNX", 45)]),
     "TRAINER_DARRIN": ("mossdeep", [
         ("SPECIES_GOLDUCK", 44), ("SPECIES_TENTACRUEL", 45)]),
+
+    # ---- Route 45: the mountain road below Blackthorn (OU, under CLAIR) ----
+    "TRAINER_LENNY": ("blackthorn", [
+        ("SPECIES_GOLEM", 55), ("SPECIES_STEELIX", 55), ("SPECIES_DONPHAN", 55),
+        ("SPECIES_SKARMORY", 55), ("SPECIES_RHYDON", 55), ("SPECIES_URSARING", 55)]),
+    "TRAINER_BRICE": ("blackthorn", [
+        ("SPECIES_AGGRON", 54), ("SPECIES_SANDSLASH", 53), ("SPECIES_GLIGAR", 53)]),
+    "TRAINER_DAISUKE": ("blackthorn", [
+        ("SPECIES_MACHAMP", 54), ("SPECIES_HARIYAMA", 54)]),
 
     # ---- Kanto trainers moved off FRLG ids (south_isles.KANTO_TRAINERS) --
     # BLAINE's quiz-door staff: UU, under his Lv 42 six.
@@ -1085,6 +1096,10 @@ LATE_SALTS.update({name: 3024 + 3 * i for i, name in enumerate([
     "TRAINER_CLAUDE", "TRAINER_NOLAN", "TRAINER_JACK", "TRAINER_JEROME", "TRAINER_ROLAND",
     "TRAINER_DEAN", "TRAINER_TARA", "TRAINER_MISSY", "TRAINER_ALICE",
     "TRAINER_BARRY", "TRAINER_KATIE", "TRAINER_DARRIN"])})
+# Route 45's mountain trainers reuse Emerald ids whose Route 112/114 maps are
+# not part of the region (2026-11-30), after every salt above.
+LATE_SALTS.update({name: 3240 + 3 * i for i, name in enumerate([
+    "TRAINER_LENNY", "TRAINER_BRICE", "TRAINER_DAISUKE"])})
 # Kanto trainers moved off FRLG ids, in south_isles.KANTO_TRAINERS order.
 LATE_SALTS.update({"TRAINER_PLASTIC_OX_" + name: 3072 + 3 * i for i, name in enumerate([
     "CINNABAR_QUINN", "CINNABAR_ERIK", "CINNABAR_AVERY", "CINNABAR_RAMON", "CINNABAR_DEREK",
@@ -1140,6 +1155,7 @@ ROUTE_GROUPS = {
     # and Seafoam to Mossdeep (mossdeep checkpoint), each with its own boss.
     "Route20_Frlg": ["TRAINER_DEAN", "TRAINER_TARA", "TRAINER_MISSY", "TRAINER_ALICE"],
     "Route20_Frlg_East": ["TRAINER_BARRY", "TRAINER_KATIE", "TRAINER_DARRIN"],
+    "Route45_hns": ["TRAINER_LENNY", "TRAINER_BRICE", "TRAINER_DAISUKE"],
 }
 ROUTE_GROUPS = {area: [name if name.startswith("TRAINER_") else "TRAINER_PLASTIC_OX_" + name
                        for name in names]

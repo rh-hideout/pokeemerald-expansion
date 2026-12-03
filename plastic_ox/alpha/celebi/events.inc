@@ -2,16 +2,18 @@
 @ Installed by plastic_ox/alpha/celebi.py.
 
 @ Called from the Ilex arrival script. Temp flag 1 hides the sage until the
-@ Burned Tower scatters the legendaries and again once Celebi is caught. Temp
+@ Burned Tower scatters the legendaries and again once the sage is beaten. Temp
 @ flag 2 hides Celebi until the player has handed the GS BALL to the sage.
 PoxCelebi_IlexArrival::
 	call_if_unset FLAG_POX_STORY_BURNED_TOWER, PoxCelebi_IlexHide
 	call_if_set FLAG_POX_CAUGHT_CELEBI, PoxCelebi_IlexHide
 	call_if_unset FLAG_POX_CELEBI_GS_BALL_GIVEN, PoxCelebi_IlexHideCelebi
+	call_if_set FLAG_POX_BEAT_CELEBI_SAGE, PoxCelebi_IlexHideSage
 	return
 PoxCelebi_IlexHide::
-	setflag FLAG_TEMP_1
 	setflag FLAG_TEMP_2
+PoxCelebi_IlexHideSage::
+	setflag FLAG_TEMP_1
 	return
 PoxCelebi_IlexHideCelebi::
 	setflag FLAG_TEMP_2

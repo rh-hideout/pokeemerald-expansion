@@ -279,7 +279,7 @@ def install(read, put):
     put(p,s)
     p='src/data/wild_encounters.json';d=json.loads(read(p)); encounters=d['wild_encounter_groups'][0]['encounters']
     encounters[:]=[e for e in encounters if e['map']!=route['id']]
-    species=['DODRIO','SANDSLASH','TAUROS','DONPHAN','SKARMORY','HERACROSS','MEDICHAM','BRELOOM','GIRAFARIG','DITTO','BAGON','BELDUM']
+    species=['DODRIO','SANDSLASH','TAUROS','DONPHAN','SKARMORY','RHYDON','MEDICHAM','BRELOOM','GIRAFARIG','DITTO','BAGON','BELDUM']
     encounters.append(dict(map=route['id'],base_label='gPoxVictoryRoadOutdoor',land_mons=dict(encounter_rate=12,mons=[dict(min_level=52,max_level=56,species='SPECIES_'+sp) for sp in species])))
     put(p,json.dumps(d,indent=2)+'\n')
 

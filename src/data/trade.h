@@ -970,7 +970,7 @@ static const struct InGameTrade sIngameTrades[] =
 {
     [INGAME_TRADE_BELDUM] =
     {
-        .nickname = _("BELDUM"),
+        .nickname = _("SUSPENSE"),
         .species = SPECIES_BELDUM,
         .ivs = {31, 31, 31, 31, 31, 31},
         .abilityNum = 0,
@@ -1196,10 +1196,12 @@ static const struct InGameTrade sIngameTrades[] =
         .sheen = 10,
         .requestedSpecies = SPECIES_VENONAT
     },
+    // Plastic Ox: Cinnabar Lab experiment room trade is ZANGOOSE for SMEARGLE.
+    // The id and FLAG_DID_SEELOR_TRADE keep their FRLG names.
     [INGAME_TRADE_SEEL] = 
     {
-        .nickname = _("SEELOR"),
-        .species = SPECIES_SEEL,
+        .nickname = _("LITMUS"),
+        .species = SPECIES_SMEARGLE,
         .ivs = {24, 15, 22, 16, 23, 22},
         .abilityNum = 0,
         .otId = 9853,
@@ -1210,7 +1212,7 @@ static const struct InGameTrade sIngameTrades[] =
         .otName = _("GARETT"),
         .otGender = MALE,
         .sheen = 10,
-        .requestedSpecies = SPECIES_PONYTA
+        .requestedSpecies = SPECIES_ZANGOOSE
     },
     // Plastic Ox: the Ecruteak river dredger's net-caught RELICANTH.
     [INGAME_TRADE_RELICANTH] =

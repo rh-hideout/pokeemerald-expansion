@@ -24,7 +24,6 @@ data/maps/Route33_hns/map.json
 data/maps/Route35_hns/map.json
 data/maps/Route36_hns/map.json
 data/maps/Route36_hns/scripts.inc
-data/maps/Route45_hns/map.json
 data/scripts/plastic_ox_region.inc
 data/scripts/plastic_ox_story.inc
 plastic_ox/alpha/story_manifest.json

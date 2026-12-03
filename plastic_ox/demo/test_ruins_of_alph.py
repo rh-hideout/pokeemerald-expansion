@@ -160,7 +160,8 @@ def test_static():
         objs = {o.get('local_id'): o for o in chambers['object_events']}
         regi, keeper = objs[f'LOCALID_POX_{upper}'], objs[f'LOCALID_POX_{upper}_SAGE']
         assert regi['script'] == keeper['script'] == 'PoxTournament_' + species
-        assert regi['flag'] == keeper['flag'] == 'FLAG_POX_CAUGHT_' + upper
+        assert regi['flag'] == 'FLAG_POX_CAUGHT_' + upper
+        assert keeper['flag'] == f'FLAG_POX_BEAT_{upper}_SAGE'   # a beaten sage goes home
         assert (keeper['x'], keeper['y']) == sage
     assert len(chambers['object_events']) == 6
     scripts = (ROOT / f'data/maps/{CHAMBERS}/scripts.inc').read_text()

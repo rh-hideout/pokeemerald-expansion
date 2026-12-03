@@ -241,28 +241,6 @@
     ],
     "direction": "N"
   },
-  "route45_route46_a": {
-    "tile": [
-      15,
-      90
-    ],
-    "approach": [
-      15,
-      89
-    ],
-    "direction": "S"
-  },
-  "route45_route46_b": {
-    "tile": [
-      13,
-      10
-    ],
-    "approach": [
-      12,
-      10
-    ],
-    "direction": "E"
-  },
   "ecruteak_league_a": {
     "tile": [
       8,
@@ -548,6 +526,28 @@
       79
     ],
     "direction": "E"
+  },
+  "route46_route45_a": {
+    "tile": [
+      26,
+      12
+    ],
+    "approach": [
+      25,
+      12
+    ],
+    "direction": "E"
+  },
+  "route46_route45_b": {
+    "tile": [
+      9,
+      49
+    ],
+    "approach": [
+      9,
+      48
+    ],
+    "direction": "S"
   },
   "lavender_route8_a": {
     "tile": [

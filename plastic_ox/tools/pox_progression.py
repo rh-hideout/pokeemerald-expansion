@@ -131,7 +131,7 @@ CHECKPOINTS = [
     ("saffron",     "OU",   55, ["gPoxOURoute34Hns", "gPoxOURoute115",
                                  "gPoxOUMeteorFalls#"],
                                 ["MAP_ROUTE34_HNS", "MAP_ROUTE115"]),  # Silph; Saffron -> Route 34 -> Route 115
-    ("blackthorn",  "OU",   60, ["gPoxUUDarkCaveNorthSideHns#"], []),  # Clair; Dark Cave north half (UU Lv 33-37)
+    ("blackthorn",  "OU",   60, ["gPoxUUDarkCaveNorthSideHns#", "gPoxOURoute45Hns"], []),  # Clair; Dark Cave north half (UU Lv 33-37)
     ("victoryroad", "OU",   60, [], []),
     ("league",      "OU",   62, [], []),          # Wallace, Lance, Steven
     ("postgame",    "OU",   64, [], []),          # Blue, Bill
@@ -618,6 +618,8 @@ def move_legal(species: str, move: str, level: int, gen3_only: bool = False) -> 
 GEN3_EVENT_MOVES = {
     "SPECIES_ZAPDOS": {"MOVE_BATON_PASS"},   # XD purification move
     "SPECIES_CLAYDOL": {"MOVE_REFRESH"},
+    "SPECIES_BLISSEY": {"MOVE_WISH"},       # Gen 3 Wish Chansey event (evolves into Blissey)
+    "SPECIES_CHANSEY": {"MOVE_WISH"},
 }
 
 

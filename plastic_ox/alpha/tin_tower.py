@@ -5,8 +5,9 @@ This module owns three things on top of them:
 
 * the Ecruteak sage office's north door (warp 1 of EcruteakCity_SageOffice2_hns)
   onto Bellchime Trail, held by a door keeper until five sages are home;
-* one sage per caught legendary standing in that office (Entei, Articuno,
-  Raikou, Regirock, Regice, Registeel, Jirachi, Zapdos);
+* one sage per beaten legendary sage standing in that office (Entei, Articuno,
+  Raikou, Regirock, Regice, Registeel, Jirachi, Celebi, Zapdos, Moltres);
+  a beaten sage leaves their post, so nobody is in two places;
 * the Moltres sage and Moltres on the roof, via the shared pox_legendary_sage.
 
 Runs after ecruteak.install, which copies the office's base map verbatim.
@@ -32,6 +33,7 @@ HOME_SAGES = [
     ('JIRACHI', 2, 8, 'FLAG_TEMP_7'),
     ('CELEBI', 7, 8, 'FLAG_TEMP_8'),
     ('ZAPDOS', 4, 8, 'FLAG_TEMP_9'),
+    ('MOLTRES', 6, 6, 'FLAG_TEMP_A'),   # home, but not one of the door's five
 ]
 
 
@@ -55,7 +57,7 @@ def install(read, put):
         npc('LOCALID_POX_MOLTRES', 'OBJ_EVENT_GFX_MOLTRES', 10, 8, 'PoxTinTower_MoltresSage',
             'FLAG_POX_CAUGHT_MOLTRES', elevation=3),
         npc('LOCALID_POX_MOLTRES_SAGE', 'OBJ_EVENT_GFX_SAGE_HNS', 10, 10, 'PoxTinTower_MoltresSage',
-            'FLAG_POX_CAUGHT_MOLTRES', elevation=3),
+            'FLAG_POX_BEAT_MOLTRES_SAGE', elevation=3),
     ]
     put(path, json.dumps(roof, indent=2) + '\n')
 
