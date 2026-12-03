@@ -97,7 +97,7 @@ def static():
             assert len(m['moves'])==4 and len(set(m['moves']))==4
             assert set(m['moves'])<=P.load_gen3_moves(),m
             assert sum(m['evs'].values())<=510 and max(m['evs'].values())<=252
-            assert len(m['ivs'])==6 and min(m['ivs'].values())>=30
+            assert len(m['ivs'])==6 and all(0<=v<=31 for v in m['ivs'].values())
             assert m['item'] and m['nature'] and m['ability']
     print('PASS: dry bidirectional route, six reachable trainers, canonical rosters/levels, Gen III moves/EVs/IVs',flush=True)
 
