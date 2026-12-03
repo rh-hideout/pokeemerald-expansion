@@ -24185,3 +24185,61 @@ Adamant Nature
 - Hidden Power
 - Earthquake
 - Rest
+
+=== TRAINER_PLASTIC_OX_DOJO_RYOTA ===
+Name: RYOTA
+Class: Black Belt
+Pic: Black Belt
+Gender: Male
+Music: Intense
+Double Battle: No
+AI: Basic Trainer / Smart Switching / PP Stall Prevention
+
+Machamp @ Choice Band
+Level: 51
+Ability: Guts
+EVs: 252 Atk / 4 Def / 252 Spe
+Adamant Nature
+- Cross Chop
+- Rock Slide
+- Focus Punch
+- Hidden Power
+
+Medicham @ Choice Band
+Level: 50
+Ability: Pure Power
+EVs: 4 HP / 252 Atk / 252 Spe
+Adamant Nature
+- Brick Break
+- Shadow Ball
+- Rock Slide
+- Hyper Beam
+
+=== TRAINER_PLASTIC_OX_DOJO_DAISUKE ===
+Name: DAISUKE
+Class: Black Belt
+Pic: Black Belt
+Gender: Male
+Music: Intense
+Double Battle: No
+AI: Basic Trainer / Smart Switching / PP Stall Prevention
+
+Hariyama @ Leftovers
+Level: 51
+Ability: Thick Fat
+EVs: 4 Atk / 252 Def / 252 SpD
+Impish Nature
+- Knock Off
+- Brick Break
+- Rest
+- Hidden Power
+
+Breloom @ Leftovers
+Level: 50
+Ability: Effect Spore
+EVs: 252 Atk / 4 Def / 252 Spe
+Jolly Nature
+- Hyper Beam
+- Focus Punch
+- Sky Uppercut
+- Mach Punch

@@ -353,6 +353,11 @@ ROSTERS: dict[str, tuple[str, list[tuple[str, int]]]] = {
         ("SPECIES_HITMONLEE", 52), ("SPECIES_GOLEM", 51), ("SPECIES_URSARING", 51)]),
     "TRAINER_PLASTIC_OX_DOJO_NOB": ("saffron", [
         ("SPECIES_HITMONCHAN", 52), ("SPECIES_POLIWRATH", 52), ("SPECIES_PRIMEAPE", 51)]),
+    # Dojo students by the wall: a step below KENJI and NOB.
+    "TRAINER_PLASTIC_OX_DOJO_RYOTA": ("saffron", [
+        ("SPECIES_MACHAMP", 51), ("SPECIES_MEDICHAM", 50)]),
+    "TRAINER_PLASTIC_OX_DOJO_DAISUKE": ("saffron", [
+        ("SPECIES_HARIYAMA", 51), ("SPECIES_BRELOOM", 50)]),
     "TRAINER_PLASTIC_OX_SILPHGRUNT1": ("saffron", [
         ("SPECIES_MACHAMP", 52), ("SPECIES_JYNX", 52), ("SPECIES_WEEZING", 51),
         ("SPECIES_HARIYAMA", 51), ("SPECIES_DUSCLOPS", 50), ("SPECIES_KADABRA", 52)]),
@@ -1072,6 +1077,8 @@ LATE_SALTS.update({name: 3200 + 3 * i for i, name in enumerate([
     "TRAINER_PLASTIC_OX_BLACKTHORN_TOBIN", "TRAINER_PLASTIC_OX_BLACKTHORN_MAREN",
     "TRAINER_PLASTIC_OX_BLACKTHORN_KEIRAN", "TRAINER_PLASTIC_OX_BLACKTHORN_ANSEL",
     "TRAINER_PLASTIC_OX_BLACKTHORN_SERA", "TRAINER_NICOLAS_1", "TRAINER_JOHN_AND_JAY_1"])})
+# The Dojo students (2026-12-02) follow those.
+LATE_SALTS.update({"TRAINER_PLASTIC_OX_DOJO_RYOTA": 3221, "TRAINER_PLASTIC_OX_DOJO_DAISUKE": 3224})
 # The southern-sea trainers (Routes 20 and 21) arrived after that, in map order.
 LATE_SALTS.update({name: 3024 + 3 * i for i, name in enumerate([
     "TRAINER_WADE", "TRAINER_CARTER", "TRAINER_SPENCER", "TRAINER_BETH",

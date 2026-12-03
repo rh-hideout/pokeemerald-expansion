@@ -10,7 +10,7 @@ maps: [SaffronCity_hns]
 also_maps: [SaffronCity_Dojo_Frlg, SilphCo_1F_Frlg, SilphCo_11F_Frlg, SaffronCity_House_Frlg, SaffronCity_MrPsychicsHouse_Frlg, PlasticOx_BrunoGym, PlasticOx_Silph]
 flags: [FLAG_POX_STORY_SPACE_CENTER, FLAG_POX_STORY_SILPH, FLAG_POX_HIDE_SILPH_GRUNT_1, FLAG_POX_HIDE_SILPH_GRUNT_2, FLAG_POX_HIDE_SILPH_GRUNT_3, FLAG_POX_HIDE_SILPH_GIOVANNI, FLAG_POX_DOJO_PRIZE, FLAG_POX_SILPH_MASTER_BALL, FLAG_POX_HIDE_SILPH_STAFF]
 badges: [7]
-trainers: [TRAINER_PLASTIC_OX_BRUNO, TRAINER_PLASTIC_OX_DOJO_KENJI, TRAINER_PLASTIC_OX_DOJO_NOB, TRAINER_PLASTIC_OX_SILPHGRUNT1, TRAINER_PLASTIC_OX_SILPHGRUNT2, TRAINER_PLASTIC_OX_SILPHGRUNT3, TRAINER_PLASTIC_OX_GIOVANNI]
+trainers: [TRAINER_PLASTIC_OX_BRUNO, TRAINER_PLASTIC_OX_DOJO_KENJI, TRAINER_PLASTIC_OX_DOJO_NOB, TRAINER_PLASTIC_OX_DOJO_RYOTA, TRAINER_PLASTIC_OX_DOJO_DAISUKE, TRAINER_PLASTIC_OX_SILPHGRUNT1, TRAINER_PLASTIC_OX_SILPHGRUNT2, TRAINER_PLASTIC_OX_SILPHGRUNT3, TRAINER_PLASTIC_OX_GIOVANNI]
 status: implemented
 ---
 
@@ -97,7 +97,7 @@ A grey, dense city centre that has been shut for most of the game and now stands
 - Maps: `SaffronCity_hns` (`MAP_SAFFRON_CITY_HNS`, layout `LAYOUT_SAFFRON_CITY_HNS`, 66×55), `SaffronCity_Dojo_Frlg` (`MAP_SAFFRON_CITY_DOJO`), `SilphCo_1F_Frlg` (`MAP_SILPH_CO_1F`), `SilphCo_11F_Frlg` (`MAP_SILPH_CO_11F`). The other FRLG Silph floors are unused donors and nothing warps into them.
 - Scripts: `data/scripts/plastic_ox_saffron.inc` (`PoxSaffron_*`, `Pox_SilphCore`), `data/scripts/plastic_ox_story.inc` (`Pox_Bruno`, `Pox_SilphGrunt1`–`3`, `Pox_Giovanni`, `Pox_BlackthornRoad`), `data/scripts/plastic_ox_region.inc` (the four edge crossings and two gate signs)
 - Gates: `FLAG_POX_STORY_SPACE_CENTER` (city and all four edges), `FLAG_POX_STORY_SILPH`, the four Silph hide flags, `FLAG_BADGE06_GET` and `FLAG_POX_HIDE_SILPH_GIOVANNI` (Bruno's prerequisites; Giovanni also opens the north gatehouse), `FLAG_BADGE07_GET` (awarded), `CheckSaffronGymOURules` (OHKO moves, Assist, Lax Incense; the evasion moves and BrightPowder are removed from the ROM)
-- Trainers / items: `TRAINER_PLASTIC_OX_BRUNO` (OU, Lv. 53–55; hand-authored in `tools/authored_trainers.party`: Zapdos, Ludicolo, Blaziken, Heracross, Regirock, Celebi), `TRAINER_PLASTIC_OX_DOJO_KENJI` and `TRAINER_PLASTIC_OX_DOJO_NOB` (Lv. 51–52), `TRAINER_PLASTIC_OX_SILPHGRUNT1`–`3` (Team Rocket, Lv. 50–53), `TRAINER_PLASTIC_OX_GIOVANNI` (class `Rocket Boss`, Lv. 53–55). HITMONLEE or HITMONCHAN from the Dojo; a MASTER BALL from the President.
+- Trainers / items: `TRAINER_PLASTIC_OX_BRUNO` (OU, Lv. 53–55; hand-authored in `tools/authored_trainers.party`: Zapdos, Ludicolo, Blaziken, Heracross, Regirock, Celebi), `TRAINER_PLASTIC_OX_DOJO_KENJI` and `TRAINER_PLASTIC_OX_DOJO_NOB` (Lv. 51–52), the wall students `TRAINER_PLASTIC_OX_DOJO_RYOTA` (Machamp, Medicham) and `TRAINER_PLASTIC_OX_DOJO_DAISUKE` (Hariyama, Breloom) (Lv. 50–51, ids 992–993), `TRAINER_PLASTIC_OX_SILPHGRUNT1`–`3` (Team Rocket, Lv. 50–53), `TRAINER_PLASTIC_OX_GIOVANNI` (class `Rocket Boss`, Lv. 53–55). HITMONLEE or HITMONCHAN from the Dojo; a MASTER BALL from the President.
 - Harness: `plastic_ox/demo/test_saffron.py`
 - Known gaps: the station and the closed training hall are doors with a line and no interior, on purpose; Silph is two floors, not a climb.
 

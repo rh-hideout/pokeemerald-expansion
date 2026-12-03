@@ -40,14 +40,6 @@ PoxSaffron_Pianist::
 	msgbox PoxSaffron_Text_Pianist, MSGBOX_NPC
 	end
 
-PoxSaffron_StudentLeft::
-	msgbox PoxSaffron_Text_StudentLeft, MSGBOX_NPC
-	end
-
-PoxSaffron_StudentRight::
-	msgbox PoxSaffron_Text_StudentRight, MSGBOX_NPC
-	end
-
 PoxSaffron_Secretary::
 	msgbox PoxSaffron_Text_Secretary, MSGBOX_NPC
 	end
@@ -230,6 +222,14 @@ PoxSaffron_Kenji::
 PoxSaffron_Nob::
 	trainerbattle_single TRAINER_PLASTIC_OX_DOJO_NOB, PoxSaffron_Text_NobIntro, PoxSaffron_Text_NobDefeat
 	msgbox PoxSaffron_Text_NobAfter, MSGBOX_AUTOCLOSE
+	end
+PoxSaffron_StudentLeftBattle::
+	trainerbattle_single TRAINER_PLASTIC_OX_DOJO_RYOTA, PoxSaffron_Text_StudentLeftIntro, PoxSaffron_Text_StudentLeftDefeat
+	msgbox PoxSaffron_Text_StudentLeft, MSGBOX_AUTOCLOSE
+	end
+PoxSaffron_StudentRightBattle::
+	trainerbattle_single TRAINER_PLASTIC_OX_DOJO_DAISUKE, PoxSaffron_Text_StudentRightIntro, PoxSaffron_Text_StudentRightDefeat
+	msgbox PoxSaffron_Text_StudentRight, MSGBOX_AUTOCLOSE
 	end
 
 @ BRUNO's story battle (plastic_ox_story.inc) jumps to these.
@@ -720,8 +720,20 @@ PoxSaffron_Text_DeskBoostPasser::
 PoxSaffron_Text_DeskAfter::
 	.string "You're in the book now. Seventh\nline, in the MASTER's own\phandwriting. He doesn't usually\nwrite them himself.$"
 
+PoxSaffron_Text_StudentLeftIntro::
+	.string "...Forty-one. Forty-two. You\nbroke my count. Now you have to\pgive me a real round.$"
+
+PoxSaffron_Text_StudentLeftDefeat::
+	.string "Forty-three. That one counts.$"
+
 PoxSaffron_Text_StudentLeft::
 	.string "...Forty-one. Forty-two. Hands\nlower. Forty-three.\pSorry. If I stop counting I have\nto start again.$"
+
+PoxSaffron_Text_StudentRightIntro::
+	.string "The MASTER says a form only\nmeans something once it meets\panother trainer. Let's find out\nif mine does.$"
+
+PoxSaffron_Text_StudentRightDefeat::
+	.string "Ah. Mine needs work. Again,\nthen.$"
 
 PoxSaffron_Text_StudentRight::
 	.string "The MASTER gave up a room at the\ntop of the LEAGUE to come back\pand sweep this one.\pI asked him why. He said,\n'Again,' so I did the form\pagain. I think that was the\nanswer.$"
