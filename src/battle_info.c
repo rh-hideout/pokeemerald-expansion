@@ -4,6 +4,7 @@
 #include "battle_controllers.h"
 #include "battle_interface.h"
 #include "battle_gimmick.h"
+#include "battle_partner.h"
 #include "battle_setup.h"
 #include "battle_util.h"
 #include "event_data.h"
@@ -3322,7 +3323,7 @@ static const u8 *GetTrainerNameForBattler(enum BattlerId battler)
         if (GetBattlerPosition(battler) == B_POSITION_PLAYER_RIGHT && (HasAnyBattleFlags(BATTLE_TYPE_INGAME_PARTNER)))
         {
             static u8 trainerName[TRAINER_NAME_LENGTH + 1];
-            GetFrontierTrainerName(trainerName, gPartnerTrainerId);
+            GetInGamePartnerName(trainerName, gPartnerTrainerId);
             return trainerName;
         }
 
