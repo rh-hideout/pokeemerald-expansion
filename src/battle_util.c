@@ -3441,6 +3441,15 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
                 effect++;
             }
             break;
+        case ABILITY_SPECIAL_ORDER:
+            if (shouldAbilityTrigger && CompareStat(battler, STAT_SPATK, MAX_STAT_STAGE, CMP_LESS_THAN, gLastUsedAbility))
+            {
+                gEffectBattler = gBattlerAbility = battler;
+                SetStatChange(battler, STAT_SPATK, 1);
+                BattleScriptCall(BattleScript_AbilityStatChange);
+                effect++;
+            }
+            break;
         default:
             break;
         }
@@ -6151,16 +6160,37 @@ u32 GetMoveTargetCount(struct DamageContext *ctx)
     switch (GetBattlerMoveTargetType(ctx->battlerAtk, ctx->move))
     {
     case TARGET_BOTH:
-        return CountTrue(
-            IsBattlerAlive(ctx->battlerDef),
-            IsBattlerAlive(GetPartnerBattler(ctx->battlerDef))
-        );
+        if (GetConfig(B_COMMANDER) >= GEN_CHAMPIONS)
+        {
+            return CountTrue(
+                IsBattlerAlive(ctx->battlerDef) && !IsCommanderActive(ctx->battlerDef),
+                IsBattlerAlive(GetPartnerBattler(ctx->battlerDef)) && !IsCommanderActive(GetPartnerBattler(ctx->battlerDef))
+            );
+        }
+        else
+        {
+            return CountTrue(
+                IsBattlerAlive(ctx->battlerDef),
+                IsBattlerAlive(GetPartnerBattler(ctx->battlerDef))
+            );
+        }
     case TARGET_FOES_AND_ALLY:
-        return CountTrue(
-            IsBattlerAlive(ctx->battlerDef),
-            IsBattlerAlive(GetPartnerBattler(ctx->battlerDef)),
-            IsBattlerAlive(GetPartnerBattler(ctx->battlerAtk))
-        );
+        if (GetConfig(B_COMMANDER) >= GEN_CHAMPIONS)
+        {
+            return CountTrue(
+                IsBattlerAlive(ctx->battlerDef) && !IsCommanderActive(ctx->battlerDef),
+                IsBattlerAlive(GetPartnerBattler(ctx->battlerDef)) && !IsCommanderActive(GetPartnerBattler(ctx->battlerDef)),
+                IsBattlerAlive(GetPartnerBattler(ctx->battlerAtk))
+            );
+        }
+        else
+        {
+            return CountTrue(
+                IsBattlerAlive(ctx->battlerDef),
+                IsBattlerAlive(GetPartnerBattler(ctx->battlerDef)),
+                IsBattlerAlive(GetPartnerBattler(ctx->battlerAtk))
+            );
+        }
     case TARGET_OPPONENTS_FIELD:
         return 1;
     case TARGET_DEPENDS:
@@ -6641,7 +6671,7 @@ static inline u32 CalcMoveBasePowerAfterModifiers(struct DamageContext *ctx)
         break;
     case ABILITY_TOXIC_BOOST:
         if (gBattleMons[battlerAtk].status1 & STATUS1_PSN_ANY && IsBattleMovePhysical(move))
-           modifier = uq4_12_multiply(modifier, UQ_4_12(1.5));
+           modifier = uq4_12_multiply(modifier, UQ_4_12(GetConfig(B_TOXIC_BOOST) >= GEN_CHAMPIONS ? 2.0 : 1.5));
         break;
     case ABILITY_RECKLESS:
         if (moveEffect == EFFECT_RECOIL || moveEffect == EFFECT_RECOIL_IF_MISS)
@@ -8886,6 +8916,8 @@ bool32 TryBattleFormChange(enum BattlerId battler, enum FormChanges method, enum
         gBattleMons[battler].species = targetSpecies;
         if (GetConfig(B_AUTOTOMIZE_FORM_CHANGE) >= GEN_6)
             gBattleMons[battler].volatiles.autotomizeCount = 0;
+        if (GetConfig(B_FLASH_FIRE_PERSISTS) < GEN_CHAMPIONS)
+            gBattleMons[battler].volatiles.flashFireBoosted = FALSE;
         RecalcBattlerStats(battler, mon, method == FORM_CHANGE_BATTLE_GIGANTAMAX);
         UpdateTruantToggleForAbilityChange(battler, oldAbility);
         return TRUE;
