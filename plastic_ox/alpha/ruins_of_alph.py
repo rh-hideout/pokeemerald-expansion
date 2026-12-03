@@ -115,7 +115,7 @@ def install(read, put):
         flag = 'FLAG_POX_CAUGHT_' + upper
         chambers['object_events'] += [
             npc(f'LOCALID_POX_{upper}', upper, *regi_xy, script, flag),
-            npc(f'LOCALID_POX_{upper}_SAGE', 'SAGE_HNS', *sage_xy, script, flag),
+            npc(f'LOCALID_POX_{upper}_SAGE', 'SAGE_HNS', *sage_xy, script, f'FLAG_POX_BEAT_{upper}_SAGE'),
         ]
         chambers['bg_events'].append(sign(*door, f'PoxRuins_{word}Wall'))
     for where, tiles in PANELS.items():

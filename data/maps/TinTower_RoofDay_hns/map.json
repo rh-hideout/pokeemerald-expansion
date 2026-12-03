@@ -40,7 +40,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "PoxTinTower_MoltresSage",
-      "flag": "FLAG_POX_CAUGHT_MOLTRES"
+      "flag": "FLAG_POX_BEAT_MOLTRES_SAGE"
     }
   ],
   "warp_events": [

@@ -101,7 +101,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "PoxIsles_EnteiSage",
-      "flag": "FLAG_POX_ENTEI",
+      "flag": "FLAG_POX_BEAT_ENTEI_SAGE",
       "local_id": "LOCALID_POX_ENTEI_SAGE"
     },
     {

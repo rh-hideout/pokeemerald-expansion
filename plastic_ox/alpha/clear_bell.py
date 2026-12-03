@@ -54,7 +54,7 @@ def install(read, put):
 
     actors(RADIO, [
         npc('LOCALID_POX_ZAPDOS', 'OBJ_EVENT_GFX_ZAPDOS', 27, 7, 'PoxRadioTower_ZapdosSage', 'FLAG_TEMP_1'),
-        npc('LOCALID_POX_ZAPDOS_SAGE', 'OBJ_EVENT_GFX_SAGE_HNS', 27, 8, 'PoxRadioTower_ZapdosSage', 'FLAG_TEMP_1'),
+        npc('LOCALID_POX_ZAPDOS_SAGE', 'OBJ_EVENT_GFX_SAGE_HNS', 27, 8, 'PoxRadioTower_ZapdosSage', 'FLAG_TEMP_2'),
         npc('LOCALID_POX_RADIO_ENGINEER', 'OBJ_EVENT_GFX_MAN_5', 30, 13, 'PoxRadioTower_Engineer', '0',
             movement='MOVEMENT_TYPE_FACE_LEFT'),
     ])

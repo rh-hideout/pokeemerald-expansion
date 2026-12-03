@@ -54,7 +54,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "PoxMeteorFalls_JirachiSage",
-      "flag": "FLAG_POX_CAUGHT_JIRACHI"
+      "flag": "FLAG_POX_BEAT_JIRACHI_SAGE"
     }
   ],
   "warp_events": [

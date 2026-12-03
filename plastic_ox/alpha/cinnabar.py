@@ -30,8 +30,9 @@ def install(read, put):
     sage = basement['object_events'][5]
     sage.update(local_id='LOCALID_POX_ENTEI_SAGE', graphics_id='OBJ_EVENT_GFX_SAGE_HNS', x=5, y=21,
                 movement_type='MOVEMENT_TYPE_FACE_DOWN', movement_range_x=0,
-                movement_range_y=0, script='PoxCinnabar_EnteiSage', flag='FLAG_POX_ENTEI')
-    entei = dict(sage, local_id='LOCALID_POX_ENTEI', graphics_id='OBJ_EVENT_GFX_ENTEI', x=6, y=21)
+                movement_range_y=0, script='PoxCinnabar_EnteiSage', flag='FLAG_POX_BEAT_ENTEI_SAGE')
+    entei = dict(sage, local_id='LOCALID_POX_ENTEI', graphics_id='OBJ_EVENT_GFX_ENTEI', x=6, y=21,
+                 flag='FLAG_POX_ENTEI')
     # The Nugget ball moves up to the table the pair used to sit at.
     for obj in basement['object_events']:
         if obj['script'] == 'PokemonMansion_B1F_EventScript_ItemTM22':

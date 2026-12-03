@@ -131,7 +131,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "PoxTournament_Raikou",
-      "flag": "FLAG_POX_CAUGHT_RAIKOU"
+      "flag": "FLAG_POX_BEAT_RAIKOU_SAGE"
     },
     {
       "local_id": "LOCALID_POX_RAIKOU",

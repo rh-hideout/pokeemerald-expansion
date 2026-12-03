@@ -1,19 +1,20 @@
 @ Tin Tower: the sages come home, the stair opens at five, Moltres waits on the roof.
 @ Installed by plastic_ox/alpha/tin_tower.py.
 
-@ A sage is home once their legendary is caught (the shared reward script sets
-@ the caught flag only after the sage is beaten and the capture succeeds).
+@ A sage is home once beaten (FLAG_POX_BEAT_*_SAGE is the sage's own trainer
+@ flag): they leave their post and the legendary alone offers the capture.
+@ The roof sage comes home too, but the door only counts the other nine.
 PoxTinTower_CountSages::
 	setvar VAR_TEMP_1, 0
-	call_if_set FLAG_POX_ENTEI, PoxTinTower_AddSage
-	call_if_set FLAG_POX_HIDE_ARTICUNO, PoxTinTower_AddSage
-	call_if_set FLAG_POX_CAUGHT_RAIKOU, PoxTinTower_AddSage
-	call_if_set FLAG_POX_CAUGHT_REGIROCK, PoxTinTower_AddSage
-	call_if_set FLAG_POX_CAUGHT_REGICE, PoxTinTower_AddSage
-	call_if_set FLAG_POX_CAUGHT_REGISTEEL, PoxTinTower_AddSage
-	call_if_set FLAG_POX_CAUGHT_JIRACHI, PoxTinTower_AddSage
-	call_if_set FLAG_POX_CAUGHT_CELEBI, PoxTinTower_AddSage
-	call_if_set FLAG_POX_CAUGHT_ZAPDOS, PoxTinTower_AddSage
+	call_if_set FLAG_POX_BEAT_ENTEI_SAGE, PoxTinTower_AddSage
+	call_if_set FLAG_POX_BEAT_ARTICUNO_SAGE, PoxTinTower_AddSage
+	call_if_set FLAG_POX_BEAT_RAIKOU_SAGE, PoxTinTower_AddSage
+	call_if_set FLAG_POX_BEAT_REGIROCK_SAGE, PoxTinTower_AddSage
+	call_if_set FLAG_POX_BEAT_REGICE_SAGE, PoxTinTower_AddSage
+	call_if_set FLAG_POX_BEAT_REGISTEEL_SAGE, PoxTinTower_AddSage
+	call_if_set FLAG_POX_BEAT_JIRACHI_SAGE, PoxTinTower_AddSage
+	call_if_set FLAG_POX_BEAT_CELEBI_SAGE, PoxTinTower_AddSage
+	call_if_set FLAG_POX_BEAT_ZAPDOS_SAGE, PoxTinTower_AddSage
 	return
 PoxTinTower_AddSage::
 	addvar VAR_TEMP_1, 1
@@ -21,15 +22,16 @@ PoxTinTower_AddSage::
 
 @ Temp flags hide the sages who are still away; they reset on every map load.
 PoxTinTower_Office_OnTransition::
-	call_if_unset FLAG_POX_ENTEI, PoxTinTower_AwayEntei
-	call_if_unset FLAG_POX_HIDE_ARTICUNO, PoxTinTower_AwayArticuno
-	call_if_unset FLAG_POX_CAUGHT_RAIKOU, PoxTinTower_AwayRaikou
-	call_if_unset FLAG_POX_CAUGHT_REGIROCK, PoxTinTower_AwayRegirock
-	call_if_unset FLAG_POX_CAUGHT_REGICE, PoxTinTower_AwayRegice
-	call_if_unset FLAG_POX_CAUGHT_REGISTEEL, PoxTinTower_AwayRegisteel
-	call_if_unset FLAG_POX_CAUGHT_JIRACHI, PoxTinTower_AwayJirachi
-	call_if_unset FLAG_POX_CAUGHT_CELEBI, PoxTinTower_AwayCelebi
-	call_if_unset FLAG_POX_CAUGHT_ZAPDOS, PoxTinTower_AwayZapdos
+	call_if_unset FLAG_POX_BEAT_ENTEI_SAGE, PoxTinTower_AwayEntei
+	call_if_unset FLAG_POX_BEAT_ARTICUNO_SAGE, PoxTinTower_AwayArticuno
+	call_if_unset FLAG_POX_BEAT_RAIKOU_SAGE, PoxTinTower_AwayRaikou
+	call_if_unset FLAG_POX_BEAT_REGIROCK_SAGE, PoxTinTower_AwayRegirock
+	call_if_unset FLAG_POX_BEAT_REGICE_SAGE, PoxTinTower_AwayRegice
+	call_if_unset FLAG_POX_BEAT_REGISTEEL_SAGE, PoxTinTower_AwayRegisteel
+	call_if_unset FLAG_POX_BEAT_JIRACHI_SAGE, PoxTinTower_AwayJirachi
+	call_if_unset FLAG_POX_BEAT_CELEBI_SAGE, PoxTinTower_AwayCelebi
+	call_if_unset FLAG_POX_BEAT_ZAPDOS_SAGE, PoxTinTower_AwayZapdos
+	call_if_unset FLAG_POX_BEAT_MOLTRES_SAGE, PoxTinTower_AwayMoltres
 	call PoxTinTower_CountSages
 	goto_if_lt VAR_TEMP_1, 5, PoxTinTower_Office_End
 	setobjectxyperm LOCALID_POX_TIN_TOWER_KEEPER, 8, 4
@@ -63,6 +65,9 @@ PoxTinTower_AwayCelebi::
 PoxTinTower_AwayZapdos::
 	setflag FLAG_TEMP_9
 	return
+PoxTinTower_AwayMoltres::
+	setflag FLAG_TEMP_A
+	return
 
 PoxTinTower_Keeper::
 	lock
@@ -74,7 +79,12 @@ PoxTinTower_Keeper::
 	release
 	end
 PoxTinTower_Keeper_Open::
+	goto_if_set FLAG_POX_BEAT_MOLTRES_SAGE, PoxTinTower_Keeper_AllDown
 	msgbox PoxTinTower_Text_KeeperOpen, MSGBOX_DEFAULT
+	release
+	end
+PoxTinTower_Keeper_AllDown::
+	msgbox PoxTinTower_Text_KeeperAllDown, MSGBOX_DEFAULT
 	release
 	end
 
@@ -105,8 +115,24 @@ PoxTinTower_SageCelebi::
 PoxTinTower_SageZapdos::
 	msgbox PoxTinTower_Text_SageZapdos, MSGBOX_NPC
 	end
+PoxTinTower_SageMoltres::
+	msgbox PoxTinTower_Text_SageMoltres, MSGBOX_NPC
+	end
 
 pox_legendary_sage PoxTinTower_MoltresSage, TRAINER_PLASTIC_OX_MOLTRES_SAGE, SPECIES_MOLTRES, 55, FLAG_POX_CAUGHT_MOLTRES, LOCALID_POX_MOLTRES_SAGE, LOCALID_POX_MOLTRES, PoxTinTower_Text_MoltresSage, PoxTinTower_Text_MoltresSageDefeat
+
+PoxTinTower_Text_KeeperAllDown::
+	.string "Five came home, and then the one\n"
+	.string "from the roof came down the stair.\p"
+	.string "The door stays open. There is no\n"
+	.string "one left up there to keep it for.$"
+
+PoxTinTower_Text_SageMoltres::
+	.string "The roof is all wind and old\n"
+	.string "bronze. I kept my notes under a\l"
+	.string "loose tile.\p"
+	.string "MOLTRES warmed that tile every\n"
+	.string "morning. I never asked it to.$"
 
 PoxTinTower_Text_KeeperShut::
 	.string "The stair to the TIN TOWER stays\n"
@@ -132,7 +158,7 @@ PoxTinTower_Text_SageArticuno::
 	.string "My ink froze in the pot at\n"
 	.string "SEAFOAM. I wrote the last month\l"
 	.string "in pencil.\p"
-	.string "ARTICUNO is with you now, so I am\n"
+	.string "ARTICUNO trusts you now, so I am\n"
 	.string "allowed to thaw.$"
 
 PoxTinTower_Text_SageRaikou::

@@ -77,12 +77,21 @@ def test_sage_battle():
 
 def test_caught_hides_and_comes_home():
     g = game()
+    # Beaten, not yet caught: the sage has left, JIRACHI waits alone.
+    g.flag('FLAG_POX_BEAT_JIRACHI_SAGE', True)
+    g.flag('FLAG_POX_CAUGHT_JIRACHI', False)
+    g.warp(CHAMBER, 7, 4)
+    g.frame(120)
+    ids = visible(g)
+    assert JIRACHI in ids and SAGE not in ids, ids
+    shot(g, 'chamber_sage_gone')
     g.flag('FLAG_POX_CAUGHT_JIRACHI', True)
     g.warp(CHAMBER, 7, 4)
     g.frame(120)
     ids = visible(g)
     assert not ({JIRACHI, SAGE} & ids), ids
     home(g, 0)
+    g.flag('FLAG_POX_BEAT_JIRACHI_SAGE', True)
     g.warp(OFFICE, 7, 5)
     g.frame(120)
     ids = visible(g)
@@ -91,7 +100,7 @@ def test_caught_hides_and_comes_home():
     r = talk(g, K.KEY_RIGHT)
     text = ' '.join(r['text']).replace('\n', ' ')
     assert '1' in text and not r['battle'], r
-    print('PASS: caught JIRACHI hides the chamber pair; its sage is home and the keeper counts 1', flush=True)
+    print('PASS: beaten sage leaves JIRACHI alone; caught hides it; the sage is home and the keeper counts 1', flush=True)
 
 
 
