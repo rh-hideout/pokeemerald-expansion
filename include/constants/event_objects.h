@@ -433,6 +433,7 @@ enum
     // Plastic Ox: Blackthorn Gym (HnS donor art)
     OBJ_EVENT_GFX_CLAIR_HNS,
     OBJ_EVENT_GFX_COOLTRAINER_M_HNS,
+    OBJ_EVENT_GFX_COOLTRAINER_F_BLONDE,
 // end Plastic Ox HnS object graphics
     NUM_OBJ_EVENT_GFX,
 };

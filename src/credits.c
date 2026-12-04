@@ -164,7 +164,7 @@ static const u8 sTheEnd_LetterMap_D[] =
     1, 0x86, 0x87,
 };
 
-#include "data/credits.h"
+#include "data/plastic_ox_credits.h"
 
 static const struct BgTemplate sBackgroundTemplates[] =
 {
@@ -776,7 +776,7 @@ static void Task_UpdatePage(u8 taskId)
     case 3:
         if (!gPaletteFade.active)
         {
-            gTasks[taskId].tDelay = 115;
+            gTasks[taskId].tDelay = CREDITS_PAGE_HOLD;
             gTasks[taskId].tState++;
         }
         return;
