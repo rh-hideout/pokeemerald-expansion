@@ -876,8 +876,8 @@ static void SetUpBattlersForDamageCalc(struct AiLogicData *aiData, u32 battlersC
         .terrain = gFieldTimers.terrain,
     };
 
-    enum Ability storedAbilities[MAX_BATTLERS_COUNT] = { ABILITY_NONE }; // Form Change might overwrite abilities
-    enum Species currSpecies[MAX_BATTLERS_COUNT] = { SPECIES_NONE };
+    u32 storedValues = 0;
+    enum Ability storedAbilities[MAX_BATTLERS_COUNT] = { ABILITY_NONE };
     enum Gimmick gimmick[MAX_BATTLERS_COUNT] = { GIMMICK_NONE };
     u32 storedSpeed[MAX_BATTLERS_COUNT] = {0};
     u32 storedMoveLimitations[MAX_BATTLERS_COUNT] = {0};
@@ -888,7 +888,7 @@ static void SetUpBattlersForDamageCalc(struct AiLogicData *aiData, u32 battlersC
         if (!IsBattlerAlive(battler) || GetActiveGimmick(battler) != GIMMICK_NONE)
             continue;
 
-        currSpecies[battler] = gBattleMons[battler].species;
+        storedValues |= 1u << battler;
         storedAbilities[battler] = aiData->abilities[battler];
         storedSpeed[battler] = aiData->speedStats[battler];
         storedMoveLimitations[battler] = aiData->moveLimitations[battler];
@@ -906,9 +906,9 @@ static void SetUpBattlersForDamageCalc(struct AiLogicData *aiData, u32 battlersC
             SetActiveGimmick(battler, gimmick[battler]);
         }
 
-        // Recalc values after form change.
-        if (currSpecies[battler] != gBattleMons[battler].species)
+        if (formChange)
         {
+            // Recalc values after form change.
             aiData->abilities[battler] = AI_DecideKnownAbilityForTurn(battler);
             aiData->speedStats[battler] = GetBattlerTotalSpeedStat(battler, aiData->abilities[battler], aiData->holdEffects[battler]);
             aiCalc.weather = AI_GetSwitchinWeather(battler);
@@ -933,9 +933,12 @@ static void SetUpBattlersForDamageCalc(struct AiLogicData *aiData, u32 battlersC
         {
             TryBattleFormChange(battler, FORM_CHANGE_END_BATTLE, gBattleMons[battler].ability);
         }
-        aiData->abilities[battler] = storedAbilities[battler];
-        aiData->speedStats[battler] = storedSpeed[battler];
-        aiData->moveLimitations[battler] = storedMoveLimitations[battler];
+        if (storedValues & 1u << battler) // only restore if something was actually stored
+        {
+            aiData->abilities[battler] = storedAbilities[battler];
+            aiData->speedStats[battler] = storedSpeed[battler];
+            aiData->moveLimitations[battler] = storedMoveLimitations[battler];
+        }
     }
 }
 
@@ -945,7 +948,7 @@ void SetAiLogicDataForTurn(struct AiLogicData *aiData)
     gAiBattleData->aiUsingGimmick = 0;
     if (IsDoubleBattle())
     {
-        aiData->reverseBattlerLogicOrder = RandomPercentage(RNG_AI_REVERSE_BATTLER_LOGIC_ORDER, GetConfig(AI_REVERSE_BATTLER_LOGIC_ORDER_CHANCE));
+        aiData->reverseBattlerLogicOrder = RandomPercentage(RNG_AI_REVERSE_BATTLER_LOGIC_ORDER, GetConfig(AI_CALCS_PLAYER_FORM_CHANGE_CHANCE));
     }
 
     if (!IsSmartBattle())

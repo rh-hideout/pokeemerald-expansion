@@ -56,9 +56,9 @@ AI_MULTI_BATTLE_TEST("Damage Calc Form Change: AI sees its own Mega form on turn
     GIVEN {
         WITH_CONFIG(AI_SHOULD_CALC_DMG_WITH_FORM_CHANGE, 1);
         AI_FLAGS(AI_FLAG_SMART_TRAINER);
-        ASSUME(GetSpeciesAbility(SPECIES_LOPUNNY, 0) == ABILITY_SCRAPPY);
-        ASSUME(GetSpeciesAbility(SPECIES_LOPUNNY, 1) == ABILITY_SCRAPPY);
-        ASSUME(GetSpeciesAbility(SPECIES_LOPUNNY, 2) == ABILITY_SCRAPPY);
+        ASSUME(GetSpeciesAbility(SPECIES_LOPUNNY_MEGA, 0) == ABILITY_SCRAPPY
+            || GetSpeciesAbility(SPECIES_LOPUNNY_MEGA, 1) == ABILITY_SCRAPPY
+            || GetSpeciesAbility(SPECIES_LOPUNNY_MEGA, 2) == ABILITY_SCRAPPY);
         PLAYER(SPECIES_GENGAR) { Speed(4); Moves(MOVE_DRAGON_RAGE, MOVE_CELEBRATE); HP(3); Defense(999); }
         PARTNER(SPECIES_LOPUNNY) { Speed(1); Moves(MOVE_FAKE_OUT, MOVE_DRAGON_RAGE); HP(40); Attack(1); Item(ITEM_LOPUNNITE); }
         OPPONENT_A(SPECIES_LOPUNNY) { Speed(2); Moves(MOVE_FAKE_OUT, MOVE_DRAGON_RAGE); HP(40); Attack(1); Item(ITEM_LOPUNNITE); }
@@ -102,6 +102,36 @@ AI_ONE_VS_TWO_BATTLE_TEST("Damage Calc Form Change: AI sees its own Mega form fo
         TURN {
             EXPECT_MOVE(opponentLeft, MOVE_FAKE_OUT, gimmick: GIMMICK_MEGA);
             EXPECT_MOVE(opponentRight, MOVE_FAKE_OUT, gimmick: GIMMICK_MEGA);
+        }
+    }
+}
+
+AI_SINGLE_BATTLE_TEST("Damage Calc Form Change: AI will see player's form change")
+{
+    enum Item item = ITEM_NONE;
+
+    PARAMETRIZE { item = ITEM_NONE; }
+    PARAMETRIZE { item = ITEM_ALTARIANITE; }
+
+    GIVEN {
+        ASSUME(GetSpeciesType(SPECIES_ALTARIA_MEGA, 0) == TYPE_FAIRY
+            || GetSpeciesType(SPECIES_ALTARIA_MEGA, 1) == TYPE_FAIRY);
+        WITH_CONFIG(AI_SHOULD_CALC_DMG_WITH_FORM_CHANGE, 1);
+        WITH_CONFIG(AI_CALCS_PLAYER_FORM_CHANGE_CHANCE, 100);
+        ASSUME(GetMoveType(MOVE_DRAGON_CLAW) == TYPE_DRAGON);
+        ASSUME(GetMoveType(MOVE_DRILL_RUN) != TYPE_DRAGON);
+        AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_TRY_TO_FAINT);
+        PLAYER(SPECIES_ALTARIA) { Item(item); };
+        OPPONENT(SPECIES_GARCHOMP) { Moves(MOVE_DRAGON_CLAW, MOVE_DRILL_RUN); }
+    } WHEN {
+        TURN {
+            if (item == ITEM_ALTARIANITE) {
+                MOVE(player, MOVE_CELEBRATE, gimmick: GIMMICK_MEGA);
+                EXPECT_MOVE(opponent, MOVE_DRILL_RUN);
+            } else {
+                MOVE(player, MOVE_CELEBRATE);
+                EXPECT_MOVE(opponent, MOVE_DRAGON_CLAW);
+            }
         }
     }
 }

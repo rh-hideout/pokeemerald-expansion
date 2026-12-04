@@ -531,18 +531,26 @@ bool32 AI_CanMoveBeBlockedByTarget(struct DamageContext *ctx)
     return CanMoveBeBlockedByTarget(ctx, GetBattleMovePriority(ctx->battlerAtk, ctx->abilities[ctx->battlerAtk], ctx->move));
 }
 
+static bool32 ShouldCalcFormChange(enum BattlerId battler, enum Gimmick gimmick)
+{
+    if (!GetConfig(AI_SHOULD_CALC_DMG_WITH_FORM_CHANGE))
+        return FALSE;
+
+    if (BattlerHasAi(battler))
+        return TRUE;
+
+    return RandomPercentage(RNG_AI_PLAYERS_FORM_CHANGE, GetConfig(AI_CALCS_PLAYER_FORM_CHANGE_CHANCE));
+}
+
 enum Gimmick AI_TryGimmick(enum BattlerId battler, enum Ability ability, enum Gimmick gimmick, bool32 *formChange)
 {
-    if (!BattlerHasAi(battler))
-        return GIMMICK_NONE;
-
     if (GetActiveGimmick(battler) != GIMMICK_NONE)
         return GIMMICK_NONE;
 
     switch (gimmick)
     {
     case GIMMICK_MEGA:
-        if (!GetConfig(AI_SHOULD_CALC_DMG_WITH_FORM_CHANGE))
+        if (!ShouldCalcFormChange(battler, gimmick))
             return GIMMICK_NONE;
         SetActiveGimmick(battler, gimmick);
         *formChange = TryBattleFormChange(battler, FORM_CHANGE_BATTLE_MEGA_EVOLUTION_ITEM, ability);
@@ -552,18 +560,22 @@ enum Gimmick AI_TryGimmick(enum BattlerId battler, enum Ability ability, enum Gi
         }
         break;
     case GIMMICK_ULTRA_BURST:
-        if (!GetConfig(AI_SHOULD_CALC_DMG_WITH_FORM_CHANGE))
+        if (!ShouldCalcFormChange(battler, gimmick))
             return GIMMICK_NONE;
         SetActiveGimmick(battler, gimmick);
         *formChange = TryBattleFormChange(battler, FORM_CHANGE_BATTLE_ULTRA_BURST, ability);
         break;
-    case GIMMICK_TERA:
+    case GIMMICK_TERA: // We always had Tera calcs so no guard here
+        if (!BattlerHasAi(battler))
+            return GIMMICK_NONE;
         if (GetMonData(GetBattlerMon(battler), MON_DATA_TERA_TYPE) == TYPE_MYSTERY)
             return GIMMICK_NONE;
         SetActiveGimmick(battler, gimmick);
         *formChange = TryBattleFormChange(battler, FORM_CHANGE_BATTLE_TERASTALLIZATION, ability);
         break;
-    case GIMMICK_DYNAMAX:
+    case GIMMICK_DYNAMAX: // We always had dynamax calcs so no guard here
+        if (!BattlerHasAi(battler))
+            return GIMMICK_NONE;
         if (GetMonData(GetBattlerMon(battler), MON_DATA_DYNAMAX_LEVEL) == BLOCK_AI_DYNAMAX)
             return GIMMICK_NONE;
         SetActiveGimmick(battler, gimmick);
