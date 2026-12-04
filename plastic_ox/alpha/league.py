@@ -71,7 +71,7 @@ def install(read, put):
     route['coord_events'] += [trigger('Summit',x,1) for x in range(13,16)]
     portal('Return',city['id'],9,35)
     portal('Summit','MAP_INDIGO_PLATEAU_HNS',12,18,BADGES)
-    trainers=[('VICTORYROAD','ACE',26,43,'FACE_LEFT',2),('RIDGE_RAIN','PEYTON',24,33,'FACE_RIGHT',4),('RIDGE_SAND','DARIUS',26,25,'FACE_LEFT',2),('RIDGE_STALL','SPENCER',9,26,'FACE_RIGHT',0),('RIDGE_OFFENSE','KELSEY',22,13,'FACE_LEFT',2),('RIDGE_BALANCE','SAGE',13,5,'FACE_RIGHT',2)]
+    trainers=[('VICTORYROAD','ACE',26,43,'FACE_LEFT',2),('RIDGE_RAIN','PEYTON',24,33,'FACE_RIGHT',4),('RIDGE_SAND','JD',26,25,'FACE_LEFT',2),('RIDGE_STALL','SPENCER',9,26,'FACE_RIGHT',0),('RIDGE_OFFENSE','KELSEY',22,13,'FACE_LEFT',2),('RIDGE_BALANCE','SAGE',13,5,'FACE_RIGHT',2)]
     # Each ridge trainer keeps their own defeat and after-battle lines.
     ROUTE_DEFEAT={'VICTORYROAD':'Fair enough. You would have walked past me anyway.','RIDGE_RAIN':'The storm passed you right by.','RIDGE_SAND':'Not a single careless switch. Impressive.','RIDGE_STALL':'You found a purpose for every turn, too.','RIDGE_OFFENSE':'My sweeper never got its free turn!','RIDGE_BALANCE':'You found it. My weakness was you.'}
     ROUTE_AFTER={'VICTORYROAD':'We got here early, liked the wind, and stayed. Five more of us up the ridge. None of them will go easy on you.',
