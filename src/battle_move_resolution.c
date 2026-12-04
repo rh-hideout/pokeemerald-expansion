@@ -2947,7 +2947,8 @@ static enum CancelerResult CancelerMoveAnimation(struct BattleCalcValues *cv)
         gBattleMovePower,
         gBattleStruct->moveDamage[cv->battlerDef],
         gBattleMons[cv->battlerAtk].friendship,
-        multiHit
+        multiHit,
+        cv->battlerDef
     );
 
     #if TESTING

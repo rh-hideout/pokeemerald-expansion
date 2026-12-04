@@ -3805,7 +3805,7 @@ BattleScript_FriskActivates::
 BattleScript_ImposterActivates::
 	call BattleScript_AbilityPopUp
 	transformdataexecution
-	playmoveanimation MOVE_TRANSFORM
+	playmoveanimation MOVE_TRANSFORM, BS_EFFECT_BATTLER, BS_SCRIPTING
 	waitanimation
 	printstring STRINGID_IMPOSTERTRANSFORM
 	waitmessage B_WAIT_TIME_LONG
