@@ -21760,9 +21760,9 @@ Bold Nature
 - Protect
 
 === TRAINER_PLASTIC_OX_RIDGE_RAIN ===
-Name: MARINA
+Name: PEYTON
 Class: Cooltrainer
-Pic: Cooltrainer F
+Pic: Cooltrainer F Blonde
 Gender: Female
 Music: Male
 Double Battle: No
@@ -21910,9 +21910,9 @@ Adamant Nature
 - Hidden Power
 
 === TRAINER_PLASTIC_OX_RIDGE_STALL ===
-Name: HELEN
+Name: SPENCER
 Class: Cooltrainer
-Pic: Cooltrainer F
+Pic: Cooltrainer F Blonde
 Gender: Female
 Music: Male
 Double Battle: No
@@ -21985,10 +21985,10 @@ Impish Nature
 - Rock Blast
 
 === TRAINER_PLASTIC_OX_RIDGE_OFFENSE ===
-Name: REX
+Name: KELSEY
 Class: Cooltrainer
-Pic: Cooltrainer M
-Gender: Male
+Pic: Cooltrainer F Blonde
+Gender: Female
 Music: Male
 Double Battle: No
 AI: Basic Trainer / Smart Switching / PP Stall Prevention
