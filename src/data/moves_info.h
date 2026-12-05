@@ -10457,6 +10457,11 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .priority = 0,
         .category = DAMAGE_CATEGORY_PHYSICAL,
         .makesContact = TRUE,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_HIT_ESCAPE,
+            .self = TRUE,
+            .timing = TIMING_EFFECT_SWITCH_USER,
+        }),
         .contestEffect = CONTEST_EFFECT_AVOID_STARTLE, //CONTEST_EFFECT_QUICKLY_GROW_BORED
         .contestCategory = CONTEST_CATEGORY_CUTE,
         .contestComboStarterId = 0,
@@ -14359,8 +14364,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .additionalEffects = ADDITIONAL_EFFECTS({
             .moveEffect = MOVE_EFFECT_RAINBOW,
             .self = TRUE,
-            .pledgeCombo = TRUE,
-            .timing = TIMING_EFFECT_THIRD_BLOCK,
+            .timing = TIMING_EFFECT_PLEDGE_COMBO,
         }),
         .battleAnimScript = gBattleAnimMove_WaterPledge,
     },
@@ -14390,8 +14394,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .contestComboMoves = {0},
         .additionalEffects = ADDITIONAL_EFFECTS({
             .moveEffect = MOVE_EFFECT_SEA_OF_FIRE,
-            .pledgeCombo = TRUE,
-            .timing = TIMING_EFFECT_THIRD_BLOCK,
+            .timing = TIMING_EFFECT_PLEDGE_COMBO,
         }),
         .battleAnimScript = gBattleAnimMove_FirePledge,
     },
@@ -14421,8 +14424,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .contestComboMoves = {0},
         .additionalEffects = ADDITIONAL_EFFECTS({
             .moveEffect = MOVE_EFFECT_SWAMP,
-            .pledgeCombo = TRUE,
-            .timing = TIMING_EFFECT_THIRD_BLOCK,
+            .timing = TIMING_EFFECT_PLEDGE_COMBO,
         }),
         .battleAnimScript = gBattleAnimMove_GrassPledge,
     },
@@ -14441,6 +14443,11 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .target = TARGET_SELECTED,
         .priority = 0,
         .category = DAMAGE_CATEGORY_SPECIAL,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_HIT_ESCAPE,
+            .self = TRUE,
+            .timing = TIMING_EFFECT_SWITCH_USER,
+        }),
         .contestEffect = CONTEST_EFFECT_AVOID_STARTLE, //CONTEST_EFFECT_QUICKLY_GROW_BORED
         .contestCategory = CONTEST_CATEGORY_COOL,
         .contestComboStarterId = 0,
@@ -20249,6 +20256,11 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .priority = 0,
         .category = DAMAGE_CATEGORY_PHYSICAL,
         .makesContact = TRUE,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_HIT_ESCAPE,
+            .self = TRUE,
+            .timing = TIMING_EFFECT_SWITCH_USER,
+        }),
         .contestEffect = CONTEST_EFFECT_AVOID_STARTLE,
         .contestCategory = CONTEST_CATEGORY_COOL,
         .contestComboStarterId = 0,

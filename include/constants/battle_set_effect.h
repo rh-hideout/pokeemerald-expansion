@@ -158,6 +158,7 @@ enum __attribute__((packed)) MoveEffect
     MOVE_EFFECT_KNOCK_OFF,
     MOVE_EFFECT_STEAL_ITEM,
     MOVE_EFFECT_FELL_STINGER,
+    MOVE_EFFECT_HIT_ESCAPE,
 
     // Max move effects happen earlier in the execution chain.
     // For example stealth rock from G-Max Stonesurge is set up before abilities but from Stone Axe after.
@@ -232,6 +233,8 @@ enum SetEffectTimings
     TIMING_EFFECT_CHARGE_TURN,
     TIMING_EFFECT_FIRST_BLOCK, // Just before Sheer Force's jump
     TIMING_EFFECT_SECOND_BLOCK, // Just after Sheer Force's jump
+    TIMING_EFFECT_PLEDGE_COMBO, // For Pledge move combos
+    TIMING_EFFECT_SWITCH_USER,
     TIMING_EFFECT_THIRD_BLOCK, // After switching effects, Pickpocket and Opportunist
 };
 

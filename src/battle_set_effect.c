@@ -4379,6 +4379,22 @@ static void HandleSetEffectFellStinger(struct BattleCalcValues *cv, struct SetEf
     BattleScriptPushAndSet(se->script, BattleScript_MoveEffectStatChange);
 }
 
+static void HandleSetEffectHitEscape(struct BattleCalcValues *cv, struct SetEffect *se)
+{
+    if ((HasAnyBattlerQueuedSwitch() && GetConfig(B_QUEUED_SWITCH_TIMINGS) < GEN_CHAMPIONS)
+     || gBattleStruct->battlerState[cv->battlerAtk].originalBattlerPartyId != PARTY_SIZE
+     || !IsBattlerAlive(cv->battlerAtk)
+     || !CanBattlerSwitch(cv->battlerAtk)
+     || NoAliveMonsForBattlerSide(cv->battlerDef))
+        return;
+
+    if (cv->onlyChecking)
+        return;
+
+    gSpecialStatuses[cv->battlerAtk].queuedSwitch = QUEUED_SWITCH_OPEN_PARTY_SCREEN;
+    BattleScriptPushAndSet(se->script, BattleScript_EffectHitEscape);
+}
+
 static void (*const sSetEffectHandlers[])(struct BattleCalcValues *cv, struct SetEffect *se) =
 {
     [MOVE_EFFECT_NONE] = HandleSetEffectNone,
@@ -4532,6 +4548,7 @@ static void (*const sSetEffectHandlers[])(struct BattleCalcValues *cv, struct Se
     [MOVE_EFFECT_KNOCK_OFF] = HandleSetEffectKnockOff,
     [MOVE_EFFECT_STEAL_ITEM] = HandleSetEffectStealItem,
     [MOVE_EFFECT_FELL_STINGER] = HandleSetEffectFellStinger,
+    [MOVE_EFFECT_HIT_ESCAPE] = HandleSetEffectHitEscape,
     [MOVE_EFFECT_SUN] = HandleSetEffectWeather,
     [MOVE_EFFECT_RAIN] = HandleSetEffectWeather,
     [MOVE_EFFECT_SANDSTORM] = HandleSetEffectWeather,
