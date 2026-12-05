@@ -1133,6 +1133,9 @@ static void HandleSetEffectRainbow(struct BattleCalcValues *cv, struct SetEffect
     if (gSideStatuses[side] & SIDE_STATUS_RAINBOW)
         return;
 
+    if (gBattleStruct->battlerState[cv->battlerAtk].originalBattlerPartyId != PARTY_SIZE) // Red Card forced attacker out
+        return;
+
     gSideStatuses[side] |= SIDE_STATUS_RAINBOW;
     gSideTimers[side].rainbowTimer = 4;
     BattleScriptPush(se->script);
@@ -1146,6 +1149,9 @@ static void HandleSetEffectSeaOfFire(struct BattleCalcValues *cv, struct SetEffe
     if (gSideStatuses[side] & SIDE_STATUS_SEA_OF_FIRE)
         return;
 
+    if (gBattleStruct->battlerState[cv->battlerAtk].originalBattlerPartyId != PARTY_SIZE) // Red Card forced attacker out
+        return;
+
     gSideStatuses[side] |= SIDE_STATUS_SEA_OF_FIRE;
     gSideTimers[side].seaOfFireTimer = 4;
     BattleScriptPush(se->script);
@@ -1156,6 +1162,9 @@ static void HandleSetEffectSwamp(struct BattleCalcValues *cv, struct SetEffect *
 {
     enum BattleSide side = GetBattlerSide(se->effectBattler);
     if (gSideStatuses[side] & SIDE_STATUS_SWAMP)
+        return;
+
+    if (gBattleStruct->battlerState[cv->battlerAtk].originalBattlerPartyId != PARTY_SIZE) // Red Card forced attacker out
         return;
 
     gSideStatuses[side] |= SIDE_STATUS_SWAMP;
@@ -4649,14 +4658,6 @@ static inline bool32 IgnoreTargetingForMoveEffect(enum MoveEffect moveEffect) //
     case MOVE_EFFECT_STEALTH_ROCK:
     case MOVE_EFFECT_SPIKES:
     case MOVE_EFFECT_STEELSURGE:
-    case MOVE_EFFECT_SUN:
-    case MOVE_EFFECT_RAIN:
-    case MOVE_EFFECT_SANDSTORM:
-    case MOVE_EFFECT_HAIL:
-    case MOVE_EFFECT_MISTY_TERRAIN:
-    case MOVE_EFFECT_GRASSY_TERRAIN:
-    case MOVE_EFFECT_ELECTRIC_TERRAIN:
-    case MOVE_EFFECT_PSYCHIC_TERRAIN:
     case MOVE_EFFECT_DEFOG:
     case MOVE_EFFECT_ION_DELUGE:
     case MOVE_EFFECT_HAZE:

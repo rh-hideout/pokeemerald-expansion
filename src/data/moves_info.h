@@ -14360,6 +14360,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
             .moveEffect = MOVE_EFFECT_RAINBOW,
             .self = TRUE,
             .pledgeCombo = TRUE,
+            .timing = TIMING_EFFECT_THIRD_BLOCK,
         }),
         .battleAnimScript = gBattleAnimMove_WaterPledge,
     },
@@ -14390,6 +14391,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .additionalEffects = ADDITIONAL_EFFECTS({
             .moveEffect = MOVE_EFFECT_SEA_OF_FIRE,
             .pledgeCombo = TRUE,
+            .timing = TIMING_EFFECT_THIRD_BLOCK,
         }),
         .battleAnimScript = gBattleAnimMove_FirePledge,
     },
@@ -14420,6 +14422,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .additionalEffects = ADDITIONAL_EFFECTS({
             .moveEffect = MOVE_EFFECT_SWAMP,
             .pledgeCombo = TRUE,
+            .timing = TIMING_EFFECT_THIRD_BLOCK,
         }),
         .battleAnimScript = gBattleAnimMove_GrassPledge,
     },
@@ -18536,6 +18539,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .additionalEffects = ADDITIONAL_EFFECTS({
             .moveEffect = MOVE_EFFECT_ION_DELUGE,
             .timing = TIMING_EFFECT_FIRST_BLOCK,
+            .self = TRUE,
         }),
         .battleAnimScript = gBattleAnimMove_PlasmaFists,
     },
@@ -18825,6 +18829,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .metronomeBanned = TRUE,
         .additionalEffects = ADDITIONAL_EFFECTS({
             .moveEffect = MOVE_EFFECT_HAZE,
+            .self = TRUE,
         }),
         .battleAnimScript = gBattleAnimMove_FreezyFrost,
     },
@@ -23183,6 +23188,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
             .moveEffect = MOVE_EFFECT_PSYCHIC_TERRAIN,
             .chance = 100,
             .timing = TIMING_EFFECT_SECOND_BLOCK,
+            .self = TRUE,
         }),
     },
     [MOVE_SINISTER_ARROW_RAID] =
@@ -23421,6 +23427,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .battleAnimScript = gBattleAnimMove_MaxFlare,
         .additionalEffects = ADDITIONAL_EFFECTS({
             .moveEffect = MOVE_EFFECT_SUN,
+            .self = TRUE,
         }),
     },
 
@@ -23463,6 +23470,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .battleAnimScript = gBattleAnimMove_MaxLightning,
         .additionalEffects = ADDITIONAL_EFFECTS({
             .moveEffect = MOVE_EFFECT_ELECTRIC_TERRAIN,
+            .self = TRUE,
         }),
     },
 
@@ -23554,6 +23562,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .battleAnimScript = gBattleAnimMove_MaxHailstorm,
         .additionalEffects = ADDITIONAL_EFFECTS({
             .moveEffect = MOVE_EFFECT_HAIL,
+            .self = TRUE,
         }),
     },
 
@@ -23597,6 +23606,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .battleAnimScript = gBattleAnimMove_MaxGeyser,
         .additionalEffects = ADDITIONAL_EFFECTS({
             .moveEffect = MOVE_EFFECT_RAIN,
+            .self = TRUE,
         }),
     },
 
@@ -23640,6 +23650,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .battleAnimScript = gBattleAnimMove_MaxStarfall,
         .additionalEffects = ADDITIONAL_EFFECTS({
             .moveEffect = MOVE_EFFECT_MISTY_TERRAIN,
+            .self = TRUE,
         }),
     },
 
@@ -23682,6 +23693,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .battleAnimScript = gBattleAnimMove_MaxMindstorm,
         .additionalEffects = ADDITIONAL_EFFECTS({
             .moveEffect = MOVE_EFFECT_PSYCHIC_TERRAIN,
+            .self = TRUE,
         }),
     },
 
@@ -23702,6 +23714,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .battleAnimScript = gBattleAnimMove_MaxRockfall,
         .additionalEffects = ADDITIONAL_EFFECTS({
             .moveEffect = MOVE_EFFECT_SANDSTORM,
+            .self = TRUE,
         }),
     },
 
@@ -23768,6 +23781,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .battleAnimScript = gBattleAnimMove_MaxOvergrowth,
         .additionalEffects = ADDITIONAL_EFFECTS({
             .moveEffect = MOVE_EFFECT_GRASSY_TERRAIN,
+            .self = TRUE,
         }),
     },
 
