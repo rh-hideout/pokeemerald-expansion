@@ -1394,9 +1394,11 @@
 	.byte \battler
 	.endm
 
-	.macro playmoveanimation move:req
+	.macro playmoveanimation move:req, attacker=BS_ATTACKER, target=BS_TARGET
 	callnative BS_PlayMoveAnimation
 	.2byte \move
+	.byte \attacker
+	.byte \target
 	.endm
 
 	.macro setluckychant failInstr:req
