@@ -232,7 +232,6 @@ struct ChooseMoveStruct
     u8 maxPP[MAX_MON_MOVES];
     enum Species species;
     enum Type monTypes[3];
-    struct ZMoveData zmove;
 };
 
 enum
