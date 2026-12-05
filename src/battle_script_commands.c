@@ -1024,14 +1024,14 @@ static void Cmd_attackanimation(void)
         if (!(moveResultFlags & MOVE_RESULT_NO_EFFECT) || moveTarget == TARGET_ALL_BATTLERS)
         {
             BtlController_EmitMoveAnimation(gBattlerAttacker,
+                                            gBattlerTarget,
                                             B_COMM_TO_CONTROLLER,
                                             gCurrentMove,
                                             gBattleScripting.animTurn,
                                             gBattleMovePower,
                                             gBattleStruct->moveDamage[gBattlerTarget],
                                             gBattleMons[gBattlerAttacker].friendship,
-                                            0,
-                                            gBattlerTarget);
+                                            0);
 #if TESTING
             gCountAllocs = TRUE;
             gSpriteAllocs = 0;
@@ -8229,15 +8229,14 @@ void BS_PlayMoveAnimation(void)
 
     BtlController_EmitMoveAnimation(
         GetBattlerForBattleScript(cmd->animAttacker),
+        GetBattlerForBattleScript(cmd->animTarget),
         B_COMM_TO_CONTROLLER,
         move,
         gBattleScripting.animTurn,
         0,
         0,
         gBattleMons[gBattlerAttacker].friendship,
-        gMultiHitCounter,
-        GetBattlerForBattleScript(cmd->animTarget)
-    );
+        gMultiHitCounter);
     MarkBattlerForControllerExec(GetBattlerForBattleScript(cmd->animAttacker));
     gBattlescriptCurrInstr = cmd->nextInstr;
 }
