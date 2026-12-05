@@ -240,6 +240,31 @@ DOUBLE_BATTLE_TEST("The base power of a combined pledge move effect is 150")
     }
 }
 
+DOUBLE_BATTLE_TEST("Combined Pledge effect doesn't activate if attacker is switched by target's Red Card")
+{
+    GIVEN {
+        ASSUME(GetItemHoldEffect(ITEM_RED_CARD) == HOLD_EFFECT_RED_CARD);
+        PLAYER(SPECIES_WOBBUFFET) { Speed(4); }
+        PLAYER(SPECIES_WYNAUT) { Speed(3); }
+        PLAYER(SPECIES_WOBBUFFET) { Speed(5); }
+        OPPONENT(SPECIES_WOBBUFFET) { Speed(8); }
+        OPPONENT(SPECIES_WYNAUT) { Speed(5); Item(ITEM_RED_CARD); }
+    } WHEN {
+        TURN { MOVE(playerLeft, MOVE_GRASS_PLEDGE, target: opponentLeft);
+               MOVE(playerRight, MOVE_WATER_PLEDGE, target: opponentRight);
+        }
+    } SCENE {
+        MESSAGE("Wobbuffet used Grass Pledge!");
+        NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_GRASS_PLEDGE, playerLeft);
+        MESSAGE("Wynaut used Water Pledge!");
+        NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_WATER_PLEDGE, playerRight);
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_GRASS_PLEDGE, playerRight);
+        HP_BAR(opponentRight);
+        ITEM_POPUP(opponentRight, ITEM_RED_CARD);
+        NOT MESSAGE("A swamp enveloped the opposing side!");
+    }
+}
+
 DOUBLE_BATTLE_TEST("Pledge moves can not be redirected by absorbing abilities")
 {
     GIVEN {
