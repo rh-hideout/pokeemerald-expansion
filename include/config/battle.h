@@ -389,6 +389,14 @@
 #define B_CATCH_SWAP_INTO_PARTY     GEN_LATEST // In Gen7+, the option to swap caught Pokémon into the party will appear, allowing you to send a different Pokémon to the Box.
 #define B_CATCH_SWAP_CHECK_HMS      TRUE       // If set to TRUE, the catch swap feature above will prevent returning Pokémon to the Box if they know HMs.
 
+// Gimmicks
+// Gimmicks are already pseudo unusable/turned off if the user doesn't explicily want to use (e.g. Mega Stones aren't available)
+// The following configs prevent any gimmick activation even if the requirements are fullfilled
+#define B_MEGA      TRUE
+#define B_Z_MOVE    TRUE
+#define B_DYNAMAX   TRUE
+#define B_TERASTAL  TRUE
+
 // Other settings
 #define B_MULTI_BATTLE_WHITEOUT         GEN_LATEST // In Gen4+, Multi Battles end when the player as well as their partner don't have any Pokémon left.
 #define B_EVOLUTION_AFTER_WHITEOUT      GEN_LATEST // In Gen6+, Pokémon that qualify for evolution after battle will evolve even if the player loses.
