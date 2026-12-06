@@ -68,7 +68,6 @@ static void BattleScriptPushAndSet(const u8 *currentScript, const u8 *effectScri
 static bool32 ShouldTryToApplyEffect(struct BattleCalcValues *cv, struct SetEffect *se);
 static inline bool32 IgnoreTargetingForMoveEffect(enum MoveEffect moveEffect);
 static bool32 DoesSubstituteBlockMoveEffectOnTarget(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum MoveEffect moveEffect);
-static bool32 IsFinalStrikeEffect(enum MoveEffect moveEffect);
 static bool32 CanAbilityShieldActivateForBattler(enum BattlerId battler);
 static void SwapStatStages(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Stat stat);
 static struct TypeBasedHalverInfo GetTypeBasedHalverInfo(enum Type type);
@@ -277,6 +276,9 @@ static void HandleSetEffectUproar(struct BattleCalcValues *cv, struct SetEffect 
 
 static void HandleSetEffectPayday(struct BattleCalcValues *cv, struct SetEffect *se)
 {
+    if (gSpecialStatuses[cv->battlerAtk].parentalBondState == PARENTAL_BOND_2ND_HIT)
+        return;
+
     if (IsOnPlayerSide(cv->battlerAtk))
     {
         u16 payday = gPaydayMoney;
@@ -4602,11 +4604,6 @@ static bool32 ShouldTryToApplyEffect(struct BattleCalcValues *cv, struct SetEffe
 {
     bool32 affectsUser = (cv->battlerAtk == se->effectBattler);
 
-    if (gSpecialStatuses[cv->battlerAtk].parentalBondState == PARENTAL_BOND_1ST_HIT
-     && IsBattlerAlive(se->effectBattler)
-     && IsFinalStrikeEffect(se->moveEffect))
-        return FALSE;
-
     if (gBattleStruct->setEffectOnAlly && !IsBattlerAlive(se->effectBattler)) // Ally wasn't alive
         return FALSE;
 
@@ -4724,22 +4721,6 @@ static bool32 DoesSubstituteBlockMoveEffectOnTarget(enum BattlerId battlerAtk, e
         return TRUE;
 
     return FALSE;
-}
-
-static bool32 IsFinalStrikeEffect(enum MoveEffect moveEffect)
-{
-    switch (moveEffect)
-    {
-    case MOVE_EFFECT_REMOVE_ARG_TYPE:
-    case MOVE_EFFECT_REMOVE_STATUS:
-    case MOVE_EFFECT_RECOIL_HP_25:
-    case MOVE_EFFECT_PREVENT_ESCAPE:
-    case MOVE_EFFECT_MEAN_LOOK:
-    case MOVE_EFFECT_WRAP:
-        return TRUE;
-    default:
-        return FALSE;
-    }
 }
 
 static bool32 CanAbilityShieldActivateForBattler(enum BattlerId battler)
