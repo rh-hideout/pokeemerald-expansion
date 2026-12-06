@@ -10997,7 +10997,8 @@ void RemoveAbilityFlags(enum BattlerId battler)
         gSpecialStatuses[battler].neutralizingGasRemoved = TRUE;
         break;
     case ABILITY_FLASH_FIRE:
-        gBattleMons[battler].volatiles.flashFireBoosted = FALSE;
+        if (GetConfig(B_FLASH_FIRE_PERSISTS) < GEN_CHAMPIONS)
+            gBattleMons[battler].volatiles.flashFireBoosted = FALSE;
         break;
     case ABILITY_VESSEL_OF_RUIN:
         gBattleMons[battler].volatiles.vesselOfRuin = FALSE;

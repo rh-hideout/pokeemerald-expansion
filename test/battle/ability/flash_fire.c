@@ -32,7 +32,7 @@ SINGLE_BATTLE_TEST("Flash Fire boosts fire type moves by 50% but no subsequent i
 DOUBLE_BATTLE_TEST("Flash Fire boost wears off upon Mega Evolution (Gen9-)")
 {
     GIVEN {
-        WITH_CONFIG(B_FLASH_FIRE_PERSISTS, GEN_LATEST);
+        WITH_CONFIG(B_FLASH_FIRE_PERSISTS, GEN_9);
         ASSUME(GetMoveType(MOVE_EMBER) == TYPE_FIRE);
         PLAYER(SPECIES_HOUNDOOM) { Ability(ABILITY_FLASH_FIRE); Item(ITEM_HOUNDOOMINITE); }
         PLAYER(SPECIES_WYNAUT);
@@ -66,5 +66,41 @@ DOUBLE_BATTLE_TEST("Flash Fire boost does not wear off upon Mega Evolution (Cham
         ANIMATION(ANIM_TYPE_MOVE, MOVE_EMBER, playerLeft);
     } THEN {
         EXPECT(playerLeft->volatiles.flashFireBoosted == TRUE);
+    }
+}
+
+SINGLE_BATTLE_TEST("Flash Fire boost wears off upon losing the Flash Fire ability (Gen9-)")
+{
+    GIVEN {
+        WITH_CONFIG(B_FLASH_FIRE_PERSISTS, GEN_9);
+        ASSUME(GetMoveType(MOVE_EMBER) == TYPE_FIRE);
+        PLAYER(SPECIES_HOUNDOOM) { Ability(ABILITY_FLASH_FIRE); }
+        OPPONENT(SPECIES_WOBBUFFET);
+    } WHEN {
+        TURN { MOVE(opponent, MOVE_EMBER); }
+        TURN { MOVE(player, MOVE_SKILL_SWAP); }
+    } SCENE {
+        ABILITY_POPUP(player, ABILITY_FLASH_FIRE);
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_SKILL_SWAP, player);
+    } THEN {
+        EXPECT(player->volatiles.flashFireBoosted == FALSE);
+    }
+}
+
+SINGLE_BATTLE_TEST("Flash Fire boost does not wear off upon losing the Flash Fire ability (Champions)")
+{
+    GIVEN {
+        WITH_CONFIG(B_FLASH_FIRE_PERSISTS, GEN_CHAMPIONS);
+        ASSUME(GetMoveType(MOVE_EMBER) == TYPE_FIRE);
+        PLAYER(SPECIES_HOUNDOOM) { Ability(ABILITY_FLASH_FIRE); }
+        OPPONENT(SPECIES_WOBBUFFET);
+    } WHEN {
+        TURN { MOVE(opponent, MOVE_EMBER); }
+        TURN { MOVE(player, MOVE_SKILL_SWAP); }
+    } SCENE {
+        ABILITY_POPUP(player, ABILITY_FLASH_FIRE);
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_SKILL_SWAP, player);
+    } THEN {
+        EXPECT(player->volatiles.flashFireBoosted == TRUE);
     }
 }
