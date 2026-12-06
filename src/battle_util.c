@@ -550,7 +550,7 @@ void HandleAction_UseMove(void)
     }
 
     SetTypeBeforeUsingMove(gChosenMove, gBattlerAttacker, GetBattlerAbility(gBattlerAttacker), GetBattlerHoldEffect(gBattlerAttacker));
-    gBattleStruct->baseMove = gCurrentMove;
+    gBattleStruct->baseMove = gBattleStruct->dynamax.baseMoves[gBattlerAttacker] = gCurrentMove;
 
     // check Z-Move used
     if (gimmick == GIMMICK_Z_MOVE

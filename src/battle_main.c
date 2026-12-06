@@ -4151,11 +4151,6 @@ static void HandleTurnActionSelectionState(void)
                             if (gBattleResources->bufferB[battler][2] & RET_GIMMICK)
                                 gBattleStruct->gimmick.toActivate |= 1u << battler;
 
-                            // Max Move check
-                            if (GetActiveGimmick(battler) == GIMMICK_DYNAMAX || IsGimmickSelected(battler, GIMMICK_DYNAMAX))
-                            {
-                                gBattleStruct->dynamax.baseMoves[battler] = GetBattlerChosenMove(battler);
-                            }
                             gBattleCommunication[battler]++;
 
                             if (gTestRunnerEnabled)
