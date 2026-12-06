@@ -372,6 +372,8 @@ void BattleSetup_StartMultiBattle(void)
     }
 
     FillPartnerParty(gPartnerTrainerId);
+    if (gSpecialVar_0x8005 & MULTI_BATTLE_CHOOSE_MONS) // Skip mons restoring(done in the script)
+        gBattleScripting.specialTrainerBattleType = 0xFF;
 
     if (gSpecialVar_0x8005 & MULTI_BATTLE_2_VS_WILD)
     {
