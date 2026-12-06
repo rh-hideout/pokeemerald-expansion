@@ -40,6 +40,21 @@ SINGLE_BATTLE_TEST("Substitute fails if the user doesn't have enough HP")
     }
 }
 
+SINGLE_BATTLE_TEST("Substitute fails for Shedinja at 1 HP")
+{
+    GIVEN {
+        PLAYER(SPECIES_SHEDINJA) { Ability(ABILITY_WONDER_GUARD); }
+        OPPONENT(SPECIES_WOBBUFFET);
+    } WHEN {
+        TURN { MOVE(player, MOVE_SUBSTITUTE); }
+    } SCENE {
+        NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_SUBSTITUTE, player);
+    } THEN {
+        EXPECT_EQ(player->hp, 1);
+        EXPECT(!player->volatiles.substitute);
+    }
+}
+
 SINGLE_BATTLE_TEST("Substitute's HP cost can trigger a berry")
 {
     GIVEN {
