@@ -819,11 +819,11 @@ static inline bool32 ShouldCalcCritDamage(struct DamageContext *ctx)
     if (GetCriticalHitOdds(critChanceIndex) == 1)
         return TRUE;
     if (critChanceIndex >= RISKY_AI_CRIT_STAGE_THRESHOLD // Not guaranteed but above Risky threshold
-        && (IsAiFlagOnBattler(ctx->battlerAtk, AI_FLAG_RISKY))
+        && IsAiFlagOnBattler(ctx->battlerAtk, AI_FLAG_RISKY)
         && GetConfig(B_CRIT_CHANCE) != GEN_1)
         return TRUE;
     if (critChanceIndex >= RISKY_AI_CRIT_THRESHOLD_GEN_1 // Not guaranteed but above Risky threshold
-        && (IsAiFlagOnBattler(ctx->battlerAtk, AI_FLAG_RISKY))
+        && IsAiFlagOnBattler(ctx->battlerAtk, AI_FLAG_RISKY)
         && GetConfig(B_CRIT_CHANCE) == GEN_1)
         return TRUE;
 
@@ -4898,7 +4898,7 @@ static enum AIScore IncreaseStatUpScoreInternal(enum BattlerId battlerAtk, enum 
 
         if (spDefRelevant || bodyPressCheck)
         {
-            if (spDefRelevant && (IsAiFlagOnBattler(battlerAtk, AI_FLAG_STALL)))
+            if (spDefRelevant && IsAiFlagOnBattler(battlerAtk, AI_FLAG_STALL))
                 tempScore += WEAK_EFFECT;
             if (stages == 1)
                 tempScore += bodyPressCheck ? DECENT_EFFECT : WEAK_EFFECT;
@@ -5051,7 +5051,7 @@ void IncreaseSleepScore(enum BattlerId battlerAtk, enum BattlerId battlerDef, en
     if (gAiLogicData->holdEffects[battlerDef] == HOLD_EFFECT_CURE_SLP || gAiLogicData->holdEffects[battlerDef] == HOLD_EFFECT_CURE_STATUS)
         return;
 
-    if ((IsAiFlagOnBattler(battlerAtk, AI_FLAG_TRY_TO_FAINT) && CanAIFaintTarget(battlerAtk, battlerDef, 0)))
+    if (IsAiFlagOnBattler(battlerAtk, AI_FLAG_TRY_TO_FAINT) && CanAIFaintTarget(battlerAtk, battlerDef, 0))
     {
         enum Move bestMoves[MAX_MON_MOVES] = {MOVE_NONE};
 

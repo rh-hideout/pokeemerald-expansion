@@ -643,7 +643,6 @@ void Ai_InitPartyStruct(void)
     bool32 isItemOmniscient = IsAiFlagOnField(AI_FLAG_ITEM_OMNISCIENCE);
     bool32 isMoveOmniscient = IsAiFlagOnField(AI_FLAG_MOVE_OMNISCIENCE);
     bool32 hasPartyKnowledge = IsAiFlagOnField(AI_FLAG_KNOW_OPPONENT_PARTY);
-
     struct Pokemon *mon;
 
     for (enum BattleTrainer trainer = B_TRAINER_PLAYER; trainer < MAX_BATTLE_TRAINERS; trainer++)
@@ -1936,9 +1935,9 @@ static s32 AI_CheckBadMove(enum BattlerId battlerAtk, enum BattlerId battlerDef,
         || gBattleMons[battlerDef].volatiles.infatuation
         || gBattleMons[battlerDef].volatiles.confusionTimer > 0)
             ADJUST_SCORE(-1);
-        if ((incomingMove == MOVE_NONE || GetBattleMoveCategory(incomingMove) == DAMAGE_CATEGORY_STATUS
-          || DoesSubstituteBlockMove(battlerAtk, GetPartnerBattler(battlerDef), incomingMove))
-          && !(incomingMove == MOVE_NONE && IsAiFlagOnBattler(battlerAtk, AI_FLAG_RISKY))) // Let Risky AI predict blindly based on stats
+        if ((incomingMove == MOVE_NONE && IsAiFlagOnBattler(battlerAtk, AI_FLAG_RISKY)) // Let Risky AI predict blindly based on stats
+         || GetBattleMoveCategory(incomingMove) == DAMAGE_CATEGORY_STATUS
+         || DoesSubstituteBlockMove(battlerAtk, GetPartnerBattler(battlerDef), incomingMove))
             ADJUST_SCORE(-10);
         break;
     case EFFECT_ROAR:
