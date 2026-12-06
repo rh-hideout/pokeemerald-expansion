@@ -308,7 +308,7 @@ static enum CancelerResult CancelerFocus(struct BattleCalcValues *cv)
     // In Gens 5-6, only check if the chosen move is Focus Punch.
     // In Gens 7+, check if chose and is using Focus Punch.
     if ((gProtectStructs[cv->battlerAtk].physicalDmg || gProtectStructs[cv->battlerAtk].specialDmg)
-     && (focusPunchFailureConfig < GEN_5 || GetMoveEffect(gChosenMoveByBattler[cv->battlerAtk]) == EFFECT_FOCUS_PUNCH)
+     && (focusPunchFailureConfig < GEN_5 || GetMoveEffect(GetBattlerChosenMove(cv->battlerAtk)) == EFFECT_FOCUS_PUNCH)
      && (focusPunchFailureConfig == GEN_5 || focusPunchFailureConfig == GEN_6 || cv->moveEffect == EFFECT_FOCUS_PUNCH)
      && !gProtectStructs[cv->battlerAtk].survivedOHKO)
     {
@@ -1499,8 +1499,8 @@ static enum CancelerResult CancelerMoveEffectFailureTarget(struct BattleCalcValu
             s32 prio = GetChosenMovePriority(battlerDef, GetBattlerAbility(battlerDef));
             if (prio < 1 || prio > 3 // Fails if priority is less than 1 or greater than 3, if target already moved, or if using a status
              || HasBattlerActedThisTurn(battlerDef)
-             || gChosenMoveByBattler[battlerDef] == MOVE_NONE
-             || IsBattleMoveStatus(gChosenMoveByBattler[battlerDef]))
+             || GetBattlerChosenMove(battlerDef) == MOVE_NONE
+             || IsBattleMoveStatus(GetBattlerChosenMove(battlerDef)))
             {
                 battleScript = BattleScript_ButItFailed;
             }
@@ -5322,7 +5322,7 @@ static enum MoveEndResult MoveEndShellTrap(struct BattleCalcValues *cv)
             continue;
 
         // Set ShellTrap to activate after the attacker's turn if target was hit by a physical move.
-        if (GetMoveEffect(gChosenMoveByBattler[battlerDef]) == EFFECT_SHELL_TRAP
+        if (GetMoveEffect(GetBattlerChosenMove(battlerDef)) == EFFECT_SHELL_TRAP
          && IsBattleMovePhysical(cv->move)
          && IsBattlerTurnDamaged(battlerDef, EXCLUDING_SUBSTITUTES)
          && gProtectStructs[battlerDef].physicalBattlerId == cv->battlerAtk)
@@ -6779,7 +6779,7 @@ static inline bool32 IsBattlerUsingBeakBlast(enum BattlerId battler)
 {
     if (gChosenActionByBattler[battler] != B_ACTION_USE_MOVE)
         return FALSE;
-    if (GetMoveEffect(gChosenMoveByBattler[battler]) != EFFECT_BEAK_BLAST)
+    if (GetMoveEffect(GetBattlerChosenMove(battler)) != EFFECT_BEAK_BLAST)
         return FALSE;
     return !HasBattlerActedThisTurn(battler);
 }
