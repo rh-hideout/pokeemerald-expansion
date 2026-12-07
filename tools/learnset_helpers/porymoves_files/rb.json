@@ -41,20 +41,20 @@
     "PreEvoMoves": [],
     "TMMoves": [
       "MOVE_SWORDS_DANCE",
-      "MOVE_TOXIC",
+      "MOVE_CUT",
       "MOVE_BODY_SLAM",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
-      "MOVE_RAGE",
       "MOVE_MEGA_DRAIN",
       "MOVE_SOLAR_BEAM",
+      "MOVE_TOXIC",
+      "MOVE_RAGE",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
       "MOVE_REFLECT",
       "MOVE_BIDE",
       "MOVE_REST",
-      "MOVE_SUBSTITUTE",
-      "MOVE_CUT"
+      "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
     "TutorMoves": []
@@ -105,20 +105,20 @@
     "PreEvoMoves": [],
     "TMMoves": [
       "MOVE_SWORDS_DANCE",
-      "MOVE_TOXIC",
+      "MOVE_CUT",
       "MOVE_BODY_SLAM",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
-      "MOVE_RAGE",
       "MOVE_MEGA_DRAIN",
       "MOVE_SOLAR_BEAM",
+      "MOVE_TOXIC",
+      "MOVE_RAGE",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
       "MOVE_REFLECT",
       "MOVE_BIDE",
       "MOVE_REST",
-      "MOVE_SUBSTITUTE",
-      "MOVE_CUT"
+      "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
     "TutorMoves": []
@@ -173,21 +173,21 @@
     "PreEvoMoves": [],
     "TMMoves": [
       "MOVE_SWORDS_DANCE",
-      "MOVE_TOXIC",
+      "MOVE_CUT",
       "MOVE_BODY_SLAM",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
       "MOVE_HYPER_BEAM",
-      "MOVE_RAGE",
       "MOVE_MEGA_DRAIN",
       "MOVE_SOLAR_BEAM",
+      "MOVE_TOXIC",
+      "MOVE_RAGE",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
       "MOVE_REFLECT",
       "MOVE_BIDE",
       "MOVE_REST",
-      "MOVE_SUBSTITUTE",
-      "MOVE_CUT"
+      "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
     "TutorMoves": []
@@ -231,17 +231,19 @@
     "TMMoves": [
       "MOVE_MEGA_PUNCH",
       "MOVE_SWORDS_DANCE",
+      "MOVE_CUT",
       "MOVE_MEGA_KICK",
-      "MOVE_TOXIC",
       "MOVE_BODY_SLAM",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
       "MOVE_SUBMISSION",
       "MOVE_COUNTER",
       "MOVE_SEISMIC_TOSS",
-      "MOVE_RAGE",
+      "MOVE_STRENGTH",
       "MOVE_DRAGON_RAGE",
       "MOVE_DIG",
+      "MOVE_TOXIC",
+      "MOVE_RAGE",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
       "MOVE_REFLECT",
@@ -250,9 +252,7 @@
       "MOVE_SWIFT",
       "MOVE_SKULL_BASH",
       "MOVE_REST",
-      "MOVE_SUBSTITUTE",
-      "MOVE_CUT",
-      "MOVE_STRENGTH"
+      "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
     "TutorMoves": []
@@ -300,17 +300,19 @@
     "TMMoves": [
       "MOVE_MEGA_PUNCH",
       "MOVE_SWORDS_DANCE",
+      "MOVE_CUT",
       "MOVE_MEGA_KICK",
-      "MOVE_TOXIC",
       "MOVE_BODY_SLAM",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
       "MOVE_SUBMISSION",
       "MOVE_COUNTER",
       "MOVE_SEISMIC_TOSS",
-      "MOVE_RAGE",
+      "MOVE_STRENGTH",
       "MOVE_DRAGON_RAGE",
       "MOVE_DIG",
+      "MOVE_TOXIC",
+      "MOVE_RAGE",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
       "MOVE_REFLECT",
@@ -319,9 +321,7 @@
       "MOVE_SWIFT",
       "MOVE_SKULL_BASH",
       "MOVE_REST",
-      "MOVE_SUBSTITUTE",
-      "MOVE_CUT",
-      "MOVE_STRENGTH"
+      "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
     "TutorMoves": []
@@ -373,8 +373,8 @@
     "TMMoves": [
       "MOVE_MEGA_PUNCH",
       "MOVE_SWORDS_DANCE",
+      "MOVE_CUT",
       "MOVE_MEGA_KICK",
-      "MOVE_TOXIC",
       "MOVE_BODY_SLAM",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
@@ -382,11 +382,13 @@
       "MOVE_SUBMISSION",
       "MOVE_COUNTER",
       "MOVE_SEISMIC_TOSS",
-      "MOVE_RAGE",
+      "MOVE_STRENGTH",
       "MOVE_DRAGON_RAGE",
       "MOVE_EARTHQUAKE",
       "MOVE_FISSURE",
       "MOVE_DIG",
+      "MOVE_TOXIC",
+      "MOVE_RAGE",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
       "MOVE_REFLECT",
@@ -395,10 +397,7 @@
       "MOVE_SWIFT",
       "MOVE_SKULL_BASH",
       "MOVE_REST",
-      "MOVE_SUBSTITUTE",
-      "MOVE_CUT",
-      "MOVE_FLY",
-      "MOVE_STRENGTH"
+      "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
     "TutorMoves": []
@@ -442,28 +441,28 @@
     "TMMoves": [
       "MOVE_MEGA_PUNCH",
       "MOVE_MEGA_KICK",
-      "MOVE_TOXIC",
       "MOVE_BODY_SLAM",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
-      "MOVE_BUBBLE_BEAM",
       "MOVE_WATER_GUN",
+      "MOVE_SURF",
       "MOVE_ICE_BEAM",
       "MOVE_BLIZZARD",
+      "MOVE_BUBBLE_BEAM",
       "MOVE_SUBMISSION",
       "MOVE_COUNTER",
       "MOVE_SEISMIC_TOSS",
-      "MOVE_RAGE",
+      "MOVE_STRENGTH",
       "MOVE_DIG",
+      "MOVE_TOXIC",
+      "MOVE_RAGE",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
       "MOVE_REFLECT",
       "MOVE_BIDE",
       "MOVE_SKULL_BASH",
       "MOVE_REST",
-      "MOVE_SUBSTITUTE",
-      "MOVE_SURF",
-      "MOVE_STRENGTH"
+      "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
     "TutorMoves": []
@@ -511,28 +510,28 @@
     "TMMoves": [
       "MOVE_MEGA_PUNCH",
       "MOVE_MEGA_KICK",
-      "MOVE_TOXIC",
       "MOVE_BODY_SLAM",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
-      "MOVE_BUBBLE_BEAM",
       "MOVE_WATER_GUN",
+      "MOVE_SURF",
       "MOVE_ICE_BEAM",
       "MOVE_BLIZZARD",
+      "MOVE_BUBBLE_BEAM",
       "MOVE_SUBMISSION",
       "MOVE_COUNTER",
       "MOVE_SEISMIC_TOSS",
-      "MOVE_RAGE",
+      "MOVE_STRENGTH",
       "MOVE_DIG",
+      "MOVE_TOXIC",
+      "MOVE_RAGE",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
       "MOVE_REFLECT",
       "MOVE_BIDE",
       "MOVE_SKULL_BASH",
       "MOVE_REST",
-      "MOVE_SUBSTITUTE",
-      "MOVE_SURF",
-      "MOVE_STRENGTH"
+      "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
     "TutorMoves": []
@@ -584,31 +583,31 @@
     "TMMoves": [
       "MOVE_MEGA_PUNCH",
       "MOVE_MEGA_KICK",
-      "MOVE_TOXIC",
       "MOVE_BODY_SLAM",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
-      "MOVE_BUBBLE_BEAM",
       "MOVE_WATER_GUN",
+      "MOVE_SURF",
       "MOVE_ICE_BEAM",
       "MOVE_BLIZZARD",
+      "MOVE_BUBBLE_BEAM",
       "MOVE_HYPER_BEAM",
       "MOVE_SUBMISSION",
       "MOVE_COUNTER",
       "MOVE_SEISMIC_TOSS",
-      "MOVE_RAGE",
+      "MOVE_STRENGTH",
       "MOVE_EARTHQUAKE",
       "MOVE_FISSURE",
       "MOVE_DIG",
+      "MOVE_TOXIC",
+      "MOVE_RAGE",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
       "MOVE_REFLECT",
       "MOVE_BIDE",
       "MOVE_SKULL_BASH",
       "MOVE_REST",
-      "MOVE_SUBSTITUTE",
-      "MOVE_SURF",
-      "MOVE_STRENGTH"
+      "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
     "TutorMoves": []
@@ -634,15 +633,11 @@
       {
         "Level": 1,
         "Move": "MOVE_HARDEN"
-      },
-      {
-        "Level": 7,
-        "Move": "MOVE_HARDEN"
       }
     ],
     "PreEvoMoves": [
-      "MOVE_STRING_SHOT",
-      "MOVE_TACKLE"
+      "MOVE_TACKLE",
+      "MOVE_STRING_SHOT"
     ],
     "TMMoves": [],
     "EggMoves": [],
@@ -655,64 +650,59 @@
         "Move": "MOVE_CONFUSION"
       },
       {
-        "Level": 10,
+        "Level": 12,
         "Move": "MOVE_CONFUSION"
       },
       {
-        "Level": 13,
+        "Level": 15,
         "Move": "MOVE_POISON_POWDER"
       },
       {
-        "Level": 14,
+        "Level": 16,
         "Move": "MOVE_STUN_SPORE"
       },
       {
-        "Level": 15,
+        "Level": 17,
         "Move": "MOVE_SLEEP_POWDER"
       },
       {
-        "Level": 18,
+        "Level": 21,
         "Move": "MOVE_SUPERSONIC"
       },
       {
-        "Level": 23,
+        "Level": 26,
         "Move": "MOVE_WHIRLWIND"
       },
       {
-        "Level": 28,
-        "Move": "MOVE_GUST"
-      },
-      {
-        "Level": 34,
+        "Level": 32,
         "Move": "MOVE_PSYBEAM"
       }
     ],
     "PreEvoMoves": [
       "MOVE_HARDEN",
-      "MOVE_STRING_SHOT",
-      "MOVE_TACKLE"
+      "MOVE_TACKLE",
+      "MOVE_STRING_SHOT"
     ],
     "TMMoves": [
       "MOVE_RAZOR_WIND",
       "MOVE_WHIRLWIND",
-      "MOVE_TOXIC",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
       "MOVE_HYPER_BEAM",
-      "MOVE_RAGE",
       "MOVE_MEGA_DRAIN",
       "MOVE_SOLAR_BEAM",
+      "MOVE_TOXIC",
       "MOVE_PSYCHIC",
+      "MOVE_RAGE",
       "MOVE_TELEPORT",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
       "MOVE_REFLECT",
       "MOVE_BIDE",
       "MOVE_SWIFT",
-      "MOVE_REST",
       "MOVE_PSYWAVE",
-      "MOVE_SUBSTITUTE",
-      "MOVE_FLASH"
+      "MOVE_REST",
+      "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
     "TutorMoves": []
@@ -786,12 +776,13 @@
     ],
     "TMMoves": [
       "MOVE_SWORDS_DANCE",
-      "MOVE_TOXIC",
+      "MOVE_CUT",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
       "MOVE_HYPER_BEAM",
-      "MOVE_RAGE",
       "MOVE_MEGA_DRAIN",
+      "MOVE_TOXIC",
+      "MOVE_RAGE",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
       "MOVE_REFLECT",
@@ -799,8 +790,7 @@
       "MOVE_SWIFT",
       "MOVE_SKULL_BASH",
       "MOVE_REST",
-      "MOVE_SUBSTITUTE",
-      "MOVE_CUT"
+      "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
     "TutorMoves": []
@@ -840,9 +830,10 @@
     "TMMoves": [
       "MOVE_RAZOR_WIND",
       "MOVE_WHIRLWIND",
-      "MOVE_TOXIC",
+      "MOVE_FLY",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
+      "MOVE_TOXIC",
       "MOVE_RAGE",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
@@ -851,8 +842,7 @@
       "MOVE_SWIFT",
       "MOVE_SKY_ATTACK",
       "MOVE_REST",
-      "MOVE_SUBSTITUTE",
-      "MOVE_FLY"
+      "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
     "TutorMoves": []
@@ -896,9 +886,10 @@
     "TMMoves": [
       "MOVE_RAZOR_WIND",
       "MOVE_WHIRLWIND",
-      "MOVE_TOXIC",
+      "MOVE_FLY",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
+      "MOVE_TOXIC",
       "MOVE_RAGE",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
@@ -907,8 +898,7 @@
       "MOVE_SWIFT",
       "MOVE_SKY_ATTACK",
       "MOVE_REST",
-      "MOVE_SUBSTITUTE",
-      "MOVE_FLY"
+      "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
     "TutorMoves": []
@@ -956,10 +946,11 @@
     "TMMoves": [
       "MOVE_RAZOR_WIND",
       "MOVE_WHIRLWIND",
-      "MOVE_TOXIC",
+      "MOVE_FLY",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
       "MOVE_HYPER_BEAM",
+      "MOVE_TOXIC",
       "MOVE_RAGE",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
@@ -968,8 +959,7 @@
       "MOVE_SWIFT",
       "MOVE_SKY_ATTACK",
       "MOVE_REST",
-      "MOVE_SUBSTITUTE",
-      "MOVE_FLY"
+      "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
     "TutorMoves": []
@@ -1003,17 +993,17 @@
     ],
     "PreEvoMoves": [],
     "TMMoves": [
-      "MOVE_TOXIC",
       "MOVE_BODY_SLAM",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
-      "MOVE_BUBBLE_BEAM",
       "MOVE_WATER_GUN",
       "MOVE_BLIZZARD",
-      "MOVE_RAGE",
+      "MOVE_BUBBLE_BEAM",
       "MOVE_THUNDERBOLT",
       "MOVE_THUNDER",
       "MOVE_DIG",
+      "MOVE_TOXIC",
+      "MOVE_RAGE",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
       "MOVE_BIDE",
@@ -1058,19 +1048,19 @@
     ],
     "PreEvoMoves": [],
     "TMMoves": [
-      "MOVE_TOXIC",
       "MOVE_BODY_SLAM",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
-      "MOVE_BUBBLE_BEAM",
       "MOVE_WATER_GUN",
       "MOVE_ICE_BEAM",
       "MOVE_BLIZZARD",
+      "MOVE_BUBBLE_BEAM",
       "MOVE_HYPER_BEAM",
-      "MOVE_RAGE",
       "MOVE_THUNDERBOLT",
       "MOVE_THUNDER",
       "MOVE_DIG",
+      "MOVE_TOXIC",
+      "MOVE_RAGE",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
       "MOVE_BIDE",
@@ -1117,9 +1107,10 @@
     "TMMoves": [
       "MOVE_RAZOR_WIND",
       "MOVE_WHIRLWIND",
-      "MOVE_TOXIC",
+      "MOVE_FLY",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
+      "MOVE_TOXIC",
       "MOVE_RAGE",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
@@ -1127,8 +1118,7 @@
       "MOVE_SWIFT",
       "MOVE_SKY_ATTACK",
       "MOVE_REST",
-      "MOVE_SUBSTITUTE",
-      "MOVE_FLY"
+      "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
     "TutorMoves": []
@@ -1172,10 +1162,11 @@
     "TMMoves": [
       "MOVE_RAZOR_WIND",
       "MOVE_WHIRLWIND",
-      "MOVE_TOXIC",
+      "MOVE_FLY",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
       "MOVE_HYPER_BEAM",
+      "MOVE_TOXIC",
       "MOVE_RAGE",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
@@ -1183,8 +1174,7 @@
       "MOVE_SWIFT",
       "MOVE_SKY_ATTACK",
       "MOVE_REST",
-      "MOVE_SUBSTITUTE",
-      "MOVE_FLY"
+      "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
     "TutorMoves": []
@@ -1222,23 +1212,23 @@
     ],
     "PreEvoMoves": [],
     "TMMoves": [
-      "MOVE_TOXIC",
       "MOVE_BODY_SLAM",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
-      "MOVE_RAGE",
+      "MOVE_STRENGTH",
       "MOVE_MEGA_DRAIN",
       "MOVE_EARTHQUAKE",
       "MOVE_FISSURE",
       "MOVE_DIG",
+      "MOVE_TOXIC",
+      "MOVE_RAGE",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
       "MOVE_BIDE",
       "MOVE_SKULL_BASH",
       "MOVE_REST",
       "MOVE_ROCK_SLIDE",
-      "MOVE_SUBSTITUTE",
-      "MOVE_STRENGTH"
+      "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
     "TutorMoves": []
@@ -1280,24 +1270,24 @@
     ],
     "PreEvoMoves": [],
     "TMMoves": [
-      "MOVE_TOXIC",
       "MOVE_BODY_SLAM",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
       "MOVE_HYPER_BEAM",
-      "MOVE_RAGE",
+      "MOVE_STRENGTH",
       "MOVE_MEGA_DRAIN",
       "MOVE_EARTHQUAKE",
       "MOVE_FISSURE",
       "MOVE_DIG",
+      "MOVE_TOXIC",
+      "MOVE_RAGE",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
       "MOVE_BIDE",
       "MOVE_SKULL_BASH",
       "MOVE_REST",
       "MOVE_ROCK_SLIDE",
-      "MOVE_SUBSTITUTE",
-      "MOVE_STRENGTH"
+      "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
     "TutorMoves": []
@@ -1313,66 +1303,50 @@
         "Move": "MOVE_GROWL"
       },
       {
-        "Level": 6,
-        "Move": "MOVE_TAIL_WHIP"
-      },
-      {
-        "Level": 8,
+        "Level": 9,
         "Move": "MOVE_THUNDER_WAVE"
       },
       {
-        "Level": 11,
+        "Level": 16,
         "Move": "MOVE_QUICK_ATTACK"
       },
       {
-        "Level": 15,
-        "Move": "MOVE_DOUBLE_TEAM"
-      },
-      {
-        "Level": 20,
-        "Move": "MOVE_SLAM"
-      },
-      {
         "Level": 26,
-        "Move": "MOVE_THUNDERBOLT"
+        "Move": "MOVE_SWIFT"
       },
       {
         "Level": 33,
         "Move": "MOVE_AGILITY"
       },
       {
-        "Level": 41,
+        "Level": 43,
         "Move": "MOVE_THUNDER"
-      },
-      {
-        "Level": 50,
-        "Move": "MOVE_LIGHT_SCREEN"
       }
     ],
     "PreEvoMoves": [],
     "TMMoves": [
       "MOVE_MEGA_PUNCH",
+      "MOVE_PAY_DAY",
       "MOVE_MEGA_KICK",
-      "MOVE_TOXIC",
       "MOVE_BODY_SLAM",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
-      "MOVE_PAY_DAY",
       "MOVE_SUBMISSION",
       "MOVE_SEISMIC_TOSS",
-      "MOVE_RAGE",
       "MOVE_THUNDERBOLT",
+      "MOVE_THUNDER_WAVE",
       "MOVE_THUNDER",
+      "MOVE_TOXIC",
+      "MOVE_RAGE",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
       "MOVE_REFLECT",
       "MOVE_BIDE",
       "MOVE_SWIFT",
       "MOVE_SKULL_BASH",
+      "MOVE_FLASH",
       "MOVE_REST",
-      "MOVE_THUNDER_WAVE",
-      "MOVE_SUBSTITUTE",
-      "MOVE_FLASH"
+      "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
     "TutorMoves": []
@@ -1393,39 +1367,33 @@
       }
     ],
     "PreEvoMoves": [
-      "MOVE_AGILITY",
-      "MOVE_DOUBLE_TEAM",
-      "MOVE_LIGHT_SCREEN",
       "MOVE_QUICK_ATTACK",
-      "MOVE_SLAM",
-      "MOVE_TAIL_WHIP",
-      "MOVE_THUNDER",
-      "MOVE_THUNDERBOLT"
+      "MOVE_AGILITY"
     ],
     "TMMoves": [
       "MOVE_MEGA_PUNCH",
+      "MOVE_PAY_DAY",
       "MOVE_MEGA_KICK",
-      "MOVE_TOXIC",
       "MOVE_BODY_SLAM",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
       "MOVE_HYPER_BEAM",
-      "MOVE_PAY_DAY",
       "MOVE_SUBMISSION",
       "MOVE_SEISMIC_TOSS",
-      "MOVE_RAGE",
       "MOVE_THUNDERBOLT",
+      "MOVE_THUNDER_WAVE",
       "MOVE_THUNDER",
+      "MOVE_TOXIC",
+      "MOVE_RAGE",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
       "MOVE_REFLECT",
       "MOVE_BIDE",
       "MOVE_SWIFT",
       "MOVE_SKULL_BASH",
+      "MOVE_FLASH",
       "MOVE_REST",
-      "MOVE_THUNDER_WAVE",
-      "MOVE_SUBSTITUTE",
-      "MOVE_FLASH"
+      "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
     "TutorMoves": []
@@ -1460,16 +1428,18 @@
     "PreEvoMoves": [],
     "TMMoves": [
       "MOVE_SWORDS_DANCE",
-      "MOVE_TOXIC",
+      "MOVE_CUT",
       "MOVE_BODY_SLAM",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
       "MOVE_SUBMISSION",
       "MOVE_SEISMIC_TOSS",
-      "MOVE_RAGE",
+      "MOVE_STRENGTH",
       "MOVE_EARTHQUAKE",
       "MOVE_FISSURE",
       "MOVE_DIG",
+      "MOVE_TOXIC",
+      "MOVE_RAGE",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
       "MOVE_BIDE",
@@ -1477,9 +1447,7 @@
       "MOVE_SKULL_BASH",
       "MOVE_REST",
       "MOVE_ROCK_SLIDE",
-      "MOVE_SUBSTITUTE",
-      "MOVE_CUT",
-      "MOVE_STRENGTH"
+      "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
     "TutorMoves": []
@@ -1518,17 +1486,19 @@
     "PreEvoMoves": [],
     "TMMoves": [
       "MOVE_SWORDS_DANCE",
-      "MOVE_TOXIC",
+      "MOVE_CUT",
       "MOVE_BODY_SLAM",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
       "MOVE_HYPER_BEAM",
       "MOVE_SUBMISSION",
       "MOVE_SEISMIC_TOSS",
-      "MOVE_RAGE",
+      "MOVE_STRENGTH",
       "MOVE_EARTHQUAKE",
       "MOVE_FISSURE",
       "MOVE_DIG",
+      "MOVE_TOXIC",
+      "MOVE_RAGE",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
       "MOVE_BIDE",
@@ -1536,9 +1506,7 @@
       "MOVE_SKULL_BASH",
       "MOVE_REST",
       "MOVE_ROCK_SLIDE",
-      "MOVE_SUBSTITUTE",
-      "MOVE_CUT",
-      "MOVE_STRENGTH"
+      "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
     "TutorMoves": []
@@ -1558,36 +1526,36 @@
         "Move": "MOVE_SCRATCH"
       },
       {
-        "Level": 12,
-        "Move": "MOVE_DOUBLE_KICK"
-      },
-      {
-        "Level": 17,
+        "Level": 14,
         "Move": "MOVE_POISON_STING"
       },
       {
-        "Level": 23,
+        "Level": 21,
         "Move": "MOVE_TAIL_WHIP"
       },
       {
-        "Level": 30,
+        "Level": 29,
         "Move": "MOVE_BITE"
       },
       {
-        "Level": 38,
+        "Level": 36,
         "Move": "MOVE_FURY_SWIPES"
+      },
+      {
+        "Level": 43,
+        "Move": "MOVE_DOUBLE_KICK"
       }
     ],
     "PreEvoMoves": [],
     "TMMoves": [
-      "MOVE_TOXIC",
       "MOVE_BODY_SLAM",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
       "MOVE_BLIZZARD",
-      "MOVE_RAGE",
       "MOVE_THUNDERBOLT",
       "MOVE_THUNDER",
+      "MOVE_TOXIC",
+      "MOVE_RAGE",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
       "MOVE_REFLECT",
@@ -1618,40 +1586,40 @@
         "Move": "MOVE_SCRATCH"
       },
       {
-        "Level": 12,
-        "Move": "MOVE_DOUBLE_KICK"
-      },
-      {
-        "Level": 19,
+        "Level": 14,
         "Move": "MOVE_POISON_STING"
       },
       {
-        "Level": 27,
+        "Level": 23,
         "Move": "MOVE_TAIL_WHIP"
       },
       {
-        "Level": 36,
+        "Level": 32,
         "Move": "MOVE_BITE"
       },
       {
-        "Level": 46,
+        "Level": 41,
         "Move": "MOVE_FURY_SWIPES"
+      },
+      {
+        "Level": 50,
+        "Move": "MOVE_DOUBLE_KICK"
       }
     ],
     "PreEvoMoves": [],
     "TMMoves": [
-      "MOVE_TOXIC",
       "MOVE_HORN_DRILL",
       "MOVE_BODY_SLAM",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
-      "MOVE_BUBBLE_BEAM",
       "MOVE_WATER_GUN",
       "MOVE_ICE_BEAM",
       "MOVE_BLIZZARD",
-      "MOVE_RAGE",
+      "MOVE_BUBBLE_BEAM",
       "MOVE_THUNDERBOLT",
       "MOVE_THUNDER",
+      "MOVE_TOXIC",
+      "MOVE_RAGE",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
       "MOVE_REFLECT",
@@ -1686,8 +1654,8 @@
         "Move": "MOVE_SCRATCH"
       },
       {
-        "Level": 12,
-        "Move": "MOVE_DOUBLE_KICK"
+        "Level": 14,
+        "Move": "MOVE_POISON_STING"
       },
       {
         "Level": 23,
@@ -1695,33 +1663,35 @@
       }
     ],
     "PreEvoMoves": [
+      "MOVE_GROWL",
       "MOVE_BITE",
       "MOVE_FURY_SWIPES",
-      "MOVE_GROWL",
-      "MOVE_POISON_STING"
+      "MOVE_DOUBLE_KICK"
     ],
     "TMMoves": [
       "MOVE_MEGA_PUNCH",
+      "MOVE_PAY_DAY",
       "MOVE_MEGA_KICK",
-      "MOVE_TOXIC",
       "MOVE_HORN_DRILL",
       "MOVE_BODY_SLAM",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
-      "MOVE_BUBBLE_BEAM",
       "MOVE_WATER_GUN",
+      "MOVE_SURF",
       "MOVE_ICE_BEAM",
       "MOVE_BLIZZARD",
+      "MOVE_BUBBLE_BEAM",
       "MOVE_HYPER_BEAM",
-      "MOVE_PAY_DAY",
       "MOVE_SUBMISSION",
       "MOVE_COUNTER",
       "MOVE_SEISMIC_TOSS",
-      "MOVE_RAGE",
+      "MOVE_STRENGTH",
       "MOVE_THUNDERBOLT",
       "MOVE_THUNDER",
       "MOVE_EARTHQUAKE",
       "MOVE_FISSURE",
+      "MOVE_TOXIC",
+      "MOVE_RAGE",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
       "MOVE_REFLECT",
@@ -1730,9 +1700,7 @@
       "MOVE_SKULL_BASH",
       "MOVE_REST",
       "MOVE_ROCK_SLIDE",
-      "MOVE_SUBSTITUTE",
-      "MOVE_SURF",
-      "MOVE_STRENGTH"
+      "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
     "TutorMoves": []
@@ -1752,37 +1720,37 @@
         "Move": "MOVE_HORN_ATTACK"
       },
       {
-        "Level": 12,
-        "Move": "MOVE_DOUBLE_KICK"
-      },
-      {
-        "Level": 17,
+        "Level": 14,
         "Move": "MOVE_POISON_STING"
       },
       {
-        "Level": 23,
+        "Level": 21,
         "Move": "MOVE_FOCUS_ENERGY"
       },
       {
-        "Level": 30,
+        "Level": 29,
         "Move": "MOVE_FURY_ATTACK"
       },
       {
-        "Level": 38,
+        "Level": 36,
         "Move": "MOVE_HORN_DRILL"
+      },
+      {
+        "Level": 43,
+        "Move": "MOVE_DOUBLE_KICK"
       }
     ],
     "PreEvoMoves": [],
     "TMMoves": [
-      "MOVE_TOXIC",
       "MOVE_HORN_DRILL",
       "MOVE_BODY_SLAM",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
       "MOVE_BLIZZARD",
-      "MOVE_RAGE",
       "MOVE_THUNDERBOLT",
       "MOVE_THUNDER",
+      "MOVE_TOXIC",
+      "MOVE_RAGE",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
       "MOVE_REFLECT",
@@ -1813,40 +1781,40 @@
         "Move": "MOVE_HORN_ATTACK"
       },
       {
-        "Level": 12,
-        "Move": "MOVE_DOUBLE_KICK"
-      },
-      {
-        "Level": 19,
+        "Level": 14,
         "Move": "MOVE_POISON_STING"
       },
       {
-        "Level": 27,
+        "Level": 23,
         "Move": "MOVE_FOCUS_ENERGY"
       },
       {
-        "Level": 36,
+        "Level": 32,
         "Move": "MOVE_FURY_ATTACK"
       },
       {
-        "Level": 46,
+        "Level": 41,
         "Move": "MOVE_HORN_DRILL"
+      },
+      {
+        "Level": 50,
+        "Move": "MOVE_DOUBLE_KICK"
       }
     ],
     "PreEvoMoves": [],
     "TMMoves": [
-      "MOVE_TOXIC",
       "MOVE_HORN_DRILL",
       "MOVE_BODY_SLAM",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
-      "MOVE_BUBBLE_BEAM",
       "MOVE_WATER_GUN",
       "MOVE_ICE_BEAM",
       "MOVE_BLIZZARD",
-      "MOVE_RAGE",
+      "MOVE_BUBBLE_BEAM",
       "MOVE_THUNDERBOLT",
       "MOVE_THUNDER",
+      "MOVE_TOXIC",
+      "MOVE_RAGE",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
       "MOVE_REFLECT",
@@ -1881,8 +1849,8 @@
         "Move": "MOVE_HORN_ATTACK"
       },
       {
-        "Level": 12,
-        "Move": "MOVE_DOUBLE_KICK"
+        "Level": 14,
+        "Move": "MOVE_POISON_STING"
       },
       {
         "Level": 23,
@@ -1890,33 +1858,35 @@
       }
     ],
     "PreEvoMoves": [
+      "MOVE_LEER",
       "MOVE_FOCUS_ENERGY",
       "MOVE_FURY_ATTACK",
-      "MOVE_HORN_DRILL",
-      "MOVE_LEER"
+      "MOVE_DOUBLE_KICK"
     ],
     "TMMoves": [
       "MOVE_MEGA_PUNCH",
+      "MOVE_PAY_DAY",
       "MOVE_MEGA_KICK",
-      "MOVE_TOXIC",
       "MOVE_HORN_DRILL",
       "MOVE_BODY_SLAM",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
-      "MOVE_BUBBLE_BEAM",
       "MOVE_WATER_GUN",
+      "MOVE_SURF",
       "MOVE_ICE_BEAM",
       "MOVE_BLIZZARD",
+      "MOVE_BUBBLE_BEAM",
       "MOVE_HYPER_BEAM",
-      "MOVE_PAY_DAY",
       "MOVE_SUBMISSION",
       "MOVE_COUNTER",
       "MOVE_SEISMIC_TOSS",
-      "MOVE_RAGE",
+      "MOVE_STRENGTH",
       "MOVE_THUNDERBOLT",
       "MOVE_THUNDER",
       "MOVE_EARTHQUAKE",
       "MOVE_FISSURE",
+      "MOVE_TOXIC",
+      "MOVE_RAGE",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
       "MOVE_REFLECT",
@@ -1925,9 +1895,7 @@
       "MOVE_SKULL_BASH",
       "MOVE_REST",
       "MOVE_ROCK_SLIDE",
-      "MOVE_SUBSTITUTE",
-      "MOVE_SURF",
-      "MOVE_STRENGTH"
+      "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
     "TutorMoves": []
@@ -1971,22 +1939,24 @@
     "TMMoves": [
       "MOVE_MEGA_PUNCH",
       "MOVE_MEGA_KICK",
-      "MOVE_TOXIC",
       "MOVE_BODY_SLAM",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
-      "MOVE_BUBBLE_BEAM",
       "MOVE_WATER_GUN",
       "MOVE_ICE_BEAM",
       "MOVE_BLIZZARD",
+      "MOVE_BUBBLE_BEAM",
       "MOVE_SUBMISSION",
       "MOVE_COUNTER",
       "MOVE_SEISMIC_TOSS",
-      "MOVE_RAGE",
+      "MOVE_STRENGTH",
       "MOVE_SOLAR_BEAM",
       "MOVE_THUNDERBOLT",
+      "MOVE_THUNDER_WAVE",
       "MOVE_THUNDER",
+      "MOVE_TOXIC",
       "MOVE_PSYCHIC",
+      "MOVE_RAGE",
       "MOVE_TELEPORT",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
@@ -1995,13 +1965,11 @@
       "MOVE_METRONOME",
       "MOVE_FIRE_BLAST",
       "MOVE_SKULL_BASH",
-      "MOVE_REST",
-      "MOVE_THUNDER_WAVE",
+      "MOVE_FLASH",
       "MOVE_PSYWAVE",
+      "MOVE_REST",
       "MOVE_TRI_ATTACK",
-      "MOVE_SUBSTITUTE",
-      "MOVE_STRENGTH",
-      "MOVE_FLASH"
+      "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
     "TutorMoves": []
@@ -2026,31 +1994,33 @@
       }
     ],
     "PreEvoMoves": [
-      "MOVE_DEFENSE_CURL",
+      "MOVE_POUND",
       "MOVE_GROWL",
-      "MOVE_LIGHT_SCREEN",
-      "MOVE_POUND"
+      "MOVE_DEFENSE_CURL",
+      "MOVE_LIGHT_SCREEN"
     ],
     "TMMoves": [
       "MOVE_MEGA_PUNCH",
       "MOVE_MEGA_KICK",
-      "MOVE_TOXIC",
       "MOVE_BODY_SLAM",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
-      "MOVE_BUBBLE_BEAM",
       "MOVE_WATER_GUN",
       "MOVE_ICE_BEAM",
       "MOVE_BLIZZARD",
+      "MOVE_BUBBLE_BEAM",
       "MOVE_HYPER_BEAM",
       "MOVE_SUBMISSION",
       "MOVE_COUNTER",
       "MOVE_SEISMIC_TOSS",
-      "MOVE_RAGE",
+      "MOVE_STRENGTH",
       "MOVE_SOLAR_BEAM",
       "MOVE_THUNDERBOLT",
+      "MOVE_THUNDER_WAVE",
       "MOVE_THUNDER",
+      "MOVE_TOXIC",
       "MOVE_PSYCHIC",
+      "MOVE_RAGE",
       "MOVE_TELEPORT",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
@@ -2059,13 +2029,11 @@
       "MOVE_METRONOME",
       "MOVE_FIRE_BLAST",
       "MOVE_SKULL_BASH",
-      "MOVE_REST",
-      "MOVE_THUNDER_WAVE",
+      "MOVE_FLASH",
       "MOVE_PSYWAVE",
+      "MOVE_REST",
       "MOVE_TRI_ATTACK",
-      "MOVE_SUBSTITUTE",
-      "MOVE_STRENGTH",
-      "MOVE_FLASH"
+      "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
     "TutorMoves": []
@@ -2103,12 +2071,12 @@
     ],
     "PreEvoMoves": [],
     "TMMoves": [
-      "MOVE_TOXIC",
       "MOVE_BODY_SLAM",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
-      "MOVE_RAGE",
       "MOVE_DIG",
+      "MOVE_TOXIC",
+      "MOVE_RAGE",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
       "MOVE_REFLECT",
@@ -2143,17 +2111,17 @@
     ],
     "PreEvoMoves": [
       "MOVE_CONFUSE_RAY",
-      "MOVE_FIRE_SPIN",
-      "MOVE_FLAMETHROWER"
+      "MOVE_FLAMETHROWER",
+      "MOVE_FIRE_SPIN"
     ],
     "TMMoves": [
-      "MOVE_TOXIC",
       "MOVE_BODY_SLAM",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
       "MOVE_HYPER_BEAM",
-      "MOVE_RAGE",
       "MOVE_DIG",
+      "MOVE_TOXIC",
+      "MOVE_RAGE",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
       "MOVE_REFLECT",
@@ -2206,22 +2174,24 @@
     "TMMoves": [
       "MOVE_MEGA_PUNCH",
       "MOVE_MEGA_KICK",
-      "MOVE_TOXIC",
       "MOVE_BODY_SLAM",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
-      "MOVE_BUBBLE_BEAM",
       "MOVE_WATER_GUN",
       "MOVE_ICE_BEAM",
       "MOVE_BLIZZARD",
+      "MOVE_BUBBLE_BEAM",
       "MOVE_SUBMISSION",
       "MOVE_COUNTER",
       "MOVE_SEISMIC_TOSS",
-      "MOVE_RAGE",
+      "MOVE_STRENGTH",
       "MOVE_SOLAR_BEAM",
       "MOVE_THUNDERBOLT",
+      "MOVE_THUNDER_WAVE",
       "MOVE_THUNDER",
+      "MOVE_TOXIC",
       "MOVE_PSYCHIC",
+      "MOVE_RAGE",
       "MOVE_TELEPORT",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
@@ -2229,13 +2199,11 @@
       "MOVE_BIDE",
       "MOVE_FIRE_BLAST",
       "MOVE_SKULL_BASH",
-      "MOVE_REST",
-      "MOVE_THUNDER_WAVE",
+      "MOVE_FLASH",
       "MOVE_PSYWAVE",
+      "MOVE_REST",
       "MOVE_TRI_ATTACK",
-      "MOVE_SUBSTITUTE",
-      "MOVE_STRENGTH",
-      "MOVE_FLASH"
+      "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
     "TutorMoves": []
@@ -2260,31 +2228,30 @@
       }
     ],
     "PreEvoMoves": [
-      "MOVE_BODY_SLAM",
-      "MOVE_DOUBLE_EDGE",
-      "MOVE_POUND",
-      "MOVE_REST"
+      "MOVE_POUND"
     ],
     "TMMoves": [
       "MOVE_MEGA_PUNCH",
       "MOVE_MEGA_KICK",
-      "MOVE_TOXIC",
       "MOVE_BODY_SLAM",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
-      "MOVE_BUBBLE_BEAM",
       "MOVE_WATER_GUN",
       "MOVE_ICE_BEAM",
       "MOVE_BLIZZARD",
+      "MOVE_BUBBLE_BEAM",
       "MOVE_HYPER_BEAM",
       "MOVE_SUBMISSION",
       "MOVE_COUNTER",
       "MOVE_SEISMIC_TOSS",
-      "MOVE_RAGE",
+      "MOVE_STRENGTH",
       "MOVE_SOLAR_BEAM",
       "MOVE_THUNDERBOLT",
+      "MOVE_THUNDER_WAVE",
       "MOVE_THUNDER",
+      "MOVE_TOXIC",
       "MOVE_PSYCHIC",
+      "MOVE_RAGE",
       "MOVE_TELEPORT",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
@@ -2292,13 +2259,11 @@
       "MOVE_BIDE",
       "MOVE_FIRE_BLAST",
       "MOVE_SKULL_BASH",
-      "MOVE_REST",
-      "MOVE_THUNDER_WAVE",
+      "MOVE_FLASH",
       "MOVE_PSYWAVE",
+      "MOVE_REST",
       "MOVE_TRI_ATTACK",
-      "MOVE_SUBSTITUTE",
-      "MOVE_STRENGTH",
-      "MOVE_FLASH"
+      "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
     "TutorMoves": []
@@ -2334,11 +2299,11 @@
     "TMMoves": [
       "MOVE_RAZOR_WIND",
       "MOVE_WHIRLWIND",
-      "MOVE_TOXIC",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
-      "MOVE_RAGE",
       "MOVE_MEGA_DRAIN",
+      "MOVE_TOXIC",
+      "MOVE_RAGE",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
       "MOVE_BIDE",
@@ -2388,12 +2353,12 @@
     "TMMoves": [
       "MOVE_RAZOR_WIND",
       "MOVE_WHIRLWIND",
-      "MOVE_TOXIC",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
       "MOVE_HYPER_BEAM",
-      "MOVE_RAGE",
       "MOVE_MEGA_DRAIN",
+      "MOVE_TOXIC",
+      "MOVE_RAGE",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
       "MOVE_BIDE",
@@ -2438,19 +2403,19 @@
     "PreEvoMoves": [],
     "TMMoves": [
       "MOVE_SWORDS_DANCE",
-      "MOVE_TOXIC",
+      "MOVE_CUT",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
-      "MOVE_RAGE",
       "MOVE_MEGA_DRAIN",
       "MOVE_SOLAR_BEAM",
+      "MOVE_TOXIC",
+      "MOVE_RAGE",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
       "MOVE_REFLECT",
       "MOVE_BIDE",
       "MOVE_REST",
-      "MOVE_SUBSTITUTE",
-      "MOVE_CUT"
+      "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
     "TutorMoves": []
@@ -2497,19 +2462,19 @@
     "PreEvoMoves": [],
     "TMMoves": [
       "MOVE_SWORDS_DANCE",
-      "MOVE_TOXIC",
+      "MOVE_CUT",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
-      "MOVE_RAGE",
       "MOVE_MEGA_DRAIN",
       "MOVE_SOLAR_BEAM",
+      "MOVE_TOXIC",
+      "MOVE_RAGE",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
       "MOVE_REFLECT",
       "MOVE_BIDE",
       "MOVE_REST",
-      "MOVE_SUBSTITUTE",
-      "MOVE_CUT"
+      "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
     "TutorMoves": []
@@ -2546,26 +2511,25 @@
       }
     ],
     "PreEvoMoves": [
-      "MOVE_ABSORB",
-      "MOVE_SOLAR_BEAM"
+      "MOVE_ABSORB"
     ],
     "TMMoves": [
       "MOVE_SWORDS_DANCE",
-      "MOVE_TOXIC",
+      "MOVE_CUT",
       "MOVE_BODY_SLAM",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
       "MOVE_HYPER_BEAM",
-      "MOVE_RAGE",
       "MOVE_MEGA_DRAIN",
       "MOVE_SOLAR_BEAM",
+      "MOVE_TOXIC",
+      "MOVE_RAGE",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
       "MOVE_REFLECT",
       "MOVE_BIDE",
       "MOVE_REST",
-      "MOVE_SUBSTITUTE",
-      "MOVE_CUT"
+      "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
     "TutorMoves": []
@@ -2600,22 +2564,22 @@
     "PreEvoMoves": [],
     "TMMoves": [
       "MOVE_SWORDS_DANCE",
-      "MOVE_TOXIC",
+      "MOVE_CUT",
       "MOVE_BODY_SLAM",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
-      "MOVE_RAGE",
       "MOVE_MEGA_DRAIN",
       "MOVE_SOLAR_BEAM",
       "MOVE_DIG",
+      "MOVE_TOXIC",
+      "MOVE_RAGE",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
       "MOVE_REFLECT",
       "MOVE_BIDE",
       "MOVE_SKULL_BASH",
       "MOVE_REST",
-      "MOVE_SUBSTITUTE",
-      "MOVE_CUT"
+      "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
     "TutorMoves": []
@@ -2658,23 +2622,23 @@
     "PreEvoMoves": [],
     "TMMoves": [
       "MOVE_SWORDS_DANCE",
-      "MOVE_TOXIC",
+      "MOVE_CUT",
       "MOVE_BODY_SLAM",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
       "MOVE_HYPER_BEAM",
-      "MOVE_RAGE",
       "MOVE_MEGA_DRAIN",
       "MOVE_SOLAR_BEAM",
       "MOVE_DIG",
+      "MOVE_TOXIC",
+      "MOVE_RAGE",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
       "MOVE_REFLECT",
       "MOVE_BIDE",
       "MOVE_SKULL_BASH",
       "MOVE_REST",
-      "MOVE_SUBSTITUTE",
-      "MOVE_CUT"
+      "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
     "TutorMoves": []
@@ -2690,15 +2654,7 @@
         "Move": "MOVE_DISABLE"
       },
       {
-        "Level": 11,
-        "Move": "MOVE_SUPERSONIC"
-      },
-      {
-        "Level": 19,
-        "Move": "MOVE_CONFUSION"
-      },
-      {
-        "Level": 22,
+        "Level": 24,
         "Move": "MOVE_POISON_POWDER"
       },
       {
@@ -2724,21 +2680,20 @@
     ],
     "PreEvoMoves": [],
     "TMMoves": [
-      "MOVE_TOXIC",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
-      "MOVE_RAGE",
       "MOVE_MEGA_DRAIN",
       "MOVE_SOLAR_BEAM",
+      "MOVE_TOXIC",
       "MOVE_PSYCHIC",
+      "MOVE_RAGE",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
       "MOVE_REFLECT",
       "MOVE_BIDE",
-      "MOVE_REST",
       "MOVE_PSYWAVE",
-      "MOVE_SUBSTITUTE",
-      "MOVE_FLASH"
+      "MOVE_REST",
+      "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
     "TutorMoves": []
@@ -2755,14 +2710,14 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_SUPERSONIC"
+        "Move": "MOVE_POISON_POWDER"
       },
       {
         "Level": 1,
-        "Move": "MOVE_CONFUSION"
+        "Move": "MOVE_LEECH_LIFE"
       },
       {
-        "Level": 22,
+        "Level": 24,
         "Move": "MOVE_POISON_POWDER"
       },
       {
@@ -2790,24 +2745,23 @@
     "TMMoves": [
       "MOVE_RAZOR_WIND",
       "MOVE_WHIRLWIND",
-      "MOVE_TOXIC",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
       "MOVE_HYPER_BEAM",
-      "MOVE_RAGE",
       "MOVE_MEGA_DRAIN",
       "MOVE_SOLAR_BEAM",
+      "MOVE_TOXIC",
       "MOVE_PSYCHIC",
+      "MOVE_RAGE",
       "MOVE_TELEPORT",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
       "MOVE_REFLECT",
       "MOVE_BIDE",
       "MOVE_SWIFT",
-      "MOVE_REST",
       "MOVE_PSYWAVE",
-      "MOVE_SUBSTITUTE",
-      "MOVE_FLASH"
+      "MOVE_REST",
+      "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
     "TutorMoves": []
@@ -2841,21 +2795,20 @@
     ],
     "PreEvoMoves": [],
     "TMMoves": [
-      "MOVE_TOXIC",
       "MOVE_BODY_SLAM",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
-      "MOVE_RAGE",
       "MOVE_EARTHQUAKE",
       "MOVE_FISSURE",
       "MOVE_DIG",
+      "MOVE_TOXIC",
+      "MOVE_RAGE",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
       "MOVE_BIDE",
       "MOVE_REST",
       "MOVE_ROCK_SLIDE",
-      "MOVE_SUBSTITUTE",
-      "MOVE_CUT"
+      "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
     "TutorMoves": []
@@ -2897,22 +2850,21 @@
     ],
     "PreEvoMoves": [],
     "TMMoves": [
-      "MOVE_TOXIC",
       "MOVE_BODY_SLAM",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
       "MOVE_HYPER_BEAM",
-      "MOVE_RAGE",
       "MOVE_EARTHQUAKE",
       "MOVE_FISSURE",
       "MOVE_DIG",
+      "MOVE_TOXIC",
+      "MOVE_RAGE",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
       "MOVE_BIDE",
       "MOVE_REST",
       "MOVE_ROCK_SLIDE",
-      "MOVE_SUBSTITUTE",
-      "MOVE_CUT"
+      "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
     "TutorMoves": []
@@ -2950,16 +2902,16 @@
     ],
     "PreEvoMoves": [],
     "TMMoves": [
-      "MOVE_TOXIC",
+      "MOVE_PAY_DAY",
       "MOVE_BODY_SLAM",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
-      "MOVE_BUBBLE_BEAM",
       "MOVE_WATER_GUN",
-      "MOVE_PAY_DAY",
-      "MOVE_RAGE",
+      "MOVE_BUBBLE_BEAM",
       "MOVE_THUNDERBOLT",
       "MOVE_THUNDER",
+      "MOVE_TOXIC",
+      "MOVE_RAGE",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
       "MOVE_BIDE",
@@ -3012,17 +2964,17 @@
     ],
     "PreEvoMoves": [],
     "TMMoves": [
-      "MOVE_TOXIC",
+      "MOVE_PAY_DAY",
       "MOVE_BODY_SLAM",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
-      "MOVE_BUBBLE_BEAM",
       "MOVE_WATER_GUN",
+      "MOVE_BUBBLE_BEAM",
       "MOVE_HYPER_BEAM",
-      "MOVE_PAY_DAY",
-      "MOVE_RAGE",
       "MOVE_THUNDERBOLT",
       "MOVE_THUNDER",
+      "MOVE_TOXIC",
+      "MOVE_RAGE",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
       "MOVE_BIDE",
@@ -3064,30 +3016,30 @@
     "PreEvoMoves": [],
     "TMMoves": [
       "MOVE_MEGA_PUNCH",
+      "MOVE_PAY_DAY",
       "MOVE_MEGA_KICK",
-      "MOVE_TOXIC",
       "MOVE_BODY_SLAM",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
-      "MOVE_BUBBLE_BEAM",
       "MOVE_WATER_GUN",
+      "MOVE_SURF",
       "MOVE_ICE_BEAM",
       "MOVE_BLIZZARD",
-      "MOVE_PAY_DAY",
+      "MOVE_BUBBLE_BEAM",
       "MOVE_SUBMISSION",
       "MOVE_COUNTER",
       "MOVE_SEISMIC_TOSS",
-      "MOVE_RAGE",
+      "MOVE_STRENGTH",
       "MOVE_DIG",
+      "MOVE_TOXIC",
+      "MOVE_RAGE",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
       "MOVE_BIDE",
       "MOVE_SWIFT",
       "MOVE_SKULL_BASH",
       "MOVE_REST",
-      "MOVE_SUBSTITUTE",
-      "MOVE_SURF",
-      "MOVE_STRENGTH"
+      "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
     "TutorMoves": []
@@ -3130,31 +3082,31 @@
     "PreEvoMoves": [],
     "TMMoves": [
       "MOVE_MEGA_PUNCH",
+      "MOVE_PAY_DAY",
       "MOVE_MEGA_KICK",
-      "MOVE_TOXIC",
       "MOVE_BODY_SLAM",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
-      "MOVE_BUBBLE_BEAM",
       "MOVE_WATER_GUN",
+      "MOVE_SURF",
       "MOVE_ICE_BEAM",
       "MOVE_BLIZZARD",
+      "MOVE_BUBBLE_BEAM",
       "MOVE_HYPER_BEAM",
-      "MOVE_PAY_DAY",
       "MOVE_SUBMISSION",
       "MOVE_COUNTER",
       "MOVE_SEISMIC_TOSS",
-      "MOVE_RAGE",
+      "MOVE_STRENGTH",
       "MOVE_DIG",
+      "MOVE_TOXIC",
+      "MOVE_RAGE",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
       "MOVE_BIDE",
       "MOVE_SWIFT",
       "MOVE_SKULL_BASH",
       "MOVE_REST",
-      "MOVE_SUBSTITUTE",
-      "MOVE_SURF",
-      "MOVE_STRENGTH"
+      "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
     "TutorMoves": []
@@ -3168,10 +3120,6 @@
       {
         "Level": 1,
         "Move": "MOVE_LEER"
-      },
-      {
-        "Level": 9,
-        "Move": "MOVE_LOW_KICK"
       },
       {
         "Level": 15,
@@ -3192,28 +3140,25 @@
       {
         "Level": 39,
         "Move": "MOVE_THRASH"
-      },
-      {
-        "Level": 45,
-        "Move": "MOVE_SCREECH"
       }
     ],
     "PreEvoMoves": [],
     "TMMoves": [
       "MOVE_MEGA_PUNCH",
+      "MOVE_PAY_DAY",
       "MOVE_MEGA_KICK",
-      "MOVE_TOXIC",
       "MOVE_BODY_SLAM",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
-      "MOVE_PAY_DAY",
       "MOVE_SUBMISSION",
       "MOVE_COUNTER",
       "MOVE_SEISMIC_TOSS",
-      "MOVE_RAGE",
+      "MOVE_STRENGTH",
       "MOVE_THUNDERBOLT",
       "MOVE_THUNDER",
       "MOVE_DIG",
+      "MOVE_TOXIC",
+      "MOVE_RAGE",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
       "MOVE_BIDE",
@@ -3222,8 +3167,7 @@
       "MOVE_SKULL_BASH",
       "MOVE_REST",
       "MOVE_ROCK_SLIDE",
-      "MOVE_SUBSTITUTE",
-      "MOVE_STRENGTH"
+      "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
     "TutorMoves": []
@@ -3240,15 +3184,11 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_LOW_KICK"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_KARATE_CHOP"
       },
       {
-        "Level": 9,
-        "Move": "MOVE_LOW_KICK"
+        "Level": 1,
+        "Move": "MOVE_FURY_SWIPES"
       },
       {
         "Level": 15,
@@ -3263,16 +3203,8 @@
         "Move": "MOVE_FOCUS_ENERGY"
       },
       {
-        "Level": 28,
-        "Move": "MOVE_RAGE"
-      },
-      {
         "Level": 37,
         "Move": "MOVE_SEISMIC_TOSS"
-      },
-      {
-        "Level": 45,
-        "Move": "MOVE_SCREECH"
       },
       {
         "Level": 46,
@@ -3282,20 +3214,21 @@
     "PreEvoMoves": [],
     "TMMoves": [
       "MOVE_MEGA_PUNCH",
+      "MOVE_PAY_DAY",
       "MOVE_MEGA_KICK",
-      "MOVE_TOXIC",
       "MOVE_BODY_SLAM",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
       "MOVE_HYPER_BEAM",
-      "MOVE_PAY_DAY",
       "MOVE_SUBMISSION",
       "MOVE_COUNTER",
       "MOVE_SEISMIC_TOSS",
-      "MOVE_RAGE",
+      "MOVE_STRENGTH",
       "MOVE_THUNDERBOLT",
       "MOVE_THUNDER",
       "MOVE_DIG",
+      "MOVE_TOXIC",
+      "MOVE_RAGE",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
       "MOVE_BIDE",
@@ -3304,8 +3237,7 @@
       "MOVE_SKULL_BASH",
       "MOVE_REST",
       "MOVE_ROCK_SLIDE",
-      "MOVE_SUBSTITUTE",
-      "MOVE_STRENGTH"
+      "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
     "TutorMoves": []
@@ -3343,13 +3275,13 @@
     ],
     "PreEvoMoves": [],
     "TMMoves": [
-      "MOVE_TOXIC",
       "MOVE_BODY_SLAM",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
-      "MOVE_RAGE",
       "MOVE_DRAGON_RAGE",
       "MOVE_DIG",
+      "MOVE_TOXIC",
+      "MOVE_RAGE",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
       "MOVE_REFLECT",
@@ -3383,19 +3315,19 @@
       }
     ],
     "PreEvoMoves": [
-      "MOVE_AGILITY",
       "MOVE_BITE",
+      "MOVE_AGILITY",
       "MOVE_FLAMETHROWER"
     ],
     "TMMoves": [
-      "MOVE_TOXIC",
       "MOVE_BODY_SLAM",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
       "MOVE_HYPER_BEAM",
-      "MOVE_RAGE",
       "MOVE_DRAGON_RAGE",
       "MOVE_DIG",
+      "MOVE_TOXIC",
+      "MOVE_RAGE",
       "MOVE_TELEPORT",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
@@ -3443,24 +3375,24 @@
     ],
     "PreEvoMoves": [],
     "TMMoves": [
-      "MOVE_TOXIC",
       "MOVE_BODY_SLAM",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
-      "MOVE_BUBBLE_BEAM",
       "MOVE_WATER_GUN",
+      "MOVE_SURF",
       "MOVE_ICE_BEAM",
       "MOVE_BLIZZARD",
-      "MOVE_RAGE",
+      "MOVE_BUBBLE_BEAM",
+      "MOVE_TOXIC",
       "MOVE_PSYCHIC",
+      "MOVE_RAGE",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
       "MOVE_BIDE",
       "MOVE_SKULL_BASH",
-      "MOVE_REST",
       "MOVE_PSYWAVE",
-      "MOVE_SUBSTITUTE",
-      "MOVE_SURF"
+      "MOVE_REST",
+      "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
     "TutorMoves": []
@@ -3508,31 +3440,31 @@
     "TMMoves": [
       "MOVE_MEGA_PUNCH",
       "MOVE_MEGA_KICK",
-      "MOVE_TOXIC",
       "MOVE_BODY_SLAM",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
-      "MOVE_BUBBLE_BEAM",
       "MOVE_WATER_GUN",
+      "MOVE_SURF",
       "MOVE_ICE_BEAM",
       "MOVE_BLIZZARD",
+      "MOVE_BUBBLE_BEAM",
       "MOVE_SUBMISSION",
       "MOVE_COUNTER",
       "MOVE_SEISMIC_TOSS",
-      "MOVE_RAGE",
+      "MOVE_STRENGTH",
       "MOVE_EARTHQUAKE",
       "MOVE_FISSURE",
+      "MOVE_TOXIC",
       "MOVE_PSYCHIC",
+      "MOVE_RAGE",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
       "MOVE_BIDE",
       "MOVE_METRONOME",
       "MOVE_SKULL_BASH",
-      "MOVE_REST",
       "MOVE_PSYWAVE",
-      "MOVE_SUBSTITUTE",
-      "MOVE_SURF",
-      "MOVE_STRENGTH"
+      "MOVE_REST",
+      "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
     "TutorMoves": []
@@ -3565,39 +3497,39 @@
       }
     ],
     "PreEvoMoves": [
-      "MOVE_AMNESIA",
       "MOVE_BUBBLE",
+      "MOVE_AMNESIA",
       "MOVE_HYDRO_PUMP"
     ],
     "TMMoves": [
       "MOVE_MEGA_PUNCH",
       "MOVE_MEGA_KICK",
-      "MOVE_TOXIC",
       "MOVE_BODY_SLAM",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
-      "MOVE_BUBBLE_BEAM",
       "MOVE_WATER_GUN",
+      "MOVE_SURF",
       "MOVE_ICE_BEAM",
       "MOVE_BLIZZARD",
+      "MOVE_BUBBLE_BEAM",
       "MOVE_HYPER_BEAM",
       "MOVE_SUBMISSION",
       "MOVE_COUNTER",
       "MOVE_SEISMIC_TOSS",
-      "MOVE_RAGE",
+      "MOVE_STRENGTH",
       "MOVE_EARTHQUAKE",
       "MOVE_FISSURE",
+      "MOVE_TOXIC",
       "MOVE_PSYCHIC",
+      "MOVE_RAGE",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
       "MOVE_BIDE",
       "MOVE_METRONOME",
       "MOVE_SKULL_BASH",
-      "MOVE_REST",
       "MOVE_PSYWAVE",
-      "MOVE_SUBSTITUTE",
-      "MOVE_SURF",
-      "MOVE_STRENGTH"
+      "MOVE_REST",
+      "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
     "TutorMoves": []
@@ -3613,15 +3545,16 @@
     "TMMoves": [
       "MOVE_MEGA_PUNCH",
       "MOVE_MEGA_KICK",
-      "MOVE_TOXIC",
       "MOVE_BODY_SLAM",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
       "MOVE_SUBMISSION",
       "MOVE_COUNTER",
       "MOVE_SEISMIC_TOSS",
-      "MOVE_RAGE",
+      "MOVE_THUNDER_WAVE",
+      "MOVE_TOXIC",
       "MOVE_PSYCHIC",
+      "MOVE_RAGE",
       "MOVE_TELEPORT",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
@@ -3629,12 +3562,11 @@
       "MOVE_BIDE",
       "MOVE_METRONOME",
       "MOVE_SKULL_BASH",
-      "MOVE_REST",
-      "MOVE_THUNDER_WAVE",
+      "MOVE_FLASH",
       "MOVE_PSYWAVE",
+      "MOVE_REST",
       "MOVE_TRI_ATTACK",
-      "MOVE_SUBSTITUTE",
-      "MOVE_FLASH"
+      "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
     "TutorMoves": []
@@ -3647,7 +3579,11 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_KINESIS"
+        "Move": "MOVE_CONFUSION"
+      },
+      {
+        "Level": 1,
+        "Move": "MOVE_DISABLE"
       },
       {
         "Level": 16,
@@ -3678,16 +3614,17 @@
     "TMMoves": [
       "MOVE_MEGA_PUNCH",
       "MOVE_MEGA_KICK",
-      "MOVE_TOXIC",
       "MOVE_BODY_SLAM",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
       "MOVE_SUBMISSION",
       "MOVE_COUNTER",
       "MOVE_SEISMIC_TOSS",
-      "MOVE_RAGE",
+      "MOVE_THUNDER_WAVE",
       "MOVE_DIG",
+      "MOVE_TOXIC",
       "MOVE_PSYCHIC",
+      "MOVE_RAGE",
       "MOVE_TELEPORT",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
@@ -3695,12 +3632,11 @@
       "MOVE_BIDE",
       "MOVE_METRONOME",
       "MOVE_SKULL_BASH",
-      "MOVE_REST",
-      "MOVE_THUNDER_WAVE",
+      "MOVE_FLASH",
       "MOVE_PSYWAVE",
+      "MOVE_REST",
       "MOVE_TRI_ATTACK",
-      "MOVE_SUBSTITUTE",
-      "MOVE_FLASH"
+      "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
     "TutorMoves": []
@@ -3713,7 +3649,11 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_KINESIS"
+        "Move": "MOVE_CONFUSION"
+      },
+      {
+        "Level": 1,
+        "Move": "MOVE_DISABLE"
       },
       {
         "Level": 16,
@@ -3744,7 +3684,6 @@
     "TMMoves": [
       "MOVE_MEGA_PUNCH",
       "MOVE_MEGA_KICK",
-      "MOVE_TOXIC",
       "MOVE_BODY_SLAM",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
@@ -3752,9 +3691,11 @@
       "MOVE_SUBMISSION",
       "MOVE_COUNTER",
       "MOVE_SEISMIC_TOSS",
-      "MOVE_RAGE",
+      "MOVE_THUNDER_WAVE",
       "MOVE_DIG",
+      "MOVE_TOXIC",
       "MOVE_PSYCHIC",
+      "MOVE_RAGE",
       "MOVE_TELEPORT",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
@@ -3762,12 +3703,11 @@
       "MOVE_BIDE",
       "MOVE_METRONOME",
       "MOVE_SKULL_BASH",
-      "MOVE_REST",
-      "MOVE_THUNDER_WAVE",
+      "MOVE_FLASH",
       "MOVE_PSYWAVE",
+      "MOVE_REST",
       "MOVE_TRI_ATTACK",
-      "MOVE_SUBSTITUTE",
-      "MOVE_FLASH"
+      "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
     "TutorMoves": []
@@ -3803,17 +3743,18 @@
     "TMMoves": [
       "MOVE_MEGA_PUNCH",
       "MOVE_MEGA_KICK",
-      "MOVE_TOXIC",
       "MOVE_BODY_SLAM",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
       "MOVE_SUBMISSION",
       "MOVE_COUNTER",
       "MOVE_SEISMIC_TOSS",
-      "MOVE_RAGE",
+      "MOVE_STRENGTH",
       "MOVE_EARTHQUAKE",
       "MOVE_FISSURE",
       "MOVE_DIG",
+      "MOVE_TOXIC",
+      "MOVE_RAGE",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
       "MOVE_BIDE",
@@ -3822,8 +3763,7 @@
       "MOVE_SKULL_BASH",
       "MOVE_REST",
       "MOVE_ROCK_SLIDE",
-      "MOVE_SUBSTITUTE",
-      "MOVE_STRENGTH"
+      "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
     "TutorMoves": []
@@ -3867,17 +3807,18 @@
     "TMMoves": [
       "MOVE_MEGA_PUNCH",
       "MOVE_MEGA_KICK",
-      "MOVE_TOXIC",
       "MOVE_BODY_SLAM",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
       "MOVE_SUBMISSION",
       "MOVE_COUNTER",
       "MOVE_SEISMIC_TOSS",
-      "MOVE_RAGE",
+      "MOVE_STRENGTH",
       "MOVE_EARTHQUAKE",
       "MOVE_FISSURE",
       "MOVE_DIG",
+      "MOVE_TOXIC",
+      "MOVE_RAGE",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
       "MOVE_BIDE",
@@ -3886,8 +3827,7 @@
       "MOVE_SKULL_BASH",
       "MOVE_REST",
       "MOVE_ROCK_SLIDE",
-      "MOVE_SUBSTITUTE",
-      "MOVE_STRENGTH"
+      "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
     "TutorMoves": []
@@ -3931,7 +3871,6 @@
     "TMMoves": [
       "MOVE_MEGA_PUNCH",
       "MOVE_MEGA_KICK",
-      "MOVE_TOXIC",
       "MOVE_BODY_SLAM",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
@@ -3939,10 +3878,12 @@
       "MOVE_SUBMISSION",
       "MOVE_COUNTER",
       "MOVE_SEISMIC_TOSS",
-      "MOVE_RAGE",
+      "MOVE_STRENGTH",
       "MOVE_EARTHQUAKE",
       "MOVE_FISSURE",
       "MOVE_DIG",
+      "MOVE_TOXIC",
+      "MOVE_RAGE",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
       "MOVE_BIDE",
@@ -3951,8 +3892,7 @@
       "MOVE_SKULL_BASH",
       "MOVE_REST",
       "MOVE_ROCK_SLIDE",
-      "MOVE_SUBSTITUTE",
-      "MOVE_STRENGTH"
+      "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
     "TutorMoves": []
@@ -3999,19 +3939,19 @@
     "PreEvoMoves": [],
     "TMMoves": [
       "MOVE_SWORDS_DANCE",
-      "MOVE_TOXIC",
+      "MOVE_CUT",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
-      "MOVE_RAGE",
       "MOVE_MEGA_DRAIN",
       "MOVE_SOLAR_BEAM",
+      "MOVE_TOXIC",
+      "MOVE_RAGE",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
       "MOVE_REFLECT",
       "MOVE_BIDE",
       "MOVE_REST",
-      "MOVE_SUBSTITUTE",
-      "MOVE_CUT"
+      "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
     "TutorMoves": []
@@ -4062,19 +4002,19 @@
     "PreEvoMoves": [],
     "TMMoves": [
       "MOVE_SWORDS_DANCE",
-      "MOVE_TOXIC",
+      "MOVE_CUT",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
-      "MOVE_RAGE",
       "MOVE_MEGA_DRAIN",
       "MOVE_SOLAR_BEAM",
+      "MOVE_TOXIC",
+      "MOVE_RAGE",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
       "MOVE_REFLECT",
       "MOVE_BIDE",
       "MOVE_REST",
-      "MOVE_SUBSTITUTE",
-      "MOVE_CUT"
+      "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
     "TutorMoves": []
@@ -4111,27 +4051,27 @@
       }
     ],
     "PreEvoMoves": [
+      "MOVE_VINE_WHIP",
       "MOVE_GROWTH",
-      "MOVE_SLAM",
-      "MOVE_VINE_WHIP"
+      "MOVE_SLAM"
     ],
     "TMMoves": [
       "MOVE_SWORDS_DANCE",
-      "MOVE_TOXIC",
+      "MOVE_CUT",
       "MOVE_BODY_SLAM",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
       "MOVE_HYPER_BEAM",
-      "MOVE_RAGE",
       "MOVE_MEGA_DRAIN",
       "MOVE_SOLAR_BEAM",
+      "MOVE_TOXIC",
+      "MOVE_RAGE",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
       "MOVE_REFLECT",
       "MOVE_BIDE",
       "MOVE_REST",
-      "MOVE_SUBSTITUTE",
-      "MOVE_CUT"
+      "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
     "TutorMoves": []
@@ -4178,24 +4118,24 @@
     "PreEvoMoves": [],
     "TMMoves": [
       "MOVE_SWORDS_DANCE",
-      "MOVE_TOXIC",
+      "MOVE_CUT",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
-      "MOVE_BUBBLE_BEAM",
       "MOVE_WATER_GUN",
+      "MOVE_SURF",
       "MOVE_ICE_BEAM",
       "MOVE_BLIZZARD",
-      "MOVE_RAGE",
+      "MOVE_BUBBLE_BEAM",
       "MOVE_MEGA_DRAIN",
+      "MOVE_TOXIC",
+      "MOVE_RAGE",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
       "MOVE_REFLECT",
       "MOVE_BIDE",
       "MOVE_SKULL_BASH",
       "MOVE_REST",
-      "MOVE_SUBSTITUTE",
-      "MOVE_CUT",
-      "MOVE_SURF"
+      "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
     "TutorMoves": []
@@ -4250,25 +4190,25 @@
     "PreEvoMoves": [],
     "TMMoves": [
       "MOVE_SWORDS_DANCE",
-      "MOVE_TOXIC",
+      "MOVE_CUT",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
-      "MOVE_BUBBLE_BEAM",
       "MOVE_WATER_GUN",
+      "MOVE_SURF",
       "MOVE_ICE_BEAM",
       "MOVE_BLIZZARD",
+      "MOVE_BUBBLE_BEAM",
       "MOVE_HYPER_BEAM",
-      "MOVE_RAGE",
       "MOVE_MEGA_DRAIN",
+      "MOVE_TOXIC",
+      "MOVE_RAGE",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
       "MOVE_REFLECT",
       "MOVE_BIDE",
       "MOVE_SKULL_BASH",
       "MOVE_REST",
-      "MOVE_SUBSTITUTE",
-      "MOVE_CUT",
-      "MOVE_SURF"
+      "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
     "TutorMoves": []
@@ -4307,28 +4247,28 @@
     "PreEvoMoves": [],
     "TMMoves": [
       "MOVE_MEGA_PUNCH",
-      "MOVE_TOXIC",
       "MOVE_BODY_SLAM",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
       "MOVE_SUBMISSION",
       "MOVE_COUNTER",
       "MOVE_SEISMIC_TOSS",
-      "MOVE_RAGE",
+      "MOVE_STRENGTH",
       "MOVE_EARTHQUAKE",
       "MOVE_FISSURE",
       "MOVE_DIG",
+      "MOVE_TOXIC",
+      "MOVE_RAGE",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
       "MOVE_BIDE",
       "MOVE_METRONOME",
       "MOVE_SELF_DESTRUCT",
       "MOVE_FIRE_BLAST",
-      "MOVE_REST",
       "MOVE_EXPLOSION",
+      "MOVE_REST",
       "MOVE_ROCK_SLIDE",
-      "MOVE_SUBSTITUTE",
-      "MOVE_STRENGTH"
+      "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
     "TutorMoves": []
@@ -4371,28 +4311,28 @@
     "PreEvoMoves": [],
     "TMMoves": [
       "MOVE_MEGA_PUNCH",
-      "MOVE_TOXIC",
       "MOVE_BODY_SLAM",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
       "MOVE_SUBMISSION",
       "MOVE_COUNTER",
       "MOVE_SEISMIC_TOSS",
-      "MOVE_RAGE",
+      "MOVE_STRENGTH",
       "MOVE_EARTHQUAKE",
       "MOVE_FISSURE",
       "MOVE_DIG",
+      "MOVE_TOXIC",
+      "MOVE_RAGE",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
       "MOVE_BIDE",
       "MOVE_METRONOME",
       "MOVE_SELF_DESTRUCT",
       "MOVE_FIRE_BLAST",
-      "MOVE_REST",
       "MOVE_EXPLOSION",
+      "MOVE_REST",
       "MOVE_ROCK_SLIDE",
-      "MOVE_SUBSTITUTE",
-      "MOVE_STRENGTH"
+      "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
     "TutorMoves": []
@@ -4436,7 +4376,6 @@
     "TMMoves": [
       "MOVE_MEGA_PUNCH",
       "MOVE_MEGA_KICK",
-      "MOVE_TOXIC",
       "MOVE_BODY_SLAM",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
@@ -4444,21 +4383,22 @@
       "MOVE_SUBMISSION",
       "MOVE_COUNTER",
       "MOVE_SEISMIC_TOSS",
-      "MOVE_RAGE",
+      "MOVE_STRENGTH",
       "MOVE_EARTHQUAKE",
       "MOVE_FISSURE",
       "MOVE_DIG",
+      "MOVE_TOXIC",
+      "MOVE_RAGE",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
       "MOVE_BIDE",
       "MOVE_METRONOME",
       "MOVE_SELF_DESTRUCT",
       "MOVE_FIRE_BLAST",
-      "MOVE_REST",
       "MOVE_EXPLOSION",
+      "MOVE_REST",
       "MOVE_ROCK_SLIDE",
-      "MOVE_SUBSTITUTE",
-      "MOVE_STRENGTH"
+      "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
     "TutorMoves": []
@@ -4496,11 +4436,11 @@
     ],
     "PreEvoMoves": [],
     "TMMoves": [
-      "MOVE_TOXIC",
       "MOVE_HORN_DRILL",
       "MOVE_BODY_SLAM",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
+      "MOVE_TOXIC",
       "MOVE_RAGE",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
@@ -4560,12 +4500,12 @@
     ],
     "PreEvoMoves": [],
     "TMMoves": [
-      "MOVE_TOXIC",
       "MOVE_HORN_DRILL",
       "MOVE_BODY_SLAM",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
       "MOVE_HYPER_BEAM",
+      "MOVE_TOXIC",
       "MOVE_RAGE",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
@@ -4613,20 +4553,23 @@
     ],
     "PreEvoMoves": [],
     "TMMoves": [
-      "MOVE_TOXIC",
+      "MOVE_PAY_DAY",
       "MOVE_BODY_SLAM",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
-      "MOVE_BUBBLE_BEAM",
       "MOVE_WATER_GUN",
+      "MOVE_SURF",
       "MOVE_ICE_BEAM",
       "MOVE_BLIZZARD",
-      "MOVE_PAY_DAY",
-      "MOVE_RAGE",
+      "MOVE_BUBBLE_BEAM",
+      "MOVE_STRENGTH",
+      "MOVE_THUNDER_WAVE",
       "MOVE_EARTHQUAKE",
       "MOVE_FISSURE",
       "MOVE_DIG",
+      "MOVE_TOXIC",
       "MOVE_PSYCHIC",
+      "MOVE_RAGE",
       "MOVE_TELEPORT",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
@@ -4635,14 +4578,11 @@
       "MOVE_FIRE_BLAST",
       "MOVE_SWIFT",
       "MOVE_SKULL_BASH",
-      "MOVE_REST",
-      "MOVE_THUNDER_WAVE",
+      "MOVE_FLASH",
       "MOVE_PSYWAVE",
+      "MOVE_REST",
       "MOVE_TRI_ATTACK",
-      "MOVE_SUBSTITUTE",
-      "MOVE_SURF",
-      "MOVE_STRENGTH",
-      "MOVE_FLASH"
+      "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
     "TutorMoves": []
@@ -4693,25 +4633,28 @@
     "PreEvoMoves": [],
     "TMMoves": [
       "MOVE_MEGA_PUNCH",
+      "MOVE_PAY_DAY",
       "MOVE_MEGA_KICK",
-      "MOVE_TOXIC",
       "MOVE_BODY_SLAM",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
-      "MOVE_BUBBLE_BEAM",
       "MOVE_WATER_GUN",
+      "MOVE_SURF",
       "MOVE_ICE_BEAM",
       "MOVE_BLIZZARD",
+      "MOVE_BUBBLE_BEAM",
       "MOVE_HYPER_BEAM",
-      "MOVE_PAY_DAY",
       "MOVE_SUBMISSION",
       "MOVE_COUNTER",
       "MOVE_SEISMIC_TOSS",
-      "MOVE_RAGE",
+      "MOVE_STRENGTH",
+      "MOVE_THUNDER_WAVE",
       "MOVE_EARTHQUAKE",
       "MOVE_FISSURE",
       "MOVE_DIG",
+      "MOVE_TOXIC",
       "MOVE_PSYCHIC",
+      "MOVE_RAGE",
       "MOVE_TELEPORT",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
@@ -4720,14 +4663,11 @@
       "MOVE_FIRE_BLAST",
       "MOVE_SWIFT",
       "MOVE_SKULL_BASH",
-      "MOVE_REST",
-      "MOVE_THUNDER_WAVE",
+      "MOVE_FLASH",
       "MOVE_PSYWAVE",
+      "MOVE_REST",
       "MOVE_TRI_ATTACK",
-      "MOVE_SUBSTITUTE",
-      "MOVE_SURF",
-      "MOVE_STRENGTH",
-      "MOVE_FLASH"
+      "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
     "TutorMoves": []
@@ -4765,22 +4705,22 @@
     ],
     "PreEvoMoves": [],
     "TMMoves": [
-      "MOVE_TOXIC",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
-      "MOVE_RAGE",
       "MOVE_THUNDERBOLT",
+      "MOVE_THUNDER_WAVE",
       "MOVE_THUNDER",
+      "MOVE_TOXIC",
+      "MOVE_RAGE",
       "MOVE_TELEPORT",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
       "MOVE_REFLECT",
       "MOVE_BIDE",
       "MOVE_SWIFT",
+      "MOVE_FLASH",
       "MOVE_REST",
-      "MOVE_THUNDER_WAVE",
-      "MOVE_SUBSTITUTE",
-      "MOVE_FLASH"
+      "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
     "TutorMoves": []
@@ -4826,23 +4766,23 @@
     ],
     "PreEvoMoves": [],
     "TMMoves": [
-      "MOVE_TOXIC",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
       "MOVE_HYPER_BEAM",
-      "MOVE_RAGE",
       "MOVE_THUNDERBOLT",
+      "MOVE_THUNDER_WAVE",
       "MOVE_THUNDER",
+      "MOVE_TOXIC",
+      "MOVE_RAGE",
       "MOVE_TELEPORT",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
       "MOVE_REFLECT",
       "MOVE_BIDE",
       "MOVE_SWIFT",
+      "MOVE_FLASH",
       "MOVE_REST",
-      "MOVE_THUNDER_WAVE",
-      "MOVE_SUBSTITUTE",
-      "MOVE_FLASH"
+      "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
     "TutorMoves": []
@@ -4882,11 +4822,13 @@
     "TMMoves": [
       "MOVE_RAZOR_WIND",
       "MOVE_SWORDS_DANCE",
+      "MOVE_CUT",
       "MOVE_WHIRLWIND",
-      "MOVE_TOXIC",
+      "MOVE_FLY",
       "MOVE_BODY_SLAM",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
+      "MOVE_TOXIC",
       "MOVE_RAGE",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
@@ -4895,9 +4837,7 @@
       "MOVE_SWIFT",
       "MOVE_SKULL_BASH",
       "MOVE_REST",
-      "MOVE_SUBSTITUTE",
-      "MOVE_CUT",
-      "MOVE_FLY"
+      "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
     "TutorMoves": []
@@ -4936,10 +4876,11 @@
     "PreEvoMoves": [],
     "TMMoves": [
       "MOVE_WHIRLWIND",
-      "MOVE_TOXIC",
+      "MOVE_FLY",
       "MOVE_BODY_SLAM",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
+      "MOVE_TOXIC",
       "MOVE_RAGE",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
@@ -4949,8 +4890,7 @@
       "MOVE_SKY_ATTACK",
       "MOVE_REST",
       "MOVE_TRI_ATTACK",
-      "MOVE_SUBSTITUTE",
-      "MOVE_FLY"
+      "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
     "TutorMoves": []
@@ -4997,11 +4937,12 @@
     "PreEvoMoves": [],
     "TMMoves": [
       "MOVE_WHIRLWIND",
-      "MOVE_TOXIC",
+      "MOVE_FLY",
       "MOVE_BODY_SLAM",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
       "MOVE_HYPER_BEAM",
+      "MOVE_TOXIC",
       "MOVE_RAGE",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
@@ -5011,8 +4952,7 @@
       "MOVE_SKY_ATTACK",
       "MOVE_REST",
       "MOVE_TRI_ATTACK",
-      "MOVE_SUBSTITUTE",
-      "MOVE_FLY"
+      "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
     "TutorMoves": []
@@ -5046,25 +4986,25 @@
     ],
     "PreEvoMoves": [],
     "TMMoves": [
-      "MOVE_TOXIC",
+      "MOVE_PAY_DAY",
       "MOVE_HORN_DRILL",
       "MOVE_BODY_SLAM",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
-      "MOVE_BUBBLE_BEAM",
       "MOVE_WATER_GUN",
+      "MOVE_SURF",
       "MOVE_ICE_BEAM",
       "MOVE_BLIZZARD",
-      "MOVE_PAY_DAY",
+      "MOVE_BUBBLE_BEAM",
+      "MOVE_STRENGTH",
+      "MOVE_TOXIC",
       "MOVE_RAGE",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
       "MOVE_BIDE",
       "MOVE_SKULL_BASH",
       "MOVE_REST",
-      "MOVE_SUBSTITUTE",
-      "MOVE_SURF",
-      "MOVE_STRENGTH"
+      "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
     "TutorMoves": []
@@ -5106,26 +5046,26 @@
     ],
     "PreEvoMoves": [],
     "TMMoves": [
-      "MOVE_TOXIC",
+      "MOVE_PAY_DAY",
       "MOVE_HORN_DRILL",
       "MOVE_BODY_SLAM",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
-      "MOVE_BUBBLE_BEAM",
       "MOVE_WATER_GUN",
+      "MOVE_SURF",
       "MOVE_ICE_BEAM",
       "MOVE_BLIZZARD",
+      "MOVE_BUBBLE_BEAM",
       "MOVE_HYPER_BEAM",
-      "MOVE_PAY_DAY",
+      "MOVE_STRENGTH",
+      "MOVE_TOXIC",
       "MOVE_RAGE",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
       "MOVE_BIDE",
       "MOVE_SKULL_BASH",
       "MOVE_REST",
-      "MOVE_SUBSTITUTE",
-      "MOVE_SURF",
-      "MOVE_STRENGTH"
+      "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
     "TutorMoves": []
@@ -5167,19 +5107,19 @@
     ],
     "PreEvoMoves": [],
     "TMMoves": [
-      "MOVE_TOXIC",
       "MOVE_BODY_SLAM",
-      "MOVE_RAGE",
       "MOVE_MEGA_DRAIN",
       "MOVE_THUNDERBOLT",
       "MOVE_THUNDER",
+      "MOVE_TOXIC",
+      "MOVE_RAGE",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
       "MOVE_BIDE",
       "MOVE_SELF_DESTRUCT",
       "MOVE_FIRE_BLAST",
-      "MOVE_REST",
       "MOVE_EXPLOSION",
+      "MOVE_REST",
       "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
@@ -5226,20 +5166,20 @@
     ],
     "PreEvoMoves": [],
     "TMMoves": [
-      "MOVE_TOXIC",
       "MOVE_BODY_SLAM",
       "MOVE_HYPER_BEAM",
-      "MOVE_RAGE",
       "MOVE_MEGA_DRAIN",
       "MOVE_THUNDERBOLT",
       "MOVE_THUNDER",
+      "MOVE_TOXIC",
+      "MOVE_RAGE",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
       "MOVE_BIDE",
       "MOVE_SELF_DESTRUCT",
       "MOVE_FIRE_BLAST",
-      "MOVE_REST",
       "MOVE_EXPLOSION",
+      "MOVE_REST",
       "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
@@ -5278,13 +5218,14 @@
     ],
     "PreEvoMoves": [],
     "TMMoves": [
-      "MOVE_TOXIC",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
-      "MOVE_BUBBLE_BEAM",
       "MOVE_WATER_GUN",
+      "MOVE_SURF",
       "MOVE_ICE_BEAM",
       "MOVE_BLIZZARD",
+      "MOVE_BUBBLE_BEAM",
+      "MOVE_TOXIC",
       "MOVE_RAGE",
       "MOVE_TELEPORT",
       "MOVE_MIMIC",
@@ -5293,11 +5234,10 @@
       "MOVE_BIDE",
       "MOVE_SELF_DESTRUCT",
       "MOVE_SWIFT",
-      "MOVE_REST",
       "MOVE_EXPLOSION",
+      "MOVE_REST",
       "MOVE_TRI_ATTACK",
-      "MOVE_SUBSTITUTE",
-      "MOVE_SURF"
+      "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
     "TutorMoves": []
@@ -5326,19 +5266,19 @@
       }
     ],
     "PreEvoMoves": [
-      "MOVE_ICE_BEAM",
-      "MOVE_LEER",
-      "MOVE_TACKLE"
+      "MOVE_TACKLE",
+      "MOVE_LEER"
     ],
     "TMMoves": [
-      "MOVE_TOXIC",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
-      "MOVE_BUBBLE_BEAM",
       "MOVE_WATER_GUN",
+      "MOVE_SURF",
       "MOVE_ICE_BEAM",
       "MOVE_BLIZZARD",
+      "MOVE_BUBBLE_BEAM",
       "MOVE_HYPER_BEAM",
+      "MOVE_TOXIC",
       "MOVE_RAGE",
       "MOVE_TELEPORT",
       "MOVE_MIMIC",
@@ -5347,11 +5287,10 @@
       "MOVE_BIDE",
       "MOVE_SELF_DESTRUCT",
       "MOVE_SWIFT",
-      "MOVE_REST",
       "MOVE_EXPLOSION",
+      "MOVE_REST",
       "MOVE_TRI_ATTACK",
-      "MOVE_SUBSTITUTE",
-      "MOVE_SURF"
+      "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
     "TutorMoves": []
@@ -5381,20 +5320,20 @@
     ],
     "PreEvoMoves": [],
     "TMMoves": [
-      "MOVE_TOXIC",
-      "MOVE_RAGE",
       "MOVE_MEGA_DRAIN",
       "MOVE_THUNDERBOLT",
       "MOVE_THUNDER",
+      "MOVE_TOXIC",
       "MOVE_PSYCHIC",
+      "MOVE_RAGE",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
       "MOVE_BIDE",
       "MOVE_SELF_DESTRUCT",
       "MOVE_DREAM_EATER",
-      "MOVE_REST",
       "MOVE_PSYWAVE",
       "MOVE_EXPLOSION",
+      "MOVE_REST",
       "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
@@ -5425,20 +5364,20 @@
     ],
     "PreEvoMoves": [],
     "TMMoves": [
-      "MOVE_TOXIC",
-      "MOVE_RAGE",
       "MOVE_MEGA_DRAIN",
       "MOVE_THUNDERBOLT",
       "MOVE_THUNDER",
+      "MOVE_TOXIC",
       "MOVE_PSYCHIC",
+      "MOVE_RAGE",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
       "MOVE_BIDE",
       "MOVE_SELF_DESTRUCT",
       "MOVE_DREAM_EATER",
-      "MOVE_REST",
       "MOVE_PSYWAVE",
       "MOVE_EXPLOSION",
+      "MOVE_REST",
       "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
@@ -5471,7 +5410,6 @@
     "TMMoves": [
       "MOVE_MEGA_PUNCH",
       "MOVE_MEGA_KICK",
-      "MOVE_TOXIC",
       "MOVE_BODY_SLAM",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
@@ -5479,11 +5417,13 @@
       "MOVE_SUBMISSION",
       "MOVE_COUNTER",
       "MOVE_SEISMIC_TOSS",
-      "MOVE_RAGE",
+      "MOVE_STRENGTH",
       "MOVE_MEGA_DRAIN",
       "MOVE_THUNDERBOLT",
       "MOVE_THUNDER",
+      "MOVE_TOXIC",
       "MOVE_PSYCHIC",
+      "MOVE_RAGE",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
       "MOVE_BIDE",
@@ -5491,11 +5431,10 @@
       "MOVE_SELF_DESTRUCT",
       "MOVE_SKULL_BASH",
       "MOVE_DREAM_EATER",
-      "MOVE_REST",
       "MOVE_PSYWAVE",
       "MOVE_EXPLOSION",
-      "MOVE_SUBSTITUTE",
-      "MOVE_STRENGTH"
+      "MOVE_REST",
+      "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
     "TutorMoves": []
@@ -5533,24 +5472,24 @@
     ],
     "PreEvoMoves": [],
     "TMMoves": [
-      "MOVE_TOXIC",
       "MOVE_BODY_SLAM",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
-      "MOVE_RAGE",
+      "MOVE_STRENGTH",
       "MOVE_EARTHQUAKE",
       "MOVE_FISSURE",
       "MOVE_DIG",
+      "MOVE_TOXIC",
+      "MOVE_RAGE",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
       "MOVE_BIDE",
       "MOVE_SELF_DESTRUCT",
       "MOVE_SKULL_BASH",
-      "MOVE_REST",
       "MOVE_EXPLOSION",
+      "MOVE_REST",
       "MOVE_ROCK_SLIDE",
-      "MOVE_SUBSTITUTE",
-      "MOVE_STRENGTH"
+      "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
     "TutorMoves": []
@@ -5594,15 +5533,16 @@
     "TMMoves": [
       "MOVE_MEGA_PUNCH",
       "MOVE_MEGA_KICK",
-      "MOVE_TOXIC",
       "MOVE_BODY_SLAM",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
       "MOVE_SUBMISSION",
       "MOVE_COUNTER",
       "MOVE_SEISMIC_TOSS",
-      "MOVE_RAGE",
+      "MOVE_THUNDER_WAVE",
+      "MOVE_TOXIC",
       "MOVE_PSYCHIC",
+      "MOVE_RAGE",
       "MOVE_TELEPORT",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
@@ -5611,12 +5551,11 @@
       "MOVE_METRONOME",
       "MOVE_SKULL_BASH",
       "MOVE_DREAM_EATER",
-      "MOVE_REST",
-      "MOVE_THUNDER_WAVE",
+      "MOVE_FLASH",
       "MOVE_PSYWAVE",
+      "MOVE_REST",
       "MOVE_TRI_ATTACK",
-      "MOVE_SUBSTITUTE",
-      "MOVE_FLASH"
+      "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
     "TutorMoves": []
@@ -5668,7 +5607,6 @@
     "TMMoves": [
       "MOVE_MEGA_PUNCH",
       "MOVE_MEGA_KICK",
-      "MOVE_TOXIC",
       "MOVE_BODY_SLAM",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
@@ -5676,8 +5614,10 @@
       "MOVE_SUBMISSION",
       "MOVE_COUNTER",
       "MOVE_SEISMIC_TOSS",
-      "MOVE_RAGE",
+      "MOVE_THUNDER_WAVE",
+      "MOVE_TOXIC",
       "MOVE_PSYCHIC",
+      "MOVE_RAGE",
       "MOVE_TELEPORT",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
@@ -5686,12 +5626,11 @@
       "MOVE_METRONOME",
       "MOVE_SKULL_BASH",
       "MOVE_DREAM_EATER",
-      "MOVE_REST",
-      "MOVE_THUNDER_WAVE",
+      "MOVE_FLASH",
       "MOVE_PSYWAVE",
+      "MOVE_REST",
       "MOVE_TRI_ATTACK",
-      "MOVE_SUBSTITUTE",
-      "MOVE_FLASH"
+      "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
     "TutorMoves": []
@@ -5708,7 +5647,7 @@
       },
       {
         "Level": 20,
-        "Move": "MOVE_VICE_GRIP"
+        "Move": "MOVE_VISE_GRIP"
       },
       {
         "Level": 25,
@@ -5730,23 +5669,23 @@
     "PreEvoMoves": [],
     "TMMoves": [
       "MOVE_SWORDS_DANCE",
-      "MOVE_TOXIC",
+      "MOVE_CUT",
       "MOVE_BODY_SLAM",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
-      "MOVE_BUBBLE_BEAM",
       "MOVE_WATER_GUN",
+      "MOVE_SURF",
       "MOVE_ICE_BEAM",
       "MOVE_BLIZZARD",
+      "MOVE_BUBBLE_BEAM",
+      "MOVE_STRENGTH",
+      "MOVE_TOXIC",
       "MOVE_RAGE",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
       "MOVE_BIDE",
       "MOVE_REST",
-      "MOVE_SUBSTITUTE",
-      "MOVE_CUT",
-      "MOVE_SURF",
-      "MOVE_STRENGTH"
+      "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
     "TutorMoves": []
@@ -5763,11 +5702,11 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_VICE_GRIP"
+        "Move": "MOVE_VISE_GRIP"
       },
       {
         "Level": 20,
-        "Move": "MOVE_VICE_GRIP"
+        "Move": "MOVE_VISE_GRIP"
       },
       {
         "Level": 25,
@@ -5789,24 +5728,24 @@
     "PreEvoMoves": [],
     "TMMoves": [
       "MOVE_SWORDS_DANCE",
-      "MOVE_TOXIC",
+      "MOVE_CUT",
       "MOVE_BODY_SLAM",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
-      "MOVE_BUBBLE_BEAM",
       "MOVE_WATER_GUN",
+      "MOVE_SURF",
       "MOVE_ICE_BEAM",
       "MOVE_BLIZZARD",
+      "MOVE_BUBBLE_BEAM",
       "MOVE_HYPER_BEAM",
+      "MOVE_STRENGTH",
+      "MOVE_TOXIC",
       "MOVE_RAGE",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
       "MOVE_BIDE",
       "MOVE_REST",
-      "MOVE_SUBSTITUTE",
-      "MOVE_CUT",
-      "MOVE_SURF",
-      "MOVE_STRENGTH"
+      "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
     "TutorMoves": []
@@ -5844,11 +5783,12 @@
     ],
     "PreEvoMoves": [],
     "TMMoves": [
-      "MOVE_TOXIC",
       "MOVE_TAKE_DOWN",
-      "MOVE_RAGE",
       "MOVE_THUNDERBOLT",
+      "MOVE_THUNDER_WAVE",
       "MOVE_THUNDER",
+      "MOVE_TOXIC",
+      "MOVE_RAGE",
       "MOVE_TELEPORT",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
@@ -5856,11 +5796,10 @@
       "MOVE_BIDE",
       "MOVE_SELF_DESTRUCT",
       "MOVE_SWIFT",
-      "MOVE_REST",
-      "MOVE_THUNDER_WAVE",
+      "MOVE_FLASH",
       "MOVE_EXPLOSION",
-      "MOVE_SUBSTITUTE",
-      "MOVE_FLASH"
+      "MOVE_REST",
+      "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
     "TutorMoves": []
@@ -5902,12 +5841,13 @@
     ],
     "PreEvoMoves": [],
     "TMMoves": [
-      "MOVE_TOXIC",
       "MOVE_TAKE_DOWN",
       "MOVE_HYPER_BEAM",
-      "MOVE_RAGE",
       "MOVE_THUNDERBOLT",
+      "MOVE_THUNDER_WAVE",
       "MOVE_THUNDER",
+      "MOVE_TOXIC",
+      "MOVE_RAGE",
       "MOVE_TELEPORT",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
@@ -5916,11 +5856,10 @@
       "MOVE_SELF_DESTRUCT",
       "MOVE_SWIFT",
       "MOVE_SKULL_BASH",
-      "MOVE_REST",
-      "MOVE_THUNDER_WAVE",
+      "MOVE_FLASH",
       "MOVE_EXPLOSION",
-      "MOVE_SUBSTITUTE",
-      "MOVE_FLASH"
+      "MOVE_REST",
+      "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
     "TutorMoves": []
@@ -5962,11 +5901,11 @@
     ],
     "PreEvoMoves": [],
     "TMMoves": [
-      "MOVE_TOXIC",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
-      "MOVE_RAGE",
+      "MOVE_TOXIC",
       "MOVE_PSYCHIC",
+      "MOVE_RAGE",
       "MOVE_TELEPORT",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
@@ -5974,9 +5913,9 @@
       "MOVE_BIDE",
       "MOVE_SELF_DESTRUCT",
       "MOVE_EGG_BOMB",
-      "MOVE_REST",
       "MOVE_PSYWAVE",
       "MOVE_EXPLOSION",
+      "MOVE_REST",
       "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
@@ -5999,21 +5938,20 @@
     ],
     "PreEvoMoves": [
       "MOVE_LEECH_SEED",
+      "MOVE_STUN_SPORE",
       "MOVE_POISON_POWDER",
-      "MOVE_REFLECT",
-      "MOVE_SLEEP_POWDER",
-      "MOVE_SOLAR_BEAM",
-      "MOVE_STUN_SPORE"
+      "MOVE_SLEEP_POWDER"
     ],
     "TMMoves": [
-      "MOVE_TOXIC",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
       "MOVE_HYPER_BEAM",
-      "MOVE_RAGE",
+      "MOVE_STRENGTH",
       "MOVE_MEGA_DRAIN",
       "MOVE_SOLAR_BEAM",
+      "MOVE_TOXIC",
       "MOVE_PSYCHIC",
+      "MOVE_RAGE",
       "MOVE_TELEPORT",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
@@ -6021,11 +5959,10 @@
       "MOVE_BIDE",
       "MOVE_SELF_DESTRUCT",
       "MOVE_EGG_BOMB",
-      "MOVE_REST",
       "MOVE_PSYWAVE",
       "MOVE_EXPLOSION",
-      "MOVE_SUBSTITUTE",
-      "MOVE_STRENGTH"
+      "MOVE_REST",
+      "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
     "TutorMoves": []
@@ -6034,19 +5971,11 @@
     "LevelMoves": [
       {
         "Level": 1,
-        "Move": "MOVE_GROWL"
-      },
-      {
-        "Level": 10,
         "Move": "MOVE_BONE_CLUB"
       },
       {
-        "Level": 13,
-        "Move": "MOVE_TAIL_WHIP"
-      },
-      {
-        "Level": 18,
-        "Move": "MOVE_HEADBUTT"
+        "Level": 1,
+        "Move": "MOVE_GROWL"
       },
       {
         "Level": 25,
@@ -6073,29 +6002,29 @@
     "TMMoves": [
       "MOVE_MEGA_PUNCH",
       "MOVE_MEGA_KICK",
-      "MOVE_TOXIC",
       "MOVE_BODY_SLAM",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
-      "MOVE_BUBBLE_BEAM",
       "MOVE_WATER_GUN",
       "MOVE_ICE_BEAM",
       "MOVE_BLIZZARD",
+      "MOVE_BUBBLE_BEAM",
       "MOVE_SUBMISSION",
       "MOVE_COUNTER",
       "MOVE_SEISMIC_TOSS",
-      "MOVE_RAGE",
+      "MOVE_STRENGTH",
       "MOVE_EARTHQUAKE",
       "MOVE_FISSURE",
       "MOVE_DIG",
+      "MOVE_TOXIC",
+      "MOVE_RAGE",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
       "MOVE_BIDE",
       "MOVE_FIRE_BLAST",
       "MOVE_SKULL_BASH",
       "MOVE_REST",
-      "MOVE_SUBSTITUTE",
-      "MOVE_STRENGTH"
+      "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
     "TutorMoves": []
@@ -6108,19 +6037,15 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_TAIL_WHIP"
+        "Move": "MOVE_GROWL"
       },
       {
-        "Level": 10,
-        "Move": "MOVE_BONE_CLUB"
+        "Level": 1,
+        "Move": "MOVE_LEER"
       },
       {
-        "Level": 13,
-        "Move": "MOVE_TAIL_WHIP"
-      },
-      {
-        "Level": 18,
-        "Move": "MOVE_HEADBUTT"
+        "Level": 1,
+        "Move": "MOVE_FOCUS_ENERGY"
       },
       {
         "Level": 25,
@@ -6143,36 +6068,34 @@
         "Move": "MOVE_RAGE"
       }
     ],
-    "PreEvoMoves": [
-      "MOVE_GROWL"
-    ],
+    "PreEvoMoves": [],
     "TMMoves": [
       "MOVE_MEGA_PUNCH",
       "MOVE_MEGA_KICK",
-      "MOVE_TOXIC",
       "MOVE_BODY_SLAM",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
-      "MOVE_BUBBLE_BEAM",
       "MOVE_WATER_GUN",
       "MOVE_ICE_BEAM",
       "MOVE_BLIZZARD",
+      "MOVE_BUBBLE_BEAM",
       "MOVE_HYPER_BEAM",
       "MOVE_SUBMISSION",
       "MOVE_COUNTER",
       "MOVE_SEISMIC_TOSS",
-      "MOVE_RAGE",
+      "MOVE_STRENGTH",
       "MOVE_EARTHQUAKE",
       "MOVE_FISSURE",
       "MOVE_DIG",
+      "MOVE_TOXIC",
+      "MOVE_RAGE",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
       "MOVE_BIDE",
       "MOVE_FIRE_BLAST",
       "MOVE_SKULL_BASH",
       "MOVE_REST",
-      "MOVE_SUBSTITUTE",
-      "MOVE_STRENGTH"
+      "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
     "TutorMoves": []
@@ -6201,7 +6124,7 @@
       },
       {
         "Level": 48,
-        "Move": "MOVE_HI_JUMP_KICK"
+        "Move": "MOVE_HIGH_JUMP_KICK"
       },
       {
         "Level": 53,
@@ -6212,13 +6135,14 @@
     "TMMoves": [
       "MOVE_MEGA_PUNCH",
       "MOVE_MEGA_KICK",
-      "MOVE_TOXIC",
       "MOVE_BODY_SLAM",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
       "MOVE_SUBMISSION",
       "MOVE_COUNTER",
       "MOVE_SEISMIC_TOSS",
+      "MOVE_STRENGTH",
+      "MOVE_TOXIC",
       "MOVE_RAGE",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
@@ -6227,8 +6151,7 @@
       "MOVE_SWIFT",
       "MOVE_SKULL_BASH",
       "MOVE_REST",
-      "MOVE_SUBSTITUTE",
-      "MOVE_STRENGTH"
+      "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
     "TutorMoves": []
@@ -6268,13 +6191,14 @@
     "TMMoves": [
       "MOVE_MEGA_PUNCH",
       "MOVE_MEGA_KICK",
-      "MOVE_TOXIC",
       "MOVE_BODY_SLAM",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
       "MOVE_SUBMISSION",
       "MOVE_COUNTER",
       "MOVE_SEISMIC_TOSS",
+      "MOVE_STRENGTH",
+      "MOVE_TOXIC",
       "MOVE_RAGE",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
@@ -6283,8 +6207,7 @@
       "MOVE_SWIFT",
       "MOVE_SKULL_BASH",
       "MOVE_REST",
-      "MOVE_SUBSTITUTE",
-      "MOVE_STRENGTH"
+      "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
     "TutorMoves": []
@@ -6324,34 +6247,34 @@
     "TMMoves": [
       "MOVE_MEGA_PUNCH",
       "MOVE_SWORDS_DANCE",
+      "MOVE_CUT",
       "MOVE_MEGA_KICK",
-      "MOVE_TOXIC",
       "MOVE_BODY_SLAM",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
-      "MOVE_BUBBLE_BEAM",
       "MOVE_WATER_GUN",
+      "MOVE_SURF",
       "MOVE_ICE_BEAM",
       "MOVE_BLIZZARD",
+      "MOVE_BUBBLE_BEAM",
       "MOVE_HYPER_BEAM",
       "MOVE_SUBMISSION",
       "MOVE_COUNTER",
       "MOVE_SEISMIC_TOSS",
-      "MOVE_RAGE",
+      "MOVE_STRENGTH",
       "MOVE_THUNDERBOLT",
       "MOVE_THUNDER",
       "MOVE_EARTHQUAKE",
       "MOVE_FISSURE",
+      "MOVE_TOXIC",
+      "MOVE_RAGE",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
       "MOVE_BIDE",
       "MOVE_FIRE_BLAST",
       "MOVE_SKULL_BASH",
       "MOVE_REST",
-      "MOVE_SUBSTITUTE",
-      "MOVE_CUT",
-      "MOVE_SURF",
-      "MOVE_STRENGTH"
+      "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
     "TutorMoves": []
@@ -6389,17 +6312,17 @@
     ],
     "PreEvoMoves": [],
     "TMMoves": [
-      "MOVE_TOXIC",
-      "MOVE_RAGE",
       "MOVE_THUNDERBOLT",
       "MOVE_THUNDER",
+      "MOVE_TOXIC",
+      "MOVE_RAGE",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
       "MOVE_BIDE",
       "MOVE_SELF_DESTRUCT",
       "MOVE_FIRE_BLAST",
-      "MOVE_REST",
       "MOVE_EXPLOSION",
+      "MOVE_REST",
       "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
@@ -6442,18 +6365,18 @@
     ],
     "PreEvoMoves": [],
     "TMMoves": [
-      "MOVE_TOXIC",
       "MOVE_HYPER_BEAM",
-      "MOVE_RAGE",
       "MOVE_THUNDERBOLT",
       "MOVE_THUNDER",
+      "MOVE_TOXIC",
+      "MOVE_RAGE",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
       "MOVE_BIDE",
       "MOVE_SELF_DESTRUCT",
       "MOVE_FIRE_BLAST",
-      "MOVE_REST",
       "MOVE_EXPLOSION",
+      "MOVE_REST",
       "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
@@ -6463,19 +6386,7 @@
     "LevelMoves": [
       {
         "Level": 1,
-        "Move": "MOVE_FURY_ATTACK"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_HORN_ATTACK"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_STOMP"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_TAIL_WHIP"
       },
       {
         "Level": 30,
@@ -6504,17 +6415,18 @@
     ],
     "PreEvoMoves": [],
     "TMMoves": [
-      "MOVE_TOXIC",
       "MOVE_HORN_DRILL",
       "MOVE_BODY_SLAM",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
-      "MOVE_RAGE",
+      "MOVE_STRENGTH",
       "MOVE_THUNDERBOLT",
       "MOVE_THUNDER",
       "MOVE_EARTHQUAKE",
       "MOVE_FISSURE",
       "MOVE_DIG",
+      "MOVE_TOXIC",
+      "MOVE_RAGE",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
       "MOVE_BIDE",
@@ -6522,8 +6434,7 @@
       "MOVE_SKULL_BASH",
       "MOVE_REST",
       "MOVE_ROCK_SLIDE",
-      "MOVE_SUBSTITUTE",
-      "MOVE_STRENGTH"
+      "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
     "TutorMoves": []
@@ -6533,6 +6444,18 @@
       {
         "Level": 1,
         "Move": "MOVE_HORN_ATTACK"
+      },
+      {
+        "Level": 1,
+        "Move": "MOVE_STOMP"
+      },
+      {
+        "Level": 1,
+        "Move": "MOVE_TAIL_WHIP"
+      },
+      {
+        "Level": 1,
+        "Move": "MOVE_FURY_ATTACK"
       },
       {
         "Level": 30,
@@ -6562,27 +6485,29 @@
     "PreEvoMoves": [],
     "TMMoves": [
       "MOVE_MEGA_PUNCH",
+      "MOVE_PAY_DAY",
       "MOVE_MEGA_KICK",
-      "MOVE_TOXIC",
       "MOVE_HORN_DRILL",
       "MOVE_BODY_SLAM",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
-      "MOVE_BUBBLE_BEAM",
       "MOVE_WATER_GUN",
+      "MOVE_SURF",
       "MOVE_ICE_BEAM",
       "MOVE_BLIZZARD",
+      "MOVE_BUBBLE_BEAM",
       "MOVE_HYPER_BEAM",
-      "MOVE_PAY_DAY",
       "MOVE_SUBMISSION",
       "MOVE_COUNTER",
       "MOVE_SEISMIC_TOSS",
-      "MOVE_RAGE",
+      "MOVE_STRENGTH",
       "MOVE_THUNDERBOLT",
       "MOVE_THUNDER",
       "MOVE_EARTHQUAKE",
       "MOVE_FISSURE",
       "MOVE_DIG",
+      "MOVE_TOXIC",
+      "MOVE_RAGE",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
       "MOVE_BIDE",
@@ -6590,9 +6515,7 @@
       "MOVE_SKULL_BASH",
       "MOVE_REST",
       "MOVE_ROCK_SLIDE",
-      "MOVE_SUBSTITUTE",
-      "MOVE_SURF",
-      "MOVE_STRENGTH"
+      "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
     "TutorMoves": []
@@ -6605,10 +6528,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_TAIL_WHIP"
-      },
-      {
-        "Level": 12,
         "Move": "MOVE_DOUBLE_SLAP"
       },
       {
@@ -6640,23 +6559,25 @@
     "TMMoves": [
       "MOVE_MEGA_PUNCH",
       "MOVE_MEGA_KICK",
-      "MOVE_TOXIC",
       "MOVE_BODY_SLAM",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
-      "MOVE_BUBBLE_BEAM",
       "MOVE_WATER_GUN",
       "MOVE_ICE_BEAM",
       "MOVE_BLIZZARD",
+      "MOVE_BUBBLE_BEAM",
       "MOVE_HYPER_BEAM",
       "MOVE_SUBMISSION",
       "MOVE_COUNTER",
       "MOVE_SEISMIC_TOSS",
-      "MOVE_RAGE",
+      "MOVE_STRENGTH",
       "MOVE_SOLAR_BEAM",
       "MOVE_THUNDERBOLT",
+      "MOVE_THUNDER_WAVE",
       "MOVE_THUNDER",
+      "MOVE_TOXIC",
       "MOVE_PSYCHIC",
+      "MOVE_RAGE",
       "MOVE_TELEPORT",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
@@ -6667,13 +6588,11 @@
       "MOVE_FIRE_BLAST",
       "MOVE_SKULL_BASH",
       "MOVE_SOFT_BOILED",
-      "MOVE_REST",
-      "MOVE_THUNDER_WAVE",
+      "MOVE_FLASH",
       "MOVE_PSYWAVE",
+      "MOVE_REST",
       "MOVE_TRI_ATTACK",
-      "MOVE_SUBSTITUTE",
-      "MOVE_STRENGTH",
-      "MOVE_FLASH"
+      "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
     "TutorMoves": []
@@ -6685,16 +6604,12 @@
         "Move": "MOVE_CONSTRICT"
       },
       {
-        "Level": 24,
+        "Level": 1,
         "Move": "MOVE_BIND"
       },
       {
-        "Level": 27,
-        "Move": "MOVE_ABSORB"
-      },
-      {
         "Level": 29,
-        "Move": "MOVE_VINE_WHIP"
+        "Move": "MOVE_ABSORB"
       },
       {
         "Level": 32,
@@ -6713,28 +6628,28 @@
         "Move": "MOVE_SLAM"
       },
       {
-        "Level": 48,
+        "Level": 49,
         "Move": "MOVE_GROWTH"
       }
     ],
     "PreEvoMoves": [],
     "TMMoves": [
       "MOVE_SWORDS_DANCE",
-      "MOVE_TOXIC",
+      "MOVE_CUT",
       "MOVE_BODY_SLAM",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
       "MOVE_HYPER_BEAM",
-      "MOVE_RAGE",
       "MOVE_MEGA_DRAIN",
       "MOVE_SOLAR_BEAM",
+      "MOVE_TOXIC",
+      "MOVE_RAGE",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
       "MOVE_BIDE",
       "MOVE_SKULL_BASH",
       "MOVE_REST",
-      "MOVE_SUBSTITUTE",
-      "MOVE_CUT"
+      "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
     "TutorMoves": []
@@ -6774,23 +6689,25 @@
     "TMMoves": [
       "MOVE_MEGA_PUNCH",
       "MOVE_MEGA_KICK",
-      "MOVE_TOXIC",
       "MOVE_BODY_SLAM",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
-      "MOVE_BUBBLE_BEAM",
       "MOVE_WATER_GUN",
+      "MOVE_SURF",
       "MOVE_ICE_BEAM",
       "MOVE_BLIZZARD",
+      "MOVE_BUBBLE_BEAM",
       "MOVE_HYPER_BEAM",
       "MOVE_SUBMISSION",
       "MOVE_COUNTER",
       "MOVE_SEISMIC_TOSS",
-      "MOVE_RAGE",
+      "MOVE_STRENGTH",
       "MOVE_THUNDERBOLT",
       "MOVE_THUNDER",
       "MOVE_EARTHQUAKE",
       "MOVE_FISSURE",
+      "MOVE_TOXIC",
+      "MOVE_RAGE",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
       "MOVE_BIDE",
@@ -6798,9 +6715,7 @@
       "MOVE_SKULL_BASH",
       "MOVE_REST",
       "MOVE_ROCK_SLIDE",
-      "MOVE_SUBSTITUTE",
-      "MOVE_SURF",
-      "MOVE_STRENGTH"
+      "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
     "TutorMoves": []
@@ -6834,13 +6749,14 @@
     ],
     "PreEvoMoves": [],
     "TMMoves": [
-      "MOVE_TOXIC",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
-      "MOVE_BUBBLE_BEAM",
       "MOVE_WATER_GUN",
+      "MOVE_SURF",
       "MOVE_ICE_BEAM",
       "MOVE_BLIZZARD",
+      "MOVE_BUBBLE_BEAM",
+      "MOVE_TOXIC",
       "MOVE_RAGE",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
@@ -6848,8 +6764,7 @@
       "MOVE_SWIFT",
       "MOVE_SKULL_BASH",
       "MOVE_REST",
-      "MOVE_SUBSTITUTE",
-      "MOVE_SURF"
+      "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
     "TutorMoves": []
@@ -6887,14 +6802,15 @@
     ],
     "PreEvoMoves": [],
     "TMMoves": [
-      "MOVE_TOXIC",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
-      "MOVE_BUBBLE_BEAM",
       "MOVE_WATER_GUN",
+      "MOVE_SURF",
       "MOVE_ICE_BEAM",
       "MOVE_BLIZZARD",
+      "MOVE_BUBBLE_BEAM",
       "MOVE_HYPER_BEAM",
+      "MOVE_TOXIC",
       "MOVE_RAGE",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
@@ -6902,8 +6818,7 @@
       "MOVE_SWIFT",
       "MOVE_SKULL_BASH",
       "MOVE_REST",
-      "MOVE_SUBSTITUTE",
-      "MOVE_SURF"
+      "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
     "TutorMoves": []
@@ -6945,14 +6860,15 @@
     ],
     "PreEvoMoves": [],
     "TMMoves": [
-      "MOVE_TOXIC",
       "MOVE_HORN_DRILL",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
-      "MOVE_BUBBLE_BEAM",
       "MOVE_WATER_GUN",
+      "MOVE_SURF",
       "MOVE_ICE_BEAM",
       "MOVE_BLIZZARD",
+      "MOVE_BUBBLE_BEAM",
+      "MOVE_TOXIC",
       "MOVE_RAGE",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
@@ -6960,8 +6876,7 @@
       "MOVE_SWIFT",
       "MOVE_SKULL_BASH",
       "MOVE_REST",
-      "MOVE_SUBSTITUTE",
-      "MOVE_SURF"
+      "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
     "TutorMoves": []
@@ -7007,15 +6922,16 @@
     ],
     "PreEvoMoves": [],
     "TMMoves": [
-      "MOVE_TOXIC",
       "MOVE_HORN_DRILL",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
-      "MOVE_BUBBLE_BEAM",
       "MOVE_WATER_GUN",
+      "MOVE_SURF",
       "MOVE_ICE_BEAM",
       "MOVE_BLIZZARD",
+      "MOVE_BUBBLE_BEAM",
       "MOVE_HYPER_BEAM",
+      "MOVE_TOXIC",
       "MOVE_RAGE",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
@@ -7023,8 +6939,7 @@
       "MOVE_SWIFT",
       "MOVE_SKULL_BASH",
       "MOVE_REST",
-      "MOVE_SUBSTITUTE",
-      "MOVE_SURF"
+      "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
     "TutorMoves": []
@@ -7066,17 +6981,19 @@
     ],
     "PreEvoMoves": [],
     "TMMoves": [
-      "MOVE_TOXIC",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
-      "MOVE_BUBBLE_BEAM",
       "MOVE_WATER_GUN",
+      "MOVE_SURF",
       "MOVE_ICE_BEAM",
       "MOVE_BLIZZARD",
-      "MOVE_RAGE",
+      "MOVE_BUBBLE_BEAM",
       "MOVE_THUNDERBOLT",
+      "MOVE_THUNDER_WAVE",
       "MOVE_THUNDER",
+      "MOVE_TOXIC",
       "MOVE_PSYCHIC",
+      "MOVE_RAGE",
       "MOVE_TELEPORT",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
@@ -7084,13 +7001,11 @@
       "MOVE_BIDE",
       "MOVE_SWIFT",
       "MOVE_SKULL_BASH",
-      "MOVE_REST",
-      "MOVE_THUNDER_WAVE",
+      "MOVE_FLASH",
       "MOVE_PSYWAVE",
+      "MOVE_REST",
       "MOVE_TRI_ATTACK",
-      "MOVE_SUBSTITUTE",
-      "MOVE_SURF",
-      "MOVE_FLASH"
+      "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
     "TutorMoves": []
@@ -7111,25 +7026,26 @@
       }
     ],
     "PreEvoMoves": [
-      "MOVE_HYDRO_PUMP",
-      "MOVE_LIGHT_SCREEN",
-      "MOVE_MINIMIZE",
       "MOVE_RECOVER",
-      "MOVE_SWIFT"
+      "MOVE_MINIMIZE",
+      "MOVE_LIGHT_SCREEN",
+      "MOVE_HYDRO_PUMP"
     ],
     "TMMoves": [
-      "MOVE_TOXIC",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
-      "MOVE_BUBBLE_BEAM",
       "MOVE_WATER_GUN",
+      "MOVE_SURF",
       "MOVE_ICE_BEAM",
       "MOVE_BLIZZARD",
+      "MOVE_BUBBLE_BEAM",
       "MOVE_HYPER_BEAM",
-      "MOVE_RAGE",
       "MOVE_THUNDERBOLT",
+      "MOVE_THUNDER_WAVE",
       "MOVE_THUNDER",
+      "MOVE_TOXIC",
       "MOVE_PSYCHIC",
+      "MOVE_RAGE",
       "MOVE_TELEPORT",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
@@ -7137,13 +7053,11 @@
       "MOVE_BIDE",
       "MOVE_SWIFT",
       "MOVE_SKULL_BASH",
-      "MOVE_REST",
-      "MOVE_THUNDER_WAVE",
+      "MOVE_FLASH",
       "MOVE_PSYWAVE",
+      "MOVE_REST",
       "MOVE_TRI_ATTACK",
-      "MOVE_SUBSTITUTE",
-      "MOVE_SURF",
-      "MOVE_FLASH"
+      "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
     "TutorMoves": []
@@ -7183,7 +7097,6 @@
     "TMMoves": [
       "MOVE_MEGA_PUNCH",
       "MOVE_MEGA_KICK",
-      "MOVE_TOXIC",
       "MOVE_BODY_SLAM",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
@@ -7191,11 +7104,13 @@
       "MOVE_SUBMISSION",
       "MOVE_COUNTER",
       "MOVE_SEISMIC_TOSS",
-      "MOVE_RAGE",
       "MOVE_SOLAR_BEAM",
       "MOVE_THUNDERBOLT",
+      "MOVE_THUNDER_WAVE",
       "MOVE_THUNDER",
+      "MOVE_TOXIC",
       "MOVE_PSYCHIC",
+      "MOVE_RAGE",
       "MOVE_TELEPORT",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
@@ -7203,11 +7118,10 @@
       "MOVE_BIDE",
       "MOVE_METRONOME",
       "MOVE_SKULL_BASH",
-      "MOVE_REST",
-      "MOVE_THUNDER_WAVE",
+      "MOVE_FLASH",
       "MOVE_PSYWAVE",
-      "MOVE_SUBSTITUTE",
-      "MOVE_FLASH"
+      "MOVE_REST",
+      "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
     "TutorMoves": []
@@ -7241,19 +7155,16 @@
       {
         "Level": 42,
         "Move": "MOVE_AGILITY"
-      },
-      {
-        "Level": 50,
-        "Move": "MOVE_WING_ATTACK"
       }
     ],
     "PreEvoMoves": [],
     "TMMoves": [
       "MOVE_SWORDS_DANCE",
-      "MOVE_TOXIC",
+      "MOVE_CUT",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
       "MOVE_HYPER_BEAM",
+      "MOVE_TOXIC",
       "MOVE_RAGE",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
@@ -7261,8 +7172,7 @@
       "MOVE_SWIFT",
       "MOVE_SKULL_BASH",
       "MOVE_REST",
-      "MOVE_SUBSTITUTE",
-      "MOVE_CUT"
+      "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
     "TutorMoves": []
@@ -7306,20 +7216,20 @@
     "TMMoves": [
       "MOVE_MEGA_PUNCH",
       "MOVE_MEGA_KICK",
-      "MOVE_TOXIC",
       "MOVE_BODY_SLAM",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
-      "MOVE_BUBBLE_BEAM",
       "MOVE_WATER_GUN",
       "MOVE_ICE_BEAM",
       "MOVE_BLIZZARD",
+      "MOVE_BUBBLE_BEAM",
       "MOVE_HYPER_BEAM",
       "MOVE_SUBMISSION",
       "MOVE_COUNTER",
       "MOVE_SEISMIC_TOSS",
-      "MOVE_RAGE",
+      "MOVE_TOXIC",
       "MOVE_PSYCHIC",
+      "MOVE_RAGE",
       "MOVE_TELEPORT",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
@@ -7327,8 +7237,8 @@
       "MOVE_BIDE",
       "MOVE_METRONOME",
       "MOVE_SKULL_BASH",
-      "MOVE_REST",
       "MOVE_PSYWAVE",
+      "MOVE_REST",
       "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
@@ -7369,7 +7279,6 @@
     "TMMoves": [
       "MOVE_MEGA_PUNCH",
       "MOVE_MEGA_KICK",
-      "MOVE_TOXIC",
       "MOVE_BODY_SLAM",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
@@ -7377,10 +7286,13 @@
       "MOVE_SUBMISSION",
       "MOVE_COUNTER",
       "MOVE_SEISMIC_TOSS",
-      "MOVE_RAGE",
+      "MOVE_STRENGTH",
       "MOVE_THUNDERBOLT",
+      "MOVE_THUNDER_WAVE",
       "MOVE_THUNDER",
+      "MOVE_TOXIC",
       "MOVE_PSYCHIC",
+      "MOVE_RAGE",
       "MOVE_TELEPORT",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
@@ -7389,12 +7301,10 @@
       "MOVE_METRONOME",
       "MOVE_SWIFT",
       "MOVE_SKULL_BASH",
-      "MOVE_REST",
-      "MOVE_THUNDER_WAVE",
+      "MOVE_FLASH",
       "MOVE_PSYWAVE",
-      "MOVE_SUBSTITUTE",
-      "MOVE_STRENGTH",
-      "MOVE_FLASH"
+      "MOVE_REST",
+      "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
     "TutorMoves": []
@@ -7434,7 +7344,6 @@
     "TMMoves": [
       "MOVE_MEGA_PUNCH",
       "MOVE_MEGA_KICK",
-      "MOVE_TOXIC",
       "MOVE_BODY_SLAM",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
@@ -7442,8 +7351,10 @@
       "MOVE_SUBMISSION",
       "MOVE_COUNTER",
       "MOVE_SEISMIC_TOSS",
-      "MOVE_RAGE",
+      "MOVE_STRENGTH",
+      "MOVE_TOXIC",
       "MOVE_PSYCHIC",
+      "MOVE_RAGE",
       "MOVE_TELEPORT",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
@@ -7451,10 +7362,9 @@
       "MOVE_METRONOME",
       "MOVE_FIRE_BLAST",
       "MOVE_SKULL_BASH",
-      "MOVE_REST",
       "MOVE_PSYWAVE",
-      "MOVE_SUBSTITUTE",
-      "MOVE_STRENGTH"
+      "MOVE_REST",
+      "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
     "TutorMoves": []
@@ -7463,11 +7373,7 @@
     "LevelMoves": [
       {
         "Level": 1,
-        "Move": "MOVE_VICE_GRIP"
-      },
-      {
-        "Level": 21,
-        "Move": "MOVE_BIND"
+        "Move": "MOVE_VISE_GRIP"
       },
       {
         "Level": 25,
@@ -7497,21 +7403,21 @@
     "PreEvoMoves": [],
     "TMMoves": [
       "MOVE_SWORDS_DANCE",
-      "MOVE_TOXIC",
+      "MOVE_CUT",
       "MOVE_BODY_SLAM",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
       "MOVE_HYPER_BEAM",
       "MOVE_SUBMISSION",
       "MOVE_SEISMIC_TOSS",
+      "MOVE_STRENGTH",
+      "MOVE_TOXIC",
       "MOVE_RAGE",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
       "MOVE_BIDE",
       "MOVE_REST",
-      "MOVE_SUBSTITUTE",
-      "MOVE_CUT",
-      "MOVE_STRENGTH"
+      "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
     "TutorMoves": []
@@ -7545,7 +7451,6 @@
     ],
     "PreEvoMoves": [],
     "TMMoves": [
-      "MOVE_TOXIC",
       "MOVE_HORN_DRILL",
       "MOVE_BODY_SLAM",
       "MOVE_TAKE_DOWN",
@@ -7553,19 +7458,20 @@
       "MOVE_ICE_BEAM",
       "MOVE_BLIZZARD",
       "MOVE_HYPER_BEAM",
-      "MOVE_RAGE",
+      "MOVE_STRENGTH",
       "MOVE_THUNDERBOLT",
       "MOVE_THUNDER",
       "MOVE_EARTHQUAKE",
       "MOVE_FISSURE",
+      "MOVE_TOXIC",
+      "MOVE_RAGE",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
       "MOVE_BIDE",
       "MOVE_FIRE_BLAST",
       "MOVE_SKULL_BASH",
       "MOVE_REST",
-      "MOVE_SUBSTITUTE",
-      "MOVE_STRENGTH"
+      "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
     "TutorMoves": []
@@ -7590,7 +7496,19 @@
     "LevelMoves": [
       {
         "Level": 1,
-        "Move": "MOVE_TACKLE"
+        "Move": "MOVE_BITE"
+      },
+      {
+        "Level": 1,
+        "Move": "MOVE_DRAGON_RAGE"
+      },
+      {
+        "Level": 1,
+        "Move": "MOVE_LEER"
+      },
+      {
+        "Level": 1,
+        "Move": "MOVE_HYDRO_PUMP"
       },
       {
         "Level": 20,
@@ -7614,22 +7532,25 @@
       }
     ],
     "PreEvoMoves": [
-      "MOVE_SPLASH"
+      "MOVE_SPLASH",
+      "MOVE_TACKLE"
     ],
     "TMMoves": [
-      "MOVE_TOXIC",
       "MOVE_BODY_SLAM",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
-      "MOVE_BUBBLE_BEAM",
       "MOVE_WATER_GUN",
+      "MOVE_SURF",
       "MOVE_ICE_BEAM",
       "MOVE_BLIZZARD",
+      "MOVE_BUBBLE_BEAM",
       "MOVE_HYPER_BEAM",
-      "MOVE_RAGE",
+      "MOVE_STRENGTH",
       "MOVE_DRAGON_RAGE",
       "MOVE_THUNDERBOLT",
       "MOVE_THUNDER",
+      "MOVE_TOXIC",
+      "MOVE_RAGE",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
       "MOVE_REFLECT",
@@ -7637,9 +7558,7 @@
       "MOVE_FIRE_BLAST",
       "MOVE_SKULL_BASH",
       "MOVE_REST",
-      "MOVE_SUBSTITUTE",
-      "MOVE_SURF",
-      "MOVE_STRENGTH"
+      "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
     "TutorMoves": []
@@ -7681,32 +7600,32 @@
     ],
     "PreEvoMoves": [],
     "TMMoves": [
-      "MOVE_TOXIC",
       "MOVE_HORN_DRILL",
       "MOVE_BODY_SLAM",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
-      "MOVE_BUBBLE_BEAM",
       "MOVE_WATER_GUN",
+      "MOVE_SURF",
       "MOVE_ICE_BEAM",
       "MOVE_BLIZZARD",
+      "MOVE_BUBBLE_BEAM",
       "MOVE_HYPER_BEAM",
-      "MOVE_RAGE",
+      "MOVE_STRENGTH",
       "MOVE_SOLAR_BEAM",
       "MOVE_DRAGON_RAGE",
       "MOVE_THUNDERBOLT",
       "MOVE_THUNDER",
+      "MOVE_TOXIC",
       "MOVE_PSYCHIC",
+      "MOVE_RAGE",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
       "MOVE_REFLECT",
       "MOVE_BIDE",
       "MOVE_SKULL_BASH",
-      "MOVE_REST",
       "MOVE_PSYWAVE",
-      "MOVE_SUBSTITUTE",
-      "MOVE_SURF",
-      "MOVE_STRENGTH"
+      "MOVE_REST",
+      "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
     "TutorMoves": []
@@ -7731,39 +7650,31 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_TAIL_WHIP"
-      },
-      {
-        "Level": 8,
         "Move": "MOVE_SAND_ATTACK"
       },
       {
-        "Level": 16,
-        "Move": "MOVE_GROWL"
-      },
-      {
-        "Level": 23,
+        "Level": 27,
         "Move": "MOVE_QUICK_ATTACK"
       },
       {
-        "Level": 30,
+        "Level": 31,
+        "Move": "MOVE_TAIL_WHIP"
+      },
+      {
+        "Level": 37,
         "Move": "MOVE_BITE"
       },
       {
-        "Level": 36,
-        "Move": "MOVE_FOCUS_ENERGY"
-      },
-      {
-        "Level": 42,
+        "Level": 45,
         "Move": "MOVE_TAKE_DOWN"
       }
     ],
     "PreEvoMoves": [],
     "TMMoves": [
-      "MOVE_TOXIC",
       "MOVE_BODY_SLAM",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
+      "MOVE_TOXIC",
       "MOVE_RAGE",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
@@ -7785,68 +7696,61 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_TAIL_WHIP"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_QUICK_ATTACK"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_WATER_GUN"
-      },
-      {
-        "Level": 8,
         "Move": "MOVE_SAND_ATTACK"
       },
       {
-        "Level": 16,
-        "Move": "MOVE_WATER_GUN"
-      },
-      {
-        "Level": 23,
+        "Level": 1,
         "Move": "MOVE_QUICK_ATTACK"
       },
       {
-        "Level": 30,
+        "Level": 1,
+        "Move": "MOVE_WATER_GUN"
+      },
+      {
+        "Level": 27,
+        "Move": "MOVE_QUICK_ATTACK"
+      },
+      {
+        "Level": 31,
+        "Move": "MOVE_WATER_GUN"
+      },
+      {
+        "Level": 37,
+        "Move": "MOVE_TAIL_WHIP"
+      },
+      {
+        "Level": 40,
         "Move": "MOVE_BITE"
       },
       {
-        "Level": 36,
-        "Move": "MOVE_AURORA_BEAM"
-      },
-      {
         "Level": 42,
-        "Move": "MOVE_HAZE"
-      },
-      {
-        "Level": 47,
         "Move": "MOVE_ACID_ARMOR"
       },
       {
-        "Level": 52,
-        "Move": "MOVE_HYDRO_PUMP"
+        "Level": 44,
+        "Move": "MOVE_HAZE"
       },
       {
-        "Level": 42,
+        "Level": 48,
         "Move": "MOVE_MIST"
+      },
+      {
+        "Level": 54,
+        "Move": "MOVE_HYDRO_PUMP"
       }
     ],
-    "PreEvoMoves": [
-      "MOVE_FOCUS_ENERGY",
-      "MOVE_GROWL",
-      "MOVE_TAKE_DOWN"
-    ],
+    "PreEvoMoves": [],
     "TMMoves": [
-      "MOVE_TOXIC",
       "MOVE_BODY_SLAM",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
-      "MOVE_BUBBLE_BEAM",
       "MOVE_WATER_GUN",
+      "MOVE_SURF",
       "MOVE_ICE_BEAM",
       "MOVE_BLIZZARD",
+      "MOVE_BUBBLE_BEAM",
       "MOVE_HYPER_BEAM",
+      "MOVE_TOXIC",
       "MOVE_RAGE",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
@@ -7855,8 +7759,7 @@
       "MOVE_SWIFT",
       "MOVE_SKULL_BASH",
       "MOVE_REST",
-      "MOVE_SUBSTITUTE",
-      "MOVE_SURF"
+      "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
     "TutorMoves": []
@@ -7869,74 +7772,71 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_TAIL_WHIP"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_QUICK_ATTACK"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_THUNDER_SHOCK"
-      },
-      {
-        "Level": 8,
         "Move": "MOVE_SAND_ATTACK"
       },
       {
-        "Level": 16,
-        "Move": "MOVE_THUNDER_SHOCK"
-      },
-      {
-        "Level": 23,
+        "Level": 1,
         "Move": "MOVE_QUICK_ATTACK"
       },
       {
-        "Level": 30,
-        "Move": "MOVE_DOUBLE_KICK"
+        "Level": 1,
+        "Move": "MOVE_THUNDER_SHOCK"
       },
       {
-        "Level": 36,
-        "Move": "MOVE_PIN_MISSILE"
+        "Level": 27,
+        "Move": "MOVE_QUICK_ATTACK"
       },
       {
-        "Level": 42,
+        "Level": 31,
+        "Move": "MOVE_THUNDER_SHOCK"
+      },
+      {
+        "Level": 37,
+        "Move": "MOVE_TAIL_WHIP"
+      },
+      {
+        "Level": 40,
         "Move": "MOVE_THUNDER_WAVE"
       },
       {
-        "Level": 47,
+        "Level": 42,
+        "Move": "MOVE_DOUBLE_KICK"
+      },
+      {
+        "Level": 44,
         "Move": "MOVE_AGILITY"
       },
       {
-        "Level": 52,
+        "Level": 48,
+        "Move": "MOVE_PIN_MISSILE"
+      },
+      {
+        "Level": 54,
         "Move": "MOVE_THUNDER"
       }
     ],
     "PreEvoMoves": [
-      "MOVE_BITE",
-      "MOVE_FOCUS_ENERGY",
-      "MOVE_GROWL",
-      "MOVE_TAKE_DOWN"
+      "MOVE_BITE"
     ],
     "TMMoves": [
-      "MOVE_TOXIC",
       "MOVE_BODY_SLAM",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
       "MOVE_HYPER_BEAM",
-      "MOVE_RAGE",
       "MOVE_THUNDERBOLT",
+      "MOVE_THUNDER_WAVE",
       "MOVE_THUNDER",
+      "MOVE_TOXIC",
+      "MOVE_RAGE",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
       "MOVE_REFLECT",
       "MOVE_BIDE",
       "MOVE_SWIFT",
       "MOVE_SKULL_BASH",
+      "MOVE_FLASH",
       "MOVE_REST",
-      "MOVE_THUNDER_WAVE",
-      "MOVE_SUBSTITUTE",
-      "MOVE_FLASH"
+      "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
     "TutorMoves": []
@@ -7949,60 +7849,56 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_TAIL_WHIP"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_QUICK_ATTACK"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_EMBER"
-      },
-      {
-        "Level": 8,
         "Move": "MOVE_SAND_ATTACK"
       },
       {
-        "Level": 16,
-        "Move": "MOVE_EMBER"
-      },
-      {
-        "Level": 23,
+        "Level": 1,
         "Move": "MOVE_QUICK_ATTACK"
       },
       {
-        "Level": 30,
+        "Level": 1,
+        "Move": "MOVE_EMBER"
+      },
+      {
+        "Level": 27,
+        "Move": "MOVE_QUICK_ATTACK"
+      },
+      {
+        "Level": 31,
+        "Move": "MOVE_EMBER"
+      },
+      {
+        "Level": 37,
+        "Move": "MOVE_TAIL_WHIP"
+      },
+      {
+        "Level": 40,
         "Move": "MOVE_BITE"
       },
       {
-        "Level": 36,
-        "Move": "MOVE_FIRE_SPIN"
-      },
-      {
         "Level": 42,
-        "Move": "MOVE_SMOG"
-      },
-      {
-        "Level": 47,
         "Move": "MOVE_LEER"
       },
       {
-        "Level": 52,
+        "Level": 44,
+        "Move": "MOVE_FIRE_SPIN"
+      },
+      {
+        "Level": 48,
+        "Move": "MOVE_RAGE"
+      },
+      {
+        "Level": 54,
         "Move": "MOVE_FLAMETHROWER"
       }
     ],
-    "PreEvoMoves": [
-      "MOVE_FOCUS_ENERGY",
-      "MOVE_GROWL",
-      "MOVE_TAKE_DOWN"
-    ],
+    "PreEvoMoves": [],
     "TMMoves": [
-      "MOVE_TOXIC",
       "MOVE_BODY_SLAM",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
       "MOVE_HYPER_BEAM",
+      "MOVE_TOXIC",
       "MOVE_RAGE",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
@@ -8050,16 +7946,17 @@
     ],
     "PreEvoMoves": [],
     "TMMoves": [
-      "MOVE_TOXIC",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
       "MOVE_ICE_BEAM",
       "MOVE_BLIZZARD",
       "MOVE_HYPER_BEAM",
-      "MOVE_RAGE",
       "MOVE_THUNDERBOLT",
+      "MOVE_THUNDER_WAVE",
       "MOVE_THUNDER",
+      "MOVE_TOXIC",
       "MOVE_PSYCHIC",
+      "MOVE_RAGE",
       "MOVE_TELEPORT",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
@@ -8067,12 +7964,11 @@
       "MOVE_BIDE",
       "MOVE_SWIFT",
       "MOVE_SKULL_BASH",
-      "MOVE_REST",
-      "MOVE_THUNDER_WAVE",
+      "MOVE_FLASH",
       "MOVE_PSYWAVE",
+      "MOVE_REST",
       "MOVE_TRI_ATTACK",
-      "MOVE_SUBSTITUTE",
-      "MOVE_FLASH"
+      "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
     "TutorMoves": []
@@ -8106,22 +8002,22 @@
     ],
     "PreEvoMoves": [],
     "TMMoves": [
-      "MOVE_TOXIC",
       "MOVE_BODY_SLAM",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
-      "MOVE_BUBBLE_BEAM",
       "MOVE_WATER_GUN",
+      "MOVE_SURF",
       "MOVE_ICE_BEAM",
       "MOVE_BLIZZARD",
+      "MOVE_BUBBLE_BEAM",
+      "MOVE_TOXIC",
       "MOVE_RAGE",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
       "MOVE_REFLECT",
       "MOVE_BIDE",
       "MOVE_REST",
-      "MOVE_SUBSTITUTE",
-      "MOVE_SURF"
+      "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
     "TutorMoves": []
@@ -8159,18 +8055,19 @@
     ],
     "PreEvoMoves": [],
     "TMMoves": [
-      "MOVE_TOXIC",
       "MOVE_HORN_DRILL",
       "MOVE_BODY_SLAM",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
-      "MOVE_BUBBLE_BEAM",
       "MOVE_WATER_GUN",
+      "MOVE_SURF",
       "MOVE_ICE_BEAM",
       "MOVE_BLIZZARD",
+      "MOVE_BUBBLE_BEAM",
       "MOVE_HYPER_BEAM",
       "MOVE_SUBMISSION",
       "MOVE_SEISMIC_TOSS",
+      "MOVE_TOXIC",
       "MOVE_RAGE",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
@@ -8178,8 +8075,7 @@
       "MOVE_BIDE",
       "MOVE_SKULL_BASH",
       "MOVE_REST",
-      "MOVE_SUBSTITUTE",
-      "MOVE_SURF"
+      "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
     "TutorMoves": []
@@ -8213,22 +8109,22 @@
     ],
     "PreEvoMoves": [],
     "TMMoves": [
-      "MOVE_TOXIC",
       "MOVE_BODY_SLAM",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
-      "MOVE_BUBBLE_BEAM",
       "MOVE_WATER_GUN",
+      "MOVE_SURF",
       "MOVE_ICE_BEAM",
       "MOVE_BLIZZARD",
+      "MOVE_BUBBLE_BEAM",
+      "MOVE_TOXIC",
       "MOVE_RAGE",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
       "MOVE_REFLECT",
       "MOVE_BIDE",
       "MOVE_REST",
-      "MOVE_SUBSTITUTE",
-      "MOVE_SURF"
+      "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
     "TutorMoves": []
@@ -8269,17 +8165,18 @@
       "MOVE_RAZOR_WIND",
       "MOVE_SWORDS_DANCE",
       "MOVE_MEGA_KICK",
-      "MOVE_TOXIC",
       "MOVE_BODY_SLAM",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
-      "MOVE_BUBBLE_BEAM",
       "MOVE_WATER_GUN",
+      "MOVE_SURF",
       "MOVE_ICE_BEAM",
       "MOVE_BLIZZARD",
+      "MOVE_BUBBLE_BEAM",
       "MOVE_HYPER_BEAM",
       "MOVE_SUBMISSION",
       "MOVE_SEISMIC_TOSS",
+      "MOVE_TOXIC",
       "MOVE_RAGE",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
@@ -8287,9 +8184,7 @@
       "MOVE_BIDE",
       "MOVE_SKULL_BASH",
       "MOVE_REST",
-      "MOVE_SUBSTITUTE",
-      "MOVE_CUT",
-      "MOVE_SURF"
+      "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
     "TutorMoves": []
@@ -8325,12 +8220,13 @@
     "TMMoves": [
       "MOVE_RAZOR_WIND",
       "MOVE_WHIRLWIND",
-      "MOVE_TOXIC",
+      "MOVE_FLY",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
       "MOVE_HYPER_BEAM",
-      "MOVE_RAGE",
       "MOVE_DRAGON_RAGE",
+      "MOVE_TOXIC",
+      "MOVE_RAGE",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
       "MOVE_REFLECT",
@@ -8339,8 +8235,7 @@
       "MOVE_SWIFT",
       "MOVE_SKY_ATTACK",
       "MOVE_REST",
-      "MOVE_SUBSTITUTE",
-      "MOVE_FLY"
+      "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
     "TutorMoves": []
@@ -8379,27 +8274,29 @@
     "PreEvoMoves": [],
     "TMMoves": [
       "MOVE_MEGA_PUNCH",
+      "MOVE_PAY_DAY",
       "MOVE_MEGA_KICK",
-      "MOVE_TOXIC",
       "MOVE_BODY_SLAM",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
-      "MOVE_BUBBLE_BEAM",
       "MOVE_WATER_GUN",
+      "MOVE_SURF",
       "MOVE_ICE_BEAM",
       "MOVE_BLIZZARD",
+      "MOVE_BUBBLE_BEAM",
       "MOVE_HYPER_BEAM",
-      "MOVE_PAY_DAY",
       "MOVE_SUBMISSION",
       "MOVE_COUNTER",
       "MOVE_SEISMIC_TOSS",
-      "MOVE_RAGE",
+      "MOVE_STRENGTH",
       "MOVE_SOLAR_BEAM",
       "MOVE_THUNDERBOLT",
       "MOVE_THUNDER",
       "MOVE_EARTHQUAKE",
       "MOVE_FISSURE",
+      "MOVE_TOXIC",
       "MOVE_PSYCHIC",
+      "MOVE_RAGE",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
       "MOVE_REFLECT",
@@ -8408,12 +8305,10 @@
       "MOVE_SELF_DESTRUCT",
       "MOVE_FIRE_BLAST",
       "MOVE_SKULL_BASH",
-      "MOVE_REST",
       "MOVE_PSYWAVE",
+      "MOVE_REST",
       "MOVE_ROCK_SLIDE",
-      "MOVE_SUBSTITUTE",
-      "MOVE_SURF",
-      "MOVE_STRENGTH"
+      "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
     "TutorMoves": []
@@ -8445,14 +8340,15 @@
     "TMMoves": [
       "MOVE_RAZOR_WIND",
       "MOVE_WHIRLWIND",
-      "MOVE_TOXIC",
+      "MOVE_FLY",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
-      "MOVE_BUBBLE_BEAM",
       "MOVE_WATER_GUN",
       "MOVE_ICE_BEAM",
       "MOVE_BLIZZARD",
+      "MOVE_BUBBLE_BEAM",
       "MOVE_HYPER_BEAM",
+      "MOVE_TOXIC",
       "MOVE_RAGE",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
@@ -8461,8 +8357,7 @@
       "MOVE_SWIFT",
       "MOVE_SKY_ATTACK",
       "MOVE_REST",
-      "MOVE_SUBSTITUTE",
-      "MOVE_FLY"
+      "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
     "TutorMoves": []
@@ -8494,24 +8389,24 @@
     "TMMoves": [
       "MOVE_RAZOR_WIND",
       "MOVE_WHIRLWIND",
-      "MOVE_TOXIC",
+      "MOVE_FLY",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
       "MOVE_HYPER_BEAM",
-      "MOVE_RAGE",
       "MOVE_THUNDERBOLT",
+      "MOVE_THUNDER_WAVE",
       "MOVE_THUNDER",
+      "MOVE_TOXIC",
+      "MOVE_RAGE",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
       "MOVE_REFLECT",
       "MOVE_BIDE",
       "MOVE_SWIFT",
       "MOVE_SKY_ATTACK",
+      "MOVE_FLASH",
       "MOVE_REST",
-      "MOVE_THUNDER_WAVE",
-      "MOVE_SUBSTITUTE",
-      "MOVE_FLY",
-      "MOVE_FLASH"
+      "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
     "TutorMoves": []
@@ -8543,10 +8438,11 @@
     "TMMoves": [
       "MOVE_RAZOR_WIND",
       "MOVE_WHIRLWIND",
-      "MOVE_TOXIC",
+      "MOVE_FLY",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
       "MOVE_HYPER_BEAM",
+      "MOVE_TOXIC",
       "MOVE_RAGE",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
@@ -8556,8 +8452,7 @@
       "MOVE_SWIFT",
       "MOVE_SKY_ATTACK",
       "MOVE_REST",
-      "MOVE_SUBSTITUTE",
-      "MOVE_FLY"
+      "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
     "TutorMoves": []
@@ -8595,18 +8490,20 @@
     ],
     "PreEvoMoves": [],
     "TMMoves": [
-      "MOVE_TOXIC",
       "MOVE_BODY_SLAM",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
-      "MOVE_BUBBLE_BEAM",
       "MOVE_WATER_GUN",
+      "MOVE_SURF",
       "MOVE_ICE_BEAM",
       "MOVE_BLIZZARD",
-      "MOVE_RAGE",
+      "MOVE_BUBBLE_BEAM",
       "MOVE_DRAGON_RAGE",
       "MOVE_THUNDERBOLT",
+      "MOVE_THUNDER_WAVE",
       "MOVE_THUNDER",
+      "MOVE_TOXIC",
+      "MOVE_RAGE",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
       "MOVE_REFLECT",
@@ -8615,9 +8512,7 @@
       "MOVE_SWIFT",
       "MOVE_SKULL_BASH",
       "MOVE_REST",
-      "MOVE_THUNDER_WAVE",
-      "MOVE_SUBSTITUTE",
-      "MOVE_SURF"
+      "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
     "TutorMoves": []
@@ -8659,19 +8554,21 @@
     ],
     "PreEvoMoves": [],
     "TMMoves": [
-      "MOVE_TOXIC",
       "MOVE_HORN_DRILL",
       "MOVE_BODY_SLAM",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
-      "MOVE_BUBBLE_BEAM",
       "MOVE_WATER_GUN",
+      "MOVE_SURF",
       "MOVE_ICE_BEAM",
       "MOVE_BLIZZARD",
-      "MOVE_RAGE",
+      "MOVE_BUBBLE_BEAM",
       "MOVE_DRAGON_RAGE",
       "MOVE_THUNDERBOLT",
+      "MOVE_THUNDER_WAVE",
       "MOVE_THUNDER",
+      "MOVE_TOXIC",
+      "MOVE_RAGE",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
       "MOVE_REFLECT",
@@ -8680,9 +8577,7 @@
       "MOVE_SWIFT",
       "MOVE_SKULL_BASH",
       "MOVE_REST",
-      "MOVE_THUNDER_WAVE",
-      "MOVE_SUBSTITUTE",
-      "MOVE_SURF"
+      "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
     "TutorMoves": []
@@ -8729,20 +8624,23 @@
     "PreEvoMoves": [],
     "TMMoves": [
       "MOVE_RAZOR_WIND",
-      "MOVE_TOXIC",
       "MOVE_HORN_DRILL",
       "MOVE_BODY_SLAM",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
-      "MOVE_BUBBLE_BEAM",
       "MOVE_WATER_GUN",
+      "MOVE_SURF",
       "MOVE_ICE_BEAM",
       "MOVE_BLIZZARD",
+      "MOVE_BUBBLE_BEAM",
       "MOVE_HYPER_BEAM",
-      "MOVE_RAGE",
+      "MOVE_STRENGTH",
       "MOVE_DRAGON_RAGE",
       "MOVE_THUNDERBOLT",
+      "MOVE_THUNDER_WAVE",
       "MOVE_THUNDER",
+      "MOVE_TOXIC",
+      "MOVE_RAGE",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
       "MOVE_REFLECT",
@@ -8751,10 +8649,7 @@
       "MOVE_SWIFT",
       "MOVE_SKULL_BASH",
       "MOVE_REST",
-      "MOVE_THUNDER_WAVE",
-      "MOVE_SUBSTITUTE",
-      "MOVE_SURF",
-      "MOVE_STRENGTH"
+      "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
     "TutorMoves": []
@@ -8801,24 +8696,27 @@
     "PreEvoMoves": [],
     "TMMoves": [
       "MOVE_MEGA_PUNCH",
+      "MOVE_PAY_DAY",
       "MOVE_MEGA_KICK",
-      "MOVE_TOXIC",
       "MOVE_BODY_SLAM",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
-      "MOVE_BUBBLE_BEAM",
       "MOVE_WATER_GUN",
       "MOVE_ICE_BEAM",
       "MOVE_BLIZZARD",
+      "MOVE_BUBBLE_BEAM",
       "MOVE_HYPER_BEAM",
       "MOVE_SUBMISSION",
       "MOVE_COUNTER",
       "MOVE_SEISMIC_TOSS",
-      "MOVE_RAGE",
+      "MOVE_STRENGTH",
       "MOVE_SOLAR_BEAM",
       "MOVE_THUNDERBOLT",
+      "MOVE_THUNDER_WAVE",
       "MOVE_THUNDER",
+      "MOVE_TOXIC",
       "MOVE_PSYCHIC",
+      "MOVE_RAGE",
       "MOVE_TELEPORT",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
@@ -8828,13 +8726,11 @@
       "MOVE_SELF_DESTRUCT",
       "MOVE_FIRE_BLAST",
       "MOVE_SKULL_BASH",
-      "MOVE_REST",
-      "MOVE_THUNDER_WAVE",
+      "MOVE_FLASH",
       "MOVE_PSYWAVE",
+      "MOVE_REST",
       "MOVE_TRI_ATTACK",
-      "MOVE_SUBSTITUTE",
-      "MOVE_STRENGTH",
-      "MOVE_FLASH"
+      "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
     "TutorMoves": []
@@ -8865,34 +8761,39 @@
     "PreEvoMoves": [],
     "TMMoves": [
       "MOVE_MEGA_PUNCH",
+      "MOVE_PAY_DAY",
       "MOVE_RAZOR_WIND",
       "MOVE_SWORDS_DANCE",
+      "MOVE_CUT",
       "MOVE_WHIRLWIND",
+      "MOVE_FLY",
       "MOVE_MEGA_KICK",
-      "MOVE_TOXIC",
       "MOVE_HORN_DRILL",
       "MOVE_BODY_SLAM",
       "MOVE_TAKE_DOWN",
       "MOVE_DOUBLE_EDGE",
-      "MOVE_BUBBLE_BEAM",
       "MOVE_WATER_GUN",
+      "MOVE_SURF",
       "MOVE_ICE_BEAM",
       "MOVE_BLIZZARD",
+      "MOVE_BUBBLE_BEAM",
       "MOVE_HYPER_BEAM",
-      "MOVE_PAY_DAY",
       "MOVE_SUBMISSION",
       "MOVE_COUNTER",
       "MOVE_SEISMIC_TOSS",
-      "MOVE_RAGE",
+      "MOVE_STRENGTH",
       "MOVE_MEGA_DRAIN",
       "MOVE_SOLAR_BEAM",
       "MOVE_DRAGON_RAGE",
       "MOVE_THUNDERBOLT",
+      "MOVE_THUNDER_WAVE",
       "MOVE_THUNDER",
       "MOVE_EARTHQUAKE",
       "MOVE_FISSURE",
       "MOVE_DIG",
+      "MOVE_TOXIC",
       "MOVE_PSYCHIC",
+      "MOVE_RAGE",
       "MOVE_TELEPORT",
       "MOVE_MIMIC",
       "MOVE_DOUBLE_TEAM",
@@ -8907,18 +8808,13 @@
       "MOVE_SOFT_BOILED",
       "MOVE_DREAM_EATER",
       "MOVE_SKY_ATTACK",
-      "MOVE_REST",
-      "MOVE_THUNDER_WAVE",
+      "MOVE_FLASH",
       "MOVE_PSYWAVE",
       "MOVE_EXPLOSION",
+      "MOVE_REST",
       "MOVE_ROCK_SLIDE",
       "MOVE_TRI_ATTACK",
-      "MOVE_SUBSTITUTE",
-      "MOVE_CUT",
-      "MOVE_FLY",
-      "MOVE_SURF",
-      "MOVE_STRENGTH",
-      "MOVE_FLASH"
+      "MOVE_SUBSTITUTE"
     ],
     "EggMoves": [],
     "TutorMoves": []
