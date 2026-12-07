@@ -1069,7 +1069,69 @@ DOUBLE_BATTLE_TEST("Commander: Spread moves deal single-target damage against Do
         MESSAGE("Tatsugiri was swallowed by Dondozo and became Dondozo's commander!");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_DAZZLING_GLEAM, opponentLeft);
         HP_BAR(playerLeft, captureDamage: &damage[i]);
+    } THEN {
+        EXPECT_EQ(playerRight->hp, playerRight->maxHP);
     } FINALLY {
         EXPECT_LT(damage[0], damage[1]);
+    }
+}
+
+DOUBLE_BATTLE_TEST("Commander: Dondozo targeting Tatsugiri results in a failure (Champions)")
+{
+    GIVEN {
+        WITH_CONFIG(B_COMMANDER, GEN_CHAMPIONS);
+        PLAYER(SPECIES_DONDOZO) {}
+        PLAYER(SPECIES_TATSUGIRI) { Ability(ABILITY_COMMANDER); }
+        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_WOBBUFFET);
+    } WHEN {
+        TURN { MOVE(playerLeft, MOVE_SCRATCH, target: playerRight); }
+    } SCENE {
+        ABILITY_POPUP(playerRight, ABILITY_COMMANDER);
+        MESSAGE("Tatsugiri was swallowed by Dondozo and became Dondozo's commander!");
+        MESSAGE("Dondozo used Scratch!");
+        MESSAGE("But it failed!");
+    }
+}
+
+DOUBLE_BATTLE_TEST("Commander: Spread moves do not print failures on Tatsugiri (Champions)")
+{
+    GIVEN {
+        WITH_CONFIG(B_COMMANDER, GEN_CHAMPIONS);
+        PLAYER(SPECIES_DONDOZO) { Attack(1); }
+        PLAYER(SPECIES_TATSUGIRI) { Ability(ABILITY_COMMANDER); }
+        OPPONENT(SPECIES_WOBBUFFET) { Attack(1); }
+        OPPONENT(SPECIES_WOBBUFFET) { Attack(1); }
+    } WHEN {
+        TURN {
+            MOVE(playerLeft, MOVE_EARTHQUAKE);
+            MOVE(opponentLeft, MOVE_EARTHQUAKE);
+            MOVE(opponentRight, MOVE_EARTHQUAKE);
+        }
+    } SCENE {
+        ABILITY_POPUP(playerRight, ABILITY_COMMANDER);
+        MESSAGE("Tatsugiri was swallowed by Dondozo and became Dondozo's commander!");
+        NONE_OF {
+            MESSAGE("Tatsugiri avoided the attack!");
+        }
+    } THEN {
+        EXPECT_EQ(playerRight->hp, playerRight->maxHP);
+    }
+}
+
+DOUBLE_BATTLE_TEST("Commander: Spread moves will hit Dondozo twice from a Parental Bond attacker (Champions)")
+{
+    GIVEN {
+        WITH_CONFIG(B_COMMANDER, GEN_CHAMPIONS);
+        PLAYER(SPECIES_DONDOZO) {}
+        PLAYER(SPECIES_TATSUGIRI) { Ability(ABILITY_COMMANDER); }
+        OPPONENT(SPECIES_KANGASKHAN) { Item(ITEM_KANGASKHANITE); }
+        OPPONENT(SPECIES_WOBBUFFET) {}
+    } WHEN {
+        TURN { MOVE(opponentLeft, MOVE_ROCK_SLIDE, gimmick: GIMMICK_MEGA); }
+    } SCENE {
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_ROCK_SLIDE, opponentLeft);
+        HP_BAR(playerLeft);
+        HP_BAR(playerLeft);
     }
 }

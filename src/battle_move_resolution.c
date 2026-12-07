@@ -890,7 +890,7 @@ static bool32 HandleMoveTargetRedirection(struct BattleCalcValues *cv, enum Move
     }
 
     if (GetConfig(B_COMMANDER) >= GEN_CHAMPIONS
-     && IsCommanderActive(gBattleStruct->moveTarget[cv->battlerAtk])
+     && gBattleMons[gBattleStruct->moveTarget[cv->battlerAtk]].volatiles.semiInvulnerable == STATE_COMMANDER
      && (moveTarget == TARGET_SELECTED || moveTarget == TARGET_SMART || moveTarget == TARGET_RANDOM || cv->moveEffect == EFFECT_REFLECT_DAMAGE)
      && !IsBattlerAlly(cv->battlerAtk, cv->battlerDef))
     {
@@ -1462,6 +1462,14 @@ static enum CancelerResult CancelerMoveEffectFailureTarget(struct BattleCalcValu
         bool32 checkUserFailure = (battlerDef == cv->battlerAtk && moveTarget == TARGET_USER_AND_ALLY);
         if (!checkUserFailure && ShouldSkipFailureCheckOnBattler(battlerDef))
             continue;
+
+        if (GetConfig(B_COMMANDER) >= GEN_CHAMPIONS
+             && battlerDef == GetPartnerBattler(cv->battlerAtk)
+             && gBattleMons[battlerDef].volatiles.semiInvulnerable == STATE_COMMANDER
+             && moveTarget & (TARGET_ALLY | TARGET_SELECTED))
+        {
+            battleScript = BattleScript_ButItFailed;
+        }
 
         switch (cv->moveEffect)
         {
@@ -2179,6 +2187,13 @@ static enum CancelerResult CancelerTargetFailure(struct BattleCalcValues *cv)
             if (ShouldSkipFailureCheckOnBattler(cv->battlerDef))
                 continue;
 
+            if (GetConfig(B_COMMANDER) >= GEN_CHAMPIONS
+                 && gBattleMons[cv->battlerDef].volatiles.semiInvulnerable == STATE_COMMANDER)
+            {
+                AddBattlerMoveResultFlag(cv->battlerDef, MOVE_RESULT_FAILED);
+                continue;
+            }
+
             if (!CanBreakThroughSemiInvulnerablity(cv->battlerAtk, cv->battlerDef, cv->abilities[cv->battlerAtk], cv->abilities[cv->battlerDef], cv->move))
             {
                 AddBattlerMoveResultFlag(cv->battlerDef, MOVE_RESULT_FAILED);
@@ -2327,9 +2342,9 @@ static enum CancelerResult CancelerTargetFailure(struct BattleCalcValues *cv)
     if (IsDoubleBattle())
     {
         if (moveTarget == TARGET_BOTH)
-            gBattleStruct->numSpreadTargets = CountAliveMonsInBattle(BATTLE_ALIVE_EXCEPT_BATTLER_SIDE, gBattlerAttacker);
+            gBattleStruct->numSpreadTargets = CountAliveMonsInBattle(GetConfig(B_COMMANDER) >= GEN_CHAMPIONS ? BATTLE_ALIVE_EXCEPT_COMMANDER_BATTLER_SIDE : BATTLE_ALIVE_EXCEPT_BATTLER_SIDE, gBattlerAttacker);
         else if (moveTarget == TARGET_FOES_AND_ALLY)
-            gBattleStruct->numSpreadTargets = CountAliveMonsInBattle(BATTLE_ALIVE_EXCEPT_BATTLER, gBattlerAttacker);
+            gBattleStruct->numSpreadTargets = CountAliveMonsInBattle(GetConfig(B_COMMANDER) >= GEN_CHAMPIONS ? BATTLE_ALIVE_EXCEPT_COMMANDER_BATTLER : BATTLE_ALIVE_EXCEPT_BATTLER, gBattlerAttacker);
     }
 
     cv->battlerDef = gBattlerTarget;

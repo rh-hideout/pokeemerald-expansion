@@ -1772,6 +1772,20 @@ u32 CountAliveMonsInBattle(u8 caseId, enum BattlerId battler)
                 aliveMonCount++;
         }
         break;
+    case BATTLE_ALIVE_EXCEPT_COMMANDER_BATTLER:
+        for (i = 0; i < gBattlersCount; i++)
+        {
+            if (i != battler && IsBattlerAlive(i) && gBattleMons[i].volatiles.semiInvulnerable != STATE_COMMANDER)
+                aliveMonCount++;
+        }
+        break;
+    case BATTLE_ALIVE_EXCEPT_COMMANDER_BATTLER_SIDE:
+        for (i = 0; i < gBattlersCount; i++)
+        {
+            if (i != battler && i != GetPartnerBattler(battler) && IsBattlerAlive(i) && gBattleMons[i].volatiles.semiInvulnerable != STATE_COMMANDER)
+                aliveMonCount++;
+        }
+        break;
     }
 
     return aliveMonCount;
