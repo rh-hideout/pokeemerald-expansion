@@ -32072,7 +32072,7 @@
       "MOVE_GRASSY_GLIDE"
     ]
   },
-  "CHERRIM_OVERCAST": {
+  "CHERRIM": {
     "LevelMoves": [
       {
         "Level": 0,
@@ -32179,7 +32179,7 @@
       "MOVE_GRASSY_GLIDE"
     ]
   },
-  "SHELLOS_WEST": {
+  "SHELLOS": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -32271,7 +32271,7 @@
       "MOVE_SKITTER_SMACK"
     ]
   },
-  "GASTRODON_WEST": {
+  "GASTRODON": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -38751,7 +38751,7 @@
       "MOVE_TERRAIN_PULSE"
     ]
   },
-  "GIRATINA_ALTERED": {
+  "GIRATINA": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -42736,7 +42736,7 @@
       "MOVE_GRASSY_GLIDE"
     ]
   },
-  "BASCULIN_RED_STRIPED": {
+  "BASCULIN": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -43344,7 +43344,7 @@
     ],
     "TutorMoves": []
   },
-  "DARMANITAN_STANDARD": {
+  "DARMANITAN": {
     "LevelMoves": [
       {
         "Level": 0,
@@ -52457,7 +52457,7 @@
       "MOVE_GRASSY_GLIDE"
     ]
   },
-  "TORNADUS_INCARNATE": {
+  "TORNADUS": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -52576,7 +52576,7 @@
       "MOVE_LASH_OUT"
     ]
   },
-  "THUNDURUS_INCARNATE": {
+  "THUNDURUS": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -52950,7 +52950,7 @@
       "MOVE_SCALE_SHOT"
     ]
   },
-  "LANDORUS_INCARNATE": {
+  "LANDORUS": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -53192,7 +53192,7 @@
       "MOVE_SCALE_SHOT"
     ]
   },
-  "KELDEO_ORDINARY": {
+  "KELDEO": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -54642,7 +54642,7 @@
       "MOVE_STEEL_BEAM"
     ]
   },
-  "AEGISLASH_SHIELD": {
+  "AEGISLASH": {
     "LevelMoves": [
       {
         "Level": 0,
@@ -57985,7 +57985,7 @@
       "MOVE_SKITTER_SMACK"
     ]
   },
-  "PUMPKABOO_AVERAGE": {
+  "PUMPKABOO": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -58103,7 +58103,7 @@
       "MOVE_SKITTER_SMACK"
     ]
   },
-  "GOURGEIST_AVERAGE": {
+  "GOURGEIST": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -58710,7 +58710,7 @@
       "MOVE_DUAL_WINGBEAT"
     ]
   },
-  "XERNEAS_NEUTRAL": {
+  "XERNEAS": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -58960,7 +58960,7 @@
       "MOVE_LASH_OUT"
     ]
   },
-  "ZYGARDE_50": {
+  "ZYGARDE": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -61098,7 +61098,7 @@
     ],
     "TutorMoves": []
   },
-  "WISHIWASHI_SOLO": {
+  "WISHIWASHI": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -63914,7 +63914,7 @@
       "MOVE_TERRAIN_PULSE"
     ]
   },
-  "SILVALLY_NORMAL": {
+  "SILVALLY": {
     "LevelMoves": [
       {
         "Level": 0,
@@ -64310,7 +64310,7 @@
       "MOVE_STEEL_ROLLER"
     ]
   },
-  "MIMIKYU_DISGUISED": {
+  "MIMIKYU": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -72011,7 +72011,7 @@
       "MOVE_SKITTER_SMACK"
     ]
   },
-  "SINISTEA_PHONY": {
+  "SINISTEA": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -72096,7 +72096,7 @@
       "MOVE_POLTERGEIST"
     ]
   },
-  "POLTEAGEIST_PHONY": {
+  "POLTEAGEIST": {
     "LevelMoves": [
       {
         "Level": 0,
@@ -73801,7 +73801,7 @@
     ],
     "TutorMoves": []
   },
-  "ALCREMIE_STRAWBERRY_VANILLA_CREAM": {
+  "ALCREMIE": {
     "LevelMoves": [
       {
         "Level": 0,
@@ -74367,7 +74367,7 @@
       "MOVE_METEOR_BEAM"
     ]
   },
-  "EISCUE_ICE": {
+  "EISCUE": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -74568,7 +74568,7 @@
       "MOVE_TERRAIN_PULSE"
     ]
   },
-  "MORPEKO_FULL_BELLY": {
+  "MORPEKO": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -75757,7 +75757,7 @@
       "MOVE_DRACO_METEOR"
     ]
   },
-  "ZACIAN_HERO": {
+  "ZACIAN": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -75867,7 +75867,7 @@
       "MOVE_STEEL_BEAM"
     ]
   },
-  "ZAMAZENTA_HERO": {
+  "ZAMAZENTA": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -80992,7 +80992,7 @@
     ],
     "TutorMoves": []
   },
-  "DARMANITAN_GALAR_STANDARD": {
+  "DARMANITAN_GALAR": {
     "LevelMoves": [
       {
         "Level": 0,

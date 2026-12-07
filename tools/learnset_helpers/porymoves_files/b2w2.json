@@ -43005,7 +43005,7 @@
       "MOVE_SNORE"
     ]
   },
-  "CASTFORM_NORMAL": {
+  "CASTFORM": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -50097,7 +50097,7 @@
       "MOVE_STEALTH_ROCK"
     ]
   },
-  "BURMY_PLANT": {
+  "BURMY": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -50227,7 +50227,7 @@
       "MOVE_WORRY_SEED"
     ]
   },
-  "MOTHIM_PLANT": {
+  "MOTHIM": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -50942,7 +50942,7 @@
       "MOVE_WORRY_SEED"
     ]
   },
-  "CHERRIM_OVERCAST": {
+  "CHERRIM": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -51046,7 +51046,7 @@
       "MOVE_WORRY_SEED"
     ]
   },
-  "SHELLOS_WEST": {
+  "SHELLOS": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -51136,7 +51136,7 @@
       "MOVE_SNORE"
     ]
   },
-  "GASTRODON_WEST": {
+  "GASTRODON": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -59414,7 +59414,7 @@
       "MOVE_ZEN_HEADBUTT"
     ]
   },
-  "GIRATINA_ALTERED": {
+  "GIRATINA": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -60045,7 +60045,7 @@
       "MOVE_ZEN_HEADBUTT"
     ]
   },
-  "ARCEUS_NORMAL": {
+  "ARCEUS": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -66993,7 +66993,7 @@
       "MOVE_WORRY_SEED"
     ]
   },
-  "BASCULIN_RED_STRIPED": {
+  "BASCULIN": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -67674,7 +67674,7 @@
       "MOVE_ZEN_HEADBUTT"
     ]
   },
-  "DARMANITAN_STANDARD": {
+  "DARMANITAN": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -71658,7 +71658,7 @@
       "MOVE_UPROAR"
     ]
   },
-  "DEERLING_SPRING": {
+  "DEERLING": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -71772,7 +71772,7 @@
       "MOVE_WORRY_SEED"
     ]
   },
-  "SAWSBUCK_SPRING": {
+  "SAWSBUCK": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -78508,7 +78508,7 @@
       "MOVE_ZEN_HEADBUTT"
     ]
   },
-  "TORNADUS_INCARNATE": {
+  "TORNADUS": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -78635,7 +78635,7 @@
       "MOVE_UPROAR"
     ]
   },
-  "THUNDURUS_INCARNATE": {
+  "THUNDURUS": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -79020,7 +79020,7 @@
       "MOVE_ZEN_HEADBUTT"
     ]
   },
-  "LANDORUS_INCARNATE": {
+  "LANDORUS": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -79270,7 +79270,7 @@
       "MOVE_ZEN_HEADBUTT"
     ]
   },
-  "KELDEO_ORDINARY": {
+  "KELDEO": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -79382,7 +79382,7 @@
       "MOVE_SUPERPOWER"
     ]
   },
-  "MELOETTA_ARIA": {
+  "MELOETTA": {
     "LevelMoves": [
       {
         "Level": 1,

@@ -21561,7 +21561,7 @@
     "EggMoves": [],
     "TutorMoves": []
   },
-  "KELDEO_ORDINARY": {
+  "KELDEO": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -21678,7 +21678,7 @@
     "EggMoves": [],
     "TutorMoves": []
   },
-  "MELOETTA_ARIA": {
+  "MELOETTA": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -23147,7 +23147,7 @@
     "EggMoves": [],
     "TutorMoves": []
   },
-  "SCATTERBUG_ICY_SNOW": {
+  "SCATTERBUG": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -23171,7 +23171,7 @@
     "EggMoves": [],
     "TutorMoves": []
   },
-  "SPEWPA_ICY_SNOW": {
+  "SPEWPA": {
     "LevelMoves": [
       {
         "Level": 0,
@@ -23212,7 +23212,7 @@
     "EggMoves": [],
     "TutorMoves": []
   },
-  "VIVILLON_ICY_SNOW": {
+  "VIVILLON": {
     "LevelMoves": [
       {
         "Level": 0,
@@ -23510,7 +23510,7 @@
     "EggMoves": [],
     "TutorMoves": []
   },
-  "FLABEBE_RED": {
+  "FLABEBE": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -23585,7 +23585,7 @@
     "EggMoves": [],
     "TutorMoves": []
   },
-  "FLOETTE_RED": {
+  "FLOETTE": {
     "LevelMoves": [
       {
         "Level": 0,
@@ -23668,7 +23668,7 @@
     "EggMoves": [],
     "TutorMoves": []
   },
-  "FLORGES_RED": {
+  "FLORGES": {
     "LevelMoves": [
       {
         "Level": 0,
@@ -24152,7 +24152,7 @@
     "EggMoves": [],
     "TutorMoves": []
   },
-  "FURFROU_NATURAL": {
+  "FURFROU": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -24582,7 +24582,7 @@
     "EggMoves": [],
     "TutorMoves": []
   },
-  "AEGISLASH_SHIELD": {
+  "AEGISLASH": {
     "LevelMoves": [
       {
         "Level": 0,
@@ -27155,7 +27155,7 @@
     "EggMoves": [],
     "TutorMoves": []
   },
-  "PUMPKABOO_AVERAGE": {
+  "PUMPKABOO": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -27234,7 +27234,7 @@
     "EggMoves": [],
     "TutorMoves": []
   },
-  "GOURGEIST_AVERAGE": {
+  "GOURGEIST": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -27708,7 +27708,7 @@
     "EggMoves": [],
     "TutorMoves": []
   },
-  "XERNEAS_NEUTRAL": {
+  "XERNEAS": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -27883,7 +27883,7 @@
     "EggMoves": [],
     "TutorMoves": []
   },
-  "ZYGARDE_50": {
+  "ZYGARDE": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -28789,7 +28789,7 @@
     "EggMoves": [],
     "TutorMoves": []
   },
-  "MIMIKYU_DISGUISED": {
+  "MIMIKYU": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -30916,7 +30916,7 @@
     "EggMoves": [],
     "TutorMoves": []
   },
-  "MORPEKO_FULL_BELLY": {
+  "MORPEKO": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -31409,7 +31409,7 @@
     "EggMoves": [],
     "TutorMoves": []
   },
-  "SQUAWKABILLY_GREEN": {
+  "SQUAWKABILLY": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -33569,7 +33569,7 @@
     "EggMoves": [],
     "TutorMoves": []
   },
-  "TATSUGIRI_CURLY": {
+  "TATSUGIRI": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -34075,7 +34075,7 @@
     "EggMoves": [],
     "TutorMoves": []
   },
-  "GIMMIGHOUL_CHEST": {
+  "GIMMIGHOUL": {
     "LevelMoves": [
       {
         "Level": 1,

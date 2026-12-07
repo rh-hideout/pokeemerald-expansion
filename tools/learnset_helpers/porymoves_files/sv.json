@@ -36757,7 +36757,7 @@
     ],
     "TutorMoves": []
   },
-  "SHELLOS_WEST": {
+  "SHELLOS": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -36858,7 +36858,7 @@
     ],
     "TutorMoves": []
   },
-  "GASTRODON_WEST": {
+  "GASTRODON": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -43484,7 +43484,7 @@
     "EggMoves": [],
     "TutorMoves": []
   },
-  "GIRATINA_ALTERED": {
+  "GIRATINA": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -44112,7 +44112,7 @@
     "EggMoves": [],
     "TutorMoves": []
   },
-  "ARCEUS_NORMAL": {
+  "ARCEUS": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -46895,7 +46895,7 @@
     ],
     "TutorMoves": []
   },
-  "BASCULIN_RED_STRIPED": {
+  "BASCULIN": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -49083,7 +49083,7 @@
     ],
     "TutorMoves": []
   },
-  "DEERLING_SPRING": {
+  "DEERLING": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -49185,7 +49185,7 @@
     ],
     "TutorMoves": []
   },
-  "SAWSBUCK_SPRING": {
+  "SAWSBUCK": {
     "LevelMoves": [
       {
         "Level": 0,
@@ -53428,7 +53428,7 @@
     "EggMoves": [],
     "TutorMoves": []
   },
-  "TORNADUS_INCARNATE": {
+  "TORNADUS": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -53553,7 +53553,7 @@
     "EggMoves": [],
     "TutorMoves": []
   },
-  "THUNDURUS_INCARNATE": {
+  "THUNDURUS": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -53945,7 +53945,7 @@
     "EggMoves": [],
     "TutorMoves": []
   },
-  "LANDORUS_INCARNATE": {
+  "LANDORUS": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -54194,7 +54194,7 @@
     "EggMoves": [],
     "TutorMoves": []
   },
-  "KELDEO_ORDINARY": {
+  "KELDEO": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -54311,7 +54311,7 @@
     "EggMoves": [],
     "TutorMoves": []
   },
-  "MELOETTA_ARIA": {
+  "MELOETTA": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -55917,7 +55917,7 @@
     ],
     "TutorMoves": []
   },
-  "SCATTERBUG_ICY_SNOW": {
+  "SCATTERBUG": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -55949,7 +55949,7 @@
     ],
     "TutorMoves": []
   },
-  "SPEWPA_ICY_SNOW": {
+  "SPEWPA": {
     "LevelMoves": [
       {
         "Level": 0,
@@ -55979,7 +55979,7 @@
     ],
     "TutorMoves": []
   },
-  "VIVILLON_ICY_SNOW": {
+  "VIVILLON": {
     "LevelMoves": [
       {
         "Level": 0,
@@ -56317,7 +56317,7 @@
     ],
     "TutorMoves": []
   },
-  "FLABEBE_RED": {
+  "FLABEBE": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -56420,7 +56420,7 @@
     ],
     "TutorMoves": []
   },
-  "FLOETTE_RED": {
+  "FLOETTE": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -56526,7 +56526,7 @@
     ],
     "TutorMoves": []
   },
-  "FLORGES_RED": {
+  "FLORGES": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -62016,7 +62016,7 @@
     ],
     "TutorMoves": []
   },
-  "ORICORIO_BAILE": {
+  "ORICORIO": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -64552,7 +64552,7 @@
     ],
     "TutorMoves": []
   },
-  "MINIOR_METEOR_RED": {
+  "MINIOR": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -64771,7 +64771,7 @@
     ],
     "TutorMoves": []
   },
-  "MIMIKYU_DISGUISED": {
+  "MIMIKYU": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -68832,7 +68832,7 @@
     ],
     "TutorMoves": []
   },
-  "SINISTEA_PHONY": {
+  "SINISTEA": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -68919,7 +68919,7 @@
     ],
     "TutorMoves": []
   },
-  "POLTEAGEIST_PHONY": {
+  "POLTEAGEIST": {
     "LevelMoves": [
       {
         "Level": 0,
@@ -69874,7 +69874,7 @@
     ],
     "TutorMoves": []
   },
-  "ALCREMIE_STRAWBERRY_VANILLA_CREAM": {
+  "ALCREMIE": {
     "LevelMoves": [
       {
         "Level": 0,
@@ -70449,7 +70449,7 @@
     ],
     "TutorMoves": []
   },
-  "EISCUE_ICE": {
+  "EISCUE": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -70653,7 +70653,7 @@
     ],
     "TutorMoves": []
   },
-  "MORPEKO_FULL_BELLY": {
+  "MORPEKO": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -71420,7 +71420,7 @@
     ],
     "TutorMoves": []
   },
-  "ZACIAN_HERO": {
+  "ZACIAN": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -71528,7 +71528,7 @@
     "EggMoves": [],
     "TutorMoves": []
   },
-  "ZAMAZENTA_HERO": {
+  "ZAMAZENTA": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -73013,7 +73013,7 @@
     "EggMoves": [],
     "TutorMoves": []
   },
-  "BASCULEGION_M": {
+  "BASCULEGION": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -73414,7 +73414,7 @@
     ],
     "TutorMoves": []
   },
-  "ENAMORUS_INCARNATE": {
+  "ENAMORUS": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -74689,7 +74689,7 @@
     ],
     "TutorMoves": []
   },
-  "OINKOLOGNE_M": {
+  "OINKOLOGNE": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -75719,7 +75719,7 @@
     ],
     "TutorMoves": []
   },
-  "MAUSHOLD_THREE": {
+  "MAUSHOLD": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -76362,7 +76362,7 @@
     ],
     "TutorMoves": []
   },
-  "SQUAWKABILLY_GREEN": {
+  "SQUAWKABILLY": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -80049,7 +80049,7 @@
     ],
     "TutorMoves": []
   },
-  "PALAFIN_ZERO": {
+  "PALAFIN": {
     "LevelMoves": [
       {
         "Level": 0,
@@ -81655,7 +81655,7 @@
     ],
     "TutorMoves": []
   },
-  "TATSUGIRI_CURLY": {
+  "TATSUGIRI": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -82178,7 +82178,7 @@
     ],
     "TutorMoves": []
   },
-  "DUDUNSPARCE_TWO_SEGMENT": {
+  "DUDUNSPARCE": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -84293,7 +84293,7 @@
     ],
     "TutorMoves": []
   },
-  "GIMMIGHOUL_CHEST": {
+  "GIMMIGHOUL": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -85825,7 +85825,7 @@
     ],
     "TutorMoves": []
   },
-  "POLTCHAGEIST_COUNTERFEIT": {
+  "POLTCHAGEIST": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -85916,7 +85916,7 @@
     "EggMoves": [],
     "TutorMoves": []
   },
-  "SINISTCHA_UNREMARKABLE": {
+  "SINISTCHA": {
     "LevelMoves": [
       {
         "Level": 0,
@@ -86353,7 +86353,7 @@
     "EggMoves": [],
     "TutorMoves": []
   },
-  "OGERPON_TEAL": {
+  "OGERPON": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -87230,7 +87230,7 @@
     "EggMoves": [],
     "TutorMoves": []
   },
-  "TERAPAGOS_NORMAL": {
+  "TERAPAGOS": {
     "LevelMoves": [
       {
         "Level": 1,

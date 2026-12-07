@@ -30684,7 +30684,7 @@
       "MOVE_SUBSTITUTE"
     ]
   },
-  "CASTFORM_NORMAL": {
+  "CASTFORM": {
     "LevelMoves": [
       {
         "Level": 1,

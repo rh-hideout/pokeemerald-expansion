@@ -6419,7 +6419,7 @@
       "MOVE_THUNDERBOLT"
     ]
   },
-  "BURMY_PLANT": {
+  "BURMY": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -6475,7 +6475,7 @@
       "MOVE_SHADOW_BALL"
     ]
   },
-  "MOTHIM_PLANT": {
+  "MOTHIM": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -6789,7 +6789,7 @@
       "MOVE_REST"
     ]
   },
-  "CHERRIM_OVERCAST": {
+  "CHERRIM": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -6837,7 +6837,7 @@
       "MOVE_REST"
     ]
   },
-  "SHELLOS_WEST": {
+  "SHELLOS": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -6883,7 +6883,7 @@
       "MOVE_WATER_PULSE"
     ]
   },
-  "GASTRODON_WEST": {
+  "GASTRODON": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -10459,7 +10459,7 @@
       "MOVE_ZEN_HEADBUTT"
     ]
   },
-  "GIRATINA_ALTERED": {
+  "GIRATINA": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -10808,7 +10808,7 @@
       "MOVE_ZEN_HEADBUTT"
     ]
   },
-  "ARCEUS_NORMAL": {
+  "ARCEUS": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -11078,7 +11078,7 @@
       "MOVE_ZEN_HEADBUTT"
     ]
   },
-  "TORNADUS_INCARNATE": {
+  "TORNADUS": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -11134,7 +11134,7 @@
       "MOVE_SLUDGE_BOMB"
     ]
   },
-  "THUNDURUS_INCARNATE": {
+  "THUNDURUS": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -11194,7 +11194,7 @@
       "MOVE_WILD_CHARGE"
     ]
   },
-  "LANDORUS_INCARNATE": {
+  "LANDORUS": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -11687,7 +11687,7 @@
       "MOVE_THUNDER_PUNCH"
     ]
   },
-  "BASCULEGION_M": {
+  "BASCULEGION": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -11868,7 +11868,7 @@
       "MOVE_WATER_PULSE"
     ]
   },
-  "ENAMORUS_INCARNATE": {
+  "ENAMORUS": {
     "LevelMoves": [
       {
         "Level": 1,

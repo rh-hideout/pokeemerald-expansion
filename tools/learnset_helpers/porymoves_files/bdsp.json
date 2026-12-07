@@ -39250,7 +39250,7 @@
     ],
     "TutorMoves": []
   },
-  "CASTFORM_NORMAL": {
+  "CASTFORM": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -45764,7 +45764,7 @@
     ],
     "TutorMoves": []
   },
-  "BURMY_PLANT": {
+  "BURMY": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -45899,7 +45899,7 @@
     "EggMoves": [],
     "TutorMoves": []
   },
-  "MOTHIM_PLANT": {
+  "MOTHIM": {
     "LevelMoves": [
       {
         "Level": 0,
@@ -46561,7 +46561,7 @@
     ],
     "TutorMoves": []
   },
-  "CHERRIM_OVERCAST": {
+  "CHERRIM": {
     "LevelMoves": [
       {
         "Level": 0,
@@ -46661,7 +46661,7 @@
     ],
     "TutorMoves": []
   },
-  "SHELLOS_WEST": {
+  "SHELLOS": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -46746,7 +46746,7 @@
     ],
     "TutorMoves": []
   },
-  "GASTRODON_WEST": {
+  "GASTRODON": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -54350,7 +54350,7 @@
     "EggMoves": [],
     "TutorMoves": []
   },
-  "GIRATINA_ALTERED": {
+  "GIRATINA": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -54904,7 +54904,7 @@
     "EggMoves": [],
     "TutorMoves": []
   },
-  "ARCEUS_NORMAL": {
+  "ARCEUS": {
     "LevelMoves": [
       {
         "Level": 1,

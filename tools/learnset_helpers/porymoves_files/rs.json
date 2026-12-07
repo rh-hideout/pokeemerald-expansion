@@ -27931,7 +27931,7 @@
     ],
     "TutorMoves": []
   },
-  "CASTFORM_NORMAL": {
+  "CASTFORM": {
     "LevelMoves": [
       {
         "Level": 1,

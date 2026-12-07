@@ -46333,7 +46333,7 @@
       "MOVE_WATER_PULSE"
     ]
   },
-  "CASTFORM_NORMAL": {
+  "CASTFORM": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -54004,7 +54004,7 @@
       "MOVE_STEALTH_ROCK"
     ]
   },
-  "BURMY_PLANT": {
+  "BURMY": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -54141,7 +54141,7 @@
       "MOVE_WORRY_SEED"
     ]
   },
-  "MOTHIM_PLANT": {
+  "MOTHIM": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -54912,7 +54912,7 @@
       "MOVE_WORRY_SEED"
     ]
   },
-  "CHERRIM_OVERCAST": {
+  "CHERRIM": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -55026,7 +55026,7 @@
       "MOVE_WORRY_SEED"
     ]
   },
-  "SHELLOS_WEST": {
+  "SHELLOS": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -55122,7 +55122,7 @@
       "MOVE_WATER_PULSE"
     ]
   },
-  "GASTRODON_WEST": {
+  "GASTRODON": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -64072,7 +64072,7 @@
       "MOVE_ZEN_HEADBUTT"
     ]
   },
-  "GIRATINA_ALTERED": {
+  "GIRATINA": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -64752,7 +64752,7 @@
       "MOVE_ZEN_HEADBUTT"
     ]
   },
-  "ARCEUS_NORMAL": {
+  "ARCEUS": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -72112,7 +72112,7 @@
       "MOVE_WORRY_SEED"
     ]
   },
-  "BASCULIN_RED_STRIPED": {
+  "BASCULIN": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -72837,7 +72837,7 @@
       "MOVE_ZEN_HEADBUTT"
     ]
   },
-  "DARMANITAN_STANDARD": {
+  "DARMANITAN": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -77043,7 +77043,7 @@
       "MOVE_WATER_PULSE"
     ]
   },
-  "DEERLING_SPRING": {
+  "DEERLING": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -77160,7 +77160,7 @@
       "MOVE_WORRY_SEED"
     ]
   },
-  "SAWSBUCK_SPRING": {
+  "SAWSBUCK": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -84486,7 +84486,7 @@
       "MOVE_ZEN_HEADBUTT"
     ]
   },
-  "TORNADUS_INCARNATE": {
+  "TORNADUS": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -84633,7 +84633,7 @@
       "MOVE_UPROAR"
     ]
   },
-  "THUNDURUS_INCARNATE": {
+  "THUNDURUS": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -85051,7 +85051,7 @@
       "MOVE_ZEN_HEADBUTT"
     ]
   },
-  "LANDORUS_INCARNATE": {
+  "LANDORUS": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -85321,7 +85321,7 @@
       "MOVE_ZEN_HEADBUTT"
     ]
   },
-  "KELDEO_ORDINARY": {
+  "KELDEO": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -85436,7 +85436,7 @@
       "MOVE_WATER_PULSE"
     ]
   },
-  "MELOETTA_ARIA": {
+  "MELOETTA": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -87661,7 +87661,7 @@
       "MOVE_TAILWIND"
     ]
   },
-  "SCATTERBUG_ICY_SNOW": {
+  "SCATTERBUG": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -87691,7 +87691,7 @@
       "MOVE_BUG_BITE"
     ]
   },
-  "SPEWPA_ICY_SNOW": {
+  "SPEWPA": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -87720,7 +87720,7 @@
       "MOVE_IRON_DEFENSE"
     ]
   },
-  "VIVILLON_ICY_SNOW": {
+  "VIVILLON": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -88094,7 +88094,7 @@
       "MOVE_SNORE"
     ]
   },
-  "FLABEBE_RED": {
+  "FLABEBE": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -88203,7 +88203,7 @@
       "MOVE_WORRY_SEED"
     ]
   },
-  "FLOETTE_RED": {
+  "FLOETTE": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -88312,7 +88312,7 @@
       "MOVE_WORRY_SEED"
     ]
   },
-  "FLORGES_RED": {
+  "FLORGES": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -88990,7 +88990,7 @@
       "MOVE_ZEN_HEADBUTT"
     ]
   },
-  "FURFROU_NATURAL": {
+  "FURFROU": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -89581,7 +89581,7 @@
       "MOVE_SPITE"
     ]
   },
-  "AEGISLASH_SHIELD": {
+  "AEGISLASH": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -93301,7 +93301,7 @@
       "MOVE_WORRY_SEED"
     ]
   },
-  "PUMPKABOO_AVERAGE": {
+  "PUMPKABOO": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -93428,7 +93428,7 @@
       "MOVE_WORRY_SEED"
     ]
   },
-  "GOURGEIST_AVERAGE": {
+  "GOURGEIST": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -94126,7 +94126,7 @@
       "MOVE_WATER_PULSE"
     ]
   },
-  "XERNEAS_NEUTRAL": {
+  "XERNEAS": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -94389,7 +94389,7 @@
       "MOVE_ZEN_HEADBUTT"
     ]
   },
-  "ZYGARDE_50": {
+  "ZYGARDE": {
     "LevelMoves": [
       {
         "Level": 1,
