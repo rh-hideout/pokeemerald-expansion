@@ -1135,3 +1135,19 @@ DOUBLE_BATTLE_TEST("Commander: Spread moves will hit Dondozo twice from a Parent
         HP_BAR(playerLeft);
     }
 }
+
+DOUBLE_BATTLE_TEST("Commander: Both Dragon Darts target Dondozo")
+{
+    GIVEN {
+        PLAYER(SPECIES_DONDOZO) {}
+        PLAYER(SPECIES_TATSUGIRI) { Ability(ABILITY_COMMANDER); }
+        OPPONENT(SPECIES_DRAGAPULT) {}
+        OPPONENT(SPECIES_WOBBUFFET) {}
+    } WHEN {
+        TURN { MOVE(opponentLeft, MOVE_DRAGON_DARTS, target: playerRight); }
+    } SCENE {
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_DRAGON_DARTS, opponentLeft);
+        HP_BAR(playerLeft);
+        HP_BAR(playerLeft);
+    }
+}
