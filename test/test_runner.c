@@ -1217,3 +1217,63 @@ void SetupRiggedRng(u32 sourceLine, enum RandomTag randomTag, u32 value)
     if (i == RIGGED_RNG_COUNT)
         Test_ExitWithResult(TEST_RESULT_FAIL, __LINE__, "%s:%d: Too many rigged RNGs to set up", gTestRunnerState.test->filename, sourceLine);
 }
+
+void TestRunner_Battle_RecordAbilityPopUp(enum BattlerId battlerId, enum Ability ability)
+{
+    if (gTestRunnerState.test->runner->battleAbilityPopUp)
+        gTestRunnerState.test->runner->battleAbilityPopUp(battlerId, ability);
+}
+
+void TestRunner_Battle_RecordItemPopUp(enum BattlerId battlerId, enum Item item)
+{
+    if (gTestRunnerState.test->runner->battleItemPopUp)
+        gTestRunnerState.test->runner->battleItemPopUp(battlerId, item);
+}
+
+void TestRunner_Battle_RecordAnimation(u32 animType, u32 animId)
+{
+    if (gTestRunnerState.test->runner->battleAnimation)
+        gTestRunnerState.test->runner->battleAnimation(animType, animId);
+}
+
+void TestRunner_Battle_RecordHP(enum BattlerId battlerId, u32 oldHP, u32 newHP)
+{
+    if (gTestRunnerState.test->runner->battleHP)
+        gTestRunnerState.test->runner->battleHP(battlerId, oldHP, newHP);
+}
+
+void TestRunner_Battle_RecordSubHit(enum BattlerId battlerId, u32 damage, bool32 broke)
+{
+    if (gTestRunnerState.test->runner->battleSubHit)
+        gTestRunnerState.test->runner->battleSubHit(battlerId, damage, broke);
+}
+
+void TestRunner_Battle_RecordExp(enum BattlerId battlerId, u32 oldExp, u32 newExp)
+{
+    if (gTestRunnerState.test->runner->battleExp)
+        gTestRunnerState.test->runner->battleExp(battlerId, oldExp, newExp);
+}
+
+void TestRunner_Battle_RecordMessage(const u8 *message)
+{
+    if (gTestRunnerState.test->runner->battleMessage)
+        gTestRunnerState.test->runner->battleMessage(message);
+}
+
+void TestRunner_Battle_RecordStatus1(enum BattlerId battlerId, u32 status1)
+{
+    if (gTestRunnerState.test->runner->battleStatus1)
+        gTestRunnerState.test->runner->battleStatus1(battlerId, status1);
+}
+
+void TestRunner_Battle_RecordCatchChance(u32 catchChance)
+{
+    if (gTestRunnerState.test->runner->battleCatchChance)
+        gTestRunnerState.test->runner->battleCatchChance(catchChance);
+}
+
+void TestRunner_Battle_RecordEffectivenessSound(enum BattlerId battlerId, u32 soundId)
+{
+    if (gTestRunnerState.test->runner->battleEffectivenessSound)
+        gTestRunnerState.test->runner->battleEffectivenessSound(battlerId, soundId);
+}

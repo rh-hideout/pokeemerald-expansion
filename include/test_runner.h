@@ -21,6 +21,8 @@ void TestRunner_Battle_RecordExp(enum BattlerId battlerId, u32 oldExp, u32 newEx
 void TestRunner_Battle_RecordMessage(const u8 *message);
 void TestRunner_Battle_RecordStatus1(enum BattlerId battlerId, u32 status1);
 void TestRunner_Battle_RecordCatchChance(u32 catchChance);
+void TestRunner_Battle_RecordEffectivenessSound(enum BattlerId battlerId, u32 soundId);
+
 void TestRunner_Battle_AfterLastTurn(void);
 void TestRunner_Battle_CheckChosenMove(enum BattlerId battlerId, enum Move moveId, u32 target, enum Gimmick gimmick);
 void TestRunner_Battle_CheckSwitch(enum BattlerId battlerId, enum PartySlot partyIndex);
@@ -33,7 +35,6 @@ void TestRunner_Battle_CheckBattleRecordActionType(enum BattlerId battlerId, u32
 u32 TestRunner_Battle_GetForcedAbility(enum BattleTrainer trainer, enum PartySlot partyIndex);
 u32 TestRunner_Battle_GetChosenGimmick(enum BattleTrainer trainer, enum PartySlot partyIndex);
 u32 TestRunner_Battle_GetForcedEnvironment(void);
-void TestRunner_Battle_RecordEffectivenessSound(enum BattlerId battlerId, u32 soundId);
 
 #else
 
@@ -46,6 +47,8 @@ void TestRunner_Battle_RecordEffectivenessSound(enum BattlerId battlerId, u32 so
 #define TestRunner_Battle_RecordMessage(...) (void)0
 #define TestRunner_Battle_RecordStatus1(...) (void)0
 #define TestRunner_Battle_RecordCatchChance(...) (void)0
+#define TestRunner_Battle_RecordEffectivenessSound(...) (void)0
+
 #define TestRunner_Battle_AfterLastTurn(...) (void)0
 #define TestRunner_Battle_CheckChosenMove(...) (void)0
 #define TestRunner_Battle_CheckSwitch(...) (void)0
@@ -55,7 +58,6 @@ void TestRunner_Battle_RecordEffectivenessSound(enum BattlerId battlerId, u32 so
 #define TestRunner_Battle_CheckBattleRecordActionType(...) (void)0
 #define TestRunner_Battle_GetForcedAbility(...) (u32)0
 #define TestRunner_Battle_GetChosenGimmick(...) (u32)0
-#define TestRunner_Battle_RecordEffectivenessSound(...) (void)0
 
 #define TestRunner_Battle_GetForcedEnvironment(...) (u8)0
 
