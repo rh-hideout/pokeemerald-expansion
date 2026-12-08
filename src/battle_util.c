@@ -8878,6 +8878,8 @@ bool32 TryBattleFormChange(enum BattlerId battler, enum FormChanges method, enum
 
     if (targetSpecies != currentSpecies)
     {
+        enum Ability currentAbility = gBattleMons[battler].ability;
+        enum Ability currSpeciesAbility = GetAbilityBySpecies(currentSpecies, GetMonData(mon, MON_DATA_ABILITY_NUM));
         // Saves the original species on the first form change.
         if (GetBattlerPartyState(battler)->changedSpecies == SPECIES_NONE)
             GetBattlerPartyState(battler)->changedSpecies = gBattleMons[battler].species;
@@ -8888,6 +8890,20 @@ bool32 TryBattleFormChange(enum BattlerId battler, enum FormChanges method, enum
         if (GetConfig(B_AUTOTOMIZE_FORM_CHANGE) >= GEN_6)
             gBattleMons[battler].volatiles.autotomizeCount = 0;
         RecalcBattlerStats(battler, mon, method == FORM_CHANGE_BATTLE_GIGANTAMAX);
+
+        if (!gSpeciesInfo[targetSpecies].isMegaEvolution && currSpeciesAbility == gBattleMons[battler].ability)
+        {
+            gBattleMons[battler].ability = currentAbility;
+        }
+        else if (gBattleMons[battler].ability != currentAbility)
+        {
+            // Remove flags from the original ability
+            enum Ability newAbility = gBattleMons[battler].ability;
+            gBattleMons[battler].ability = currentAbility;
+            RemoveAbilityFlags(battler);
+            gBattleMons[battler].ability = newAbility;
+        }
+
         UpdateTruantToggleForAbilityChange(battler, oldAbility);
         return TRUE;
     }
