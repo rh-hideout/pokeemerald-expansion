@@ -604,17 +604,20 @@ AI_SINGLE_BATTLE_TEST("AI uses a guaranteed KO move instead of the move with the
 
     GIVEN {
         ASSUME(GetMoveCriticalHitStage(MOVE_SLASH) == 1);
-        ASSUME(GetMovePower(MOVE_SLASH) == 70);
-        ASSUME(GetMovePower(MOVE_STRENGTH) == 80);
-        ASSUME(GetMoveType(MOVE_SLASH) == GetMoveType(MOVE_STRENGTH));
-        ASSUME(GetMoveCategory(MOVE_SLASH) == GetMoveCategory(MOVE_STRENGTH));
+        if (B_UPDATED_MOVE_DATA >= GEN_CHAMPIONS)
+            ASSUME(GetMovePower(MOVE_SLASH) == 80);
+        else
+            ASSUME(GetMovePower(MOVE_SLASH) == 70);
+        ASSUME(GetMovePower(MOVE_RAGING_BULL) == 90);
+        ASSUME(GetMoveType(MOVE_SLASH) == GetMoveType(MOVE_RAGING_BULL));
+        ASSUME(GetMoveCategory(MOVE_SLASH) == GetMoveCategory(MOVE_RAGING_BULL));
         AI_FLAGS(flags);
-        PLAYER(SPECIES_WOBBUFFET) { HP(225); }
-        OPPONENT(SPECIES_ABSOL) { Ability(ABILITY_SUPER_LUCK); Moves(MOVE_SLASH, MOVE_STRENGTH); }
+        PLAYER(SPECIES_WOBBUFFET) { HP(B_UPDATED_MOVE_DATA >= GEN_CHAMPIONS ? 260 : 225); }
+        OPPONENT(SPECIES_ABSOL) { Ability(ABILITY_SUPER_LUCK); Moves(MOVE_SLASH, MOVE_RAGING_BULL); }
     } WHEN {
         TURN { EXPECT_MOVE(opponent, MOVE_SLASH); }
         if (flags & AI_FLAG_TRY_TO_FAINT)
-            TURN { EXPECT_MOVE(opponent, MOVE_STRENGTH); }
+            TURN { EXPECT_MOVE(opponent, MOVE_RAGING_BULL); }
         else
             TURN { EXPECT_MOVE(opponent, MOVE_SLASH); }
     } SCENE {
