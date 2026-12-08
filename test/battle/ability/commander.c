@@ -44,7 +44,7 @@ DOUBLE_BATTLE_TEST("Commander increases all stats by 2 stages once it is trigger
     }
 }
 
-DOUBLE_BATTLE_TEST("Commander Tatsugiri avoids moves targetted towards it (Gen9-)")
+DOUBLE_BATTLE_TEST("Commander Tatsugiri avoids moves targetted towards it (Gen9)")
 {
     GIVEN {
         WITH_CONFIG(B_COMMANDER, GEN_9);
@@ -98,9 +98,10 @@ DOUBLE_BATTLE_TEST("Commander Tatsugiri will still take poison damage if while i
     }
 }
 
-DOUBLE_BATTLE_TEST("Commander Tatsugiri still avoids moves even when the attacker has No Guard")
+DOUBLE_BATTLE_TEST("Commander Tatsugiri still avoids moves even when the attacker has No Guard (Gen9)")
 {
     GIVEN {
+        WITH_CONFIG(B_COMMANDER, GEN_9);
         PLAYER(SPECIES_TATSUGIRI) { Ability(ABILITY_COMMANDER); }
         PLAYER(SPECIES_DONDOZO);
         OPPONENT(SPECIES_MACHAMP) { Ability(ABILITY_NO_GUARD); }
@@ -139,7 +140,13 @@ DOUBLE_BATTLE_TEST("Commander cannot affect a Dondozo that was previously affect
 
 DOUBLE_BATTLE_TEST("Commander prevents Whirlwind from working against Dondozo or Tatsugiri while it's active")
 {
+    u32 genConfig;
+    
+    PARAMETRIZE { genConfig = GEN_9; }
+    PARAMETRIZE { genConfig = GEN_CHAMPIONS; }
+
     GIVEN {
+        WITH_CONFIG(B_COMMANDER, genConfig);
         ASSUME(GetMoveEffect(MOVE_WHIRLWIND) == EFFECT_ROAR);
         PLAYER(SPECIES_TATSUGIRI) { Ability(ABILITY_COMMANDER); }
         PLAYER(SPECIES_DONDOZO);
@@ -153,9 +160,12 @@ DOUBLE_BATTLE_TEST("Commander prevents Whirlwind from working against Dondozo or
         ABILITY_POPUP(playerLeft, ABILITY_COMMANDER);
         MESSAGE("Tatsugiri was swallowed by Dondozo and became Dondozo's commander!");
         MESSAGE("The opposing Wobbuffet used Whirlwind!");
-        MESSAGE("Tatsugiri avoided the attack!");
+        if (genConfig == GEN_9)
+            MESSAGE("Tatsugiri avoided the attack!");
+        else
+            MESSAGE("But it failed!"); // In Champions, this is redirected from Tatsugiri to Dondozo
         MESSAGE("The opposing Wobbuffet used Whirlwind!");
-        MESSAGE("But it failed!"); // Avoided on tatsu, but it failed on dozo
+        MESSAGE("But it failed!");
     }
 }
 
@@ -421,9 +431,10 @@ DOUBLE_BATTLE_TEST("Commander Tatsugiri takes no damage from multi-target damagi
     }
 }
 
-DOUBLE_BATTLE_TEST("Commander doesn't prevent Transform from working on a Commander Tatsugiri")
+DOUBLE_BATTLE_TEST("Commander doesn't prevent Transform from working on a Commander Tatsugiri (Gen9)")
 {
     GIVEN {
+        WITH_CONFIG(B_COMMANDER, GEN_9);
         ASSUME(GetMoveEffect(MOVE_TRANSFORM) == EFFECT_TRANSFORM);
         PLAYER(SPECIES_DONDOZO);
         PLAYER(SPECIES_TATSUGIRI) { Ability(ABILITY_COMMANDER); }
@@ -508,6 +519,7 @@ DOUBLE_BATTLE_TEST("Commander Tatsugiri is still affected by Haze while controll
 DOUBLE_BATTLE_TEST("Commander Attacker is kept (Dondozo Left Slot)")
 {
     GIVEN {
+        WITH_CONFIG(B_COMMANDER, GEN_9);
         ASSUME(GetMoveTarget(MOVE_EARTHQUAKE) == TARGET_FOES_AND_ALLY);
         PLAYER(SPECIES_WOBBUFFET);
         PLAYER(SPECIES_TATSUGIRI) { Ability(ABILITY_COMMANDER); }
@@ -531,6 +543,7 @@ DOUBLE_BATTLE_TEST("Commander Attacker is kept (Dondozo Left Slot)")
 DOUBLE_BATTLE_TEST("Commander Attacker is kept (Dondozo Right Slot)")
 {
     GIVEN {
+        WITH_CONFIG(B_COMMANDER, GEN_9);
         ASSUME(GetMoveTarget(MOVE_EARTHQUAKE) == TARGET_FOES_AND_ALLY);
         PLAYER(SPECIES_TATSUGIRI) { Ability(ABILITY_COMMANDER); }
         PLAYER(SPECIES_WOBBUFFET);

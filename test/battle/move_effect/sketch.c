@@ -6,6 +6,7 @@ TO_DO_BATTLE_TEST("TODO: Write Sketch (Move Effect) test titles")
 SINGLE_BATTLE_TEST("Sketch copies the last printed move even when it failed")
 {
     GIVEN {
+        WITH_CONFIG(B_LAST_RESORT_SELECTABLE, GEN_9);
         PLAYER(SPECIES_WOBBUFFET) { Moves(MOVE_LAST_RESORT, MOVE_CELEBRATE); }
         OPPONENT(SPECIES_WOBBUFFET);
     } WHEN {
