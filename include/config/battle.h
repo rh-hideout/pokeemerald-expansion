@@ -230,7 +230,7 @@
                                                    // In Champions, Unseen Fist/Piercing Drill nerfs damage dealt against protected targets to 25%. It also no longer bypasses the contact effects of protect moves.
 #define B_RUN_AWAY                      GEN_LATEST // In Champions, Run Away allows the user to ignore trapping effects like Shadow Tag.
 #define B_EMERGENCY_EXIT                GEN_LATEST // In Champions, multiple instances of Emergency Exit can activate in a single move instance rather than one.
-#define B_FLASH_FIRE_PERSISTS           GEN_LATEST // In Champions, Fire Boost from Flash Fire is retained upon form changes such as Mega Evolution.
+#define B_FLASH_FIRE_PERSISTS           GEN_LATEST // In Champions, Fire Boost from Flash Fire is retained upon form changes such as Mega Evolution and if the ability Flash Fire is removed via means such as Skill Swap and Gastro Acid.
 #define B_STALWART_SUBSTITUTE           GEN_LATEST // In Champions, Stalwart ignores Substitute.
 #define B_TOXIC_BOOST                   GEN_LATEST // In Champions, Toxic Boost boosts the base power of physical moves by 2x. In earlier gens, this boost is 1.5x.
 #define B_COMMANDER                     GEN_LATEST // In Champions, Commander received significant nerfs while in effect:

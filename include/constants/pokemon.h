@@ -409,8 +409,6 @@ enum GeneratedMonOrigin
 #define BATTLE_ALIVE_EXCEPT_BATTLER                 0
 #define BATTLE_ALIVE_EXCEPT_BATTLER_SIDE            1
 #define BATTLE_ALIVE_SIDE                           2
-#define BATTLE_ALIVE_EXCEPT_COMMANDER_BATTLER       3
-#define BATTLE_ALIVE_EXCEPT_COMMANDER_BATTLER_SIDE  4
 
 #define SKIP_FRONT_ANIM (1 << 7)
 

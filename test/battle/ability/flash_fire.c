@@ -89,6 +89,11 @@ SINGLE_BATTLE_TEST("Flash Fire boost wears off upon losing the Flash Fire abilit
 
 SINGLE_BATTLE_TEST("Flash Fire boost does not wear off upon losing the Flash Fire ability (Champions)")
 {
+    enum Move move;
+    
+    PARAMETRIZE { move = MOVE_SKILL_SWAP; }
+    PARAMETRIZE { move = MOVE_GASTRO_ACID; }
+
     GIVEN {
         WITH_CONFIG(B_FLASH_FIRE_PERSISTS, GEN_CHAMPIONS);
         ASSUME(GetMoveType(MOVE_EMBER) == TYPE_FIRE);
@@ -96,10 +101,10 @@ SINGLE_BATTLE_TEST("Flash Fire boost does not wear off upon losing the Flash Fir
         OPPONENT(SPECIES_WOBBUFFET);
     } WHEN {
         TURN { MOVE(opponent, MOVE_EMBER); }
-        TURN { MOVE(player, MOVE_SKILL_SWAP); }
+        TURN { MOVE(opponent, move); }
     } SCENE {
         ABILITY_POPUP(player, ABILITY_FLASH_FIRE);
-        ANIMATION(ANIM_TYPE_MOVE, MOVE_SKILL_SWAP, player);
+        ANIMATION(ANIM_TYPE_MOVE, move, opponent);
     } THEN {
         EXPECT(player->volatiles.flashFireBoosted == TRUE);
     }
