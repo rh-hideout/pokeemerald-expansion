@@ -2658,7 +2658,7 @@ void CreateAbilityPopUp(enum BattlerId battler, enum Ability ability, bool32 isD
     if (gBattleScripting.abilityPopupOverwrite)
         ability = gBattleScripting.abilityPopupOverwrite;
 
-    if (gTestRunnerEnabled)
+    if (TESTING)
     {
         TestRunner_Battle_RecordAbilityPopUp(battler, ability);
         if (gTestRunnerHeadless)
@@ -2816,7 +2816,7 @@ void CreateItemPopUp(enum BattlerId battler)
     struct SpriteTemplate template;
     const s16 (*coords)[2];
 
-    if (gTestRunnerEnabled)
+    if (TESTING)
     {
         TestRunner_Battle_RecordItemPopUp(battler, gLastUsedItem);
         if (gTestRunnerHeadless)

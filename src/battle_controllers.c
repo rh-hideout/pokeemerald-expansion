@@ -1503,13 +1503,10 @@ static u32 GetBattlerMonData(enum BattlerId battler, struct Pokemon *party, enum
         for (size = 0; size < sizeof(battleMon); size++)
             dst[size] = src[size];
         #if TESTING
-        if (gTestRunnerEnabled)
-        {
-            enum BattleTrainer trainer = GetBattlerTrainer(battler);
-            enum PartySlot partyIndex = gBattlerPartyIndexes[battler];
-            if (TestRunner_Battle_GetForcedAbility(trainer, partyIndex))
-                gBattleMons[battler].ability = TestRunner_Battle_GetForcedAbility(trainer, partyIndex);
-        }
+        enum BattleTrainer trainer = GetBattlerTrainer(battler);
+        enum PartySlot partyIndex = gBattlerPartyIndexes[battler];
+        if (TestRunner_Battle_GetForcedAbility(trainer, partyIndex))
+            gBattleMons[battler].ability = TestRunner_Battle_GetForcedAbility(trainer, partyIndex);
         #endif
         break;
     case REQUEST_SPECIES_BATTLE:
@@ -2654,7 +2651,7 @@ void BtlController_HandlePrintString(enum BattlerId battler)
     stringId = (u16 *)(&gBattleResources->bufferA[battler][2]);
     BufferStringBattle(*stringId, battler);
 
-    if (gTestRunnerEnabled)
+    if (TESTING)
     {
         TestRunner_Battle_RecordMessage(gDisplayedStringBattle);
         if (gTestRunnerHeadless || *stringId == STRINGID_CELEBRATEMESSAGE)
@@ -2745,7 +2742,7 @@ void BtlController_HandleStatusIconUpdate(enum BattlerId battler)
             UpdateHealthboxAttribute(gHealthboxSpriteIds[battler], mon, HEALTHBOX_STATUS_ICON);
             gBattleSpritesDataPtr->healthBoxesData[battler].statusAnimActive = 0;
             gBattlerControllerFuncs[battler] = Controller_WaitForStatusAnimation;
-            if (gTestRunnerEnabled && BattlerIsRecorded(battler))
+            if (TESTING && BattlerIsRecorded(battler))
                 TestRunner_Battle_RecordStatus1(battler, GetMonData(GetBattlerMon(battler), MON_DATA_STATUS));
         }
     }

@@ -1,7 +1,6 @@
 #ifndef GUARD_TEST_RUNNER_H
 #define GUARD_TEST_RUNNER_H
 
-extern const bool8 gTestRunnerEnabled;
 #if TESTING
 extern const bool8 gTestRunnerHeadless;
 #else
@@ -56,7 +55,7 @@ void TestRunner_Battle_RecordEffectivenessSound(enum BattlerId battlerId, u32 so
 #define TestRunner_Battle_CheckBattleRecordActionType(...) (void)0
 #define TestRunner_Battle_GetForcedAbility(...) (u32)0
 #define TestRunner_Battle_GetChosenGimmick(...) (u32)0
-#define TestRunner_Battle_RecordEffectivenessSound(...) (u32)0
+#define TestRunner_Battle_RecordEffectivenessSound(...) (void)0
 
 #define TestRunner_Battle_GetForcedEnvironment(...) (u8)0
 

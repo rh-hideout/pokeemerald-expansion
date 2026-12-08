@@ -1773,7 +1773,7 @@ void CB2_QuitRecordedBattle(void)
     {
         m4aMPlayStop(&gMPlayInfo_SE1);
         m4aMPlayStop(&gMPlayInfo_SE2);
-        if (gTestRunnerEnabled)
+        if (TESTING)
         {
             // Clean up potentially-leaking tasks.
             // I think these leak when the battle ends soon after a
@@ -2753,9 +2753,8 @@ static void ClearSetBScriptingStruct(void)
 
     gBattleScripting.windowsType = temp;
     gBattleScripting.battleStyle = gSaveBlock2Ptr->optionsBattleStyle;
-    #if TESTING
-    gBattleScripting.battleStyle = OPTIONS_BATTLE_STYLE_SET;
-    #endif
+    if (TESTING)
+        gBattleScripting.battleStyle = OPTIONS_BATTLE_STYLE_SET;
     gBattleScripting.expOnCatch = (GetConfig(B_EXP_CATCH) >= GEN_6);
     gBattleScripting.specialTrainerBattleType = specialBattleType;
 }
@@ -3043,13 +3042,10 @@ void SwitchInClearSetData(enum BattlerId battlerLeavingField, struct Volatiles *
 
     // Allow for illegal abilities within tests.
     #if TESTING
-    if (gTestRunnerEnabled)
-    {
-        enum BattleTrainer trainer = GetBattlerTrainer(battlerLeavingField);
-        enum PartySlot partyIndex = gBattlerPartyIndexes[battlerLeavingField];
-        if (TestRunner_Battle_GetForcedAbility(trainer, partyIndex))
-            gBattleMons[battlerLeavingField].ability = TestRunner_Battle_GetForcedAbility(trainer, partyIndex);
-    }
+    enum BattleTrainer trainer = GetBattlerTrainer(battlerLeavingField);
+    enum PartySlot partyIndex = gBattlerPartyIndexes[battlerLeavingField];
+    if (TestRunner_Battle_GetForcedAbility(trainer, partyIndex))
+        gBattleMons[battlerLeavingField].ability = TestRunner_Battle_GetForcedAbility(trainer, partyIndex);
     #endif // TESTING
 
     Ai_UpdateSwitchInData(battlerLeavingField);
@@ -3155,13 +3151,10 @@ static void DoBattleIntro(void)
                 for (i = 0; i < NUM_BATTLE_STATS; i++)
                     gBattleMons[battler].statStages[i] = DEFAULT_STAT_STAGE;
                 #if TESTING
-                if (gTestRunnerEnabled)
-                {
-                    enum BattleTrainer trainer = GetBattlerTrainer(battler);
-                    enum PartySlot partyIndex = gBattlerPartyIndexes[battler];
-                    if (TestRunner_Battle_GetForcedAbility(trainer, partyIndex))
-                        gBattleMons[battler].ability = TestRunner_Battle_GetForcedAbility(trainer, partyIndex);
-                }
+                enum BattleTrainer trainer = GetBattlerTrainer(battler);
+                enum PartySlot partyIndex = gBattlerPartyIndexes[battler];
+                if (TestRunner_Battle_GetForcedAbility(trainer, partyIndex))
+                    gBattleMons[battler].ability = TestRunner_Battle_GetForcedAbility(trainer, partyIndex);
                 #endif
             }
 
@@ -3460,15 +3453,12 @@ static void TryDoEventsBeforeFirstTurn(void)
 
         // Allow for illegal abilities within tests.
         #if TESTING
-        if (gTestRunnerEnabled)
+        for (enum BattlerId battler = 0; battler < gBattlersCount; ++battler)
         {
-            for (enum BattlerId battler = 0; battler < gBattlersCount; ++battler)
-            {
-                enum BattleTrainer trainer = GetBattlerTrainer(battler);
-                enum PartySlot partyIndex = gBattlerPartyIndexes[battler];
-                if (TestRunner_Battle_GetForcedAbility(trainer, partyIndex))
-                    gBattleMons[battler].ability = TestRunner_Battle_GetForcedAbility(trainer, partyIndex);
-            }
+            enum BattleTrainer trainer = GetBattlerTrainer(battler);
+            enum PartySlot partyIndex = gBattlerPartyIndexes[battler];
+            if (TestRunner_Battle_GetForcedAbility(trainer, partyIndex))
+                gBattleMons[battler].ability = TestRunner_Battle_GetForcedAbility(trainer, partyIndex);
         }
         #endif // TESTING
 
@@ -3894,7 +3884,7 @@ static void HandleTurnActionSelectionState(void)
                     {
                         gBattleStruct->chosenMovePositions[battler] = gBattleMons[battler].volatiles.encoredMovePos;
                         gBattleCommunication[battler] = STATE_WAIT_ACTION_CONFIRMED_STANDBY;
-                        if (gTestRunnerEnabled)
+                        if (TESTING)
                         {
                             UNUSED enum Gimmick gimmick = GIMMICK_NONE;
                             if (gBattleResources->bufferB[battler][2] & RET_GIMMICK)
@@ -3941,7 +3931,7 @@ static void HandleTurnActionSelectionState(void)
                                             | BATTLE_TYPE_FRONTIER_NO_PYRAMID
                                             | BATTLE_TYPE_EREADER_TRAINER
                                             | BATTLE_TYPE_RECORDED_LINK)
-                                            && !gTestRunnerEnabled)
+                                            && !TESTING)
                                             // Or if currently held by Sky Drop
                                             || gBattleMons[battler].volatiles.semiInvulnerable == STATE_SKY_DROP_TARGET)
                     {
@@ -4149,7 +4139,7 @@ static void HandleTurnActionSelectionState(void)
 
                             gBattleCommunication[battler]++;
 
-                            if (gTestRunnerEnabled)
+                            if (TESTING)
                             {
                                 UNUSED enum Gimmick gimmick = GIMMICK_NONE;
                                 if (gBattleResources->bufferB[battler][2] & RET_GIMMICK)
@@ -5303,7 +5293,7 @@ static void HandleEndTurn_FinishBattle(void)
                 CalculateMonStats(&gParties[B_TRAINER_PLAYER][i]);
         }
         RecordedBattle_SetPlaybackFinished();
-        if (gTestRunnerEnabled)
+        if (TESTING)
             TestRunner_Battle_AfterLastTurn();
 
         // Set Battle Controllers to BATTLE_CONTROLLER_NONE
