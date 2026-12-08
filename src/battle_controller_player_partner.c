@@ -201,6 +201,11 @@ static enum TrainerPicID PlayerPartnerGetTrainerBackPicId(enum DifficultyLevel d
 {
     enum TrainerPicID trainerPicId;
 
+#if TESTING
+    if (gPartnerTrainerId > PARTNER_TEST_START)
+        trainerPicId = gTestBattlePartners[difficulty][gPartnerTrainerId - PARTNER_TEST_START].trainerPic;
+    else
+#endif
     if (HasAnyBattleFlags(BATTLE_TYPE_INGAME_PARTNER))
         trainerPicId = gBattlePartners[difficulty][gPartnerTrainerId - TRAINER_PARTNER(PARTNER_NONE)].trainerPic;
     else
@@ -220,13 +225,16 @@ static void PlayerPartnerHandleDrawTrainerPic(enum BattlerId battler)
 
     enum DifficultyLevel difficulty = GetBattlePartnerDifficultyLevel(gPartnerTrainerId);
 
-    if (TESTING)
+#if TESTING
+    if (gPartnerTrainerId > PARTNER_TEST_START)
     {
-        trainerPicId = TRAINER_PIC_STEVEN;
+        trainerPicId = gTestBattlePartners[difficulty][gPartnerTrainerId - PARTNER_TEST_START].trainerPic;
         xPos = 90;
         yPos = (8 - GetTrainerBackPicCoords(trainerPicId)->size) * 4 + 80;
     }
-    else if (gPartnerTrainerId > TRAINER_PARTNER(PARTNER_NONE))
+    else
+#endif
+    if (gPartnerTrainerId > TRAINER_PARTNER(PARTNER_NONE))
     {
         trainerPicId = PlayerPartnerGetTrainerBackPicId(difficulty);
         xPos = 90;
@@ -325,6 +333,11 @@ static void PlayerPartnerHandleIntroTrainerBallThrow(enum BattlerId battler)
     const u16 *trainerPal;
     enum DifficultyLevel difficulty = GetBattlePartnerDifficultyLevel(gPartnerTrainerId);
 
+#if TESTING
+    if (gPartnerTrainerId > PARTNER_TEST_START)
+        trainerPal = GetTrainerBackPicPalette(gTestBattlePartners[difficulty][gPartnerTrainerId - PARTNER_TEST_START].trainerPic);
+    else
+#endif
     if (gPartnerTrainerId > TRAINER_PARTNER(PARTNER_NONE))
         trainerPal = GetTrainerBackPicPalette(gBattlePartners[difficulty][gPartnerTrainerId - TRAINER_PARTNER(PARTNER_NONE)].trainerPic);
     else if (IsAiVsAiBattle())
