@@ -199,14 +199,14 @@ struct FieldTimer
     u8 fairyLockTimer;
 };
 
-struct AccuracyStruct
+struct AccuracyCalc
 {
     u32 ignorePopups:1; // No pop-ups occur if accuracy is modified by Compound Eyes or Gravity
     u32 baseAccuracy;
     u32 attackerAbility;
     u32 defenderAbility;
     u32 defenderHeldItem; // Bright Powder, Lax Incense
-    u32 popupType;
+    u32 totalAccuracy;
 };
 
 struct AI_SavedBattleMon
@@ -1107,7 +1107,6 @@ extern u16 gBattleMovePower;
 extern u16 gMoveToLearn;
 extern u32 gFieldStatuses;
 extern struct FieldTimer gFieldTimers;
-extern struct AccuracyStruct gAccuracyStructs[MAX_BATTLERS_COUNT];
 extern u16 gBattleTurnCounter;
 extern enum BattlerId gBattlerAbility;
 extern struct QueuedStatBoost gQueuedStatBoosts[MAX_BATTLERS_COUNT];

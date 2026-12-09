@@ -2566,7 +2566,9 @@ static enum CancelerResult CancelerAccuracyCheck(struct BattleCalcValues *cv)
         if (ShouldSkipFailureCheckOnBattler(cv->battlerDef))
             continue;
 
-        if (DoesMoveMissTarget(cv))
+        enum AccuracyPopupType popupType = DoesMoveMissTarget(cv);
+        DebugPrintf("Acc Popup Type: %d", popupType);
+        if (popupType)
         {
             AddBattlerMoveResultFlag(cv->battlerDef, MOVE_RESULT_MISSED);
 
@@ -2612,30 +2614,23 @@ static enum CancelerResult CancelerAccuracyCheck(struct BattleCalcValues *cv)
             }
             else
             {
-                if (!gAccuracyStructs[cv->battlerDef].ignorePopups)
+                switch (popupType)
                 {
-                    switch (gAccuracyStructs[cv->battlerDef].popupType)
-                    {
-                        case ACCURACY_POPUP_ATTACKER_ABILITY:
-                            gBattlerAbility = cv->battlerAtk;
-                            BattleScriptCall(BattleScript_BattlerAvoidedAttack_AbilityPopUp);
-                            break;
-                        case ACCURACY_POPUP_DEFENDER_ABILITY:
-                            gBattlerAbility = cv->battlerDef;
-                            BattleScriptCall(BattleScript_BattlerAvoidedAttack_AbilityPopUp);
-                            break;
-                        case ACCURACY_POPUP_DEFENDER_ITEM:
-                            gLastUsedItem = gBattleMons[cv->battlerDef].item;
-                            BattleScriptCall(BattleScript_BattlerAvoidedAttack_ItemPopup);
-                            break;
-                        default:
-                            BattleScriptCall(BattleScript_BattlerAvoidedAttack);
-                            break;
-                    }
-                }
-                else
-                {
-                    BattleScriptCall(BattleScript_BattlerAvoidedAttack);
+                    case ACCURACY_POPUP_ATTACKER_ABILITY:
+                        gBattlerAbility = cv->battlerAtk;
+                        BattleScriptCall(BattleScript_BattlerAvoidedAttack_AbilityPopUp);
+                        break;
+                    case ACCURACY_POPUP_DEFENDER_ABILITY:
+                        gBattlerAbility = cv->battlerDef;
+                        BattleScriptCall(BattleScript_BattlerAvoidedAttack_AbilityPopUp);
+                        break;
+                    case ACCURACY_POPUP_DEFENDER_ITEM:
+                        gLastUsedItem = gBattleMons[cv->battlerDef].item;
+                        BattleScriptCall(BattleScript_BattlerAvoidedAttack_ItemPopup);
+                        break;
+                    default:
+                        BattleScriptCall(BattleScript_BattlerAvoidedAttack);
+                        break;
                 }
             }
 
