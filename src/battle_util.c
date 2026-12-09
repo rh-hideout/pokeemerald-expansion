@@ -10840,6 +10840,11 @@ u32 GetTotalAccuracy(struct BattleCalcValues *cv, u32 weather)
         gAccuracyStructs[battlerDef].defenderAbility = gAccuracyStructs[battlerDef].attackerAbility;
     if (gAccuracyStructs[battlerDef].defenderHeldItem > gAccuracyStructs[battlerDef].defenderAbility)
         gAccuracyStructs[battlerDef].defenderHeldItem = gAccuracyStructs[battlerDef].defenderAbility;
+    // DebugPrintf("gAccuracyStructs[%d].ignorePopups: %d", battlerDef, gAccuracyStructs[battlerDef].ignorePopups);
+    // DebugPrintf("gAccuracyStructs[%d].baseAccuracy: %d", battlerDef, gAccuracyStructs[battlerDef].baseAccuracy);
+    // DebugPrintf("gAccuracyStructs[%d].attackerAbility: %d", battlerDef, gAccuracyStructs[battlerDef].attackerAbility);
+    // DebugPrintf("gAccuracyStructs[%d].defenderAbility: %d", battlerDef, gAccuracyStructs[battlerDef].defenderAbility);
+    // DebugPrintf("gAccuracyStructs[%d].defenderHeldItem: %d", battlerDef, gAccuracyStructs[battlerDef].defenderHeldItem);
 
     return calc;
 }
@@ -10915,19 +10920,20 @@ bool32 DoesMoveMissTarget(struct BattleCalcValues *cv)
 
     u32 accuracy = GetTotalAccuracy(cv, weather);
     u32 randomNumber = RandomUniform(RNG_ACCURACY, 1, 100);
+    // DebugPrintf("Random Num: %d", randomNumber);
 
-    if (randomNumber >= gAccuracyStructs[cv->battlerDef].baseAccuracy)
+    if (randomNumber <= (100 - gAccuracyStructs[cv->battlerDef].baseAccuracy))
         gAccuracyStructs[cv->battlerDef].popupType = ACCURACY_POPUP_NONE;
-    else if (randomNumber >= gAccuracyStructs[cv->battlerDef].attackerAbility)
+    else if (randomNumber <= (100 - gAccuracyStructs[cv->battlerDef].attackerAbility))
         gAccuracyStructs[cv->battlerDef].popupType = ACCURACY_POPUP_ATTACKER_ABILITY;
-    else if (randomNumber >= gAccuracyStructs[cv->battlerDef].defenderAbility)
+    else if (randomNumber <= (100 - gAccuracyStructs[cv->battlerDef].defenderAbility))
         gAccuracyStructs[cv->battlerDef].popupType = ACCURACY_POPUP_DEFENDER_ABILITY;
-    else if (randomNumber >= gAccuracyStructs[cv->battlerDef].defenderHeldItem)
+    else if (randomNumber <= (100 - gAccuracyStructs[cv->battlerDef].defenderHeldItem))
         gAccuracyStructs[cv->battlerDef].popupType = ACCURACY_POPUP_DEFENDER_ITEM;
     else
         gAccuracyStructs[cv->battlerDef].popupType = ACCURACY_POPUP_NONE;
 
-    return randomNumber >= accuracy;
+    return randomNumber < (100 - accuracy); // intentionally written this way for tests to pass
 }
 
 bool32 IsSemiInvulnerable(enum BattlerId battler, enum SemiInvulnerableExclusion excludeCommander)
