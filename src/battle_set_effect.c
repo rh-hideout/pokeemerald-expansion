@@ -719,7 +719,7 @@ static void HandleSetEffectRound(struct BattleCalcValues *cv, struct SetEffect *
         // Get battlers after attacker using round
         for (i = currRounder; i < gBattlersCount; i++)
         {
-            if (gChosenMoveByBattler[gBattlerByTurnOrder[i]] == MOVE_ROUND)
+            if (GetBattlerChosenMove(gBattlerByTurnOrder[i]) == MOVE_ROUND)
                 roundUsers[j++] = gBattlerByTurnOrder[i];
             else
                 nonRoundUsers[k++] = gBattlerByTurnOrder[i];
@@ -2173,7 +2173,7 @@ static void HandleSetEffectEncore(struct BattleCalcValues *cv, struct SetEffect 
           || moveIndex == MAX_MON_MOVES
           || gBattleMons[se->effectBattler].pp[moveIndex] == 0
           || gBattleMons[se->effectBattler].volatiles.encoredMove != MOVE_NONE
-          || GetMoveEffect(gChosenMoveByBattler[se->effectBattler]) == EFFECT_SHELL_TRAP)
+          || GetMoveEffect(GetBattlerChosenMove(se->effectBattler)) == EFFECT_SHELL_TRAP)
     {
         SetEffectFail(BattleScript_ButItFailedRet, cv->isStatusMove);
     }
@@ -4040,7 +4040,7 @@ static bool32 IsInstructBannedChargingMove(u32 battler)
     if (gChosenActionByBattler[battler] != B_ACTION_USE_MOVE || HasBattlerActedThisTurn(battler))
         return FALSE;
 
-    enum BattleMoveEffects moveEffect = GetMoveEffect(gChosenMoveByBattler[battler]);
+    enum BattleMoveEffects moveEffect = GetMoveEffect(GetBattlerChosenMove(battler));
     return moveEffect == EFFECT_FOCUS_PUNCH
         || moveEffect == EFFECT_BEAK_BLAST
         || moveEffect == EFFECT_SHELL_TRAP;
