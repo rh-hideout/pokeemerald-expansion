@@ -10697,6 +10697,8 @@ u32 GetTotalAccuracy(struct BattleCalcValues *cv, u32 weather)
     u32 calc = gAccuracyStageRatios[buff].dividend * moveAcc;
     calc /= gAccuracyStageRatios[buff].divisor;
 
+    gAccuracyStructs[battlerDef].baseAccuracy = calc;
+
     // Attacker's ability
     switch (cv->abilities[battlerAtk])
     {

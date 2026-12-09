@@ -230,6 +230,7 @@ EWRAM_DATA u16 gBattleMovePower = 0;
 EWRAM_DATA u16 gMoveToLearn = 0;
 EWRAM_DATA u32 gFieldStatuses = 0;
 EWRAM_DATA struct FieldTimer gFieldTimers = {0};
+EWRAM_DATA struct AccuracyStruct gAccuracyStructs[MAX_BATTLERS_COUNT] = {0};
 EWRAM_DATA u16 gBattleTurnCounter = 0;
 EWRAM_DATA enum BattlerId gBattlerAbility = 0;
 EWRAM_DATA struct QueuedStatBoost gQueuedStatBoosts[MAX_BATTLERS_COUNT] = {0};
@@ -2770,6 +2771,7 @@ static void BattleStartClearSetData(void)
     memset(&gSpecialStatuses, 0, sizeof(gSpecialStatuses));
 
     memset(&gFieldTimers, 0, sizeof(gFieldTimers));
+    memset(&gAccuracyStructs, 0, sizeof(gAccuracyStructs));
     memset(&gSideStatuses, 0, sizeof(gSideStatuses));
     memset(&gSideTimers, 0, sizeof(gSideTimers));
     memset(&gBattleResults, 0, sizeof(gBattleResults));
