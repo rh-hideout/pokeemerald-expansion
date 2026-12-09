@@ -2567,7 +2567,6 @@ static enum CancelerResult CancelerAccuracyCheck(struct BattleCalcValues *cv)
             continue;
 
         enum AccuracyPopupType popupType = DoesMoveMissTarget(cv);
-        DebugPrintf("Acc Popup Type: %d", popupType);
         if (popupType)
         {
             AddBattlerMoveResultFlag(cv->battlerDef, MOVE_RESULT_MISSED);
