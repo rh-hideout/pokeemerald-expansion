@@ -81,7 +81,7 @@ void EnterSafariMode(enum SafariEvents safariId)
     sNumSafariBalls = sSafariZones[safariId].startingBalls;
     assertf(sNumSafariBalls < 100, "\nStarting Safari Ball count set to %d\n"
                                     "UI was not designed to support 3 digit values for safari ball count",
-                                    sNumSafariBalls)
+                                    sNumSafariBalls);
     sSafariZoneStepCounter = sSafariZones[safariId].startingSteps;
 }
 
