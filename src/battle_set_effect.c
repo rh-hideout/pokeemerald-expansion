@@ -1634,7 +1634,7 @@ static void HandleSetEffectSpite(struct BattleCalcValues *cv, struct SetEffect *
     u32 moveSlot = MAX_MON_MOVES;
     enum Move lastMove = gLastMoves[se->effectBattler];
 
-    if (!IsMoveValid(gLastMoves[se->effectBattler]) 
+    if (!IsMoveValid(gLastMoves[se->effectBattler])
      || !HasValidMoveToReducePP(se->effectBattler, &moveSlot, lastMove))
     {
         SetEffectFail(BattleScript_ButItFailedRet, cv->isStatusMove);
@@ -2140,7 +2140,7 @@ static void HandleSetEffectEncore(struct BattleCalcValues *cv, struct SetEffect 
 {
     enum BattlerId aromaVeilBattler = B_BATTLER_0;
     enum Move lastMove = gLastMoves[se->effectBattler];
-    s32 moveIndex;
+    enum MoveSlot moveIndex;
 
     if (IsMaxMove(lastMove) && GetActiveGimmick(se->effectBattler) != GIMMICK_DYNAMAX)
     {
