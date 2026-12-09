@@ -10865,11 +10865,6 @@ struct AccuracyCalc GetTotalAccuracy(struct BattleCalcValues *cv, u32 weather, b
             accuracyStruct.defenderAbility = accuracyStruct.attackerAbility;
         if (accuracyStruct.defenderHeldItem > accuracyStruct.defenderAbility)
             accuracyStruct.defenderHeldItem = accuracyStruct.defenderAbility;
-        DebugPrintf("gAccuracyStructs[%d].ignorePopups: %d", battlerDef, accuracyStruct.ignorePopups);
-        DebugPrintf("gAccuracyStructs[%d].baseAccuracy: %d", battlerDef, accuracyStruct.baseAccuracy);
-        DebugPrintf("gAccuracyStructs[%d].attackerAbility: %d", battlerDef, accuracyStruct.attackerAbility);
-        DebugPrintf("gAccuracyStructs[%d].defenderAbility: %d", battlerDef, accuracyStruct.defenderAbility);
-        DebugPrintf("gAccuracyStructs[%d].defenderHeldItem: %d", battlerDef, accuracyStruct.defenderHeldItem);
     }
 
     accuracyStruct.totalAccuracy = calc;
@@ -10949,7 +10944,6 @@ enum AccuracyPopupType DoesMoveMissTarget(struct BattleCalcValues *cv)
     struct AccuracyCalc accuracyStruct = GetTotalAccuracy(cv, weather, TRUE);
     u32 accuracy = (accuracyStruct.totalAccuracy >= 100) ? 100 : accuracyStruct.totalAccuracy;
     u32 randomNumber = RandomUniform(RNG_ACCURACY, 0, 100);
-    DebugPrintf("Battler [%d] -> Random Num: %d / Accuracy: %d", cv->battlerDef, randomNumber, accuracyStruct.totalAccuracy);
 
     if (randomNumber < (100 - accuracy)) // intentionally written this way for tests to pass
     {
