@@ -2469,7 +2469,7 @@ static enum CancelerResult CancelerSubstitute(struct BattleCalcValues *cv)
 
     for (enum BattlerId battler = 0; battler < gBattlersCount; battler++)
     {
-        if (ShouldSkipFailureCheckOnBattler(cv->battlerDef))
+        if (ShouldSkipFailureCheckOnBattler(battler))
             continue;
 
         if (IsSubstituteProtected(cv->battlerAtk, battler, cv->abilities[cv->battlerAtk], cv->move))

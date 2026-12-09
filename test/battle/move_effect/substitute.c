@@ -57,6 +57,7 @@ SINGLE_BATTLE_TEST("Substitute's HP cost can trigger a berry")
 SINGLE_BATTLE_TEST("Substitute's HP cost doesn't trigger effects that trigger on damage taken")
 {
     GIVEN {
+        ASSUME(GetItemHoldEffect(ITEM_AIR_BALLOON) == HOLD_EFFECT_AIR_BALLOON);
         PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_AIR_BALLOON); }
         OPPONENT(SPECIES_WOBBUFFET);
     } WHEN {
@@ -96,10 +97,10 @@ SINGLE_BATTLE_TEST("Baton Pass passes Substitutes")
 SINGLE_BATTLE_TEST("Substitute does not block moves that target the field")
 {
     GIVEN {
+        ASSUME(GetMoveTarget(MOVE_STEALTH_ROCK) == TARGET_OPPONENTS_FIELD);
         PLAYER(SPECIES_WOBBUFFET);
         PLAYER(SPECIES_WYNAUT);
         OPPONENT(SPECIES_WOBBUFFET);
-
     } WHEN {
         TURN { MOVE(player, MOVE_SUBSTITUTE); MOVE(opponent, MOVE_STEALTH_ROCK); }
         TURN { SWITCH(player, 1); }
@@ -116,7 +117,6 @@ SINGLE_BATTLE_TEST("Substitute animation only fades once")
         PLAYER(SPECIES_WOBBUFFET);
         PLAYER(SPECIES_WYNAUT);
         OPPONENT(SPECIES_WOBBUFFET) { SpAttack(5000); }
-
     } WHEN {
         TURN { MOVE(player, MOVE_SUBSTITUTE); MOVE(opponent, MOVE_PSYSTRIKE); }
     } SCENE {
@@ -125,5 +125,33 @@ SINGLE_BATTLE_TEST("Substitute animation only fades once")
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_SUBSTITUTE_FADE, player);
         MESSAGE("Wobbuffet's substitute faded!");
         NOT ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_SUBSTITUTE_FADE, player);
+    }
+}
+
+DOUBLE_BATTLE_TEST("Poison Gas cannot poison a target behind Substitute when the other target uses Protect")
+{
+    GIVEN {
+        ASSUME(GetMoveEffect(MOVE_POISON_GAS) == EFFECT_NON_VOLATILE_STATUS);
+        ASSUME(GetMoveNonVolatileStatus(MOVE_POISON_GAS) == MOVE_EFFECT_POISON);
+        ASSUME(GetMoveTarget(MOVE_POISON_GAS) == TARGET_BOTH);
+        ASSUME(GetMoveEffect(MOVE_PROTECT) == EFFECT_PROTECT);
+        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_WOBBUFFET);
+    } WHEN {
+        TURN { MOVE(opponentRight, MOVE_SUBSTITUTE); }
+        TURN { MOVE(opponentLeft, MOVE_PROTECT); MOVE(playerLeft, MOVE_POISON_GAS); }
+    } SCENE {
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_SUBSTITUTE, opponentRight);
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_PROTECT, opponentLeft);
+        NONE_OF {
+            ANIMATION(ANIM_TYPE_MOVE, MOVE_POISON_GAS, playerLeft);
+            ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_PSN, opponentRight);
+            STATUS_ICON(opponentRight, poison: TRUE);
+        }
+    } THEN {
+        EXPECT_EQ(opponentRight->status1, 0);
+        EXPECT(opponentRight->volatiles.substitute);
     }
 }
