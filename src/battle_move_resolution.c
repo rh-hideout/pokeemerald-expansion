@@ -2623,6 +2623,7 @@ static enum CancelerResult CancelerAccuracyCheck(struct BattleCalcValues *cv)
                         BattleScriptCall(BattleScript_BattlerAvoidedAttack_AbilityPopUp);
                         break;
                     case ACCURACY_POPUP_DEFENDER_ITEM:
+                        gLastUsedItem = gBattleMons[cv->battlerDef].item;
                         BattleScriptCall(BattleScript_BattlerAvoidedAttack_ItemPopup);
                         break;
                     default:

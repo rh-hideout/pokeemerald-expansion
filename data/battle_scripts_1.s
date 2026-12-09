@@ -4811,7 +4811,7 @@ BattleScript_PokemonCantUseTheMove::
 
 
 BattleScript_BattlerAvoidedAttack_ItemPopup::
-	call BattleScript_ItemPopUpAttackerNoFlush
+	call BattleScript_ItemPopUpScriptingNoFlush
 	pause B_WAIT_TIME_SHORT
 	printstring STRINGID_BATTLERAVOIDEDATTACK
 	waitmessage B_WAIT_TIME_LONG
