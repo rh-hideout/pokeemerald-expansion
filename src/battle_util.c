@@ -10840,11 +10840,6 @@ u32 GetTotalAccuracy(struct BattleCalcValues *cv, u32 weather)
         gAccuracyStructs[battlerDef].defenderAbility = gAccuracyStructs[battlerDef].attackerAbility;
     if (gAccuracyStructs[battlerDef].defenderHeldItem > gAccuracyStructs[battlerDef].defenderAbility)
         gAccuracyStructs[battlerDef].defenderHeldItem = gAccuracyStructs[battlerDef].defenderAbility;
-    DebugPrintf("gAccuracyStructs[%d].ignorePopups: %d", battlerDef, gAccuracyStructs[battlerDef].ignorePopups);
-    DebugPrintf("gAccuracyStructs[%d].baseAccuracy: %d", battlerDef, gAccuracyStructs[battlerDef].baseAccuracy);
-    DebugPrintf("gAccuracyStructs[%d].attackerAbility: %d", battlerDef, gAccuracyStructs[battlerDef].attackerAbility);
-    DebugPrintf("gAccuracyStructs[%d].defenderAbility: %d", battlerDef, gAccuracyStructs[battlerDef].defenderAbility);
-    DebugPrintf("gAccuracyStructs[%d].defenderHeldItem: %d", battlerDef, gAccuracyStructs[battlerDef].defenderHeldItem);
 
     return calc;
 }
@@ -10919,7 +10914,7 @@ bool32 DoesMoveMissTarget(struct BattleCalcValues *cv)
         return FALSE;
 
     u32 accuracy = GetTotalAccuracy(cv, weather);
-    u32 randomNumber = Random() % 100;
+    u32 randomNumber = RandomUniform(RNG_ACCURACY, 1, 100);
 
     if (randomNumber >= gAccuracyStructs[cv->battlerDef].baseAccuracy)
         gAccuracyStructs[cv->battlerDef].popupType = ACCURACY_POPUP_NONE;
@@ -10933,7 +10928,6 @@ bool32 DoesMoveMissTarget(struct BattleCalcValues *cv)
         gAccuracyStructs[cv->battlerDef].popupType = ACCURACY_POPUP_NONE;
 
     return randomNumber >= accuracy;
-    // return !RandomPercentage(RNG_ACCURACY, accuracy);
 }
 
 bool32 IsSemiInvulnerable(enum BattlerId battler, enum SemiInvulnerableExclusion excludeCommander)
