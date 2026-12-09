@@ -2612,23 +2612,30 @@ static enum CancelerResult CancelerAccuracyCheck(struct BattleCalcValues *cv)
             }
             else
             {
-                switch (gAccuracyStructs[cv->battlerDef].popupType)
+                if (!gAccuracyStructs[cv->battlerDef].ignorePopups)
                 {
-                    case ACCURACY_POPUP_ATTACKER_ABILITY:
-                        gBattlerAbility = cv->battlerAtk;
-                        BattleScriptCall(BattleScript_BattlerAvoidedAttack_AbilityPopUp);
-                        break;
-                    case ACCURACY_POPUP_DEFENDER_ABILITY:
-                        gBattlerAbility = cv->battlerDef;
-                        BattleScriptCall(BattleScript_BattlerAvoidedAttack_AbilityPopUp);
-                        break;
-                    case ACCURACY_POPUP_DEFENDER_ITEM:
-                        gLastUsedItem = gBattleMons[cv->battlerDef].item;
-                        BattleScriptCall(BattleScript_BattlerAvoidedAttack_ItemPopup);
-                        break;
-                    default:
-                        BattleScriptCall(BattleScript_BattlerAvoidedAttack);
-                        break;
+                    switch (gAccuracyStructs[cv->battlerDef].popupType)
+                    {
+                        case ACCURACY_POPUP_ATTACKER_ABILITY:
+                            gBattlerAbility = cv->battlerAtk;
+                            BattleScriptCall(BattleScript_BattlerAvoidedAttack_AbilityPopUp);
+                            break;
+                        case ACCURACY_POPUP_DEFENDER_ABILITY:
+                            gBattlerAbility = cv->battlerDef;
+                            BattleScriptCall(BattleScript_BattlerAvoidedAttack_AbilityPopUp);
+                            break;
+                        case ACCURACY_POPUP_DEFENDER_ITEM:
+                            gLastUsedItem = gBattleMons[cv->battlerDef].item;
+                            BattleScriptCall(BattleScript_BattlerAvoidedAttack_ItemPopup);
+                            break;
+                        default:
+                            BattleScriptCall(BattleScript_BattlerAvoidedAttack);
+                            break;
+                    }
+                }
+                else
+                {
+                    BattleScriptCall(BattleScript_BattlerAvoidedAttack);
                 }
             }
 
