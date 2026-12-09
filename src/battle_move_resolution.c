@@ -617,7 +617,6 @@ static enum CancelerResult CancelerCallSubmove(struct BattleCalcValues *cv)
         }
         gBattleStruct->submoveAnnouncement = SUBMOVE_SUCCESS;
         gCalledMove = calledMove;
-        // DebugPrintf("move %S", GetMoveName(gBattleStruct->dynamax.lastUsedBaseMove));
         if (GetBattlerMoveTargetType(cv->battlerAtk, cv->move) == TARGET_DEPENDS) // originally using a move without a set target
             gBattlerTarget = GetBattleMoveTarget(calledMove, TARGET_NONE);
         BattleScriptCall(battleScript);
