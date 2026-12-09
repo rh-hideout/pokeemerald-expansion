@@ -2612,7 +2612,23 @@ static enum CancelerResult CancelerAccuracyCheck(struct BattleCalcValues *cv)
             }
             else
             {
-                BattleScriptCall(BattleScript_BattlerAvoidedAttack);
+                switch (gAccuracyStructs[cv->battlerDef].popupType)
+                {
+                    case ACCURACY_POPUP_ATTACKER_ABILITY:
+                        gBattlerAbility = cv->battlerAtk;
+                        BattleScriptCall(BattleScript_BattlerAvoidedAttack_AbilityPopUp);
+                        break;
+                    case ACCURACY_POPUP_DEFENDER_ABILITY:
+                        gBattlerAbility = cv->battlerDef;
+                        BattleScriptCall(BattleScript_BattlerAvoidedAttack_AbilityPopUp);
+                        break;
+                    case ACCURACY_POPUP_DEFENDER_ITEM:
+                        BattleScriptCall(BattleScript_BattlerAvoidedAttack_ItemPopup);
+                        break;
+                    default:
+                        BattleScriptCall(BattleScript_BattlerAvoidedAttack);
+                        break;
+                }
             }
 
             if (IsBattlerMoveResultSet(cv->battlerDef, (MOVE_RESULT_ONE_HIT_KO_NO_AFFECT | MOVE_RESULT_ONE_HIT_KO_STURDY)))

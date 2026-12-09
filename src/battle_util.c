@@ -10649,6 +10649,14 @@ bool32 CanMoveSkipAccuracyCalc(struct BattleCalcValues *cv, u32 weather, enum Re
     return effect;
 }
 
+static void UpdateAccuracyStruct(enum BattlerId battler, u32 percentMultiplier)
+{
+    gAccuracyStructs[battler].baseAccuracy = (gAccuracyStructs[battler].baseAccuracy * percentMultiplier) / 100;
+    gAccuracyStructs[battler].attackerAbility = (gAccuracyStructs[battler].attackerAbility * percentMultiplier) / 100;
+    gAccuracyStructs[battler].defenderAbility = (gAccuracyStructs[battler].defenderAbility * percentMultiplier) / 100;
+    gAccuracyStructs[battler].defenderHeldItem = (gAccuracyStructs[battler].defenderHeldItem * percentMultiplier) / 100;
+}
+
 u32 GetTotalAccuracy(struct BattleCalcValues *cv, u32 weather)
 {
     s32 buff, accStage, evasionStage;
@@ -10697,7 +10705,12 @@ u32 GetTotalAccuracy(struct BattleCalcValues *cv, u32 weather)
     u32 calc = gAccuracyStageRatios[buff].dividend * moveAcc;
     calc /= gAccuracyStageRatios[buff].divisor;
 
+    gAccuracyStructs[battlerDef].ignorePopups = FALSE;
     gAccuracyStructs[battlerDef].baseAccuracy = calc;
+    gAccuracyStructs[battlerDef].attackerAbility = calc;
+    gAccuracyStructs[battlerDef].defenderAbility = calc;
+    gAccuracyStructs[battlerDef].defenderHeldItem = calc;
+    gAccuracyStructs[battlerDef].popupType = ACCURACY_POPUP_NONE;
 
     // Attacker's ability
     switch (cv->abilities[battlerAtk])
@@ -10710,7 +10723,10 @@ u32 GetTotalAccuracy(struct BattleCalcValues *cv, u32 weather)
         break;
     case ABILITY_HUSTLE:
         if (IsBattleMovePhysical(cv->move))
+        {
             calc = (calc * 80) / 100; // 1.2 hustle loss
+            gAccuracyStructs[battlerDef].attackerAbility = calc;
+        }
         break;
     default:
         break;
@@ -10721,15 +10737,24 @@ u32 GetTotalAccuracy(struct BattleCalcValues *cv, u32 weather)
     {
     case ABILITY_SAND_VEIL:
         if (attackerWeather & B_WEATHER_SANDSTORM)
+        {
             calc = (calc * 80) / 100; // 1.2 sand veil loss
+            gAccuracyStructs[battlerDef].defenderAbility = calc;
+        }
         break;
     case ABILITY_SNOW_CLOAK:
         if (attackerWeather & B_WEATHER_ICY_ANY)
+        {
             calc = (calc * 80) / 100; // 1.2 snow cloak loss
+            gAccuracyStructs[battlerDef].defenderAbility = calc;
+        }
         break;
     case ABILITY_TANGLED_FEET:
         if (gBattleMons[battlerDef].volatiles.confusionTimer)
+        {
             calc = (calc * 50) / 100; // 1.5 tangled feet loss
+            gAccuracyStructs[battlerDef].defenderAbility = calc;
+        }
         break;
     default:
         break;
@@ -10741,24 +10766,34 @@ u32 GetTotalAccuracy(struct BattleCalcValues *cv, u32 weather)
     {
     case ABILITY_VICTORY_STAR:
         if (IsBattlerAlive(atkAlly))
+        {
             calc = (calc * 110) / 100; // 1.1 ally's victory star boost
+            UpdateAccuracyStruct(battlerDef, 110);
+        }
         break;
     default:
         break;
     }
 
     if (MoveDecreasesAccIfUserNotSameType(cv->move) && !IS_BATTLER_OF_TYPE(battlerAtk, GetBattleMoveType(cv->move)))
+    {
         calc = (calc * 90) / 100;
+        UpdateAccuracyStruct(battlerDef, 90);
+    }
 
     // Attacker's hold effect
     switch (cv->holdEffects[battlerAtk])
     {
     case HOLD_EFFECT_WIDE_LENS:
         calc = (calc * (100 + atkParam)) / 100;
+        UpdateAccuracyStruct(battlerDef, 100 + atkParam);
         break;
     case HOLD_EFFECT_ZOOM_LENS:
         if (HasBattlerActedThisTurn(battlerDef) && !BattlerJustSwitchedIn(battlerDef))
+        {
             calc = (calc * (100 + atkParam)) / 100;
+            UpdateAccuracyStruct(battlerDef, 100 + atkParam);
+        }
         break;
     default:
         break;
@@ -10769,22 +10804,47 @@ u32 GetTotalAccuracy(struct BattleCalcValues *cv, u32 weather)
     {
     case HOLD_EFFECT_EVASION_UP:
         calc = (calc * (100 - defParam)) / 100;
+        gAccuracyStructs[battlerDef].defenderHeldItem = calc;
         break;
     default:
         break;
     }
 
     if (gBattleStruct->battlerState[battlerAtk].usedMicleBerry)
+    {
         calc = (calc * 120) / 100;  // 20% acc boost
+        UpdateAccuracyStruct(battlerDef, 120);
+    }
 
     if (gFieldStatuses & STATUS_FIELD_GRAVITY)
+    {
         calc = (calc * 5) / 3; // 1.66 Gravity acc boost
+        gAccuracyStructs[battlerDef].ignorePopups = TRUE;
+    }
 
     if (B_AFFECTION_MECHANICS == TRUE && GetBattlerAffectionHearts(battlerDef) == AFFECTION_FIVE_HEARTS)
+    {
         calc = (calc * 90) / 100;
+        UpdateAccuracyStruct(battlerDef, 90);
+    }
 
     if (weather & B_WEATHER_FOG)
+    {
         calc = (calc * 60) / 100; // modified by 3/5
+        UpdateAccuracyStruct(battlerDef, 60);
+    }
+
+    if (gAccuracyStructs[battlerDef].attackerAbility > gAccuracyStructs[battlerDef].baseAccuracy)
+        gAccuracyStructs[battlerDef].attackerAbility = gAccuracyStructs[battlerDef].baseAccuracy;
+    if (gAccuracyStructs[battlerDef].defenderAbility > gAccuracyStructs[battlerDef].attackerAbility)
+        gAccuracyStructs[battlerDef].defenderAbility = gAccuracyStructs[battlerDef].attackerAbility;
+    if (gAccuracyStructs[battlerDef].defenderHeldItem > gAccuracyStructs[battlerDef].defenderAbility)
+        gAccuracyStructs[battlerDef].defenderHeldItem = gAccuracyStructs[battlerDef].defenderAbility;
+    DebugPrintf("gAccuracyStructs[%d].ignorePopups: %d", battlerDef, gAccuracyStructs[battlerDef].ignorePopups);
+    DebugPrintf("gAccuracyStructs[%d].baseAccuracy: %d", battlerDef, gAccuracyStructs[battlerDef].baseAccuracy);
+    DebugPrintf("gAccuracyStructs[%d].attackerAbility: %d", battlerDef, gAccuracyStructs[battlerDef].attackerAbility);
+    DebugPrintf("gAccuracyStructs[%d].defenderAbility: %d", battlerDef, gAccuracyStructs[battlerDef].defenderAbility);
+    DebugPrintf("gAccuracyStructs[%d].defenderHeldItem: %d", battlerDef, gAccuracyStructs[battlerDef].defenderHeldItem);
 
     return calc;
 }
@@ -10859,8 +10919,21 @@ bool32 DoesMoveMissTarget(struct BattleCalcValues *cv)
         return FALSE;
 
     u32 accuracy = GetTotalAccuracy(cv, weather);
+    u32 randomNumber = Random() % 100;
 
-    return !RandomPercentage(RNG_ACCURACY, accuracy);
+    if (randomNumber >= gAccuracyStructs[cv->battlerDef].baseAccuracy)
+        gAccuracyStructs[cv->battlerDef].popupType = ACCURACY_POPUP_NONE;
+    else if (randomNumber >= gAccuracyStructs[cv->battlerDef].attackerAbility)
+        gAccuracyStructs[cv->battlerDef].popupType = ACCURACY_POPUP_ATTACKER_ABILITY;
+    else if (randomNumber >= gAccuracyStructs[cv->battlerDef].defenderAbility)
+        gAccuracyStructs[cv->battlerDef].popupType = ACCURACY_POPUP_DEFENDER_ABILITY;
+    else if (randomNumber >= gAccuracyStructs[cv->battlerDef].defenderHeldItem)
+        gAccuracyStructs[cv->battlerDef].popupType = ACCURACY_POPUP_DEFENDER_ITEM;
+    else
+        gAccuracyStructs[cv->battlerDef].popupType = ACCURACY_POPUP_NONE;
+
+    return randomNumber >= accuracy;
+    // return !RandomPercentage(RNG_ACCURACY, accuracy);
 }
 
 bool32 IsSemiInvulnerable(enum BattlerId battler, enum SemiInvulnerableExclusion excludeCommander)
