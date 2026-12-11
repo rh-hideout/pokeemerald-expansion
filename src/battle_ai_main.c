@@ -948,7 +948,7 @@ void SetAiLogicDataForTurn(struct AiLogicData *aiData)
     gAiBattleData->aiUsingGimmick = 0;
     if (IsDoubleBattle())
     {
-        aiData->reverseBattlerLogicOrder = RandomPercentage(RNG_AI_REVERSE_BATTLER_LOGIC_ORDER, GetConfig(AI_CALCS_PLAYER_FORM_CHANGE_CHANCE));
+        aiData->reverseBattlerLogicOrder = RandomPercentage(RNG_AI_REVERSE_BATTLER_LOGIC_ORDER, GetConfig(AI_REVERSE_BATTLER_LOGIC_ORDER_CHANCE));
     }
 
     if (!IsSmartBattle())
