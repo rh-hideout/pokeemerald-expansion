@@ -10935,7 +10935,7 @@ enum AccuracyPopupType DoesMoveMissTarget(struct BattleCalcValues *cv)
         else
             return ACCURACY_POPUP_NO_POPUP;
     }
-    return ACCURACY_POPUP_NONE;
+    return ACCURACY_POPUP_MOVE_LANDS;
 }
 
 bool32 IsSemiInvulnerable(enum BattlerId battler, enum SemiInvulnerableExclusion excludeCommander)
