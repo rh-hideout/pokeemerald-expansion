@@ -199,16 +199,6 @@ struct FieldTimer
     u8 fairyLockTimer;
 };
 
-struct AccuracyCalc
-{
-    u32 ignorePopups:1; // No pop-ups occur if accuracy is modified by Compound Eyes or Gravity
-    u32 baseAccuracy;
-    u32 attackerAbility;
-    u32 defenderAbility;
-    u32 defenderHeldItem; // Bright Powder, Lax Incense
-    u32 totalAccuracy;
-};
-
 struct AI_SavedBattleMon
 {
     enum Ability ability;
