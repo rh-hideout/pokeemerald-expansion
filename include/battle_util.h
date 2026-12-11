@@ -53,6 +53,17 @@ struct BattleCalcValues
     u32 isStatusMove:1;
 };
 
+// Helper struct to track accuracy ranges to allow pop-ups for abilities and items like Sand Veil and Bright Powder to show when a move misses
+struct AccuracyCalc
+{
+    u16 baseAccuracy;
+    u16 attackerAbility;
+    u16 defenderAbility;
+    u16 defenderHeldItem; // Bright Powder, Lax Incense
+    u16 totalAccuracy:15;
+    u16 ignorePopups:1; // No pop-ups occur if accuracy is modified by Compound Eyes or Gravity
+};
+
 void HandleAction_ThrowBall(void);
 enum BattleWeather GetBattleWeather(u32 weather);
 bool32 EndOrContinueWeather(void);
@@ -288,9 +299,9 @@ bool32 IsHazardOnSideAndClear(enum BattleSide side, enum Hazards hazardType);
 void RemoveHazardFromField(enum BattleSide side, enum Hazards hazardType);
 enum TwoTurnMoveActivation GetTwoTurnMoveActivation(struct BattleCalcValues *cv, u32 weather);
 bool32 CanMoveSkipAccuracyCalc(struct BattleCalcValues *cv, u32 weather, enum ResultOption option);
-u32 GetTotalAccuracy(struct BattleCalcValues *cv, u32 weather);
+struct AccuracyCalc GetTotalAccuracy(struct BattleCalcValues *cv, u32 weather);
 bool32 DoesOHKOMoveMissTarget(struct BattleCalcValues *cv);
-bool32 DoesMoveMissTarget(struct BattleCalcValues *cv);
+enum AccuracyPopupType DoesMoveMissTarget(struct BattleCalcValues *cv);
 bool32 IsSemiInvulnerable(enum BattlerId battler, enum SemiInvulnerableExclusion excludeCommander);
 bool32 CanBreakThroughSemiInvulnerablity(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Ability abilityAtk, enum Ability abilityDef, enum Move move);
 bool32 BreaksThroughSemiInvulnerableState(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Ability abilityAtk, enum Ability abilityDef, enum Move move, enum SemiInvulnerableState state);
