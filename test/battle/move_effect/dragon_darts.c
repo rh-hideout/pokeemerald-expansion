@@ -352,3 +352,19 @@ DOUBLE_BATTLE_TEST("Dragon Darts always prints effectiveness message after every
         MESSAGE("It's super effective!");
     }
 }
+
+DOUBLE_BATTLE_TEST("Dragon Darts targets Dondozo with both darts if it's under Commander")
+{
+    GIVEN {
+        PLAYER(SPECIES_DONDOZO) {}
+        PLAYER(SPECIES_TATSUGIRI) { Ability(ABILITY_COMMANDER); }
+        OPPONENT(SPECIES_DRAGAPULT) {}
+        OPPONENT(SPECIES_WOBBUFFET) {}
+    } WHEN {
+        TURN { MOVE(opponentLeft, MOVE_DRAGON_DARTS, target: playerRight); }
+    } SCENE {
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_DRAGON_DARTS, opponentLeft);
+        HP_BAR(playerLeft);
+        HP_BAR(playerLeft);
+    }
+}

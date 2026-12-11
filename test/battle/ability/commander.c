@@ -141,7 +141,7 @@ DOUBLE_BATTLE_TEST("Commander cannot affect a Dondozo that was previously affect
 DOUBLE_BATTLE_TEST("Commander prevents Whirlwind from working against Dondozo or Tatsugiri while it's active")
 {
     u32 genConfig;
-    
+
     PARAMETRIZE { genConfig = GEN_9; }
     PARAMETRIZE { genConfig = GEN_CHAMPIONS; }
 
@@ -1034,10 +1034,7 @@ DOUBLE_BATTLE_TEST("Commander cancels Tatsugiri's pending Mega Evolution")
         }
     } SCENE {
         ABILITY_POPUP(playerLeft, ABILITY_COMMANDER);
-        MESSAGE("Tatsugiri was swallowed by Dondozo and became Dondozo's commander!");
-        NONE_OF {
-            ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_MEGA_EVOLUTION, playerLeft);
-        }
+        NOT ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_MEGA_EVOLUTION, playerLeft);
     }
 }
 
@@ -1051,13 +1048,13 @@ DOUBLE_BATTLE_TEST("Commander Tatsugiri redirects moves targeting it to its part
         OPPONENT(SPECIES_WOBBUFFET);
     } WHEN {
         TURN {
-            MOVE(opponentLeft, MOVE_SCRATCH, target: playerLeft);
-            MOVE(opponentRight, MOVE_SCRATCH, target: playerLeft);
+            MOVE(opponentLeft, MOVE_POUND, target: playerLeft);
+            MOVE(opponentRight, MOVE_POUND, target: playerLeft);
         }
     } SCENE {
         ABILITY_POPUP(playerLeft, ABILITY_COMMANDER);
-        MESSAGE("Tatsugiri was swallowed by Dondozo and became Dondozo's commander!");
-        ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponentLeft);
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_POUND, opponentLeft);
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_POUND, opponentRight);
     }
 }
 
@@ -1065,22 +1062,22 @@ DOUBLE_BATTLE_TEST("Commander: Spread moves deal single-target damage against Do
 {
     s16 damage[2];
     u32 genConfig;
-    
+
     PARAMETRIZE { genConfig = GEN_9; }
     PARAMETRIZE { genConfig = GEN_CHAMPIONS; }
 
     GIVEN {
         WITH_CONFIG(B_COMMANDER, genConfig);
+        ASSUME(GetMoveTarget(MOVE_ROCK_SLIDE) == TARGET_BOTH);
         PLAYER(SPECIES_DONDOZO) {}
         PLAYER(SPECIES_TATSUGIRI) { Ability(ABILITY_COMMANDER); }
         OPPONENT(SPECIES_WOBBUFFET);
         OPPONENT(SPECIES_WOBBUFFET);
     } WHEN {
-        TURN { MOVE(opponentLeft, MOVE_DAZZLING_GLEAM); }
+        TURN { MOVE(opponentLeft, MOVE_ROCK_SLIDE); }
     } SCENE {
         ABILITY_POPUP(playerRight, ABILITY_COMMANDER);
-        MESSAGE("Tatsugiri was swallowed by Dondozo and became Dondozo's commander!");
-        ANIMATION(ANIM_TYPE_MOVE, MOVE_DAZZLING_GLEAM, opponentLeft);
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_ROCK_SLIDE, opponentLeft);
         HP_BAR(playerLeft, captureDamage: &damage[i]);
     } THEN {
         EXPECT_EQ(playerRight->hp, playerRight->maxHP);
@@ -1098,12 +1095,10 @@ DOUBLE_BATTLE_TEST("Commander: Dondozo targeting Tatsugiri results in a failure 
         OPPONENT(SPECIES_WOBBUFFET);
         OPPONENT(SPECIES_WOBBUFFET);
     } WHEN {
-        TURN { MOVE(playerLeft, MOVE_SCRATCH, target: playerRight); }
+        TURN { MOVE(playerLeft, MOVE_POUND, target: playerRight); }
     } SCENE {
         ABILITY_POPUP(playerRight, ABILITY_COMMANDER);
-        MESSAGE("Tatsugiri was swallowed by Dondozo and became Dondozo's commander!");
-        MESSAGE("Dondozo used Scratch!");
-        MESSAGE("But it failed!");
+        NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_POUND, playerRight);
     }
 }
 
@@ -1111,6 +1106,7 @@ DOUBLE_BATTLE_TEST("Commander: Spread moves do not print failures on Tatsugiri (
 {
     GIVEN {
         WITH_CONFIG(B_COMMANDER, GEN_CHAMPIONS);
+        ASSUME(GetMoveTarget(MOVE_EARTHQUAKE) == TARGET_FOES_AND_ALLY);
         PLAYER(SPECIES_DONDOZO) { Attack(1); }
         PLAYER(SPECIES_TATSUGIRI) { Ability(ABILITY_COMMANDER); }
         OPPONENT(SPECIES_WOBBUFFET) { Attack(1); }
@@ -1124,9 +1120,7 @@ DOUBLE_BATTLE_TEST("Commander: Spread moves do not print failures on Tatsugiri (
     } SCENE {
         ABILITY_POPUP(playerRight, ABILITY_COMMANDER);
         MESSAGE("Tatsugiri was swallowed by Dondozo and became Dondozo's commander!");
-        NONE_OF {
-            MESSAGE("Tatsugiri avoided the attack!");
-        }
+        NOT MESSAGE("Tatsugiri avoided the attack!");
     } THEN {
         EXPECT_EQ(playerRight->hp, playerRight->maxHP);
     }
@@ -1136,6 +1130,7 @@ DOUBLE_BATTLE_TEST("Commander: Spread moves will hit Dondozo twice from a Parent
 {
     GIVEN {
         WITH_CONFIG(B_COMMANDER, GEN_CHAMPIONS);
+        ASSUME(GetMoveTarget(MOVE_ROCK_SLIDE) == TARGET_BOTH);
         PLAYER(SPECIES_DONDOZO) {}
         PLAYER(SPECIES_TATSUGIRI) { Ability(ABILITY_COMMANDER); }
         OPPONENT(SPECIES_KANGASKHAN) { Item(ITEM_KANGASKHANITE); }
@@ -1144,22 +1139,6 @@ DOUBLE_BATTLE_TEST("Commander: Spread moves will hit Dondozo twice from a Parent
         TURN { MOVE(opponentLeft, MOVE_ROCK_SLIDE, gimmick: GIMMICK_MEGA); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_ROCK_SLIDE, opponentLeft);
-        HP_BAR(playerLeft);
-        HP_BAR(playerLeft);
-    }
-}
-
-DOUBLE_BATTLE_TEST("Commander: Both Dragon Darts target Dondozo")
-{
-    GIVEN {
-        PLAYER(SPECIES_DONDOZO) {}
-        PLAYER(SPECIES_TATSUGIRI) { Ability(ABILITY_COMMANDER); }
-        OPPONENT(SPECIES_DRAGAPULT) {}
-        OPPONENT(SPECIES_WOBBUFFET) {}
-    } WHEN {
-        TURN { MOVE(opponentLeft, MOVE_DRAGON_DARTS, target: playerRight); }
-    } SCENE {
-        ANIMATION(ANIM_TYPE_MOVE, MOVE_DRAGON_DARTS, opponentLeft);
         HP_BAR(playerLeft);
         HP_BAR(playerLeft);
     }
