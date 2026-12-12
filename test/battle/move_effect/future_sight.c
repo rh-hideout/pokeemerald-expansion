@@ -500,3 +500,172 @@ SINGLE_BATTLE_TEST("Toxic Chain does not trigger from Future Sight if the user i
         EXPECT(opponent->status1 == 0);
     }
 }
+
+MULTI_BATTLE_TEST("Future Sight: Partner trainer mons are not used for damage calculations", s16 damage)
+{
+    bool32 switched;
+    PARAMETRIZE { switched = FALSE; }
+    PARAMETRIZE { switched = TRUE; }
+    GIVEN {
+        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_WYNAUT);
+        PARTNER(SPECIES_ABRA);
+        OPPONENT_A(SPECIES_WOBBUFFET);
+        OPPONENT_B(SPECIES_WOBBUFFET);
+    } WHEN {
+        TURN { MOVE(playerLeft, MOVE_FUTURE_SIGHT, target: opponentLeft); }
+        TURN { if (switched) SWITCH(playerLeft, 1); }
+        TURN {}
+    } SCENE {
+        HP_BAR(opponentLeft, captureDamage: &results[i].damage);
+    } FINALLY {
+        EXPECT_EQ(results[0].damage, results[1].damage);
+    }
+}
+
+DOUBLE_BATTLE_TEST("Future Sight: Ally Switch changing slots doesn't change the original user", s16 damage)
+{
+    bool32 allySwitch, inParty;
+
+    PARAMETRIZE { allySwitch = FALSE; inParty = FALSE; }
+    PARAMETRIZE { allySwitch = TRUE; inParty = FALSE; }
+    PARAMETRIZE { allySwitch = TRUE; inParty = TRUE; }
+
+    GIVEN {
+        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_WYNAUT);
+        PLAYER(SPECIES_WYNAUT);
+        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_WOBBUFFET);
+    } WHEN {
+        TURN { MOVE(playerLeft, MOVE_FUTURE_SIGHT, target: opponentLeft); }
+        TURN {
+            if (inParty) SWITCH(playerLeft, 2);
+            if (allySwitch) MOVE(playerRight, MOVE_ALLY_SWITCH);
+        }
+        TURN {}
+    } SCENE {
+        if (allySwitch) {
+            ANIMATION(ANIM_TYPE_MOVE, MOVE_ALLY_SWITCH, playerRight);
+        }
+        HP_BAR(opponentLeft, captureDamage: &results[i].damage);
+    } FINALLY {
+        // 0 -> onField, 1 -> onField, 2 -> inParty
+        EXPECT_EQ(results[0].damage, results[1].damage);
+        EXPECT_EQ(results[0].damage, results[2].damage);
+    }
+}
+
+DOUBLE_BATTLE_TEST("Future Sight: Changing battler slots doesn't change the original user", s16 damage)
+{
+    bool32 switchSlots;
+
+    PARAMETRIZE { switchSlots = FALSE; }
+    PARAMETRIZE { switchSlots = TRUE; }
+
+    GIVEN {
+        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_WYNAUT);
+        PLAYER(SPECIES_WYNAUT);
+        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_WOBBUFFET);
+    } WHEN {
+        TURN { MOVE(playerLeft, MOVE_FUTURE_SIGHT, target: opponentLeft); }
+        TURN { if (switchSlots) SWITCH(playerLeft, 2); }
+        TURN { if (switchSlots) SWITCH(playerRight, 0); }
+    } SCENE {
+        HP_BAR(opponentLeft, captureDamage: &results[i].damage);
+    } FINALLY {
+        EXPECT_EQ(results[0].damage, results[1].damage);
+    }
+}
+
+SINGLE_BATTLE_TEST("Future Sight type is changed by Normalize when user is on field")
+{
+    bool32 switchMon = FALSE;
+
+    PARAMETRIZE { switchMon = FALSE; }
+    PARAMETRIZE { switchMon = TRUE; }
+
+    GIVEN {
+        ASSUME(GetSpeciesType(SPECIES_GASTLY, 0) == TYPE_GHOST);
+        PLAYER(SPECIES_GASTLY);
+        OPPONENT(SPECIES_SKITTY) { Ability(ABILITY_NORMALIZE); }
+        OPPONENT(SPECIES_WOBBUFFET);
+    } WHEN {
+        TURN { MOVE(opponent, MOVE_FUTURE_SIGHT); }
+        if (switchMon) { TURN { SWITCH(opponent, 1); } }
+        TURN {}
+        if (!switchMon) { TURN {} }
+    } SCENE {
+        if (switchMon) {
+            ANIMATION(ANIM_TYPE_MOVE, MOVE_FUTURE_SIGHT, opponent);
+            HP_BAR(player);
+        }
+        else {
+            ANIMATION(ANIM_TYPE_MOVE, MOVE_FUTURE_SIGHT, opponent); // set up
+            NOT {
+                ANIMATION(ANIM_TYPE_MOVE, MOVE_FUTURE_SIGHT, opponent);
+                HP_BAR(player);
+            }
+        }
+    }
+}
+
+DOUBLE_BATTLE_TEST("Future Sight doesn't print an erroneous failure message in doubles")
+{
+    GIVEN {
+        ASSUME(GetSpeciesType(SPECIES_POOCHYENA, 0) == TYPE_DARK);
+        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_POOCHYENA);
+    } WHEN {
+        TURN { MOVE(playerLeft, MOVE_FUTURE_SIGHT, target: opponentLeft); }
+        TURN {}
+        TURN {}
+    } SCENE {
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_FUTURE_SIGHT, playerLeft);
+        NOT MESSAGE("It doesn't affect the opposing Poochyena…");
+    }
+}
+
+DOUBLE_BATTLE_TEST("Future Sight is redirected to partner if target slot is empty")
+{
+    GIVEN {
+        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_WOBBUFFET) { HP(1); }
+        OPPONENT(SPECIES_WOBBUFFET);
+    } WHEN {
+        TURN { MOVE(playerLeft, MOVE_FUTURE_SIGHT, target: opponentLeft); }
+        TURN { MOVE(playerLeft, MOVE_POUND, target: opponentLeft); }
+        TURN {}
+    } SCENE {
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_POUND, playerLeft);
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_FUTURE_SIGHT, playerLeft);
+        HP_BAR(opponentRight);
+    }
+}
+
+DOUBLE_BATTLE_TEST("Future Sight can't be redirected by Abilities")
+{
+    GIVEN {
+        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_PIKACHU) { Ability(ABILITY_LIGHTNING_ROD); }
+    } WHEN {
+        TURN { MOVE(playerLeft, MOVE_FUTURE_SIGHT, target: opponentLeft); }
+        TURN {}
+        TURN { MOVE(opponentRight, MOVE_ELECTRIFY, target: playerLeft); MOVE(playerLeft, MOVE_POUND, target: opponentLeft); }
+    } SCENE {
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_ELECTRIFY, opponentRight);
+        ABILITY_POPUP(opponentRight, ABILITY_LIGHTNING_ROD); // redirection
+        ABILITY_POPUP(opponentRight, ABILITY_LIGHTNING_ROD); // absorb pound
+
+        NOT ABILITY_POPUP(opponentRight, ABILITY_LIGHTNING_ROD);
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_FUTURE_SIGHT, playerLeft);
+        HP_BAR(opponentLeft);
+    }
+}
