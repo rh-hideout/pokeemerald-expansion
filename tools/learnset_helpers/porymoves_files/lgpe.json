@@ -141,10 +141,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_PETAL_DANCE"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_AMNESIA"
       },
       {
@@ -368,10 +364,6 @@
     "LevelMoves": [
       {
         "Level": 0,
-        "Move": "MOVE_WING_ATTACK"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_WING_ATTACK"
       },
       {
@@ -755,13 +747,12 @@
       {
         "Level": 0,
         "Move": "MOVE_HARDEN"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_HARDEN"
       }
     ],
-    "PreEvoMoves": [],
+    "PreEvoMoves": [
+      "MOVE_STRING_SHOT",
+      "MOVE_TACKLE"
+    ],
     "TMMoves": [],
     "EggMoves": [],
     "TutorMoves": []
@@ -770,10 +761,6 @@
     "LevelMoves": [
       {
         "Level": 0,
-        "Move": "MOVE_GUST"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_GUST"
       },
       {
@@ -817,7 +804,11 @@
         "Move": "MOVE_BUG_BUZZ"
       }
     ],
-    "PreEvoMoves": [],
+    "PreEvoMoves": [
+      "MOVE_HARDEN",
+      "MOVE_STRING_SHOT",
+      "MOVE_TACKLE"
+    ],
     "TMMoves": [
       "MOVE_HEADBUTT",
       "MOVE_TELEPORT",
@@ -860,13 +851,12 @@
       {
         "Level": 0,
         "Move": "MOVE_HARDEN"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_HARDEN"
       }
     ],
-    "PreEvoMoves": [],
+    "PreEvoMoves": [
+      "MOVE_POISON_STING",
+      "MOVE_STRING_SHOT"
+    ],
     "TMMoves": [],
     "EggMoves": [],
     "TutorMoves": []
@@ -875,10 +865,6 @@
     "LevelMoves": [
       {
         "Level": 0,
-        "Move": "MOVE_TWINEEDLE"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_TWINEEDLE"
       },
       {
@@ -914,7 +900,11 @@
         "Move": "MOVE_OUTRAGE"
       }
     ],
-    "PreEvoMoves": [],
+    "PreEvoMoves": [
+      "MOVE_HARDEN",
+      "MOVE_POISON_STING",
+      "MOVE_STRING_SHOT"
+    ],
     "TMMoves": [
       "MOVE_HEADBUTT",
       "MOVE_REST",
@@ -1527,10 +1517,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_CRUNCH"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_SUCKER_PUNCH"
       },
       {
@@ -1692,10 +1678,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_THUNDER_PUNCH"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_ENCORE"
       },
       {
@@ -1719,7 +1701,12 @@
         "Move": "MOVE_QUICK_ATTACK"
       }
     ],
-    "PreEvoMoves": [],
+    "PreEvoMoves": [
+      "MOVE_AGILITY",
+      "MOVE_DOUBLE_KICK",
+      "MOVE_DOUBLE_TEAM",
+      "MOVE_SLAM"
+    ],
     "TMMoves": [
       "MOVE_HEADBUTT",
       "MOVE_HELPING_HAND",
@@ -2049,10 +2036,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_BODY_SLAM"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_SUPERSONIC"
       },
       {
@@ -2080,7 +2063,13 @@
         "Move": "MOVE_SUPERPOWER"
       }
     ],
-    "PreEvoMoves": [],
+    "PreEvoMoves": [
+      "MOVE_BITE",
+      "MOVE_CRUNCH",
+      "MOVE_DOUBLE_KICK",
+      "MOVE_FURY_SWIPES",
+      "MOVE_SUPER_FANG"
+    ],
     "TMMoves": [
       "MOVE_HEADBUTT",
       "MOVE_TAUNT",
@@ -2278,10 +2267,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_THRASH"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_SUPERSONIC"
       },
       {
@@ -2309,7 +2294,12 @@
         "Move": "MOVE_MEGAHORN"
       }
     ],
-    "PreEvoMoves": [],
+    "PreEvoMoves": [
+      "MOVE_DOUBLE_KICK",
+      "MOVE_FURY_ATTACK",
+      "MOVE_HORN_ATTACK",
+      "MOVE_HORN_DRILL"
+    ],
     "TMMoves": [
       "MOVE_HEADBUTT",
       "MOVE_TAUNT",
@@ -2446,10 +2436,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_METRONOME"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_GROWL"
       },
       {
@@ -2465,7 +2451,14 @@
         "Move": "MOVE_SING"
       }
     ],
-    "PreEvoMoves": [],
+    "PreEvoMoves": [
+      "MOVE_AMNESIA",
+      "MOVE_BODY_SLAM",
+      "MOVE_DOUBLE_SLAP",
+      "MOVE_ENCORE",
+      "MOVE_MINIMIZE",
+      "MOVE_MOONBLAST"
+    ],
     "TMMoves": [
       "MOVE_HEADBUTT",
       "MOVE_HELPING_HAND",
@@ -2595,7 +2588,11 @@
         "Move": "MOVE_QUICK_ATTACK"
       }
     ],
-    "PreEvoMoves": [],
+    "PreEvoMoves": [
+      "MOVE_CONFUSE_RAY",
+      "MOVE_FIRE_SPIN",
+      "MOVE_ROAR"
+    ],
     "TMMoves": [
       "MOVE_HEADBUTT",
       "MOVE_REST",
@@ -2718,7 +2715,14 @@
         "Move": "MOVE_BIDE"
       }
     ],
-    "PreEvoMoves": [],
+    "PreEvoMoves": [
+      "MOVE_BODY_SLAM",
+      "MOVE_DEFENSE_CURL",
+      "MOVE_DISABLE",
+      "MOVE_DOUBLE_EDGE",
+      "MOVE_DOUBLE_SLAP",
+      "MOVE_MIMIC"
+    ],
     "TMMoves": [
       "MOVE_HEADBUTT",
       "MOVE_HELPING_HAND",
@@ -2822,10 +2826,6 @@
     "LevelMoves": [
       {
         "Level": 0,
-        "Move": "MOVE_CRUNCH"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_CRUNCH"
       },
       {
@@ -3064,7 +3064,12 @@
         "Move": "MOVE_PETAL_DANCE"
       }
     ],
-    "PreEvoMoves": [],
+    "PreEvoMoves": [
+      "MOVE_MOONBLAST",
+      "MOVE_RAZOR_LEAF",
+      "MOVE_SLEEP_POWDER",
+      "MOVE_STUN_SPORE"
+    ],
     "TMMoves": [
       "MOVE_HEADBUTT",
       "MOVE_REST",
@@ -3305,10 +3310,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_GUST"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_AGILITY"
       },
       {
@@ -3466,10 +3467,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_TRI_ATTACK"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_SCREECH"
       },
       {
@@ -3621,8 +3618,7 @@
       "MOVE_THUNDER",
       "MOVE_SHADOW_BALL",
       "MOVE_PLAY_ROUGH",
-      "MOVE_PAY_DAY",
-      "MOVE_DREAM_EATER"
+      "MOVE_PAY_DAY"
     ],
     "EggMoves": [],
     "TutorMoves": []
@@ -3631,10 +3627,6 @@
     "LevelMoves": [
       {
         "Level": 0,
-        "Move": "MOVE_SWIFT"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_SWIFT"
       },
       {
@@ -3983,10 +3975,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_RAGE"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_ENCORE"
       },
       {
@@ -4180,7 +4168,13 @@
         "Move": "MOVE_LEER"
       }
     ],
-    "PreEvoMoves": [],
+    "PreEvoMoves": [
+      "MOVE_AGILITY",
+      "MOVE_CRUNCH",
+      "MOVE_FLARE_BLITZ",
+      "MOVE_HEAT_WAVE",
+      "MOVE_TAKE_DOWN"
+    ],
     "TMMoves": [
       "MOVE_HEADBUTT",
       "MOVE_HELPING_HAND",
@@ -4348,10 +4342,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_SUBMISSION"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_MIST"
       },
       {
@@ -4383,7 +4373,13 @@
         "Move": "MOVE_SUPERPOWER"
       }
     ],
-    "PreEvoMoves": [],
+    "PreEvoMoves": [
+      "MOVE_BODY_SLAM",
+      "MOVE_BUBBLE_BEAM",
+      "MOVE_DOUBLE_SLAP",
+      "MOVE_HYDRO_PUMP",
+      "MOVE_LOW_KICK"
+    ],
     "TMMoves": [
       "MOVE_HEADBUTT",
       "MOVE_HELPING_HAND",
@@ -4452,18 +4448,10 @@
     "LevelMoves": [
       {
         "Level": 0,
-        "Move": "MOVE_PSYBEAM"
+        "Move": "MOVE_KINESIS"
       },
       {
         "Level": 0,
-        "Move": "MOVE_KINESIS"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_KINESIS"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_PSYBEAM"
       },
       {
@@ -4545,10 +4533,6 @@
     "LevelMoves": [
       {
         "Level": 0,
-        "Move": "MOVE_CALM_MIND"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_CALM_MIND"
       },
       {
@@ -4795,10 +4779,6 @@
     "LevelMoves": [
       {
         "Level": 0,
-        "Move": "MOVE_STRENGTH"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_STRENGTH"
       },
       {
@@ -5061,7 +5041,13 @@
         "Move": "MOVE_POWER_WHIP"
       }
     ],
-    "PreEvoMoves": [],
+    "PreEvoMoves": [
+      "MOVE_POISON_POWDER",
+      "MOVE_RAZOR_LEAF",
+      "MOVE_SLAM",
+      "MOVE_SLEEP_POWDER",
+      "MOVE_STUN_SPORE"
+    ],
     "TMMoves": [
       "MOVE_HEADBUTT",
       "MOVE_REST",
@@ -5561,10 +5547,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_FURY_ATTACK"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_HORN_DRILL"
       },
       {
@@ -5736,10 +5718,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_WITHDRAW"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_STOMP"
       },
       {
@@ -5893,10 +5871,6 @@
     "LevelMoves": [
       {
         "Level": 0,
-        "Move": "MOVE_TRI_ATTACK"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_TRI_ATTACK"
       },
       {
@@ -6117,10 +6091,6 @@
     "LevelMoves": [
       {
         "Level": 0,
-        "Move": "MOVE_TRI_ATTACK"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_TRI_ATTACK"
       },
       {
@@ -6594,10 +6564,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_SPIKE_CANNON"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_BARRIER"
       },
       {
@@ -6621,7 +6587,14 @@
         "Move": "MOVE_LEER"
       }
     ],
-    "PreEvoMoves": [],
+    "PreEvoMoves": [
+      "MOVE_AURORA_BEAM",
+      "MOVE_CLAMP",
+      "MOVE_HYDRO_PUMP",
+      "MOVE_ICE_SHARD",
+      "MOVE_SHELL_SMASH",
+      "MOVE_SUPERSONIC"
+    ],
     "TMMoves": [
       "MOVE_HEADBUTT",
       "MOVE_TELEPORT",
@@ -7150,7 +7123,7 @@
       },
       {
         "Level": 5,
-        "Move": "MOVE_VICE_GRIP"
+        "Move": "MOVE_VISE_GRIP"
       },
       {
         "Level": 9,
@@ -7222,7 +7195,7 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_VICE_GRIP"
+        "Move": "MOVE_VISE_GRIP"
       },
       {
         "Level": 1,
@@ -7234,7 +7207,7 @@
       },
       {
         "Level": 5,
-        "Move": "MOVE_VICE_GRIP"
+        "Move": "MOVE_VISE_GRIP"
       },
       {
         "Level": 9,
@@ -7504,10 +7477,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_STOMP"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_POWER_WHIP"
       },
       {
@@ -7531,7 +7500,12 @@
         "Move": "MOVE_STUN_SPORE"
       }
     ],
-    "PreEvoMoves": [],
+    "PreEvoMoves": [
+      "MOVE_LEECH_SEED",
+      "MOVE_POISON_POWDER",
+      "MOVE_PSYBEAM",
+      "MOVE_SLEEP_POWDER"
+    ],
     "TMMoves": [
       "MOVE_HEADBUTT",
       "MOVE_TELEPORT",
@@ -7625,10 +7599,6 @@
     "LevelMoves": [
       {
         "Level": 0,
-        "Move": "MOVE_SWORDS_DANCE"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_SWORDS_DANCE"
       },
       {
@@ -7755,7 +7725,7 @@
       },
       {
         "Level": 45,
-        "Move": "MOVE_HI_JUMP_KICK"
+        "Move": "MOVE_HIGH_JUMP_KICK"
       }
     ],
     "PreEvoMoves": [],
@@ -8889,7 +8859,14 @@
         "Move": "MOVE_WATER_GUN"
       }
     ],
-    "PreEvoMoves": [],
+    "PreEvoMoves": [
+      "MOVE_BUBBLE_BEAM",
+      "MOVE_CONFUSE_RAY",
+      "MOVE_HYDRO_PUMP",
+      "MOVE_MINIMIZE",
+      "MOVE_RECOVER",
+      "MOVE_SWIFT"
+    ],
     "TMMoves": [
       "MOVE_HEADBUTT",
       "MOVE_TELEPORT",
@@ -9296,7 +9273,7 @@
     "LevelMoves": [
       {
         "Level": 1,
-        "Move": "MOVE_VICE_GRIP"
+        "Move": "MOVE_VISE_GRIP"
       },
       {
         "Level": 1,
@@ -9464,10 +9441,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_BITE"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_THRASH"
       },
       {
@@ -9523,7 +9496,10 @@
         "Move": "MOVE_HYPER_BEAM"
       }
     ],
-    "PreEvoMoves": [],
+    "PreEvoMoves": [
+      "MOVE_SPLASH",
+      "MOVE_TACKLE"
+    ],
     "TMMoves": [
       "MOVE_HEADBUTT",
       "MOVE_TAUNT",
@@ -9718,10 +9694,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_WATER_GUN"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_YAWN"
       },
       {
@@ -9777,7 +9749,12 @@
         "Move": "MOVE_HYDRO_PUMP"
       }
     ],
-    "PreEvoMoves": [],
+    "PreEvoMoves": [
+      "MOVE_BITE",
+      "MOVE_DOUBLE_EDGE",
+      "MOVE_SWIFT",
+      "MOVE_TAKE_DOWN"
+    ],
     "TMMoves": [
       "MOVE_HEADBUTT",
       "MOVE_HELPING_HAND",
@@ -9805,10 +9782,6 @@
     "LevelMoves": [
       {
         "Level": 0,
-        "Move": "MOVE_THUNDER_SHOCK"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_THUNDER_SHOCK"
       },
       {
@@ -9868,7 +9841,12 @@
         "Move": "MOVE_THUNDER"
       }
     ],
-    "PreEvoMoves": [],
+    "PreEvoMoves": [
+      "MOVE_BITE",
+      "MOVE_DOUBLE_EDGE",
+      "MOVE_SWIFT",
+      "MOVE_TAKE_DOWN"
+    ],
     "TMMoves": [
       "MOVE_HEADBUTT",
       "MOVE_HELPING_HAND",
@@ -9895,10 +9873,6 @@
     "LevelMoves": [
       {
         "Level": 0,
-        "Move": "MOVE_EMBER"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_EMBER"
       },
       {
@@ -9958,7 +9932,12 @@
         "Move": "MOVE_FLARE_BLITZ"
       }
     ],
-    "PreEvoMoves": [],
+    "PreEvoMoves": [
+      "MOVE_BITE",
+      "MOVE_DOUBLE_EDGE",
+      "MOVE_SWIFT",
+      "MOVE_TAKE_DOWN"
+    ],
     "TMMoves": [
       "MOVE_HEADBUTT",
       "MOVE_HELPING_HAND",
@@ -10122,10 +10101,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_SPIKE_CANNON"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_BIDE"
       },
       {
@@ -10272,10 +10247,6 @@
     "LevelMoves": [
       {
         "Level": 0,
-        "Move": "MOVE_SLASH"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_SLASH"
       },
       {
@@ -10875,10 +10846,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_WING_ATTACK"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_MIST"
       },
       {
@@ -11252,10 +11219,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_THUNDER_PUNCH"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_HEADBUTT"
       },
       {
@@ -11491,14 +11454,90 @@
     "EggMoves": [],
     "TutorMoves": []
   },
+  "PIKACHU_STARTER": {
+    "LevelMoves": [
+      {
+        "Level": 1,
+        "Move": "MOVE_THUNDER_SHOCK"
+      },
+      {
+        "Level": 1,
+        "Move": "MOVE_GROWL"
+      },
+      {
+        "Level": 3,
+        "Move": "MOVE_TAIL_WHIP"
+      },
+      {
+        "Level": 6,
+        "Move": "MOVE_QUICK_ATTACK"
+      },
+      {
+        "Level": 9,
+        "Move": "MOVE_DOUBLE_KICK"
+      },
+      {
+        "Level": 12,
+        "Move": "MOVE_DOUBLE_TEAM"
+      },
+      {
+        "Level": 15,
+        "Move": "MOVE_THUNDER_WAVE"
+      },
+      {
+        "Level": 18,
+        "Move": "MOVE_LIGHT_SCREEN"
+      },
+      {
+        "Level": 21,
+        "Move": "MOVE_THUNDERBOLT"
+      },
+      {
+        "Level": 24,
+        "Move": "MOVE_SLAM"
+      },
+      {
+        "Level": 27,
+        "Move": "MOVE_AGILITY"
+      },
+      {
+        "Level": 30,
+        "Move": "MOVE_THUNDER"
+      }
+    ],
+    "PreEvoMoves": [],
+    "TMMoves": [
+      "MOVE_HEADBUTT",
+      "MOVE_HELPING_HAND",
+      "MOVE_REST",
+      "MOVE_LIGHT_SCREEN",
+      "MOVE_PROTECT",
+      "MOVE_SUBSTITUTE",
+      "MOVE_REFLECT",
+      "MOVE_DIG",
+      "MOVE_FACADE",
+      "MOVE_BRICK_BREAK",
+      "MOVE_SEISMIC_TOSS",
+      "MOVE_THUNDER_WAVE",
+      "MOVE_IRON_TAIL",
+      "MOVE_THUNDER_PUNCH",
+      "MOVE_TOXIC",
+      "MOVE_CALM_MIND",
+      "MOVE_THUNDERBOLT",
+      "MOVE_THUNDER",
+      "MOVE_PAY_DAY"
+    ],
+    "EggMoves": [],
+    "TutorMoves": [
+      "MOVE_FLOATY_FALL",
+      "MOVE_SPLISHY_SPLASH",
+      "MOVE_ZIPPY_ZAP"
+    ]
+  },
   "RAICHU_ALOLA": {
     "LevelMoves": [
       {
         "Level": 0,
-        "Move": "MOVE_PSYCHIC"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_PSYCHIC"
       },
       {
@@ -11648,7 +11687,13 @@
         "Move": "MOVE_ICE_SHARD"
       }
     ],
-    "PreEvoMoves": [],
+    "PreEvoMoves": [
+      "MOVE_FURY_SWIPES",
+      "MOVE_MIRROR_COAT",
+      "MOVE_SLASH",
+      "MOVE_SWIFT",
+      "MOVE_SWORDS_DANCE"
+    ],
     "TMMoves": [
       "MOVE_HEADBUTT",
       "MOVE_REST",
@@ -11764,7 +11809,11 @@
         "Move": "MOVE_ICE_SHARD"
       }
     ],
-    "PreEvoMoves": [],
+    "PreEvoMoves": [
+      "MOVE_AURORA_BEAM",
+      "MOVE_CONFUSE_RAY",
+      "MOVE_ROAR"
+    ],
     "TMMoves": [
       "MOVE_HEADBUTT",
       "MOVE_REST",
@@ -11852,10 +11901,6 @@
     "LevelMoves": [
       {
         "Level": 0,
-        "Move": "MOVE_TRI_ATTACK"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_TRI_ATTACK"
       },
       {
@@ -12021,10 +12066,6 @@
     "LevelMoves": [
       {
         "Level": 0,
-        "Move": "MOVE_SWIFT"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_SWIFT"
       },
       {
@@ -12537,10 +12578,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_DRAGON_PULSE"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_POWER_WHIP"
       },
       {
@@ -12598,10 +12635,6 @@
     "LevelMoves": [
       {
         "Level": 0,
-        "Move": "MOVE_SWORDS_DANCE"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_SWORDS_DANCE"
       },
       {
@@ -12693,5 +12726,79 @@
     ],
     "EggMoves": [],
     "TutorMoves": []
+  },
+  "EEVEE_STARTER": {
+    "LevelMoves": [
+      {
+        "Level": 1,
+        "Move": "MOVE_TACKLE"
+      },
+      {
+        "Level": 1,
+        "Move": "MOVE_GROWL"
+      },
+      {
+        "Level": 3,
+        "Move": "MOVE_TAIL_WHIP"
+      },
+      {
+        "Level": 6,
+        "Move": "MOVE_QUICK_ATTACK"
+      },
+      {
+        "Level": 10,
+        "Move": "MOVE_DOUBLE_KICK"
+      },
+      {
+        "Level": 14,
+        "Move": "MOVE_SAND_ATTACK"
+      },
+      {
+        "Level": 17,
+        "Move": "MOVE_BITE"
+      },
+      {
+        "Level": 21,
+        "Move": "MOVE_SWIFT"
+      },
+      {
+        "Level": 24,
+        "Move": "MOVE_TAKE_DOWN"
+      },
+      {
+        "Level": 28,
+        "Move": "MOVE_DOUBLE_EDGE"
+      },
+      {
+        "Level": 31,
+        "Move": "MOVE_HELPING_HAND"
+      }
+    ],
+    "PreEvoMoves": [],
+    "TMMoves": [
+      "MOVE_HEADBUTT",
+      "MOVE_HELPING_HAND",
+      "MOVE_REST",
+      "MOVE_PROTECT",
+      "MOVE_SUBSTITUTE",
+      "MOVE_REFLECT",
+      "MOVE_DIG",
+      "MOVE_FACADE",
+      "MOVE_IRON_TAIL",
+      "MOVE_TOXIC",
+      "MOVE_SHADOW_BALL",
+      "MOVE_PAY_DAY"
+    ],
+    "EggMoves": [],
+    "TutorMoves": [
+      "MOVE_BADDY_BAD",
+      "MOVE_BOUNCY_BUBBLE",
+      "MOVE_BUZZY_BUZZ",
+      "MOVE_FREEZY_FROST",
+      "MOVE_GLITZY_GLOW",
+      "MOVE_SAPPY_SEED",
+      "MOVE_SIZZLY_SLIDE",
+      "MOVE_SPARKLY_SWIRL"
+    ]
   }
 }
