@@ -158,3 +158,26 @@ SINGLE_BATTLE_TEST("Inverse battle reverses type matchups")
         EXPECT_EQ(opponent->ability, ABILITY_INSOMNIA);
     }
 }
+
+SINGLE_BATTLE_TEST("Inverse battles flying types are still unaffected by terrains")
+{
+    enum Species species;
+    PARAMETRIZE { species = SPECIES_PIDGEY; }
+    PARAMETRIZE { species = SPECIES_WOBBUFFET; }
+    GIVEN {
+        ASSUME(GetMoveEffect(MOVE_SPORE) == EFFECT_NON_VOLATILE_STATUS);
+        ASSUME(GetMoveNonVolatileStatus(MOVE_SPORE) == MOVE_EFFECT_SLEEP);
+        ASSUME(IsSpeciesOfType(SPECIES_PIDGEY, TYPE_FLYING));
+        FLAG_SET(B_FLAG_INVERSE_BATTLE);
+        PLAYER(SPECIES_TAPU_KOKO) { Ability(ABILITY_ELECTRIC_SURGE); }
+        OPPONENT(species);
+    } WHEN {
+        TURN { MOVE(player, MOVE_SPORE); }
+    } SCENE {
+        if (species == SPECIES_PIDGEY) {
+            ANIMATION(ANIM_TYPE_MOVE, MOVE_SPORE, player);
+        } else {
+            NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_SPORE, player);
+        }
+    }
+}
