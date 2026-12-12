@@ -493,6 +493,7 @@ void HandleAction_UseMove(void)
         return;
     }
 
+    enum Gimmick gimmick = GetActiveGimmick(gBattlerAttacker);
     gCurrMovePos = gChosenMovePos = gBattleStruct->chosenMovePositions[gBattlerAttacker];
 
     // choose move
@@ -507,8 +508,10 @@ void HandleAction_UseMove(void)
         gCurrentMove = gChosenMove = gLockedMoves[gBattlerAttacker];
     }
     // encore forces you to use the same move
-    else if (GetActiveGimmick(gBattlerAttacker) != GIMMICK_Z_MOVE && gBattleMons[gBattlerAttacker].volatiles.encoredMove != MOVE_NONE
-             && gBattleMons[gBattlerAttacker].volatiles.encoredMove == gBattleMons[gBattlerAttacker].moves[gBattleMons[gBattlerAttacker].volatiles.encoredMovePos])
+    else if (gimmick != GIMMICK_Z_MOVE
+          && gimmick != GIMMICK_DYNAMAX
+          && gBattleMons[gBattlerAttacker].volatiles.encoredMove != MOVE_NONE
+          && gBattleMons[gBattlerAttacker].volatiles.encoredMove == gBattleMons[gBattlerAttacker].moves[gBattleMons[gBattlerAttacker].volatiles.encoredMovePos])
     {
         gCurrentMove = gChosenMove = gBattleMons[gBattlerAttacker].volatiles.encoredMove;
         gCurrMovePos = gChosenMovePos = gBattleMons[gBattlerAttacker].volatiles.encoredMovePos;
@@ -516,7 +519,9 @@ void HandleAction_UseMove(void)
             gBattleStruct->moveTarget[gBattlerAttacker] = GetBattleMoveTarget(gCurrentMove, TARGET_NONE);
     }
     // check if the encored move wasn't overwritten
-    else if (GetActiveGimmick(gBattlerAttacker) != GIMMICK_Z_MOVE && gBattleMons[gBattlerAttacker].volatiles.encoredMove != MOVE_NONE
+    else if (gimmick != GIMMICK_Z_MOVE
+          && gimmick != GIMMICK_DYNAMAX
+          && gBattleMons[gBattlerAttacker].volatiles.encoredMove != MOVE_NONE
           && gBattleMons[gBattlerAttacker].volatiles.encoredMove != gBattleMons[gBattlerAttacker].moves[gBattleMons[gBattlerAttacker].volatiles.encoredMovePos])
     {
         gCurrMovePos = gChosenMovePos = gBattleMons[gBattlerAttacker].volatiles.encoredMovePos;
@@ -526,7 +531,7 @@ void HandleAction_UseMove(void)
         gBattleMons[gBattlerAttacker].volatiles.encoreTimer = 0;
         gBattleStruct->moveTarget[gBattlerAttacker] = GetBattleMoveTarget(gCurrentMove, TARGET_NONE);
     }
-    else if (gBattleMons[gBattlerAttacker].moves[gCurrMovePos] != gChosenMoveByBattler[gBattlerAttacker])
+    else if (gBattleMons[gBattlerAttacker].moves[gCurrMovePos] != GetBattlerChosenMove(gBattlerAttacker))
     {
         gCurrentMove = gChosenMove = gBattleMons[gBattlerAttacker].moves[gCurrMovePos];
         gBattleStruct->moveTarget[gBattlerAttacker] = GetBattleMoveTarget(gCurrentMove, TARGET_NONE);
@@ -548,14 +553,14 @@ void HandleAction_UseMove(void)
     gBattleStruct->baseMove = gCurrentMove;
 
     // check Z-Move used
-    if (GetActiveGimmick(gBattlerAttacker) == GIMMICK_Z_MOVE
+    if (gimmick == GIMMICK_Z_MOVE
      && GetMoveCategory(gCurrentMove) != DAMAGE_CATEGORY_STATUS // Check the actual type, not the dynamic one
      && !IsZMove(gCurrentMove))
     {
         gCurrentMove = gChosenMove = GetUsableZMove(gBattlerAttacker, gCurrentMove);
     }
     // check Max Move used
-    else if (GetActiveGimmick(gBattlerAttacker) == GIMMICK_DYNAMAX)
+    else if (gimmick == GIMMICK_DYNAMAX)
     {
         gCurrentMove = gChosenMove = GetMaxMove(gBattlerAttacker, gCurrentMove);
     }
@@ -1027,6 +1032,7 @@ void CancelMultiTurnMoves(enum BattlerId battler)
     gBattleMons[battler].volatiles.bideTurns = 0;
     gBattleMons[battler].volatiles.rolloutTimer = 0;
     gBattleMons[battler].volatiles.furyCutterCounter = 0;
+    gBattleMons[battler].volatiles.chargeTurn = FALSE;
 
     if (B_RAMPAGE_CONFUSION < GEN_5
      || gBattleMons[battler].volatiles.rampageTurns != 1) // Will be confused at the end of the turn
@@ -1235,7 +1241,7 @@ bool32 IsBelchPreventingMove(enum BattlerId battler, enum Move move)
     if (GetMoveEffect(move) != EFFECT_BELCH)
         return FALSE;
 
-    return (!GetBattlerPartyState(battler)->ateBerry && GetConfig(B_BELCH_SELECTABLE) < GEN_CHAMPIONS);
+    return (!GetBattlerPartyState(battler)->belchActive && GetConfig(B_BELCH_SELECTABLE) < GEN_CHAMPIONS);
 }
 
 static bool32 SetCantSelectScript(enum BattlerId battler, enum Move move, const u8 *palaceScript, const u8 *script)
@@ -1258,7 +1264,7 @@ static bool32 SetCantSelectScript(enum BattlerId battler, enum Move move, const 
 static bool32 IsGimmickChosenForAction(enum BattlerId battler, enum Gimmick gimmick)
 {
     return (gBattleResources->bufferB[battler][2] & RET_GIMMICK)
-         && gBattleStruct->gimmick.usableGimmick[battler] == gimmick;
+         && GetUsableGimmick(battler) == gimmick;
 }
 
 u32 TrySetCantSelectMoveBattleScript(enum BattlerId battler)
@@ -1311,51 +1317,51 @@ u32 TrySetCantSelectMoveBattleScript(enum BattlerId battler)
      && (GetConfig(B_TAUNT_ME_FIRST) < GEN_5 || moveEffect != EFFECT_ME_FIRST))
     {
         if ((GetActiveGimmick(battler) == GIMMICK_DYNAMAX))
-            gCurrentMove = MOVE_MAX_GUARD;
-        if (SetCantSelectScript(battler, gCurrentMove, BattleScript_SelectingNotAllowedMoveTauntInPalace, BattleScript_SelectingNotAllowedMoveTaunt))
+            move = MOVE_MAX_GUARD;
+        if (SetCantSelectScript(battler, move, BattleScript_SelectingNotAllowedMoveTauntInPalace, BattleScript_SelectingNotAllowedMoveTaunt))
             limitations++;
     }
 
     if (dynamaxBypassCheck && zMoveBypassCheck && gBattleMons[battler].volatiles.throatChopTimer > 0 && IsSoundMove(move))
     {
-        if (SetCantSelectScript(battler, gCurrentMove, BattleScript_SelectingNotAllowedMoveThroatChopInPalace, BattleScript_SelectingNotAllowedMoveThroatChop))
+        if (SetCantSelectScript(battler, move, BattleScript_SelectingNotAllowedMoveThroatChopInPalace, BattleScript_SelectingNotAllowedMoveThroatChop))
             limitations++;
     }
 
     if (dynamaxBypassCheck && zMoveBypassCheck && GetImprisonedMovesCount(battler, move))
     {
-        if (SetCantSelectScript(battler, gCurrentMove, BattleScript_SelectingImprisonedMoveInPalace, BattleScript_SelectingImprisonedMove))
+        if (SetCantSelectScript(battler, move, BattleScript_SelectingImprisonedMoveInPalace, BattleScript_SelectingImprisonedMove))
             limitations++;
     }
 
     if (dynamaxBypassCheck && zMoveBypassCheck && IsGravityPreventingMove(move))
     {
-        if (SetCantSelectScript(battler, gCurrentMove, BattleScript_SelectingNotAllowedMoveGravityInPalace, BattleScript_SelectingNotAllowedMoveGravity))
+        if (SetCantSelectScript(battler, move, BattleScript_SelectingNotAllowedMoveGravityInPalace, BattleScript_SelectingNotAllowedMoveGravity))
             limitations++;
     }
 
     if (dynamaxBypassCheck && zMoveBypassCheck && IsHealBlockPreventingMove(battler, move))
     {
-        if (SetCantSelectScript(battler, gCurrentMove, BattleScript_SelectingNotAllowedMoveHealBlockInPalace, BattleScript_SelectingNotAllowedMoveHealBlock))
+        if (SetCantSelectScript(battler, move, BattleScript_SelectingNotAllowedMoveHealBlockInPalace, BattleScript_SelectingNotAllowedMoveHealBlock))
             limitations++;
     }
 
     if (dynamaxBypassCheck && zMoveBypassCheck && IsBelchPreventingMove(battler, move))
     {
-        if (SetCantSelectScript(battler, gCurrentMove, BattleScript_SelectingNotAllowedBelchInPalace, BattleScript_SelectingNotAllowedBelch))
+        if (SetCantSelectScript(battler, move, BattleScript_SelectingNotAllowedBelchInPalace, BattleScript_SelectingNotAllowedBelch))
             limitations++;
     }
 
     if (dynamaxBypassCheck && moveEffect == EFFECT_STUFF_CHEEKS && GetItemPocket(gBattleMons[battler].item) != POCKET_BERRIES && GetConfig(B_STUFF_CHEEKS_SELECTABLE) < GEN_CHAMPIONS)
     {
-        if (SetCantSelectScript(battler, gCurrentMove, BattleScript_SelectingNotAllowedStuffCheeksInPalace, BattleScript_SelectingNotAllowedStuffCheeks))
+        if (SetCantSelectScript(battler, move, BattleScript_SelectingNotAllowedStuffCheeksInPalace, BattleScript_SelectingNotAllowedStuffCheeks))
             limitations++;
     }
 
     if (MoveCantBeUsedTwice(move) && move == gLastResultingMoves[battler])
     {
-        PREPARE_MOVE_BUFFER(gBattleTextBuff1, gCurrentMove);
-        if (SetCantSelectScript(battler, gCurrentMove, BattleScript_SelectingNotAllowedCurrentMoveInPalace, BattleScript_SelectingNotAllowedCurrentMove))
+        PREPARE_MOVE_BUFFER(gBattleTextBuff1, move);
+        if (SetCantSelectScript(battler, move, BattleScript_SelectingNotAllowedCurrentMoveInPalace, BattleScript_SelectingNotAllowedCurrentMove))
             limitations++;
     }
 
@@ -1366,7 +1372,7 @@ u32 TrySetCantSelectMoveBattleScript(enum BattlerId battler)
      && !IsBattlersFirstTurn(battler)
      && GetConfig(B_FIRST_TURN_MOVE) >= GEN_CHAMPIONS)
     {
-        if (SetCantSelectScript(battler, gCurrentMove, BattleScript_SelectingCantUseMoveInPalace, BattleScript_SelectingCantUseMove))
+        if (SetCantSelectScript(battler, move, BattleScript_SelectingCantUseMoveInPalace, BattleScript_SelectingCantUseMove))
             limitations++;
     }
 
@@ -1375,7 +1381,7 @@ u32 TrySetCantSelectMoveBattleScript(enum BattlerId battler)
      && gBattleMons[battler].volatiles.stockpileCounter == 0
      && GetConfig(B_SPIT_UP_SELECTABLE) >= GEN_CHAMPIONS)
     {
-        if (SetCantSelectScript(battler, gCurrentMove, BattleScript_SelectingCantUseMoveInPalace, BattleScript_SelectingCantUseMove))
+        if (SetCantSelectScript(battler, move, BattleScript_SelectingCantUseMoveInPalace, BattleScript_SelectingCantUseMove))
             limitations++;
     }
 
@@ -1385,7 +1391,7 @@ u32 TrySetCantSelectMoveBattleScript(enum BattlerId battler)
      && !IS_BATTLER_OF_TYPE(battler, GetMoveArgType(move))
      && GetConfig(B_MOVES_THAT_REMOVE_TYPE) >= GEN_CHAMPIONS)
     {
-        if (SetCantSelectScript(battler, gCurrentMove, BattleScript_SelectingCantUseMoveInPalace, BattleScript_SelectingCantUseMove))
+        if (SetCantSelectScript(battler, move, BattleScript_SelectingCantUseMoveInPalace, BattleScript_SelectingCantUseMove))
             limitations++;
     }
 
@@ -1395,32 +1401,31 @@ u32 TrySetCantSelectMoveBattleScript(enum BattlerId battler)
      && !CanUseLastResort(battler)
      && GetConfig(B_LAST_RESORT_SELECTABLE) >= GEN_CHAMPIONS)
     {
-        if (SetCantSelectScript(battler, gCurrentMove, BattleScript_SelectingCantUseMoveInPalace, BattleScript_SelectingCantUseMove))
+        if (SetCantSelectScript(battler, move, BattleScript_SelectingCantUseMoveInPalace, BattleScript_SelectingCantUseMove))
             limitations++;
     }
 
     gPotentialItemEffectBattler = battler;
-    if (dynamaxBypassCheck && IsHoldEffectChoice(holdEffect) && *choicedMove != MOVE_NONE && *choicedMove != MOVE_UNAVAILABLE && *choicedMove != move)
+    if (dynamaxBypassCheck && IsHoldEffectChoice(holdEffect) && IsMoveValid(*choicedMove) && *choicedMove != move)
     {
-        gCurrentMove = *choicedMove;
+        move = *choicedMove;
         gLastUsedItem = gBattleMons[battler].item;
-        if (SetCantSelectScript(battler, gCurrentMove, BattleScript_SelectingNotAllowedMoveChoiceItemInPalace, BattleScript_SelectingNotAllowedMoveChoiceItem))
+        if (SetCantSelectScript(battler, move, BattleScript_SelectingNotAllowedMoveChoiceItemInPalace, BattleScript_SelectingNotAllowedMoveChoiceItem))
             limitations++;
     }
     else if (holdEffect == HOLD_EFFECT_ASSAULT_VEST && IsBattleMoveStatus(move) && moveEffect != EFFECT_ME_FIRST)
     {
         if ((GetActiveGimmick(battler) == GIMMICK_DYNAMAX))
-            gCurrentMove = MOVE_MAX_GUARD;
+            move = MOVE_MAX_GUARD;
         gLastUsedItem = gBattleMons[battler].item;
-        if (SetCantSelectScript(battler, gCurrentMove, BattleScript_SelectingNotAllowedMoveAssaultVestInPalace, BattleScript_SelectingNotAllowedMoveAssaultVest))
+        if (SetCantSelectScript(battler, move, BattleScript_SelectingNotAllowedMoveAssaultVestInPalace, BattleScript_SelectingNotAllowedMoveAssaultVest))
             limitations++;
     }
-    if (dynamaxBypassCheck && (GetBattlerAbility(battler) == ABILITY_GORILLA_TACTICS) && *choicedMove != MOVE_NONE
-              && *choicedMove != MOVE_UNAVAILABLE && *choicedMove != move)
+    if (dynamaxBypassCheck && GetBattlerAbility(battler) == ABILITY_GORILLA_TACTICS && IsMoveValid(*choicedMove) && *choicedMove != move)
     {
-        gCurrentMove = *choicedMove;
+        move = *choicedMove;
         gLastUsedItem = gBattleMons[battler].item;
-        if (SetCantSelectScript(battler, gCurrentMove, BattleScript_SelectingNotAllowedMoveGorillaTacticsInPalace, BattleScript_SelectingNotAllowedMoveGorillaTactics))
+        if (SetCantSelectScript(battler, move, BattleScript_SelectingNotAllowedMoveGorillaTacticsInPalace, BattleScript_SelectingNotAllowedMoveGorillaTactics))
             limitations++;
     }
 
@@ -1459,15 +1464,17 @@ u32 CheckMoveLimitations(enum BattlerId battler, u8 unusableMoves, u32 check)
     enum Move move;
     enum BattleMoveEffects moveEffect;
     enum HoldEffect holdEffect = GetBattlerHoldEffect(battler);
+    enum Ability ability = GetBattlerAbility(battler);
+
     u16 *choicedMove = &gBattleStruct->choicedMove[battler];
-    s32 i;
 
     gPotentialItemEffectBattler = battler;
 
-    for (i = 0; i < MAX_MON_MOVES; i++)
+    for (u32 i = 0; i < MAX_MON_MOVES; i++)
     {
         move = gBattleMons[battler].moves[i];
         moveEffect = GetMoveEffect(move);
+
         // No move
         if (check & MOVE_LIMITATION_ZEROMOVE && move == MOVE_NONE)
             unusableMoves |= 1u << i;
@@ -1496,7 +1503,7 @@ u32 CheckMoveLimitations(enum BattlerId battler, u8 unusableMoves, u32 check)
         else if (check & MOVE_LIMITATION_ENCORE && gBattleMons[battler].volatiles.encoreTimer && gBattleMons[battler].volatiles.encoredMove != move)
             unusableMoves |= 1u << i;
         // Choice Items
-        else if (check & MOVE_LIMITATION_CHOICE_ITEM && IsHoldEffectChoice(holdEffect) && *choicedMove != MOVE_NONE && *choicedMove != MOVE_UNAVAILABLE && *choicedMove != move)
+        else if (check & MOVE_LIMITATION_CHOICE_ITEM && IsHoldEffectChoice(holdEffect) && IsMoveValid(*choicedMove) && *choicedMove != move)
             unusableMoves |= 1u << i;
         // Assault Vest
         else if (check & MOVE_LIMITATION_ASSAULT_VEST && holdEffect == HOLD_EFFECT_ASSAULT_VEST && IsBattleMoveStatus(move) && moveEffect != EFFECT_ME_FIRST)
@@ -1517,7 +1524,7 @@ u32 CheckMoveLimitations(enum BattlerId battler, u8 unusableMoves, u32 check)
         else if (check & MOVE_LIMITATION_STUFF_CHEEKS && moveEffect == EFFECT_STUFF_CHEEKS && GetItemPocket(gBattleMons[battler].item) != POCKET_BERRIES && GetConfig(B_STUFF_CHEEKS_SELECTABLE) < GEN_CHAMPIONS)
             unusableMoves |= 1u << i;
         // Gorilla Tactics
-        else if (check & MOVE_LIMITATION_CHOICE_ITEM && GetBattlerAbility(battler) == ABILITY_GORILLA_TACTICS && *choicedMove != MOVE_NONE && *choicedMove != MOVE_UNAVAILABLE && *choicedMove != move)
+        else if (check & MOVE_LIMITATION_CHOICE_ITEM && ability == ABILITY_GORILLA_TACTICS && IsMoveValid(*choicedMove) && *choicedMove != move)
             unusableMoves |= 1u << i;
         // Can't Use Twice flag
         else if (check & MOVE_LIMITATION_CANT_USE_TWICE && MoveCantBeUsedTwice(move) && move == gLastResultingMoves[battler])
@@ -1774,7 +1781,7 @@ bool32 HasNoMonsToSwitch(enum BattlerId battler, enum PartySlot partyIdBattlerOn
         {
             u8 count = 0;
             for (i = 0; i < lastId; i++)
-                if (IsValidForBattle(&party[i]))
+                if (IsMonValidAndAliveForBattle(&party[i]))
                     count++;
 
             if (count < 2)
@@ -1788,7 +1795,7 @@ bool32 HasNoMonsToSwitch(enum BattlerId battler, enum PartySlot partyIdBattlerOn
 
         for (i = 0; i < lastId; i++)
         {
-            if (IsValidForBattle(&party[i])
+            if (IsMonValidAndAliveForBattle(&party[i])
              && i != partyIdBattlerOn1 && i != partyIdBattlerOn2
              && i != gBattleStruct->monToSwitchIntoId[flankId] && i != playerId[gBattleStruct->monToSwitchIntoId])
                 break;
@@ -1809,7 +1816,7 @@ bool32 HasNoMonsToSwitch(enum BattlerId battler, enum PartySlot partyIdBattlerOn
 
             for (i = 0; i < lastId; i++)
             {
-                if (IsValidForBattle(&party[i])
+                if (IsMonValidAndAliveForBattle(&party[i])
                  && i != partyIdBattlerOn1 && i != partyIdBattlerOn2
                  && i != gBattleStruct->monToSwitchIntoId[flankId] && i != playerId[gBattleStruct->monToSwitchIntoId])
                     break;
@@ -1820,7 +1827,7 @@ bool32 HasNoMonsToSwitch(enum BattlerId battler, enum PartySlot partyIdBattlerOn
         {
             for (i = 0; i < lastId; i++)
             {
-                if (IsValidForBattle(&party[i]))
+                if (IsMonValidAndAliveForBattle(&party[i]))
                     break;
             }
             return (i == lastId);
@@ -1830,7 +1837,7 @@ bool32 HasNoMonsToSwitch(enum BattlerId battler, enum PartySlot partyIdBattlerOn
     {
         for (i = 0; i < lastId; i++)
         {
-            if (IsValidForBattle(&party[i]))
+            if (IsMonValidAndAliveForBattle(&party[i]))
                 break;
         }
         return (i == lastId);
@@ -1839,7 +1846,7 @@ bool32 HasNoMonsToSwitch(enum BattlerId battler, enum PartySlot partyIdBattlerOn
     {
         for (i = 0; i < lastId; i++)
         {
-            if (IsValidForBattle(&party[i]))
+            if (IsMonValidAndAliveForBattle(&party[i]))
                 break;
         }
         return (i == lastId);
@@ -1864,7 +1871,7 @@ bool32 HasNoMonsToSwitch(enum BattlerId battler, enum PartySlot partyIdBattlerOn
 
         for (i = 0; i < lastId; i++)
         {
-            if (IsValidForBattle(&party[i])
+            if (IsMonValidAndAliveForBattle(&party[i])
              && i != partyIdBattlerOn1 && i != partyIdBattlerOn2
              && i != gBattleStruct->monToSwitchIntoId[flankId] && i != playerId[gBattleStruct->monToSwitchIntoId])
                 break;
@@ -2079,6 +2086,9 @@ static void ForewarnChooseMove(enum BattlerId battler)
 
 bool32 ChangeTypeBasedOnTerrain(enum BattlerId battler)
 {
+    if (gFieldTimers.terrain == B_TERRAIN_NONE)
+        return FALSE;
+
     enum Type battlerType = gBattleTerrainInfo[gFieldTimers.terrain].type;
 
     SET_BATTLER_TYPE(battler, battlerType);
@@ -3629,7 +3639,7 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
                 }
                 break;
             case ABILITY_CUD_CHEW:
-                if (--gBattleMons[battler].volatiles.cudChewTimer == 0)
+                if (gBattleMons[battler].volatiles.cudChewTimer > 0 && --gBattleMons[battler].volatiles.cudChewTimer == 0)
                 {
                     gBattleScripting.battler = battler;
                     gLastUsedItem = GetBattlerPartyState(battler)->usedHeldItem;
@@ -4666,8 +4676,8 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
                 gBattleStruct->battlerState[battler].commandingDondozo = TRUE;
                 gBattleStruct->battlerState[partner].commanderSpecies = gBattleMons[battler].species;
                 gBattleMons[battler].volatiles.semiInvulnerable = STATE_COMMANDER;
-                if ((gBattleStruct->gimmick.toActivate & (1u << battler)) && gBattleStruct->gimmick.usableGimmick[battler] != GIMMICK_NONE)
-                    gBattleStruct->gimmick.toActivate &= ~(1u << battler);
+                if (gBattleStruct->gimmick.toActivate[battler] != GIMMICK_NONE && GetUsableGimmick(battler) != GIMMICK_NONE)
+                    gBattleStruct->gimmick.toActivate[battler] = GIMMICK_NONE;
 
                 struct Volatiles *vol = &gBattleMons[battler].volatiles;
                 if (vol->confusionTimer > 0 && vol->confusionTimer != PERMANENT_VOLATILE)
@@ -6533,6 +6543,7 @@ static inline u32 CalcMoveBasePower(struct DamageContext *ctx)
          || GetConfig(B_RETURN_FRUSTRATION_DMG) >= GEN_3)
             basePower = 1;
     }
+
     return basePower;
 }
 
@@ -6582,7 +6593,7 @@ static inline u32 CalcMoveBasePowerAfterModifiers(struct DamageContext *ctx)
         break;
     case EFFECT_MAGNITUDE:
     case EFFECT_EARTHQUAKE:
-        if (ctx->terrain == B_TERRAIN_GRASSY && !IsSemiInvulnerable(battlerDef, CHECK_ALL))
+        if (IsGrassyTerrainAffected(battlerDef, ctx->abilities[battlerDef], ctx->holdEffects[battlerDef], ctx->terrain))
             modifier = uq4_12_multiply(modifier, UQ_4_12(0.5));
         break;
     case EFFECT_KNOCK_OFF:
@@ -8627,6 +8638,9 @@ bool32 DoesSpeciesUseHoldItemToChangeForm(enum Species species, enum Item heldIt
 
 bool32 CanMegaEvolve(enum BattlerId battler)
 {
+    if (!TESTING && !B_MEGA)
+        return FALSE;
+
     enum HoldEffect holdEffect = GetBattlerHoldEffectIgnoreNegation(battler);
     enum BattlerPosition position = GetBattlerPosition(battler);
 
@@ -8668,6 +8682,9 @@ bool32 CanMegaEvolve(enum BattlerId battler)
 
 bool32 CanUltraBurst(enum BattlerId battler)
 {
+    if (!TESTING && !B_Z_MOVE)
+        return FALSE;
+
     enum HoldEffect holdEffect = GetBattlerHoldEffectIgnoreNegation(battler);
     enum BattlerPosition position = GetBattlerPosition(battler);
 
@@ -9208,10 +9225,6 @@ void SetDynamicMoveCategory(enum BattlerId battlerAtk, enum BattlerId battlerDef
             else
                 gBattleStruct->dynamicMoveCategory = DAMAGE_CATEGORY_SPECIAL;
         }
-        else
-        {
-            gBattleStruct->dynamicMoveCategory = DAMAGE_CATEGORY_NONE;
-        }
         break;
     case EFFECT_TERA_STARSTORM:
         if (GetActiveGimmick(battlerAtk) == GIMMICK_TERA && GetBaseSpecies(GetMonData(GetBattlerMon(battlerAtk), MON_DATA_SPECIES)) == SPECIES_TERAPAGOS)
@@ -9220,10 +9233,6 @@ void SetDynamicMoveCategory(enum BattlerId battlerAtk, enum BattlerId battlerDef
                 gBattleStruct->dynamicMoveCategory = DAMAGE_CATEGORY_PHYSICAL;
             else
                 gBattleStruct->dynamicMoveCategory = DAMAGE_CATEGORY_SPECIAL;
-        }
-        else
-        {
-            gBattleStruct->dynamicMoveCategory = DAMAGE_CATEGORY_NONE;
         }
         break;
     case EFFECT_PRESENT:
@@ -9245,9 +9254,15 @@ void SetDynamicMoveCategory(enum BattlerId battlerAtk, enum BattlerId battlerDef
             gBattleStruct->dynamicMoveCategory = DAMAGE_CATEGORY_STATUS;
         break;
     default:
-        if (GetActiveGimmick(battlerAtk) == GIMMICK_DYNAMAX)
+        switch (GetActiveGimmick(battlerAtk))
+        {
+        case GIMMICK_DYNAMAX:
+        case GIMMICK_Z_MOVE:
             gBattleStruct->dynamicMoveCategory = GetMoveCategory(GetBattlerChosenMove(battlerAtk));
-        break;
+            break;
+        default:
+            break;
+        }
     }
 }
 
@@ -9758,7 +9773,6 @@ bool32 IsGen6ExpShareEnabled(void)
     return FlagGet(I_EXP_SHARE_FLAG);
 }
 
-
 bool32 MoveHasAdditionalEffect(enum Move move, enum MoveEffect moveEffect)
 {
     u32 i;
@@ -9822,7 +9836,7 @@ bool32 MoveHasChargeTurnAdditionalEffect(enum Move move)
     u32 numAdditionalEffects = GetMoveAdditionalEffectCount(move);
     for (i = 0; i < numAdditionalEffects; i++)
     {
-        if (GetMoveAdditionalEffectById(move, i)->onChargeTurnOnly)
+        if (GetMoveAdditionalEffectById(move, i)->timing == TIMING_EFFECT_CHARGE_TURN)
             return TRUE;
     }
     return FALSE;
@@ -10153,12 +10167,12 @@ void ClearDamageCalcResults(void)
         gSpecialStatuses[battler].berryReducedMessagePrinted = FALSE;
     }
 
+    gBattleStruct->accumulatedDamage = 0;
     gBattleStruct->statusMoveFailed = FALSE;
     gBattleStruct->messagePrinted = FALSE;
     gBattleStruct->numSpreadTargets = 0;
     gBattleStruct->unableToUseMove = FALSE;
     gBattleStruct->attackAnimPlayed = FALSE;
-    gBattleStruct->accumulatedDamage = 0;
     if (gCurrentMove != MOVE_NONE)
         gBattleStruct->moldBreakerActive = IsMoldBreakerTypeAbility(gBattlerAttacker, GetBattlerAbility(gBattlerAttacker), gCurrentMove) || MoveIgnoresTargetAbility(gCurrentMove);
     else
@@ -10194,7 +10208,7 @@ bool32 SetTargetToNextPursuiter(enum BattlerId battlerDef)
     {
         enum BattlerId battler = gBattlerByTurnOrder[i];
         if (gChosenActionByBattler[battler] == B_ACTION_USE_MOVE
-        && GetMoveEffect(gChosenMoveByBattler[battler]) == EFFECT_PURSUIT
+        && GetMoveEffect(GetBattlerChosenMove(battler)) == EFFECT_PURSUIT
         && IsBattlerAlive(battlerDef)
         && IsBattlerAlive(battler)
         && !IsBattlerAlly(battler, battlerDef)
@@ -10636,8 +10650,17 @@ bool32 CanMoveSkipAccuracyCalc(struct BattleCalcValues *cv, u32 weather, enum Re
     return effect;
 }
 
-u32 GetTotalAccuracy(struct BattleCalcValues *cv, u32 weather)
+static void UpdateAccuracyStruct(struct AccuracyCalc * accuracyStruct, enum BattlerId battler, u32 percentMultiplier)
 {
+    accuracyStruct->baseAccuracy = (accuracyStruct->baseAccuracy * percentMultiplier) / 100;
+    accuracyStruct->attackerAbility = (accuracyStruct->attackerAbility * percentMultiplier) / 100;
+    accuracyStruct->defenderAbility = (accuracyStruct->defenderAbility * percentMultiplier) / 100;
+    accuracyStruct->defenderHeldItem = (accuracyStruct->defenderHeldItem * percentMultiplier) / 100;
+}
+
+struct AccuracyCalc GetTotalAccuracy(struct BattleCalcValues *cv, u32 weather)
+{
+    struct AccuracyCalc accuracyStruct = {0};
     s32 buff, accStage, evasionStage;
 
     enum BattlerId battlerAtk = cv->battlerAtk;
@@ -10684,18 +10707,30 @@ u32 GetTotalAccuracy(struct BattleCalcValues *cv, u32 weather)
     u32 calc = gAccuracyStageRatios[buff].dividend * moveAcc;
     calc /= gAccuracyStageRatios[buff].divisor;
 
+    accuracyStruct.ignorePopups = FALSE;
+    accuracyStruct.baseAccuracy = calc;
+    accuracyStruct.attackerAbility = calc;
+    accuracyStruct.defenderAbility = calc;
+    accuracyStruct.defenderHeldItem = calc;
+
     // Attacker's ability
     switch (cv->abilities[battlerAtk])
     {
     case ABILITY_COMPOUND_EYES:
         calc = (calc * 130) / 100; // 1.3 compound eyes boost
+        accuracyStruct.ignorePopups = TRUE;
+        UpdateAccuracyStruct(&accuracyStruct, battlerDef, 130);
         break;
     case ABILITY_VICTORY_STAR:
         calc = (calc * 110) / 100; // 1.1 victory star boost
+        UpdateAccuracyStruct(&accuracyStruct, battlerDef, 110);
         break;
     case ABILITY_HUSTLE:
         if (IsBattleMovePhysical(cv->move))
+        {
             calc = (calc * 80) / 100; // 1.2 hustle loss
+            accuracyStruct.attackerAbility = calc;
+        }
         break;
     default:
         break;
@@ -10706,15 +10741,24 @@ u32 GetTotalAccuracy(struct BattleCalcValues *cv, u32 weather)
     {
     case ABILITY_SAND_VEIL:
         if (attackerWeather & B_WEATHER_SANDSTORM)
+        {
             calc = (calc * 80) / 100; // 1.2 sand veil loss
+            accuracyStruct.defenderAbility = calc;
+        }
         break;
     case ABILITY_SNOW_CLOAK:
         if (attackerWeather & B_WEATHER_ICY_ANY)
+        {
             calc = (calc * 80) / 100; // 1.2 snow cloak loss
+            accuracyStruct.defenderAbility = calc;
+        }
         break;
     case ABILITY_TANGLED_FEET:
         if (gBattleMons[battlerDef].volatiles.confusionTimer)
+        {
             calc = (calc * 50) / 100; // 1.5 tangled feet loss
+            accuracyStruct.defenderAbility = calc;
+        }
         break;
     default:
         break;
@@ -10726,24 +10770,34 @@ u32 GetTotalAccuracy(struct BattleCalcValues *cv, u32 weather)
     {
     case ABILITY_VICTORY_STAR:
         if (IsBattlerAlive(atkAlly))
+        {
             calc = (calc * 110) / 100; // 1.1 ally's victory star boost
+            UpdateAccuracyStruct(&accuracyStruct, battlerDef, 110);
+        }
         break;
     default:
         break;
     }
 
     if (MoveDecreasesAccIfUserNotSameType(cv->move) && !IS_BATTLER_OF_TYPE(battlerAtk, GetBattleMoveType(cv->move)))
+    {
         calc = (calc * 90) / 100;
+        UpdateAccuracyStruct(&accuracyStruct, battlerDef, 90);
+    }
 
     // Attacker's hold effect
     switch (cv->holdEffects[battlerAtk])
     {
     case HOLD_EFFECT_WIDE_LENS:
         calc = (calc * (100 + atkParam)) / 100;
+        UpdateAccuracyStruct(&accuracyStruct, battlerDef, 100 + atkParam);
         break;
     case HOLD_EFFECT_ZOOM_LENS:
         if (HasBattlerActedThisTurn(battlerDef) && !BattlerJustSwitchedIn(battlerDef))
+        {
             calc = (calc * (100 + atkParam)) / 100;
+            UpdateAccuracyStruct(&accuracyStruct, battlerDef, 100 + atkParam);
+        }
         break;
     default:
         break;
@@ -10754,24 +10808,46 @@ u32 GetTotalAccuracy(struct BattleCalcValues *cv, u32 weather)
     {
     case HOLD_EFFECT_EVASION_UP:
         calc = (calc * (100 - defParam)) / 100;
+        accuracyStruct.defenderHeldItem = calc;
         break;
     default:
         break;
     }
 
     if (gBattleStruct->battlerState[battlerAtk].usedMicleBerry)
+    {
         calc = (calc * 120) / 100;  // 20% acc boost
+        UpdateAccuracyStruct(&accuracyStruct, battlerDef, 120);
+    }
 
     if (gFieldStatuses & STATUS_FIELD_GRAVITY)
+    {
         calc = (calc * 5) / 3; // 1.66 Gravity acc boost
+        accuracyStruct.ignorePopups = TRUE;
+    }
 
     if (B_AFFECTION_MECHANICS == TRUE && GetBattlerAffectionHearts(battlerDef) == AFFECTION_FIVE_HEARTS)
+    {
         calc = (calc * 90) / 100;
+        UpdateAccuracyStruct(&accuracyStruct, battlerDef, 90);
+    }
 
     if (weather & B_WEATHER_FOG)
+    {
         calc = (calc * 60) / 100; // modified by 3/5
+        UpdateAccuracyStruct(&accuracyStruct, battlerDef, 60);
+    }
 
-    return calc;
+    if (accuracyStruct.attackerAbility > accuracyStruct.baseAccuracy)
+        accuracyStruct.attackerAbility = accuracyStruct.baseAccuracy;
+    if (accuracyStruct.defenderAbility > accuracyStruct.attackerAbility)
+        accuracyStruct.defenderAbility = accuracyStruct.attackerAbility;
+    if (accuracyStruct.defenderHeldItem > accuracyStruct.defenderAbility)
+        accuracyStruct.defenderHeldItem = accuracyStruct.defenderAbility;
+
+    accuracyStruct.totalAccuracy = calc;
+
+    return accuracyStruct;
 }
 
 bool32 DoesOHKOMoveMissTarget(struct BattleCalcValues *cv)
@@ -10833,7 +10909,7 @@ bool32 DoesOHKOMoveMissTarget(struct BattleCalcValues *cv)
     return TRUE;
 }
 
-bool32 DoesMoveMissTarget(struct BattleCalcValues *cv)
+enum AccuracyPopupType DoesMoveMissTarget(struct BattleCalcValues *cv)
 {
     if (GetMoveEffect(cv->move) == EFFECT_OHKO)
         return DoesOHKOMoveMissTarget(cv);
@@ -10843,9 +10919,24 @@ bool32 DoesMoveMissTarget(struct BattleCalcValues *cv)
     if (CanMoveSkipAccuracyCalc(cv, weather, RUN_SCRIPT))
         return FALSE;
 
-    u32 accuracy = GetTotalAccuracy(cv, weather);
+    struct AccuracyCalc accuracyStruct = GetTotalAccuracy(cv, weather);
+    u32 accuracy = (accuracyStruct.totalAccuracy >= 100) ? 100 : accuracyStruct.totalAccuracy;
+    u32 randomNumber = RandomUniform(RNG_ACCURACY, 0, 100);
 
-    return !RandomPercentage(RNG_ACCURACY, accuracy);
+    if (randomNumber < (100 - accuracy)) // intentionally written this way for tests to pass
+    {
+        if (randomNumber < (100 - accuracyStruct.baseAccuracy))
+            return ACCURACY_POPUP_NO_POPUP;
+        else if (randomNumber < (100 - accuracyStruct.attackerAbility))
+            return (accuracyStruct.ignorePopups) ? ACCURACY_POPUP_NO_POPUP : ACCURACY_POPUP_ATTACKER_ABILITY;
+        else if (randomNumber < (100 - accuracyStruct.defenderAbility))
+            return (accuracyStruct.ignorePopups) ? ACCURACY_POPUP_NO_POPUP : ACCURACY_POPUP_DEFENDER_ABILITY;
+        else if (randomNumber < (100 - accuracyStruct.defenderHeldItem))
+            return (accuracyStruct.ignorePopups) ? ACCURACY_POPUP_NO_POPUP : ACCURACY_POPUP_DEFENDER_ITEM;
+        else
+            return ACCURACY_POPUP_NO_POPUP;
+    }
+    return ACCURACY_POPUP_MOVE_LANDS;
 }
 
 bool32 IsSemiInvulnerable(enum BattlerId battler, enum SemiInvulnerableExclusion excludeCommander)
@@ -11413,13 +11504,26 @@ bool32 IsBattlerInvolvedInSkyDrop(enum BattlerId battler)
 const u8 *GetRestFailureScript(enum BattlerId battler, enum Ability ability)
 {
     if (IsAsleepOrComatose(battler, ability))
+    {
+        if (ability == ABILITY_COMATOSE)
+        {
+            gBattlerAbility = battler;
+            gLastUsedAbility = ability;
+        }
         return BattleScript_RestIsAlreadyAsleep;
+    }
+
     if (gBattleMons[battler].hp == gBattleMons[battler].maxHP)
         return BattleScript_AlreadyAtFullHp;
+
     if (ability == ABILITY_INSOMNIA
      || ability == ABILITY_VITAL_SPIRIT
      || ability == ABILITY_PURIFYING_SALT)
+    {
+        gBattlerAbility = battler;
+        gLastUsedAbility = ability;
         return BattleScript_InsomniaProtects;
+    }
     return NULL;
 }
 

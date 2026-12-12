@@ -44,6 +44,7 @@
 #define _(x)        {x}
 #define __(x)       {x}
 #define COMPOUND_STRING(x) 0
+#define MAYBE_COMPOUND_STRING(x) 0
 #define INCBIN(...) {0}
 #define INCBIN_U8   INCBIN
 #define INCBIN_U16  INCBIN
@@ -903,7 +904,7 @@ struct DaycareMon
 struct DayCare
 {
     struct DaycareMon mons[DAYCARE_MON_COUNT];
-    u32 offspringPersonality;
+    u32 offspringPersonality; // Unused in Expansion
     u32 stepCounter;
 };
 

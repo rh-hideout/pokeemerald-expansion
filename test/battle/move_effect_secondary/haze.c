@@ -3,10 +3,10 @@
 
 ASSUMPTIONS
 {
-    ASSUME(MoveHasAdditionalEffect(MOVE_FREEZY_FROST, MOVE_EFFECT_HAZE) == TRUE);
+    ASSUME(MoveHasAdditionalEffectSelf(MOVE_FREEZY_FROST, MOVE_EFFECT_HAZE) == TRUE);
 }
 
-SINGLE_BATTLE_TEST("Freeze Frost restores stat changes when it was succesful")
+SINGLE_BATTLE_TEST("Freeze Frost restores stat changes if it lands")
 {
     bool32 moveSuccess;
     PARAMETRIZE { moveSuccess = FALSE; }

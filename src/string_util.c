@@ -1,4 +1,7 @@
 #include "global.h"
+#include "battle_main.h"
+#include "item.h"
+#include "move.h"
 #include "string_util.h"
 #include "text.h"
 #include "strings.h"
@@ -25,6 +28,54 @@ static const s32 sPowersOfTen[] =
      100000000,
     1000000000,
 };
+
+u32 CountDigitsU32(u32 value)
+{
+    for (u32 i = 1; i < ARRAY_COUNT(sPowersOfTen); i++)
+    {
+        if (value < sPowersOfTen[i])
+            return i;
+    }
+
+    return ARRAY_COUNT(sPowersOfTen);
+}
+
+u32 CountDigitsS32(s32 value)
+{
+    return CountDigitsU32(value >= 0 ? (u32)value : -(u32)value);
+}
+
+u32 CountBinDigits(u32 value)
+{
+    if (value == 0)
+        return 1;
+
+    u32 digits = 0;
+
+    while (value > 0)
+    {
+        value /= 2;
+        digits++;
+    }
+
+    return digits;
+}
+
+u32 CountHexDigits(u32 value)
+{
+    if (value == 0)
+        return 1;
+
+    u32 digits = 0;
+
+    while (value > 0)
+    {
+        value /= 16;
+        digits++;
+    }
+
+    return digits;
+}
 
 u8 *StringCopy_Nickname(u8 *dest, const u8 *src)
 {
@@ -171,176 +222,52 @@ s32 StringCompareN(const u8 *str1, const u8 *str2, u32 n)
     return *str1 - *str2;
 }
 
+// 'STR_CONV_MODE_LEFT_ALIGN' sets an upper bound, but not a lower bound.
+// In 'printf' parlance it's the precision, whereas for the other modes
+// it's the minimum width.
 u8 *ConvertIntToDecimalStringN(u8 *dest, s32 value, enum StringConvertMode mode, u8 n)
 {
-    enum { WAITING_FOR_NONZERO_DIGIT, WRITING_DIGITS, WRITING_SPACES } state;
-    s32 powerOfTen;
-    s32 largestPowerOfTen = sPowersOfTen[n - 1];
-
-    state = WAITING_FOR_NONZERO_DIGIT;
-
-    if (mode == STR_CONV_MODE_RIGHT_ALIGN)
-        state = WRITING_SPACES;
-
-    if (mode == STR_CONV_MODE_LEADING_ZEROS)
-        state = WRITING_DIGITS;
-
-    for (powerOfTen = largestPowerOfTen; powerOfTen > 0; powerOfTen /= 10)
+    struct StringBuilder sb = PointerStringBuilderUnchecked(dest);
+    if (mode == STR_CONV_MODE_LEFT_ALIGN)
     {
-        u8 c;
-        u16 digit = value / powerOfTen;
-        s32 temp = value - (powerOfTen * digit);
-
-        if (state == WRITING_DIGITS)
-        {
-            u8 *out = dest++;
-
-            if (digit <= 9)
-                c = sDigits[digit];
-            else
-                c = CHAR_QUESTION_MARK;
-
-            *out = c;
-        }
-        else if (digit != 0 || powerOfTen == 1)
-        {
-            u8 *out;
-            state = WRITING_DIGITS;
-            out = dest++;
-
-            if (digit <= 9)
-                c = sDigits[digit];
-            else
-                c = CHAR_QUESTION_MARK;
-
-            *out = c;
-        }
-        else if (state == WRITING_SPACES)
-        {
-            *dest++ = CHAR_SPACER;
-        }
-
-        value = temp;
+        sb.raiseTruncationError = FALSE;
+        SB_AppendDec(&sb, value, mode, min(CountDigits(value), n));
     }
-
-    *dest = EOS;
-    return dest;
+    else
+    {
+        SB_AppendDec(&sb, value, mode, n);
+    }
+    return sb.eos;
 }
 
 u8 *ConvertUIntToDecimalStringN(u8 *dest, u32 value, enum StringConvertMode mode, u8 n)
 {
-    enum { WAITING_FOR_NONZERO_DIGIT, WRITING_DIGITS, WRITING_SPACES } state;
-    s32 powerOfTen;
-    s32 largestPowerOfTen = sPowersOfTen[n - 1];
-
-    state = WAITING_FOR_NONZERO_DIGIT;
-
-    if (mode == STR_CONV_MODE_RIGHT_ALIGN)
-        state = WRITING_SPACES;
-
-    if (mode == STR_CONV_MODE_LEADING_ZEROS)
-        state = WRITING_DIGITS;
-
-    for (powerOfTen = largestPowerOfTen; powerOfTen > 0; powerOfTen /= 10)
+    struct StringBuilder sb = PointerStringBuilderUnchecked(dest);
+    if (mode == STR_CONV_MODE_LEFT_ALIGN)
     {
-        u8 c;
-        u16 digit = value / powerOfTen;
-        u32 temp = value - (powerOfTen * digit);
-
-        if (state == WRITING_DIGITS)
-        {
-            u8 *out = dest++;
-
-            if (digit <= 9)
-                c = sDigits[digit];
-            else
-                c = CHAR_QUESTION_MARK;
-
-            *out = c;
-        }
-        else if (digit != 0 || powerOfTen == 1)
-        {
-            u8 *out;
-            state = WRITING_DIGITS;
-            out = dest++;
-
-            if (digit <= 9)
-                c = sDigits[digit];
-            else
-                c = CHAR_QUESTION_MARK;
-
-            *out = c;
-        }
-        else if (state == WRITING_SPACES)
-        {
-            *dest++ = CHAR_SPACER;
-        }
-
-        value = temp;
+        sb.raiseTruncationError = FALSE;
+        SB_AppendDec(&sb, value, mode, min(CountDigits(value), n));
     }
-
-    *dest = EOS;
-    return dest;
+    else
+    {
+        SB_AppendDec(&sb, value, mode, n);
+    }
+    return sb.eos;
 }
 
 u8 *ConvertIntToHexStringN(u8 *dest, s32 value, enum StringConvertMode mode, u8 n)
 {
-    enum { WAITING_FOR_NONZERO_DIGIT, WRITING_DIGITS, WRITING_SPACES } state;
-    u32 i;
-    s32 powerOfSixteen;
-    s32 largestPowerOfSixteen = 1;
-
-    for (i = 1; i < n; i++)
-        largestPowerOfSixteen *= 16;
-
-    state = WAITING_FOR_NONZERO_DIGIT;
-
-    if (mode == STR_CONV_MODE_RIGHT_ALIGN)
-        state = WRITING_SPACES;
-
-    if (mode == STR_CONV_MODE_LEADING_ZEROS)
-        state = WRITING_DIGITS;
-
-    for (powerOfSixteen = largestPowerOfSixteen; powerOfSixteen > 0; powerOfSixteen /= 16)
+    struct StringBuilder sb = PointerStringBuilderUnchecked(dest);
+    if (mode == STR_CONV_MODE_LEFT_ALIGN)
     {
-        u8 c;
-        u32 digit = value / powerOfSixteen;
-        s32 temp = value % powerOfSixteen;
-
-        if (state == WRITING_DIGITS)
-        {
-            u8 *out = dest++;
-
-            if (digit <= 0xF)
-                c = sDigits[digit];
-            else
-                c = CHAR_QUESTION_MARK;
-
-            *out = c;
-        }
-        else if (digit != 0 || powerOfSixteen == 1)
-        {
-            u8 *out;
-            state = WRITING_DIGITS;
-            out = dest++;
-
-            if (digit <= 0xF)
-                c = sDigits[digit];
-            else
-                c = CHAR_QUESTION_MARK;
-
-            *out = c;
-        }
-        else if (state == WRITING_SPACES)
-        {
-            *dest++ = CHAR_SPACER;
-        }
-
-        value = temp;
+        sb.raiseTruncationError = FALSE;
+        SB_AppendIntU32(&sb, (u32)value, STR_CONV_BASE_HEX, mode, min(CountHexDigits(value), n));
     }
-
-    *dest = EOS;
-    return dest;
+    else
+    {
+        SB_AppendIntU32(&sb, (u32)value, STR_CONV_BASE_HEX, mode, n);
+    }
+    return sb.eos;
 }
 
 u8 *StringExpandPlaceholders(u8 *dest, const u8 *src)
@@ -846,4 +773,487 @@ u8* const GetStringVar(u8 index)
         errorf("Incorrect StringVar index: %d", index);
         return gStringVar1;
     }
+}
+
+static const u8 sStringBuilder_Empty[1] = { EOS };
+
+bool32 SB_TryRaiseOverflowError(struct StringBuilder *sb)
+{
+    // HACK: Handle post-'SB_Get' error here.
+    if (sb->maxeos == NULL)
+    {
+        errorf("buffer frozen by SB_Get");
+        return FALSE;
+    }
+    else if (sb->raiseOverflowError)
+    {
+        sb->raiseOverflowError = FALSE;
+        return TRUE;
+    }
+    else
+    {
+        return FALSE;
+    }
+}
+
+struct StringBuilder ArrayStringBuilderInternal(u8 *buffer, u32 size, bool32 raiseError)
+{
+    struct StringBuilder sb = {0};
+    sb.raiseOverflowError = sb.raiseTruncationError = raiseError;
+
+    if (buffer == NULL || size == 0)
+    {
+        sb.buffer = sb.eos = sb.maxeos = (u8 *)sStringBuilder_Empty;
+        errorf("buffer must be non-NULL and non-zero size");
+        sb.raiseOverflowError = FALSE;
+    }
+    else
+    {
+        sb.buffer = sb.eos = buffer;
+        sb.maxeos = buffer + size - 1;
+        *sb.eos = *sb.maxeos = EOS;
+    }
+
+    return sb;
+}
+
+struct StringBuilder PointerStringBuilder(u8 *buffer, u32 size)
+{
+    return ArrayStringBuilderInternal(buffer, size, TRUE);
+}
+
+struct StringBuilder PointerStringBuilderUnchecked(u8 *buffer)
+{
+    struct StringBuilder sb = {0};
+    sb.raiseTruncationError = TRUE;
+
+    if (buffer == NULL)
+    {
+        sb.buffer = sb.eos = sb.maxeos = (u8 *)sStringBuilder_Empty;
+        errorf("buffer must be non-NULL");
+    }
+    else
+    {
+        sb.buffer = sb.eos = buffer;
+        sb.maxeos = buffer + EWRAM_END - EWRAM_START;
+        *sb.eos = EOS;
+    }
+
+    return sb;
+}
+
+u8 *SB_Get(struct StringBuilder *sb)
+{
+    sb->maxeos = NULL; // Prevent further appends.
+    return sb->buffer;
+}
+
+static bool32 SB_AppendCharInternal(struct StringBuilder *sb, u32 c)
+{
+    // TODO: Compute how many bytes we actually need. Alignment might
+    // need prefixes or postfixes.
+    if (sb->eos >= sb->maxeos)
+        return FALSE;
+
+    *sb->eos++ = c;
+    return TRUE;
+}
+
+bool32 SB_AppendInternal(struct StringBuilder *sb, const u8 *s)
+{
+    while (*s != EOS)
+    {
+        if (!SB_AppendCharInternal(sb, *s++))
+        {
+            // FIXME: If there is an open control code ('EXT_CTRL_CODE',
+            // 'PLACEHOLDER_BEGIN', etc) replace the whole sequence with
+            // 'EOS'.
+            if (SB_TryRaiseOverflowError(sb))
+                errorf("buffer out of space to write '%S'", s);
+            return FALSE;
+        }
+    }
+
+    *sb->eos = EOS;
+    return TRUE;
+}
+
+bool32 SB_AppendSepInternal(struct StringBuilder *sb, u32 index, u32 count, const u8 *rest, const u8 *last)
+{
+    assertf(index < count)
+    {
+        return FALSE;
+    }
+
+    u32 remaining = count - index - 1;
+
+    if (remaining >= 2)
+        return SB_AppendInternal(sb, rest);
+    else if (remaining >= 1)
+        return SB_AppendInternal(sb, last);
+    else
+        return TRUE;
+}
+
+bool32 SB_AppendChar(struct StringBuilder *sb, u32 c)
+{
+    if (!SB_AppendCharInternal(sb, c))
+    {
+        // FIXME: If there is an open control code ('EXT_CTRL_CODE',
+        // 'PLACEHOLDER_BEGIN', etc) replace the whole sequence with
+        // 'EOS'.
+        if (SB_TryRaiseOverflowError(sb))
+            errorf("buffer out of space to write '%C'", c);
+        return FALSE;
+    }
+
+    *sb->eos = EOS;
+    return TRUE;
+}
+
+static bool32 SB_Digits(struct StringBuilder *sb, u8 *reversedDigits, u32 n)
+{
+    for (u32 i = 0; i < n; i++)
+    {
+        // FIXME: 'SB_AppendChar' does more work than we need.
+        if (!SB_AppendChar(sb, sDigits[reversedDigits[n - i - 1]]))
+            return FALSE;
+    }
+    return TRUE;
+}
+
+static bool32 SB_Pad(struct StringBuilder *sb, u32 padWith, u32 n)
+{
+    for (u32 i = 0; i < n; i++)
+    {
+        // FIXME: 'SB_AppendChar' does more work than we need.
+        if (!SB_AppendChar(sb, padWith))
+            return FALSE;
+    }
+    return TRUE;
+}
+
+enum IntPrefix { INT_PREFIX_NONE, INT_PREFIX_MINUS, INT_PREFIX_PLUS, INT_PREFIX_SPACE };
+
+static bool32 SB_IntPrefix(struct StringBuilder *sb, enum IntPrefix prefix)
+{
+    switch (prefix)
+    {
+    default:
+        errorf("unknown int prefix: %d", prefix);
+        [[fallthrough]];
+    case INT_PREFIX_NONE:
+        return TRUE;
+    case INT_PREFIX_MINUS:
+        return SB_AppendChar(sb, CHAR_HYPHEN);
+    case INT_PREFIX_PLUS:
+        return SB_AppendChar(sb, CHAR_PLUS);
+    case INT_PREFIX_SPACE:
+        return SB_AppendChar(sb, CHAR_SPACE);
+    }
+}
+
+static bool32 SB_AppendIntInternal(struct StringBuilder *sb, enum IntPrefix prefix, u32 value, enum StringConvertBase base, enum StringConvertMode mode, s32 n)
+{
+    u8 reversedDigits[sizeof(value) * CHAR_BIT];
+
+    u32 digits;
+    if (value == 0)
+    {
+        reversedDigits[0] = 0;
+        digits = 1;
+    }
+    else
+    {
+        u32 remValue = value;
+        digits = 0;
+        while (remValue > 0)
+        {
+            // HINT: Explicit switch for efficiency.
+            switch (base)
+            {
+            case STR_CONV_BASE_BIN:
+                reversedDigits[digits] = remValue % 2;
+                remValue /= 2;
+                break;
+            case STR_CONV_BASE_DEC:
+                reversedDigits[digits] = remValue % 10;
+                remValue /= 10;
+                break;
+            case STR_CONV_BASE_HEX:
+                reversedDigits[digits] = remValue % 16;
+                remValue /= 16;
+                break;
+            default:
+                assertf(base <= 16, "unsupported base: %d", base)
+                {
+                    return FALSE;
+                }
+                reversedDigits[digits] = remValue % base;
+                remValue /= base;
+                break;
+            }
+            digits++;
+        }
+    }
+
+    u32 prefixLength = prefix == INT_PREFIX_NONE ? 0 : 1;
+    u32 length = digits + prefixLength;
+
+    if (n < 0 || length == n) // No padding.
+    {
+        if (!SB_IntPrefix(sb, prefix))
+            return FALSE;
+        return SB_Digits(sb, reversedDigits, digits);
+    }
+    else if (length < n) // Pad.
+    {
+        switch (mode)
+        {
+        default:
+            errorf("unknown string conversion mode: %d", mode);
+            [[fallthrough]];
+        case STR_CONV_MODE_LEFT_ALIGN:
+            if (!SB_IntPrefix(sb, prefix))
+                return FALSE;
+            if (!SB_Digits(sb, reversedDigits, digits))
+                return FALSE;
+            return SB_Pad(sb, CHAR_SPACER, n - length);
+
+        case STR_CONV_MODE_RIGHT_ALIGN:
+            if (!SB_Pad(sb, CHAR_SPACER, n - length))
+                return FALSE;
+            if (!SB_IntPrefix(sb, prefix))
+                return FALSE;
+            return SB_Digits(sb, reversedDigits, digits);
+
+        case STR_CONV_MODE_LEADING_ZEROS:
+            if (!SB_IntPrefix(sb, prefix))
+                return FALSE;
+            if (!SB_Pad(sb, CHAR_0, n - length))
+                return FALSE;
+            return SB_Digits(sb, reversedDigits, digits);
+        }
+    }
+    else // Truncate.
+    {
+        // WARNING: If we unify the text formatting functions we'll have
+        // to be careful not to recursively fail here.
+        if (sb->raiseTruncationError)
+        {
+            if (prefix == INT_PREFIX_MINUS)
+                errorf("%d truncated to %d digits", -(s32)value, n);
+            else
+                errorf("%u truncated to %d digits", value, n);
+        }
+
+        if (!SB_IntPrefix(sb, prefix))
+            return FALSE;
+        return SB_Digits(sb, reversedDigits, n - prefixLength);
+    }
+}
+
+bool32 SB_AppendIntS32(struct StringBuilder *sb, s32 value, enum StringConvertBase base, enum StringConvertMode mode, s32 n)
+{
+    if (value < 0)
+        return SB_AppendIntInternal(sb, INT_PREFIX_MINUS, -(u32)value, base, mode, n);
+    else
+        // TODO: Mode for leading '+'.
+        return SB_AppendIntInternal(sb, INT_PREFIX_NONE, (u32)value, base, mode, n);
+}
+
+bool32 SB_AppendIntU32(struct StringBuilder *sb, u32 value, enum StringConvertBase base, enum StringConvertMode mode, s32 n)
+{
+    return SB_AppendIntInternal(sb, INT_PREFIX_NONE, value, base, mode, n);
+}
+
+bool32 SB_AppendfInternal(struct StringBuilder *sb, const u8 *fmt, ...)
+{
+    va_list va;
+    va_start(va, fmt);
+    bool32 ok = SB_Appendvf(sb, fmt, va);
+    va_end(va);
+    return ok;
+}
+
+static bool32 SB_AppendfConversionSpecification(struct StringBuilder *sb, const u8 **fmt, va_list *va)
+{
+    u32 c = *((*fmt)++);
+
+    enum { JUST_RIGHT, JUST_RIGHT_ZEROS, JUST_LEFT } justify = JUST_RIGHT;
+    enum { SIGN_MINUS, SIGN_SPACE, SIGN_PLUS } sign = SIGN_MINUS;
+    for (;;)
+    {
+        if (c == CHAR_HYPHEN)
+            justify = max(justify, JUST_LEFT);
+        else if (c == CHAR_PLUS)
+            sign = max(sign, SIGN_PLUS);
+        else if (c == CHAR_SPACE)
+            sign = max(sign, SIGN_SPACE);
+        else if (c == CHAR_0)
+            justify = max(justify, JUST_RIGHT_ZEROS);
+        else
+            break;
+        c = *((*fmt)++);
+    }
+
+    // TODO: Add '*' to the charmap and support it here.
+    s32 minWidth = 0;
+    while (CHAR_0 <= c && c <= CHAR_9)
+    {
+        minWidth = (minWidth * 10) + (c - CHAR_0);
+        c = *((*fmt)++);
+    }
+
+    s32 precision = -1;
+    if (c == CHAR_PERIOD)
+    {
+        c = *((*fmt)++);
+        // TODO: Add '*' to the charmap and support it here.
+        precision = 0;
+        while (CHAR_0 <= c && c <= CHAR_9)
+        {
+            precision = (precision * 10) + (c - CHAR_0);
+            c = *((*fmt)++);
+        }
+    }
+
+    enum StringConvertMode mode;
+    switch (justify)
+    {
+    case JUST_RIGHT: mode = STR_CONV_MODE_RIGHT_ALIGN; break;
+    case JUST_RIGHT_ZEROS: mode = STR_CONV_MODE_LEADING_ZEROS; break;
+    case JUST_LEFT: mode = STR_CONV_MODE_LEFT_ALIGN; break;
+    }
+
+    enum IntPrefix nonNegPrefix;
+    switch (sign)
+    {
+    case SIGN_MINUS: nonNegPrefix = INT_PREFIX_NONE; break;
+    case SIGN_SPACE: nonNegPrefix = INT_PREFIX_SPACE; break;
+    case SIGN_PLUS: nonNegPrefix = INT_PREFIX_PLUS; break;
+    }
+
+    s32 d;
+    u32 u;
+    switch (c)
+    {
+    case CHAR_PERCENT:
+        return SB_AppendChar(sb, CHAR_PERCENT);
+
+    case CHAR_b:
+    case CHAR_B:
+        u = va_arg(*va, unsigned);
+        if (u == 0 && precision == 0)
+            return TRUE;
+        return SB_AppendIntInternal(sb, INT_PREFIX_NONE, u, STR_CONV_BASE_BIN, mode, max(minWidth, CountBinDigits(u)));
+
+    case CHAR_d:
+    case CHAR_i:
+        d = va_arg(*va, int);
+        if (d == 0 && precision == 0)
+            return TRUE;
+        if (d < 0)
+            return SB_AppendIntInternal(sb, INT_PREFIX_MINUS, -(u32)d, STR_CONV_BASE_DEC, mode, 1 + max(minWidth, CountDigits(d)));
+        else
+            return SB_AppendIntInternal(sb, nonNegPrefix, d, STR_CONV_BASE_DEC, mode, (nonNegPrefix == INT_PREFIX_NONE ? 0 : 1) + max(minWidth, CountDigits(d)));
+
+    case CHAR_p:
+        u = va_arg(*va, uintptr_t);
+        return SB_AppendCharInternal(sb, CHAR_0)
+            && SB_AppendCharInternal(sb, CHAR_x)
+            && SB_AppendIntInternal(sb, INT_PREFIX_NONE, u, STR_CONV_BASE_HEX, STR_CONV_MODE_LEADING_ZEROS, max(7, CountHexDigits(u)));
+
+    case CHAR_x:
+        errorf("unsupported Appendf specifier: 'x', using 'X'");
+        [[fallthrough]];
+    case CHAR_X:
+        u = va_arg(*va, unsigned);
+        if (u == 0 && precision == 0)
+            return TRUE;
+        return SB_AppendIntInternal(sb, INT_PREFIX_NONE, u, STR_CONV_BASE_HEX, mode, max(minWidth, CountHexDigits(u)));
+
+    case CHAR_C:
+        return SB_AppendChar(sb, va_arg(*va, int));
+
+    case CHAR_S:
+        return SB_AppendInternal(sb, va_arg(*va, const u8 *));
+
+    case CHAR_COLON:
+        c = *((*fmt)++);
+        switch (c)
+        {
+        case CHAR_a: return SB_AppendInternal(sb, gAbilitiesInfo[va_arg(*va, int)].name);
+        case CHAR_i: return SB_AppendInternal(sb, GetItemName(va_arg(*va, int)));
+        case CHAR_m: return SB_AppendInternal(sb, GetMoveName(va_arg(*va, int)));
+        case CHAR_n: return SB_AppendInternal(sb, gNaturesInfo[va_arg(*va, int)].name);
+        case CHAR_s: return SB_AppendInternal(sb, GetSpeciesName(va_arg(*va, int)));
+        case CHAR_t: return SB_AppendInternal(sb, gTypesInfo[va_arg(*va, int)].name);
+
+        // Potential extensions: balls, stats, status1s.
+        default:
+            errorf("unknown Appendf enum specifier: '%C'", c);
+            return FALSE;
+        }
+
+    // TODO: Support signed/unsigned .8 and .12 fixed-point numbers.
+    default:
+        errorf("unknown Appendf specifier: '%C'", c);
+        return FALSE;
+    }
+}
+
+// TODO: It would be helpful if '%'-escapes were available in '{...}',
+// so that things like '{COLOR %d}' could work. This would probably
+// require moving 'Appendf's format string into 'preproc' (which could
+// also unlock the optimization of parsing the format string at
+// compile-time).
+bool32 SB_Appendvf(struct StringBuilder *sb, const u8 *fmt, va_list va)
+{
+    u32 n;
+
+    for (;;)
+    {
+        switch (*fmt)
+        {
+        case CHAR_PERCENT:
+            fmt++;
+            if (!SB_AppendfConversionSpecification(sb, &fmt, &va))
+                return FALSE;
+            break;
+
+        case CHAR_DYNAMIC:
+        case CHAR_KEYPAD_ICON:
+        case CHAR_EXTRA_SYMBOL:
+        case PLACEHOLDER_BEGIN:
+            if (sb->eos + 2 >= sb->maxeos)
+                goto overflow;
+            *sb->eos++ = *fmt++;
+            *sb->eos++ = *fmt++;
+            break;
+
+        case EXT_CTRL_CODE_BEGIN:
+            n = GetExtCtrlCodeLength(*fmt);
+            if (sb->eos + n >= sb->maxeos)
+                goto overflow;
+            for (u32 i = 0; i < n; i++)
+                *sb->eos++ = *fmt++;
+            break;
+
+        case EOS:
+            if (sb->eos > sb->maxeos)
+                goto overflow;
+            *sb->eos++ = EOS;
+            return TRUE;
+
+        default:
+            *sb->eos++ = *fmt++;
+            break;
+        }
+    }
+
+overflow:
+    if (SB_TryRaiseOverflowError(sb))
+        errorf("buffer out of space to write '%S'", fmt);
+    return FALSE;
 }
