@@ -794,8 +794,23 @@ static const struct BattleInfoEffectData sBattleInfoEffects[INFO_COUNT] =
     },
     [INFO_FLASH_FIRE] =
     {
-        COMPOUND_STRING("Flash Fire"),
+        COMPOUND_STRING("Fire Boost"),
         COMPOUND_STRING("Boosts the power of the Pokémon's Fire-type moves by 50%.")
+    },
+    [INFO_COMMANDER_TATSUGIRI] =
+    {
+        COMPOUND_STRING("Commander"),
+        COMPOUND_STRING("The Pokémon is inside a Dondozo’s mouth and cannot be hit by moves or take any actions.")
+    },
+    [INFO_COMMANDER_DONDOZO] =
+    {
+        COMPOUND_STRING("Commander"),
+        COMPOUND_STRING("The Pokémon has a Tatsugiri inside its mouth and cannot be switched out of battle.")
+    },
+    [INFO_JAW_LOCKED] =
+    {
+        COMPOUND_STRING("Jaw Locked"),
+        COMPOUND_STRING("Neither the Pokémon that caused the Jaw Locked status nor the Pokémon on the receiving end can be switched out of battle.")
     },
     [INFO_MICLE_BERRY] =
     {
@@ -2246,6 +2261,9 @@ static void Detail_BuildActiveEffectsForBattler(void)
     TryAddActiveStatus(INFO_RECHARGING, vol->rechargeTimer, side);
     TryAddActiveStatus(INFO_FLASH_FIRE, vol->flashFireBoosted, side);
     TryAddActiveStatus(INFO_CHARGING, gBattleMons[battler].volatiles.chargeTurn, side);
+    TryAddActiveStatus(INFO_COMMANDER_TATSUGIRI, gBattleStruct->battlerState[battler].commandingDondozo, side);
+    TryAddActiveStatus(INFO_COMMANDER_DONDOZO, gBattleStruct->battlerState[battler].commanderSpecies, side);
+    TryAddActiveStatus(INFO_JAW_LOCKED, gBattleMons[battler].volatiles.jawLock, side);
     TryAddActiveStatus(INFO_MICLE_BERRY, gBattleStruct->battlerState[battler].usedMicleBerry, side);
     TryAddActiveStatusTimer(INFO_DROWSY, vol->yawn, 2, side);
     TryAddActiveStatusTimer(INFO_HEALING_PREVENTED, vol->healBlockTimer, B_HEAL_BLOCK_TIMER, side);

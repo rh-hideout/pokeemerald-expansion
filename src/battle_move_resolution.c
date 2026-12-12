@@ -821,6 +821,10 @@ void SetTargetMoveFailureFlags(enum BattlerId battlerAtk, enum MoveTarget moveTa
         {
             AddBattlerMoveResultFlag(battlerDef, MOVE_RESULT_NOT_TARGETED); // For Bounced moves
         }
+        else if (GetConfig(B_COMMANDER) >= GEN_CHAMPIONS && gBattleMons[battlerDef].volatiles.semiInvulnerable == STATE_COMMANDER)
+        {
+            AddBattlerMoveResultFlag(battlerDef, MOVE_RESULT_NOT_TARGETED);
+        }
         else if (check == IGNORE_USER_MOVE_FAILURE)
         {
             AddBattlerMoveResultFlag(battlerDef, MOVE_RESULT_IGNORE_SELF);
@@ -881,11 +885,23 @@ static bool32 HandleMoveTargetRedirection(struct BattleCalcValues *cv, enum Move
             cv->battlerDef = gBattleStruct->moveTarget[cv->battlerAtk] = gProtectStructs[cv->battlerAtk].specialBattlerId;
     }
 
+
+    bool32 isSingleMoveTarget = (moveTarget == TARGET_SELECTED || moveTarget == TARGET_SMART || cv->moveEffect == EFFECT_REFLECT_DAMAGE);
+
     if (IsAffectedByFollowMe(cv->battlerAtk, side, cv->move)
-     && (moveTarget == TARGET_SELECTED || moveTarget == TARGET_SMART || cv->moveEffect == EFFECT_REFLECT_DAMAGE)
+     && isSingleMoveTarget
      && !IsBattlerAlly(cv->battlerAtk, gSideTimers[side].followmeTarget))
     {
         gBattleStruct->moveTarget[cv->battlerAtk] = cv->battlerDef = gSideTimers[side].followmeTarget; // follow me moxie fix
+        return TRUE;
+    }
+
+    if (GetConfig(B_COMMANDER) >= GEN_CHAMPIONS
+     && gBattleMons[cv->battlerDef].volatiles.semiInvulnerable == STATE_COMMANDER
+     && isSingleMoveTarget
+     && !IsBattlerAlly(cv->battlerAtk, cv->battlerDef))
+    {
+        gBattleStruct->moveTarget[cv->battlerAtk] = cv->battlerDef = GetPartnerBattler(gBattleStruct->moveTarget[cv->battlerAtk]); // follow me moxie fix
         return TRUE;
     }
 
@@ -1004,7 +1020,10 @@ static enum CancelerResult CancelerSetTargets(struct BattleCalcValues *cv)
 
     gBattleStruct->eventState.atkCancelerBattler = 0;
 
-    if (IsBattlerAlly(cv->battlerAtk, cv->battlerDef) && !IsBattlerAlive(cv->battlerDef))
+    bool32 partnerInvalidAsTarget = !IsBattlerAlive(cv->battlerDef)
+                                 || (GetConfig(B_COMMANDER) >= GEN_CHAMPIONS && gBattleMons[cv->battlerDef].volatiles.semiInvulnerable == STATE_COMMANDER);
+
+    if (IsBattlerAlly(cv->battlerAtk, cv->battlerDef) && partnerInvalidAsTarget)
     {
         gBattlescriptCurrInstr = BattleScript_ButItFailed;
         return CANCELER_RESULT_FAILURE;

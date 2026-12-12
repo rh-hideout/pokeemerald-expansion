@@ -58,7 +58,7 @@ DOUBLE_BATTLE_TEST("Order Up increases a stat based on Tatsugiri's form")
     }
 }
 
-DOUBLE_BATTLE_TEST("Order Up increases a stat based on Tatsugiri's form even if Tatsugiri fainted inside Dondozo")
+DOUBLE_BATTLE_TEST("Order Up increases a stat based on Tatsugiri's form even if Tatsugiri fainted inside Dondozo (Gen9)")
 {
     enum Species species = SPECIES_NONE;
     PARAMETRIZE { species = SPECIES_TATSUGIRI_CURLY; }
@@ -66,6 +66,7 @@ DOUBLE_BATTLE_TEST("Order Up increases a stat based on Tatsugiri's form even if 
     PARAMETRIZE { species = SPECIES_TATSUGIRI_STRETCHY; }
 
     GIVEN {
+        WITH_CONFIG(B_COMMANDER, GEN_9);
         PLAYER(species) { HP(1); Status1(STATUS1_POISON); Ability(ABILITY_COMMANDER); }
         PLAYER(SPECIES_DONDOZO);
         OPPONENT(SPECIES_WOBBUFFET);
@@ -107,6 +108,49 @@ DOUBLE_BATTLE_TEST("Order Up increases a stat based on Tatsugiri's form even if 
             break;
         case SPECIES_TATSUGIRI_STRETCHY:
             EXPECT_EQ(playerRight->statStages[STAT_SPEED], DEFAULT_STAT_STAGE + 1);
+            break;
+        default:
+            break;
+        }
+    }
+}
+
+DOUBLE_BATTLE_TEST("Order Up does not increase a stat if Tatsugiri fainted inside Dondozo (Champions)")
+{
+    enum Species species = SPECIES_NONE;
+    PARAMETRIZE { species = SPECIES_TATSUGIRI_CURLY; }
+    PARAMETRIZE { species = SPECIES_TATSUGIRI_DROOPY; }
+    PARAMETRIZE { species = SPECIES_TATSUGIRI_STRETCHY; }
+
+    GIVEN {
+        WITH_CONFIG(B_COMMANDER, GEN_CHAMPIONS);
+        PLAYER(species) { HP(1); Status1(STATUS1_POISON); Ability(ABILITY_COMMANDER); }
+        PLAYER(SPECIES_DONDOZO);
+        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_VOLBEAT) { Ability(ABILITY_PRANKSTER); }
+    } WHEN {
+        TURN {}
+        TURN { MOVE(opponentRight, MOVE_HAZE); MOVE(playerRight, MOVE_ORDER_UP, target: opponentLeft); }
+    } SCENE {
+        ABILITY_POPUP(playerLeft, ABILITY_COMMANDER);
+        MESSAGE("Tatsugiri was swallowed by Dondozo and became Dondozo's commander!");
+        ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, playerRight);
+        MESSAGE("Tatsugiri was hurt by its poisoning!");
+        MESSAGE("Tatsugiri fainted!");
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_HAZE, opponentRight);
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_ORDER_UP, playerRight);
+        NOT ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, playerRight);
+    } THEN {
+        switch (species)
+        {
+        case SPECIES_TATSUGIRI_CURLY:
+            EXPECT_EQ(playerRight->statStages[STAT_ATK], DEFAULT_STAT_STAGE);
+            break;
+        case SPECIES_TATSUGIRI_DROOPY:
+            EXPECT_EQ(playerRight->statStages[STAT_DEF], DEFAULT_STAT_STAGE);
+            break;
+        case SPECIES_TATSUGIRI_STRETCHY:
+            EXPECT_EQ(playerRight->statStages[STAT_SPEED], DEFAULT_STAT_STAGE);
             break;
         default:
             break;
