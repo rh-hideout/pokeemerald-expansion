@@ -1341,7 +1341,7 @@ bool32 NameHasMatchingGenderSymbol(const u8 *name, u8 genderRatio)
 
     if (genderRatio == MON_MALE   && symbolsCount[0] != 0 && symbolsCount[1] == 0)
         return TRUE;
-    if (genderRatio == MON_FEMALE && symbolsCount[0] != 0 && symbolsCount[1] == 0)
+    if (genderRatio == MON_FEMALE && symbolsCount[1] != 0 && symbolsCount[0] == 0)
         return TRUE;
 
     return FALSE;
@@ -1354,7 +1354,7 @@ static u8 *AppendGenderSymbol(u8 *name, u8 gender)
     else if (gender == MON_MALE)
         return StringAppend(name, gText_MaleSymbol4);
     else // gender == MON_FEMALE
-         return StringAppend(name, gText_FemaleSymbol4);
+        return StringAppend(name, gText_FemaleSymbol4);
 }
 
 static u8 *AppendMonGenderSymbol(u8 *name, struct BoxPokemon *boxMon)
