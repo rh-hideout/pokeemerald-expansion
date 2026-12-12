@@ -1306,9 +1306,9 @@ bool32 CannotUseItemsInBattle(enum Item itemId, struct Pokemon *mon, u32 slotId)
         }
         enum Ability ability = GetBattlerAbility(battlerTarget);
         cannotUse = TRUE;
-        for (i = STAT_ATK; i < NUM_STATS; i++)
+        for (enum Stat stat = STAT_ATK; stat < NUM_STATS; stat++)
         {
-            if (CompareStat(battlerTarget, i, MAX_STAT_STAGE, CMP_EQUAL, ability))
+            if (CompareStat(battlerTarget, stat, MAX_STAT_STAGE, CMP_EQUAL, ability))
             {
                 cannotUse = FALSE;
                 break;

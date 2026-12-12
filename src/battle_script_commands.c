@@ -7201,9 +7201,10 @@ void BS_ItemIncreaseStat(void)
     if (gBattlerPartyIndexes[gBattlerAttacker] != gBattleStruct->itemPartyIndex[gBattlerAttacker])
         gBattlerAttacker = GetPartnerBattler(gBattlerAttacker);
 
+    enum Ability ability = GetBattlerAbility(gBattlerAttacker);
     if (GetItemBattleUsage(gLastUsedItem) == EFFECT_ITEM_INCREASE_STAT)
     {
-        if (CompareStat(gBattlerAttacker, GetItemEffect(gLastUsedItem)[1], MAX_STAT_STAGE, CMP_EQUAL, ABILITY_NONE))
+        if (CompareStat(gBattlerAttacker, GetItemEffect(gLastUsedItem)[1], MAX_STAT_STAGE, CMP_EQUAL, ability))
         {
             gBattlescriptCurrInstr = cmd->failInstr;
             return;
@@ -7216,9 +7217,10 @@ void BS_ItemIncreaseStat(void)
     else
     {
         bool32 doStatChange = FALSE;
-        for (enum Stat i = STAT_ATK; i < NUM_STATS; i++)
+
+        for (enum Stat stat = STAT_ATK; stat < NUM_STATS; stat++)
         {
-            if (!CompareStat(gBattlerAttacker, GetItemEffect(gLastUsedItem)[1], MAX_STAT_STAGE, CMP_EQUAL, GetBattlerAbility(gBattlerAttacker)))
+            if (!CompareStat(gBattlerAttacker, stat, MAX_STAT_STAGE, CMP_EQUAL, ability))
             {
                 doStatChange = TRUE;
                 break;
@@ -7229,8 +7231,8 @@ void BS_ItemIncreaseStat(void)
             gBattlescriptCurrInstr = cmd->failInstr;
             return;
         }
-        for (enum Stat i = STAT_ATK; i < NUM_STATS; i++)
-            SetStatChange(gBattlerAttacker, i, 1);
+        for (enum Stat stat = STAT_ATK; stat < NUM_STATS; stat++)
+            SetStatChange(gBattlerAttacker, stat, 1);
 
     } // else EFFECT_ITEM_INCREASE_ALL_STATS
 
