@@ -1935,9 +1935,9 @@ static s32 AI_CheckBadMove(enum BattlerId battlerAtk, enum BattlerId battlerDef,
         || gBattleMons[battlerDef].volatiles.infatuation
         || gBattleMons[battlerDef].volatiles.confusionTimer > 0)
             ADJUST_SCORE(-1);
-        if ((incomingMove == MOVE_NONE && IsAiFlagOnBattler(battlerAtk, AI_FLAG_RISKY)) // Let Risky AI predict blindly based on stats
-         || GetBattleMoveCategory(incomingMove) == DAMAGE_CATEGORY_STATUS
-         || DoesSubstituteBlockMove(battlerAtk, GetPartnerBattler(battlerDef), incomingMove))
+        if ((incomingMove == MOVE_NONE || GetBattleMoveCategory(incomingMove) == DAMAGE_CATEGORY_STATUS
+          || DoesSubstituteBlockMove(battlerAtk, GetPartnerBattler(battlerDef), incomingMove))
+          && !(incomingMove == MOVE_NONE && IsAiFlagOnBattler(battlerAtk, AI_FLAG_RISKY))) // Let Risky AI predict blindly based on stats
             ADJUST_SCORE(-10);
         break;
     case EFFECT_ROAR:
