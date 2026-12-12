@@ -25,6 +25,7 @@ SINGLE_BATTLE_TEST("Snatch steals stat-boosting moves from the opponent")
     } THEN {
         EXPECT_EQ(player->statStages[STAT_ATK], DEFAULT_STAT_STAGE + 2);
         EXPECT_EQ(opponent->statStages[STAT_ATK], DEFAULT_STAT_STAGE);
+        EXPECT_EQ(gLastMoves[0], MOVE_SNATCH);
     }
 }
 
