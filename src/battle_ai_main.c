@@ -813,48 +813,37 @@ static u32 Ai_SetMoveAccuracy(struct AiLogicData *aiData, enum BattlerId battler
 }
 #undef BYPASSES_ACCURACY_CALC
 
-void CalcBattlerAiMovesData(struct AiLogicData *aiData, enum BattlerId battlerAtk, enum BattlerId battlerDef, u32 weather, enum BattleTerrain terrain)
+void SimulateAiMovesData(struct AiCalcValues *aiCalc, struct AiLogicData *aiData, enum BattlerId battlerAtk, enum BattlerId battlerDef)
 {
     enum Move *moves = GetMovesArray(battlerAtk);
     u32 moveLimitations = aiData->moveLimitations[battlerAtk];
 
-    struct AiCalcValues aiCalc = {
-        .gimmickAtk = GetUsableGimmick(battlerAtk),
-        .gimmickDef = GIMMICK_NONE,
-        .weather = weather,
-        .terrain = terrain,
-    };
-
     for (u32 moveIndex = 0; moveIndex < MAX_MON_MOVES; moveIndex++)
     {
         struct SimulatedDamage dmg = {0};
-        aiCalc.typeEffectiveness = Q_4_12(0.0);
-        aiCalc.move = moves[moveIndex];
+        aiCalc->typeEffectiveness = Q_4_12(0.0);
+        aiCalc->move = moves[moveIndex];
 
         // Move data is reused for consecutive switch-in candidates, so reset every slot before skipping unusable moves.
         aiData->simulatedDmg[battlerAtk][battlerDef][moveIndex] = dmg;
-        aiData->effectiveness[battlerAtk][battlerDef][moveIndex] = aiCalc.typeEffectiveness;
+        aiData->effectiveness[battlerAtk][battlerDef][moveIndex] = Q_4_12(0.0);
         aiData->moveAccuracy[battlerAtk][battlerDef][moveIndex] = 0;
         aiData->resistBerryAffected[battlerAtk][battlerDef][moveIndex] = FALSE;
 
-        if (IsMoveUnusable(moveIndex, aiCalc.move, moveLimitations))
+        if (IsMoveUnusable(moveIndex, aiCalc->move, moveLimitations))
             continue;
 
         // Also get effectiveness of status moves
-        dmg = AI_CalcDamage(&aiCalc, battlerAtk, battlerDef);
-        aiData->moveAccuracy[battlerAtk][battlerDef][moveIndex] = Ai_SetMoveAccuracy(aiData, battlerAtk, battlerDef, aiCalc.move);
+        dmg = AI_CalcDamage(aiCalc, battlerAtk, battlerDef);
 
         aiData->simulatedDmg[battlerAtk][battlerDef][moveIndex] = dmg;
-        aiData->effectiveness[battlerAtk][battlerDef][moveIndex] = aiCalc.typeEffectiveness;
+        aiData->effectiveness[battlerAtk][battlerDef][moveIndex] = aiCalc->typeEffectiveness;
+        aiData->moveAccuracy[battlerAtk][battlerDef][moveIndex] = Ai_SetMoveAccuracy(aiData, battlerAtk, battlerDef, aiCalc->move);
     }
 }
 
-static void SetBattlerAiMovesData(struct AiLogicData *aiData, enum BattlerId battlerAtk, u32 battlersCount, u32 weather)
+static void SetUpTargetForDamageCalc(struct AiCalcValues *aiCalc, struct AiLogicData *aiData, enum BattlerId battlerAtk, u32 battlersCount)
 {
-    SaveBattlerData(battlerAtk);
-    SetBattlerData(battlerAtk);
-
-    // Simulate dmg for both ai controlled mons and for player controlled mons.
     for (enum BattlerId battlerDef = 0; battlerDef < battlersCount; battlerDef++)
     {
         if (battlerAtk == battlerDef || !IsBattlerAlive(battlerDef))
@@ -862,10 +851,96 @@ static void SetBattlerAiMovesData(struct AiLogicData *aiData, enum BattlerId bat
 
         SaveBattlerData(battlerDef);
         SetBattlerData(battlerDef);
-        CalcBattlerAiMovesData(aiData, battlerAtk, battlerDef, weather, gFieldTimers.terrain);
+        SimulateAiMovesData(aiCalc, aiData, battlerAtk, battlerDef);
         RestoreBattlerData(battlerDef);
     }
-    RestoreBattlerData(battlerAtk);
+}
+
+static void SetUpAttackerForDamageCalc(struct AiCalcValues *aiCalc, struct AiLogicData *aiData, u32 battlersCount)
+{
+    for (enum BattlerId battlerAtk = 0; battlerAtk < battlersCount; battlerAtk++)
+    {
+        if (!IsBattlerAlive(battlerAtk))
+            continue;
+
+        SaveBattlerData(battlerAtk);
+        SetBattlerData(battlerAtk);
+        SetUpTargetForDamageCalc(aiCalc, aiData, battlerAtk, battlersCount);
+        RestoreBattlerData(battlerAtk);
+    }
+}
+
+static void SetUpBattlersForDamageCalc(struct AiLogicData *aiData, u32 battlersCount)
+{
+    struct AiCalcValues aiCalc = {
+        .weather = AI_GetWeather(),
+        .terrain = gFieldTimers.terrain,
+    };
+
+    u32 storedValues = 0;
+    enum Ability storedAbilities[MAX_BATTLERS_COUNT] = { ABILITY_NONE };
+    enum Gimmick gimmick[MAX_BATTLERS_COUNT] = { GIMMICK_NONE };
+    u32 storedSpeed[MAX_BATTLERS_COUNT] = {0};
+    u32 storedMoveLimitations[MAX_BATTLERS_COUNT] = {0};
+    u32 formChanges[MAX_BATTLERS_COUNT] = {FALSE};
+
+    for (enum BattlerId battler = 0; battler < battlersCount; battler++)
+    {
+        if (!IsBattlerAlive(battler) || GetActiveGimmick(battler) != GIMMICK_NONE)
+            continue;
+
+        storedValues |= 1u << battler;
+        storedAbilities[battler] = aiData->abilities[battler];
+        storedSpeed[battler] = aiData->speedStats[battler];
+        storedMoveLimitations[battler] = aiData->moveLimitations[battler];
+
+        bool32 formChange = FALSE;
+        gimmick[battler] = AI_TryGimmick(battler, storedAbilities[battler], GetUsableGimmick(battler), &formChange);
+        formChanges[battler] = formChange;
+
+        if (gimmick[battler] == GIMMICK_Z_MOVE)
+        {
+            aiCalc.considerZMove |= 1u << battler;
+        }
+        else if (gimmick[battler] != GIMMICK_NONE)
+        {
+            SetActiveGimmick(battler, gimmick[battler]);
+        }
+
+        if (formChange)
+        {
+            // Recalc values after form change.
+            aiData->abilities[battler] = AI_DecideKnownAbilityForTurn(battler);
+            aiData->speedStats[battler] = GetBattlerTotalSpeedStat(battler, aiData->abilities[battler], aiData->holdEffects[battler]);
+            aiCalc.weather = AI_GetSwitchinWeather(battler);
+            aiCalc.terrain = AI_GetSwitchinTerrain(battler);
+            aiData->moveLimitations[battler] = CheckMoveLimitations(battler, 0, ~(MOVE_LIMITATION_UNUSABLE));
+        }
+        else if (gimmick[battler] == GIMMICK_DYNAMAX)
+        {
+            aiData->moveLimitations[battler] = CheckMoveLimitations(battler, 0, ~(MOVE_LIMITATION_UNUSABLE));
+        }
+    }
+
+    SetUpAttackerForDamageCalc(&aiCalc, aiData, battlersCount);
+
+    for (enum BattlerId battler = 0; battler < battlersCount; battler++)
+    {
+        if (gimmick[battler] != GIMMICK_NONE)
+        {
+            SetActiveGimmick(battler, GIMMICK_NONE);
+        }
+        if (formChanges[battler])
+        {
+            TryBattleFormChange(battler, FORM_CHANGE_END_BATTLE, gBattleMons[battler].ability);
+        }
+        if (storedValues & 1u << battler) // only restore if something was actually stored
+        {
+            aiData->abilities[battler] = storedAbilities[battler];
+            aiData->speedStats[battler] = storedSpeed[battler];
+            aiData->moveLimitations[battler] = storedMoveLimitations[battler];
+        }
+    }
 }
 
 void SetAiLogicDataForTurn(struct AiLogicData *aiData)
@@ -894,15 +969,7 @@ void SetAiLogicDataForTurn(struct AiLogicData *aiData)
         SetBattlerAiData(battler, aiData);
     }
 
-    u32 weather = AI_GetWeather(); // Needs SetBattlerAiData
-
-    for (enum BattlerId battler = 0; battler < battlersCount; battler++)
-    {
-        if (!IsBattlerAlive(battler))
-            continue;
-
-        SetBattlerAiMovesData(aiData, battler, battlersCount, weather);
-    }
+    SetUpBattlersForDamageCalc(aiData, battlersCount);
 
     for (enum BattlerId battler = 0; battler < battlersCount; battler++)
     {
@@ -1330,7 +1397,14 @@ void BattleAI_DoAIProcessing_PredictedSwitchin(struct AiThinkingStruct *aiThink,
     gBattleMons[battlerDef] = switchinCandidate;
     gAiThinkingStruct->saved[battlerDef].saved = TRUE;
     SetBattlerAiData(battlerDef, aiData);
-    CalcBattlerAiMovesData(aiData, battlerAtk, battlerDef, AI_GetWeather(), gFieldTimers.terrain);
+
+    struct AiCalcValues aiCalc = {
+        .weather = AI_GetWeather(),
+        .terrain = gFieldTimers.terrain,
+    };
+
+    SimulateAiMovesData(&aiCalc, aiData, battlerAtk, battlerDef);
+
     gAiThinkingStruct->saved[battlerDef].saved = FALSE;
 
     // Regular processing with new battler
