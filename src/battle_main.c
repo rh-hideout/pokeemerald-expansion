@@ -3830,7 +3830,6 @@ static void HandleTurnActionSelectionState(void)
             }
             [[fallthrough]];
         case STATE_BEFORE_ACTION_CHOSEN: // Choose an action.
-            ShowWeatherIndicator(B_INSTANT_WEATHER_INDICATORS);
             gBattleStruct->monToSwitchIntoId[battler] = PARTY_SLOT_NONE;
             if (HasAnyBattleFlags(BATTLE_TYPE_MULTI)
                 || (position & BIT_FLANK) == B_FLANK_LEFT
