@@ -74,6 +74,7 @@ SINGLE_BATTLE_TEST("Flash Fire boost wears off upon losing the Flash Fire abilit
     GIVEN {
         WITH_CONFIG(B_FLASH_FIRE_PERSISTS, GEN_9);
         ASSUME(GetMoveType(MOVE_EMBER) == TYPE_FIRE);
+        ASSUME(GetMoveEffect(MOVE_SKILL_SWAP) == EFFECT_SKILL_SWAP);
         PLAYER(SPECIES_HOUNDOOM) { Ability(ABILITY_FLASH_FIRE); }
         OPPONENT(SPECIES_WOBBUFFET);
     } WHEN {
@@ -98,6 +99,8 @@ SINGLE_BATTLE_TEST("Flash Fire boost does not wear off upon losing the Flash Fir
     GIVEN {
         WITH_CONFIG(B_FLASH_FIRE_PERSISTS, GEN_CHAMPIONS);
         ASSUME(GetMoveType(MOVE_EMBER) == TYPE_FIRE);
+        ASSUME(GetMoveEffect(MOVE_SKILL_SWAP) == EFFECT_SKILL_SWAP);
+        ASSUME(GetMoveEffect(MOVE_GASTRO_ACID) == EFFECT_GASTRO_ACID);
         PLAYER(SPECIES_HOUNDOOM) { Ability(ABILITY_FLASH_FIRE); }
         OPPONENT(SPECIES_WOBBUFFET);
         OPPONENT(SPECIES_WOBBUFFET);

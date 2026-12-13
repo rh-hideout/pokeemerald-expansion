@@ -20,6 +20,7 @@ SINGLE_BATTLE_TEST("Special Order raises Sp. Atk by one stage")
 SINGLE_BATTLE_TEST("Special Order can activate when Skill Swapped to another Pokémon")
 {
     GIVEN {
+        ASSUME(GetMoveEffect(MOVE_SKILL_SWAP) == EFFECT_SKILL_SWAP);
         PLAYER(SPECIES_WOBBUFFET);
         OPPONENT(SPECIES_TATSUGIRI) { Item(ITEM_TATSUGIRINITE); }
     } WHEN {

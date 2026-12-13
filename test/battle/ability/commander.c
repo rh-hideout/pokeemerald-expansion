@@ -1043,7 +1043,7 @@ DOUBLE_BATTLE_TEST("Commander Tatsugiri redirects moves targeting it to its part
     GIVEN {
         WITH_CONFIG(B_COMMANDER, GEN_CHAMPIONS);
         PLAYER(SPECIES_TATSUGIRI) { Ability(ABILITY_COMMANDER); }
-        PLAYER(SPECIES_DONDOZO) {}
+        PLAYER(SPECIES_DONDOZO);
         OPPONENT(SPECIES_WOBBUFFET);
         OPPONENT(SPECIES_WOBBUFFET);
     } WHEN {
@@ -1069,7 +1069,7 @@ DOUBLE_BATTLE_TEST("Commander: Spread moves deal single-target damage against Do
     GIVEN {
         WITH_CONFIG(B_COMMANDER, genConfig);
         ASSUME(GetMoveTarget(MOVE_ROCK_SLIDE) == TARGET_BOTH);
-        PLAYER(SPECIES_DONDOZO) {}
+        PLAYER(SPECIES_DONDOZO);
         PLAYER(SPECIES_TATSUGIRI) { Ability(ABILITY_COMMANDER); }
         OPPONENT(SPECIES_WOBBUFFET);
         OPPONENT(SPECIES_WOBBUFFET);
@@ -1090,7 +1090,7 @@ DOUBLE_BATTLE_TEST("Commander: Dondozo targeting Tatsugiri results in a failure 
 {
     GIVEN {
         WITH_CONFIG(B_COMMANDER, GEN_CHAMPIONS);
-        PLAYER(SPECIES_DONDOZO) {}
+        PLAYER(SPECIES_DONDOZO);
         PLAYER(SPECIES_TATSUGIRI) { Ability(ABILITY_COMMANDER); }
         OPPONENT(SPECIES_WOBBUFFET);
         OPPONENT(SPECIES_WOBBUFFET);
@@ -1098,7 +1098,7 @@ DOUBLE_BATTLE_TEST("Commander: Dondozo targeting Tatsugiri results in a failure 
         TURN { MOVE(playerLeft, MOVE_POUND, target: playerRight); }
     } SCENE {
         ABILITY_POPUP(playerRight, ABILITY_COMMANDER);
-        NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_POUND, playerRight);
+        NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_POUND, playerLeft);
     }
 }
 
@@ -1131,7 +1131,7 @@ DOUBLE_BATTLE_TEST("Commander: Spread moves will hit Dondozo twice from a Parent
     GIVEN {
         WITH_CONFIG(B_COMMANDER, GEN_CHAMPIONS);
         ASSUME(GetMoveTarget(MOVE_ROCK_SLIDE) == TARGET_BOTH);
-        PLAYER(SPECIES_DONDOZO) {}
+        PLAYER(SPECIES_DONDOZO);
         PLAYER(SPECIES_TATSUGIRI) { Ability(ABILITY_COMMANDER); }
         OPPONENT(SPECIES_KANGASKHAN) { Item(ITEM_KANGASKHANITE); }
         OPPONENT(SPECIES_WOBBUFFET) {}

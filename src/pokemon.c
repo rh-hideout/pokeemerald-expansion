@@ -1756,15 +1756,8 @@ u32 CountAliveMonsInBattle(u8 caseId, enum BattlerId battler)
         {
             if (i != battler && IsBattlerAlive(i))
             {
-                if (GetConfig(B_COMMANDER) >= GEN_CHAMPIONS)
-                {
-                    if (gBattleMons[i].volatiles.semiInvulnerable != STATE_COMMANDER)
-                        aliveMonCount++;
-                }
-                else
-                {
+                if (GetConfig(B_COMMANDER) < GEN_CHAMPIONS || gBattleMons[i].volatiles.semiInvulnerable != STATE_COMMANDER)
                     aliveMonCount++;
-                }
             }
         }
         break;
@@ -1773,15 +1766,8 @@ u32 CountAliveMonsInBattle(u8 caseId, enum BattlerId battler)
         {
             if (i != battler && i != GetPartnerBattler(battler) && IsBattlerAlive(i))
             {
-                if (GetConfig(B_COMMANDER) >= GEN_CHAMPIONS)
-                {
-                    if (gBattleMons[i].volatiles.semiInvulnerable != STATE_COMMANDER)
-                        aliveMonCount++;
-                }
-                else
-                {
+                if (GetConfig(B_COMMANDER) < GEN_CHAMPIONS || gBattleMons[i].volatiles.semiInvulnerable != STATE_COMMANDER)
                     aliveMonCount++;
-                }
             }
         }
         break;

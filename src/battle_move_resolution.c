@@ -886,7 +886,7 @@ static bool32 HandleMoveTargetRedirection(struct BattleCalcValues *cv, enum Move
     }
 
 
-    bool32 isSingleMoveTarget = (moveTarget == TARGET_SELECTED || moveTarget == TARGET_SMART || cv->moveEffect == EFFECT_REFLECT_DAMAGE);
+    bool32 isSingleMoveTarget = (moveTarget == TARGET_SELECTED || moveTarget == TARGET_SMART || moveTarget == TARGET_RANDOM || cv->moveEffect == EFFECT_REFLECT_DAMAGE);
 
     if (IsAffectedByFollowMe(cv->battlerAtk, side, cv->move)
      && isSingleMoveTarget
