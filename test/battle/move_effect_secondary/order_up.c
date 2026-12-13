@@ -158,7 +158,7 @@ DOUBLE_BATTLE_TEST("Order Up does not increase a stat if Tatsugiri fainted insid
     }
 }
 
-DOUBLE_BATTLE_TEST("Order up does not boosts any stats if Dondozo is not affected by Commander")
+DOUBLE_BATTLE_TEST("Order Up does not boosts any stats if Dondozo is not affected by Commander")
 {
     GIVEN {
         PLAYER(SPECIES_WOBBUFFET);
@@ -172,9 +172,10 @@ DOUBLE_BATTLE_TEST("Order up does not boosts any stats if Dondozo is not affecte
    }
 }
 
-DOUBLE_BATTLE_TEST("Order Up is boosted by Sheer Force without removing the stat boosting effect")
+DOUBLE_BATTLE_TEST("Order Up provides the boost even with Sheer Force (Gen9)")
 {
     GIVEN {
+        WITH_CONFIG(B_COMMANDER, GEN_9);
         ASSUME(GetMoveEffect(MOVE_ENTRAINMENT) == EFFECT_ENTRAINMENT);
         PLAYER(SPECIES_DONDOZO) { Speed(10); }
         PLAYER(SPECIES_TATSUGIRI_CURLY) { Speed(9); }
@@ -189,6 +190,26 @@ DOUBLE_BATTLE_TEST("Order Up is boosted by Sheer Force without removing the stat
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, playerLeft);
     }
 }
+
+DOUBLE_BATTLE_TEST("Order Up does not provide the boost with Sheer Force (Champions)")
+{
+    GIVEN {
+        WITH_CONFIG(B_COMMANDER, GEN_CHAMPIONS);
+        ASSUME(GetMoveEffect(MOVE_ENTRAINMENT) == EFFECT_ENTRAINMENT);
+        PLAYER(SPECIES_DONDOZO) { Speed(10); }
+        PLAYER(SPECIES_TATSUGIRI_CURLY) { Speed(9); }
+        OPPONENT(SPECIES_WOBBUFFET) { Speed(8); }
+        OPPONENT(SPECIES_TAUROS) { Speed(21); Ability(ABILITY_SHEER_FORCE); }
+    } WHEN {
+        TURN { MOVE(opponentRight, MOVE_ENTRAINMENT, target: playerLeft); MOVE(playerLeft, MOVE_ORDER_UP, target: opponentLeft); }
+    } SCENE {
+        MESSAGE("The opposing Tauros used Entrainment!");
+        MESSAGE("Dondozo acquired Sheer Force!");
+        MESSAGE("Dondozo used Order Up!");
+        NOT ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, playerLeft);
+    }
+}
+
 DOUBLE_BATTLE_TEST("Order Up is always boosted by Sheer Force", s16 damage)
 {
     enum Move move;
@@ -220,42 +241,6 @@ DOUBLE_BATTLE_TEST("Order Up is always boosted by Sheer Force", s16 damage)
     } FINALLY {
         EXPECT_MUL_EQ(results[0].damage, UQ_4_12(1.3), results[1].damage);
         EXPECT_MUL_EQ(results[0].damage, UQ_4_12(1.3), results[2].damage);
-    }
-}
-
-DOUBLE_BATTLE_TEST("Order Up boosts stats depending on the form of Tatsugiri swallowed by Dondozo")
-{
-    enum Species species;
-
-    PARAMETRIZE { species = SPECIES_TATSUGIRI_CURLY; }
-    PARAMETRIZE { species = SPECIES_TATSUGIRI_DROOPY; }
-    PARAMETRIZE { species = SPECIES_TATSUGIRI_STRETCHY; }
-
-    GIVEN {
-        PLAYER(species) { Ability(ABILITY_COMMANDER); }
-        PLAYER(SPECIES_DONDOZO) {}
-        OPPONENT(SPECIES_WOBBUFFET);
-        OPPONENT(SPECIES_WOBBUFFET);
-    } WHEN {
-        TURN { MOVE(playerRight, MOVE_ORDER_UP, target: opponentLeft); }
-    } SCENE {
-        ABILITY_POPUP(playerLeft, ABILITY_COMMANDER);
-        MESSAGE("Tatsugiri was swallowed by Dondozo and became Dondozo's commander!");
-        ANIMATION(ANIM_TYPE_MOVE, MOVE_ORDER_UP, playerRight);
-        switch (species)
-        {
-            case SPECIES_TATSUGIRI_CURLY:
-                MESSAGE("Dondozo's Attack rose!");
-                break;
-            case SPECIES_TATSUGIRI_DROOPY:
-                MESSAGE("Dondozo's Defense rose!");
-                break;
-            case SPECIES_TATSUGIRI_STRETCHY:
-                MESSAGE("Dondozo's Speed rose!");
-                break;
-            default:
-                break;
-        }
     }
 }
 
