@@ -19,7 +19,6 @@ const u8 *GetMonIconPtrIsEgg(enum Species species, u32 personality, bool32 isEgg
 const u16 *GetValidMonIconPalettePtr(enum Species species);
 enum Species GetIconSpecies(enum Species species, u32 personality);
 u16 GetUnownLetterByPersonality(u32 personality);
-enum Species GetIconSpeciesNoPersonality(enum Species species);
 void LoadMonIconPalettes(void);
 void LoadMonIconPalette(enum Species species);
 void FreeMonIconPalettes(void);

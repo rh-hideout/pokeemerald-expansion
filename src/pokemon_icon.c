@@ -250,21 +250,6 @@ u16 GetUnownLetterByPersonality(u32 personality)
         return GET_UNOWN_LETTER(personality);
 }
 
-enum Species GetIconSpeciesNoPersonality(enum Species species)
-{
-    species = SanitizeSpeciesId(species);
-
-    u16 unownForm;
-    if (MailSpeciesToSpecies(species, &unownForm) == SPECIES_UNOWN)
-    {
-        if (unownForm)
-            return SPECIES_UNOWN_B + unownForm;
-        else
-            return SPECIES_UNOWN;
-    }
-    return GetIconSpecies(species, 0);
-}
-
 const u8 *GetMonIconPtr(enum Species species, u32 personality)
 {
     return GetMonIconPtrIsEgg(species, personality, FALSE);
