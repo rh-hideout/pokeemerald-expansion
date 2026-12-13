@@ -113,9 +113,9 @@ static const u8* const *GetTrainerSlideArray(enum DifficultyLevel difficulty, u3
     return (FlagGet(TESTING_FLAG_TRAINER_SLIDES) ? sTestTrainerSlides[difficulty][trainerId] : NULL);
 #else
     if (HasAnyBattleFlags(BATTLE_TYPE_FRONTIER))
-        return gFrontierTrainerSlides[difficulty][trainerId];
+        return sFrontierTrainerSlides[difficulty][trainerId];
     else
-        return gTrainerSlides[difficulty][trainerId];
+        return sTrainerSlides[difficulty][trainerId];
 #endif // TESTING
 }
 
