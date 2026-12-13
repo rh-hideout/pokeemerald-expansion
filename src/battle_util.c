@@ -10650,7 +10650,7 @@ bool32 CanMoveSkipAccuracyCalc(struct BattleCalcValues *cv, u32 weather, enum Re
     return effect;
 }
 
-static void UpdateAccuracyStruct(struct AccuracyCalc * accCalc, enum BattlerId battler, u32 percentMultiplier)
+static void UpdateAccuracyCalcValues(struct AccuracyCalc * accCalc, enum BattlerId battler, u32 percentMultiplier)
 {
     accCalc->baseAccuracy = (accCalc->baseAccuracy * percentMultiplier) / 100;
     accCalc->attackerAbility = (accCalc->attackerAbility * percentMultiplier) / 100;
@@ -10719,11 +10719,11 @@ struct AccuracyCalc GetTotalAccuracy(struct BattleCalcValues *cv, u32 weather)
     case ABILITY_COMPOUND_EYES:
         calc = (calc * 130) / 100; // 1.3 compound eyes boost
         accCalc.ignorePopups = TRUE;
-        UpdateAccuracyStruct(&accCalc, battlerDef, 130);
+        UpdateAccuracyCalcValues(&accCalc, battlerDef, 130);
         break;
     case ABILITY_VICTORY_STAR:
         calc = (calc * 110) / 100; // 1.1 victory star boost
-        UpdateAccuracyStruct(&accCalc, battlerDef, 110);
+        UpdateAccuracyCalcValues(&accCalc, battlerDef, 110);
         break;
     case ABILITY_HUSTLE:
         if (IsBattleMovePhysical(cv->move))
@@ -10772,7 +10772,7 @@ struct AccuracyCalc GetTotalAccuracy(struct BattleCalcValues *cv, u32 weather)
         if (IsBattlerAlive(atkAlly))
         {
             calc = (calc * 110) / 100; // 1.1 ally's victory star boost
-            UpdateAccuracyStruct(&accCalc, battlerDef, 110);
+            UpdateAccuracyCalcValues(&accCalc, battlerDef, 110);
         }
         break;
     default:
@@ -10782,7 +10782,7 @@ struct AccuracyCalc GetTotalAccuracy(struct BattleCalcValues *cv, u32 weather)
     if (MoveDecreasesAccIfUserNotSameType(cv->move) && !IS_BATTLER_OF_TYPE(battlerAtk, GetBattleMoveType(cv->move)))
     {
         calc = (calc * 90) / 100;
-        UpdateAccuracyStruct(&accCalc, battlerDef, 90);
+        UpdateAccuracyCalcValues(&accCalc, battlerDef, 90);
     }
 
     // Attacker's hold effect
@@ -10790,13 +10790,13 @@ struct AccuracyCalc GetTotalAccuracy(struct BattleCalcValues *cv, u32 weather)
     {
     case HOLD_EFFECT_WIDE_LENS:
         calc = (calc * (100 + atkParam)) / 100;
-        UpdateAccuracyStruct(&accCalc, battlerDef, 100 + atkParam);
+        UpdateAccuracyCalcValues(&accCalc, battlerDef, 100 + atkParam);
         break;
     case HOLD_EFFECT_ZOOM_LENS:
         if (HasBattlerActedThisTurn(battlerDef) && !BattlerJustSwitchedIn(battlerDef))
         {
             calc = (calc * (100 + atkParam)) / 100;
-            UpdateAccuracyStruct(&accCalc, battlerDef, 100 + atkParam);
+            UpdateAccuracyCalcValues(&accCalc, battlerDef, 100 + atkParam);
         }
         break;
     default:
@@ -10817,7 +10817,7 @@ struct AccuracyCalc GetTotalAccuracy(struct BattleCalcValues *cv, u32 weather)
     if (gBattleStruct->battlerState[battlerAtk].usedMicleBerry)
     {
         calc = (calc * 120) / 100;  // 20% acc boost
-        UpdateAccuracyStruct(&accCalc, battlerDef, 120);
+        UpdateAccuracyCalcValues(&accCalc, battlerDef, 120);
     }
 
     if (gFieldStatuses & STATUS_FIELD_GRAVITY)
@@ -10829,13 +10829,13 @@ struct AccuracyCalc GetTotalAccuracy(struct BattleCalcValues *cv, u32 weather)
     if (B_AFFECTION_MECHANICS == TRUE && GetBattlerAffectionHearts(battlerDef) == AFFECTION_FIVE_HEARTS)
     {
         calc = (calc * 90) / 100;
-        UpdateAccuracyStruct(&accCalc, battlerDef, 90);
+        UpdateAccuracyCalcValues(&accCalc, battlerDef, 90);
     }
 
     if (weather & B_WEATHER_FOG)
     {
         calc = (calc * 60) / 100; // modified by 3/5
-        UpdateAccuracyStruct(&accCalc, battlerDef, 60);
+        UpdateAccuracyCalcValues(&accCalc, battlerDef, 60);
     }
 
     if (accCalc.attackerAbility > accCalc.baseAccuracy)
