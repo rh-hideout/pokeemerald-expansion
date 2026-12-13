@@ -801,8 +801,8 @@ static u32 Ai_SetMoveAccuracy(struct AiLogicData *aiData, enum BattlerId battler
     }
     else
     {
-        struct AccuracyCalc accuracyStruct = GetTotalAccuracy(&cv, weather);
-        accuracy = accuracyStruct.totalAccuracy;
+        struct AccuracyCalc accCalc = GetTotalAccuracy(&cv, weather);
+        accuracy = accCalc.totalAccuracy;
 
         // Cap normal accuracy at 100 for ai calcs.
         // Done for comparison with moves that bypass accuracy checks (will be seen as 101 for ai calcs))
