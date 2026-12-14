@@ -873,6 +873,7 @@ void HandleAction_ActionFinished(void)
     gBattleStruct->monToSwitchIntoId[gBattlerByTurnOrder[gCurrentTurnActionNumber]] = gSelectedMonPartyId = PARTY_SLOT_NONE;
 
     SetCurrentTurnAndFuncAction();
+    if (gCurrentTurnActionNumber >= gBattlersCount) return;
 
     memset(&gSpecialStatuses, 0, sizeof(gSpecialStatuses));
 
