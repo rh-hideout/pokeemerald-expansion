@@ -1888,7 +1888,15 @@ static void BufferCharacter(u8 ch)
 
 static void SaveInputText(void)
 {
-    StringCopyN(sNamingScreen->destBuffer, sNamingScreen->textBuffer, sNamingScreen->template->maxChars + 1);
+    for (u32 i = 0; i < sNamingScreen->template->maxChars; i++)
+    {
+        // destBuffer contains the default text, we overwrite it only if the input/textBuffer contains a non blank character
+        if (sNamingScreen->textBuffer[i] != CHAR_SPACE && sNamingScreen->textBuffer[i] != EOS)
+        {
+            StringCopyN(sNamingScreen->destBuffer, sNamingScreen->textBuffer, sNamingScreen->template->maxChars + 1);
+            break;
+        }
+    }
 }
 
 static void LoadGfx(void)

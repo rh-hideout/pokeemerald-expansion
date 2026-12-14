@@ -338,6 +338,12 @@
 	.byte 0x35
 	.endm
 
+	.macro jumpifuseroftype type:req, jumpInstr:req
+	.byte 0x36
+	.byte \type
+	.4byte \jumpInstr
+	.endm
+
 @ useful macros
 	.macro jumpreteq value:req, ptr:req
 	jumpargeq ARG_RET_ID, \value, \ptr

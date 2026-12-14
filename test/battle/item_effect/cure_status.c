@@ -755,6 +755,54 @@ SINGLE_BATTLE_TEST("Full Heal, Heal Powder and Local Specialties heal a battler 
     }
 }
 
+SINGLE_BATTLE_TEST("Items that cure specific statuses do not cure confusion")
+{
+    u32 status;
+    enum Item item;
+    PARAMETRIZE { status = STATUS1_SLEEP; item = ITEM_AWAKENING; }
+    PARAMETRIZE { status = STATUS1_POISON; item = ITEM_ANTIDOTE; }
+    PARAMETRIZE { status = STATUS1_BURN; item = ITEM_BURN_HEAL; }
+    PARAMETRIZE { status = STATUS1_FREEZE; item = ITEM_ICE_HEAL;  }
+    PARAMETRIZE { status = STATUS1_PARALYSIS; item = ITEM_PARALYZE_HEAL; }
+
+    GIVEN {
+        ASSUME(gItemsInfo[item].battleUsage == EFFECT_ITEM_CURE_STATUS);
+        PLAYER(SPECIES_WOBBUFFET) { Status1(status); };
+        OPPONENT(SPECIES_GENGAR);
+    } WHEN {
+        TURN { MOVE(opponent, MOVE_CONFUSE_RAY); }
+        TURN { USE_ITEM(player, item, partyIndex: 0); }
+    } SCENE {
+
+    } THEN {
+        EXPECT(player->volatiles.confusionTimer);
+    }
+}
+
+SINGLE_BATTLE_TEST("Items that cure specific statuses do not cure infatuation")
+{
+    u32 status;
+    enum Item item;
+    PARAMETRIZE { status = STATUS1_SLEEP; item = ITEM_AWAKENING; }
+    PARAMETRIZE { status = STATUS1_POISON; item = ITEM_ANTIDOTE; }
+    PARAMETRIZE { status = STATUS1_BURN; item = ITEM_BURN_HEAL; }
+    PARAMETRIZE { status = STATUS1_FREEZE; item = ITEM_ICE_HEAL;  }
+    PARAMETRIZE { status = STATUS1_PARALYSIS; item = ITEM_PARALYZE_HEAL; }
+
+    GIVEN {
+        ASSUME(gItemsInfo[item].battleUsage == EFFECT_ITEM_CURE_STATUS);
+        PLAYER(SPECIES_WOBBUFFET) { Status1(status); Gender(MON_MALE); }
+        OPPONENT(SPECIES_WOBBUFFET) { Gender(MON_FEMALE); }
+    } WHEN {
+        TURN { MOVE(opponent, MOVE_ATTRACT); }
+        TURN { USE_ITEM(player, item, partyIndex: 0); }
+    } SCENE {
+
+    } THEN {
+        EXPECT(player->volatiles.infatuation);
+    }
+}
+
 SINGLE_BATTLE_TEST("Paralyze Heal has no effect if the target is not paralysed")
 {
     GIVEN {
