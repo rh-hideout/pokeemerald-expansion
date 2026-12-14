@@ -2060,6 +2060,7 @@ static void PlayerHandleChooseAction(enum BattlerId battler)
     for (i = 0; i < 4; i++)
         ActionSelectionDestroyCursorAt(i);
 
+    ShowWeatherIndicator(B_INSTANT_WEATHER_INDICATORS);
     TryRestoreLastUsedBall();
     TryToAddBattleStatusHint();
     ActionSelectionCreateCursorAt(gActionSelectionCursor[battler], 0);
