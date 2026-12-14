@@ -3057,6 +3057,8 @@ static void HandleSetEffectPsychoShift(struct BattleCalcValues *cv, struct SetEf
             TryActivateSleepClause(se->effectBattler, gBattlerPartyIndexes[se->effectBattler]);
 
         TrySynchronizeActivation(cv->battlerAtk, se->effectBattler, synchronizeEffect);
+        gBattleStruct->statusedBattler = se->effectBattler;
+        gBattleStruct->statusInflicterBattler = cv->battlerAtk;
 
         BattleScriptPushAndSet(se->script, BattleScript_MoveEffectPsychoShift);
     }
