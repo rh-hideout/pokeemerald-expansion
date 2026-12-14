@@ -50,7 +50,7 @@ struct Pokenav_MatchCallGfx
     u8 bgTilemapBuffer2[BG_SCREEN_SIZE];
     u8 *trainerPicGfxPtr;
     u8 trainerPicGfx[TRAINER_PIC_SIZE];
-    u8 trainerPicPal[0x20];
+    u16 trainerPicPal[16];
 };
 
 static bool32 GetCurrentLoopedTaskActive(void);
@@ -406,7 +406,7 @@ static u32 MatchCallListCursorDown(s32 state)
             return LT_SET_STATE(2);
         case 2:
             PlaySE(SE_SELECT);
-            // fall through
+            [[fallthrough]];
         default:
             return LT_INC_AND_PAUSE;
         }
@@ -443,7 +443,7 @@ static u32 MatchCallListCursorUp(s32 state)
             return LT_SET_STATE(2);
         case 2:
             PlaySE(SE_SELECT);
-            // fall through
+            [[fallthrough]];
         default:
             return LT_INC_AND_PAUSE;
         }
@@ -480,7 +480,7 @@ static u32 MatchCallListPageDown(s32 state)
             return LT_SET_STATE(2);
         case 2:
             PlaySE(SE_SELECT);
-            // fall through
+            [[fallthrough]];
         default:
             return LT_INC_AND_PAUSE;
         }
@@ -517,7 +517,7 @@ static u32 MatchCallListPageUp(s32 state)
             return LT_SET_STATE(2);
         case 2:
             PlaySE(SE_SELECT);
-            // fall through
+            [[fallthrough]];
         default:
             return LT_INC_AND_PAUSE;
         }

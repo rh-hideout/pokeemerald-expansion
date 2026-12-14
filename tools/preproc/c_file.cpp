@@ -32,6 +32,7 @@
 #include "utf8.h"
 #include "string_parser.h"
 #include "io.h"
+#include "../../include/config/overworld.h"
 
 CFile::CFile(const char * filenameCStr, bool isStdin, const char * graphicsRootCStr)
 {
@@ -360,12 +361,25 @@ void CFile::TryConvertCompoundString()
 {
     long oldPos = m_pos;
     auto oldLocation = m_location;
-    std::string ident = "COMPOUND_STRING";
+    std::string idents[2] = { "COMPOUND_STRING", "MAYBE_COMPOUND_STRING" };
+    int compoundStringType = -1;
 
-    if ((m_pos > 0 && IsIdentifierChar(m_buffer[m_pos - 1])) || !CheckIdentifier(ident))
+    if (m_pos > 0 && IsIdentifierChar(m_buffer[m_pos - 1]))
         return;
 
-    m_pos += ident.length();
+    for (int i = 0; i < 2; i++)
+    {
+        if (CheckIdentifier(idents[i]))
+        {
+            compoundStringType = i;
+            break;
+        }
+    }
+
+    if (compoundStringType == -1)
+        return;
+
+    m_pos += idents[compoundStringType].length();
 
     SkipWhitespace();
 
@@ -377,6 +391,16 @@ void CFile::TryConvertCompoundString()
     }
 
     m_pos++;
+
+    // MAYBE_COMPOUND_STRING: If this doesn't look like a string literal
+    // just consume 'MAYBE_COMPOUND_STRING' and leave the source at the
+    // '(' to balance the ')'.
+    if (m_buffer[m_pos] != '"' && compoundStringType == 1)
+    {
+        m_pos--;
+        return;
+    }
+
     std::vector<unsigned char> converted = ConvertString();
     converted.push_back(0xFF);
 
@@ -597,7 +621,13 @@ void CFile::TryConvertIncgfx()
     SkipWhitespace();
     auto extensions = ReadString();
     if (incgfxType == 3)
+    {
+#if OW_GFX_COMPRESS == OGC_FAST
+        extensions += ".rlfast";
+#elif OW_GFX_COMPRESS == OGC_SMALL
         extensions += ".smol";
+#endif
+    }
 
     SkipWhitespace();
     std::string arguments;

@@ -77,7 +77,8 @@ struct PaletteFadeControl
     bool32 softwareFadeFinishing:1;
     bool32 objPaletteToggle:1;
     u32 deltaY:4; // rate of change of blend coefficient
-    u32 padding:15;
+    u32 simultaneousFade:1; // instead of alternating between fading sptite and bg, fade both simultaneously (to avoid visual inconsistencies in rare scenarios)
+    u32 padding:14;
 };
 
 extern const struct BlendSettings gTimeOfDayBlend[];
@@ -87,8 +88,8 @@ extern u32 gPlttBufferTransferPending;
 extern u16 ALIGNED(4) gPlttBufferUnfaded[PLTT_BUFFER_SIZE];
 extern u16 ALIGNED(4) gPlttBufferFaded[PLTT_BUFFER_SIZE];
 
-void LoadPalette(const void *src, u32 offset, u32 size);
-void LoadPaletteFast(const void *src, u32 offset, u32 size);
+void LoadPalette(const u16 *src, u32 offset, u32 size);
+void LoadPaletteFast(const u16 *src, u32 offset, u32 size);
 void FillPalette(u32 value, u32 offset, u32 size);
 void TransferPlttBuffer(void);
 u32 UpdatePaletteFade(void);

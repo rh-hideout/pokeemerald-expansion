@@ -904,7 +904,7 @@ static bool32 DoOverworldMapScrollScene(u8 whichMon)
         gDisableMapMusicChangeOnMapLoad = MUSIC_DISABLE_KEEP;
         sCreditsMgr->ovwldseqno = 0;
         sCreditsMgr->subseqno++;
-        // fallthrough
+        [[fallthrough]];
     case 1:
         if (!Overworld_DoScrollSceneForCredits(&sCreditsMgr->ovwldseqno, sOverworldMapScenes[sCreditsMgr->whichMon]))
             return FALSE;
@@ -1479,7 +1479,7 @@ static void LoadPlayerOrRivalSprite(u8 whichScene)
         {
         case 0:
             // Player
-            if (gSaveBlock2Ptr->playerGender == MALE)
+            if (gSaveBlock2Ptr->playerGender == TRAINER_GENDER_MALE)
             {
                 sprSheet.data = sPlayerMale_Tiles;
                 sprSheet.size = 0x3000;

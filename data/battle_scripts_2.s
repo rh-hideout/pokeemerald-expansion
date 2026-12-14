@@ -52,16 +52,21 @@ BattleScript_UseItemMessage:
 	return
 
 BattleScript_ItemRestoreHPRet:
-	clearmoveresultflags MOVE_RESULT_NO_EFFECT
 	healthbarupdate BS_SCRIPTING
 	datahpupdate BS_SCRIPTING, ASSURANCE_DOUBLE
 	printstring STRINGID_ITEMRESTOREDSPECIESHEALTH
 	waitmessage B_WAIT_TIME_LONG
 	return
 
+BattleScript_ItemNoEffect::
+	cancelitemusage
+	printstring STRINGID_ITEMHADNOEFFECT
+	waitmessage B_WAIT_TIME_LONG
+	end
+
 BattleScript_ItemRestoreHP::
 	call BattleScript_UseItemMessage
-	itemrestorehp BattleScript_ItemRestoreHPEnd, BattleScript_ItemRestoreHP_Battler
+	itemrestorehp BattleScript_ItemNoEffect, BattleScript_ItemRestoreHP_Battler
 	call BattleScript_ItemRestoreHP_Party
 	goto BattleScript_ItemRestoreHPEnd
 
@@ -72,7 +77,6 @@ BattleScript_ItemRestoreHPEnd:
 
 BattleScript_ItemRestoreHP_Party::
 	jumpifbyte CMP_EQUAL, gBattleCommunication, TRUE, BattleScript_ItemRestoreHP_SendOutRevivedBattler
-	clearmoveresultflags MOVE_RESULT_NO_EFFECT
 	printstring STRINGID_ITEMRESTOREDSPECIESHEALTH
 	waitmessage B_WAIT_TIME_LONG
 	return
@@ -91,7 +95,7 @@ BattleScript_ItemRestoreHP_SendOutRevivedBattler:
 BattleScript_ItemCureStatus::
 	call BattleScript_UseItemMessage
 BattleScript_ItemCureStatusAfterItemMsg:
-	itemcurestatus BattleScript_ItemCureStatusEnd, BattleScript_CureStatus_Battler
+	itemcurestatus BattleScript_ItemNoEffect, BattleScript_CureStatus_Battler
 	printfromtable gPartyCureStatusStringIds
 	waitmessage B_WAIT_TIME_LONG
 BattleScript_ItemCureStatusEnd:
@@ -116,7 +120,8 @@ BattleScript_ItemHealAndCureStatusEnd::
 
 BattleScript_ItemIncreaseStat::
 	call BattleScript_UseItemMessage
-    itemincreasestat
+	itemincreasestat BattleScript_ItemNoEffect
+	jumpifabsent BS_ATTACKER, BattleScript_ItemNoEffect
 	trybattlerstatchange BS_ATTACKER, STAT_CHANGE_NO_FLAGS
 	end
 
@@ -141,7 +146,7 @@ BattleScript_PokeFluteEnd::
 
 BattleScript_ItemSetMist::
 	call BattleScript_UseItemMessage
-	setmist
+	setmist BattleScript_ItemNoEffect
 	playmoveanimation MOVE_MIST
 	waitanimation
 	printfromtable gMistUsedStringIds
@@ -150,9 +155,8 @@ BattleScript_ItemSetMist::
 
 BattleScript_ItemSetFocusEnergy::
 	call BattleScript_UseItemMessage
-	itemincreasestat
-	jumpifvolatile BS_ATTACKER, VOLATILE_DRAGON_CHEER, BattleScript_ButItFailed
-	jumpifvolatile BS_ATTACKER, VOLATILE_FOCUS_ENERGY, BattleScript_ButItFailed
+	jumpifabsent BS_ATTACKER, BattleScript_ItemNoEffect
+	jumpifvolatile BS_ATTACKER, VOLATILE_CRITICAL_HIT_BOOST, BattleScript_ItemNoEffect
 	setfocusenergy BS_ATTACKER
 	playmoveanimation MOVE_FOCUS_ENERGY
 	waitanimation
@@ -163,7 +167,7 @@ BattleScript_ItemSetFocusEnergy::
 
 BattleScript_ItemRestorePP::
 	call BattleScript_UseItemMessage
-	itemrestorepp
+	itemrestorepp BattleScript_ItemNoEffect
 	printstring STRINGID_ITEMRESTOREDSPECIESPP
 	waitmessage B_WAIT_TIME_LONG
 	end
@@ -224,8 +228,7 @@ BattleScript_ShakeBallThrow::
 	waitanimation
 	waitmessage B_WAIT_TIME_LONG
 	handlefailedvictorycatch
-	jumpifword CMP_NO_COMMON_BITS, gBattleTypeFlags, BATTLE_TYPE_SAFARI, BattleScript_ShakeBallThrowEnd
-	jumpifbyte CMP_NOT_EQUAL, gNumSafariBalls, 0, BattleScript_ShakeBallThrowEnd
+	jumpifnotendofsafari BattleScript_ShakeBallThrowEnd
 	printstring STRINGID_OUTOFSAFARIBALLS
 	waitmessage B_WAIT_TIME_LONG
 	setbyte gBattleOutcome, B_OUTCOME_NO_SAFARI_BALLS
@@ -315,6 +318,15 @@ BattleScript_TrainerPartnerSlideMsgRet::
 BattleScript_TrainerPartnerSlideMsgEnd::
 	call BattleScript_TrainerPartnerSlideMsgRet
 	end
+
+BattleScript_TrainerSlideMsg::
+	trainerslidein BS_SCRIPTING
+	handletrainerslidemsg BS_SCRIPTING, PRINT_SLIDE_MESSAGE
+	waitstate
+	trainerslideout BS_SCRIPTING
+	waitstate
+	handletrainerslidemsg BS_SCRIPTING, RESTORE_BATTLER_SLIDE_CONTROL
+	end3
 
 BattleScript_GhostBallDodge::
 	waitmessage B_WAIT_TIME_LONG

@@ -218,7 +218,7 @@ DOUBLE_BATTLE_TEST("Ally Switch increases the Protect-like moves counter (Gen9+)
 DOUBLE_BATTLE_TEST("Ally Switch works if ally used two-turn move like Dig")
 {
     GIVEN {
-        ASSUME(gBattleMoveEffects[GetMoveEffect(MOVE_DIG)].twoTurnEffect);
+        ASSUME(IsTwoTurnMove(MOVE_DIG));
         PLAYER(SPECIES_WOBBUFFET);
         PLAYER(SPECIES_WYNAUT);
         OPPONENT(SPECIES_WOBBUFFET);
@@ -326,7 +326,7 @@ DOUBLE_BATTLE_TEST("Ally Switch swaps Illusion data")
     }
 }
 
-DOUBLE_BATTLE_TEST("Ally switch updates last used moves for Mimic")
+DOUBLE_BATTLE_TEST("Ally Switch updates last used moves for Mimic")
 {
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_MIMIC) == EFFECT_MIMIC);

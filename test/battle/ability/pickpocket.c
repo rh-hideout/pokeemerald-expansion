@@ -199,6 +199,7 @@ SINGLE_BATTLE_TEST("Pickpocket activates after Thief or Covet steals an item")
     PARAMETRIZE { move = MOVE_COVET; }
     GIVEN {
         ASSUME(GetMoveEffect(move) == EFFECT_STEAL_ITEM);
+        ASSUME(MoveHasAdditionalEffect(move, MOVE_EFFECT_STEAL_ITEM));
         ASSUME(MoveMakesContact(move));
         PLAYER(SPECIES_WOBBUFFET);
         OPPONENT(SPECIES_SNEASEL) { Ability(ABILITY_PICKPOCKET); Item(ITEM_MAGOST_BERRY); }
@@ -345,6 +346,7 @@ SINGLE_BATTLE_TEST("Pickpocket activates after an Item was knocked off")
 {
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_KNOCK_OFF) == EFFECT_KNOCK_OFF);
+        ASSUME(MoveHasAdditionalEffect(MOVE_KNOCK_OFF, MOVE_EFFECT_KNOCK_OFF));
         PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_POTION); }
         OPPONENT(SPECIES_SNEASEL) { Item(ITEM_POTION); Ability(ABILITY_PICKPOCKET); }
     } WHEN {
@@ -448,7 +450,7 @@ SINGLE_BATTLE_TEST("Pickpocket does not activate if its user switches out with E
 SINGLE_BATTLE_TEST("Pickpocket cannot steal an item if hit by a contact move that's boosted by Sheer Force (Gen9-)")
 {
     GIVEN {
-        // GIVEN(B_SHEER_FORCE_AGAINST_ABILITIES, GEN_9);
+        WITH_CONFIG(B_SHEER_FORCE_TIMING, GEN_9);
         ASSUME(gMovesInfo[MOVE_CRUNCH].additionalEffects->moveEffect == MOVE_EFFECT_STAT_MINUS);
         ASSUME(gItemsInfo[ITEM_LIFE_ORB].holdEffect == HOLD_EFFECT_LIFE_ORB);
         PLAYER(SPECIES_LANDORUS) { Item(ITEM_LIFE_ORB); Ability(ABILITY_SHEER_FORCE); }
@@ -470,9 +472,8 @@ SINGLE_BATTLE_TEST("Pickpocket cannot steal an item if hit by a contact move tha
 
 SINGLE_BATTLE_TEST("Pickpocket can steal an item even if hit by a contact move that's boosted by Sheer Force (Champions)")
 {
-    KNOWN_FAILING;
     GIVEN {
-        // GIVEN(B_SHEER_FORCE_AGAINST_ABILITIES, GEN_CHAMPIONS);
+        WITH_CONFIG(B_SHEER_FORCE_TIMING, GEN_CHAMPIONS);
         ASSUME(gMovesInfo[MOVE_CRUNCH].additionalEffects->moveEffect == MOVE_EFFECT_STAT_MINUS);
         ASSUME(gItemsInfo[ITEM_LIFE_ORB].holdEffect == HOLD_EFFECT_LIFE_ORB);
         PLAYER(SPECIES_LANDORUS) { Item(ITEM_LIFE_ORB); Ability(ABILITY_SHEER_FORCE); }

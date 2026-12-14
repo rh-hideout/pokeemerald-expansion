@@ -26,7 +26,7 @@ static u8 GetMatchingDigits(u16 winNumber, u32 otId);
 void ResetLotteryCorner(void)
 {
     SetLotteryNumber(Random32());
-    VarSet(VAR_POKELOT_PRIZE_ITEM, 0);
+    VarSet(VAR_POKELOT_PRIZE_ITEM, ITEM_NONE);
 }
 
 void SetRandomLotteryNumber(u16 i)
@@ -85,8 +85,8 @@ void PickLotteryCornerTicket(void)
     {
         for (j = 0; j < IN_BOX_COUNT; j++)
         {
-            if (GetBoxMonData(&gPokemonStoragePtr->boxes[i][j], MON_DATA_SPECIES) != SPECIES_NONE &&
-            !GetBoxMonData(&gPokemonStoragePtr->boxes[i][j], MON_DATA_IS_EGG))
+            if (GetBoxMonData(&gPokemonStoragePtr->boxes[i][j], MON_DATA_SPECIES) != SPECIES_NONE
+             && !GetBoxMonData(&gPokemonStoragePtr->boxes[i][j], MON_DATA_IS_EGG))
             {
                 u32 otId = GetBoxMonData(&gPokemonStoragePtr->boxes[i][j], MON_DATA_OT_ID);
                 u8 numMatchingDigits = GetMatchingDigits(gSpecialVar_Result, otId);
