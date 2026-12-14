@@ -1397,9 +1397,11 @@
 	.byte \battler
 	.endm
 
-	.macro playmoveanimation move:req
+	.macro playmoveanimation move:req, attacker=BS_ATTACKER, target=BS_TARGET
 	callnative BS_PlayMoveAnimation
 	.2byte \move
+	.byte \attacker
+	.byte \target
 	.endm
 
 	.macro setluckychant failInstr:req
@@ -1433,12 +1435,6 @@
 	.macro jumpiftargetally jumpInstr:req
 	callnative BS_JumpIfTargetAlly
 	.4byte \jumpInstr
-	.endm
-
-	.macro trypsychoshift failInstr:req sleepClauseFailInstr:req
-	callnative BS_TryPsychoShift
-	.4byte \failInstr
-	.4byte \sleepClauseFailInstr
 	.endm
 
 	.macro curestatus battler:req

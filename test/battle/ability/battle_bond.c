@@ -192,3 +192,15 @@ SINGLE_BATTLE_TEST("Battle Bond increases a Stat even if only one can be increas
         EXPECT_EQ(player->statStages[STAT_SPEED], DEFAULT_STAT_STAGE + 6);
     }
 }
+
+SINGLE_BATTLE_TEST("Battle Bond Greninja can Mega Evolve into Mega Greninja")
+{
+    GIVEN {
+        PLAYER(SPECIES_GRENINJA_BATTLE_BOND) { Ability(ABILITY_BATTLE_BOND); Item(ITEM_GRENINJITE); }
+        OPPONENT(SPECIES_WOBBUFFET);
+    } WHEN {
+        TURN { MOVE(player, MOVE_CELEBRATE, gimmick: GIMMICK_MEGA); }
+    } THEN {
+        EXPECT(player->species == SPECIES_GRENINJA_MEGA);
+    }
+}

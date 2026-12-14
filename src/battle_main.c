@@ -4149,6 +4149,7 @@ static void HandleTurnActionSelectionState(void)
                             {
                                 gBattleStruct->baseMoves[battler] = GetBattlerChosenMove(battler);
                             }
+                            
                             gBattleCommunication[battler]++;
 
                             if (gTestRunnerEnabled)
