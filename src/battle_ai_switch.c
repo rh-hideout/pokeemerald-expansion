@@ -74,27 +74,59 @@ static void InitializeSwitchinCandidate(enum BattlerId switchinBattler, enum Par
     enum PartySlot storeCurrBattlerPartyIndex = gBattlerPartyIndexes[switchinBattler]; // Rage Fist fix
     PokemonToBattleMon(mon, &gBattleMons[switchinBattler]);
     gBattlerPartyIndexes[switchinBattler] = monIndex;
-    CopyMonAbilityAndTypesToBattleMon(switchinBattler, mon);
+    gBattleMons[switchinBattler].ability = GetPartyMonAbilityForSwitchCalc(switchinBattler, monIndex, mon);
+
+    u32 considerZMove = 0;
+    bool32 formChange = FALSE;
+    bool32 primalReversion = FALSE;
+    enum Gimmick gimmickSwitchIn = AI_TryGimmick(switchinBattler, gBattleMons[switchinBattler].ability, GetUsableGimmick(switchinBattler), &formChange);
+
+    if (gimmickSwitchIn == GIMMICK_Z_MOVE)
+    {
+        considerZMove |= 1u << switchinBattler;
+    }
+    else if (gimmickSwitchIn == GIMMICK_NONE)
+    {
+        formChange = primalReversion = TryBattleFormChange(switchinBattler, FORM_CHANGE_BATTLE_PRIMAL_REVERSION, ABILITY_NONE);
+    }
+
     // Setup switchin battler data
     gAiThinkingStruct->saved[switchinBattler].saved = TRUE;
     SetBattlerAiData(switchinBattler, gAiLogicData);
-    u32 switchinWeather = AI_GetSwitchinWeather(switchinBattler);
-    u32 switchinTerrain = AI_GetSwitchinTerrain(switchinBattler);
-    SetBattlerVolatilesForSwitchin(switchinBattler, switchinWeather, switchinTerrain);
 
+    struct AiCalcValues aiCalc = {
+        .weather = AI_GetSwitchinWeather(switchinBattler),
+        .terrain = AI_GetSwitchinTerrain(switchinBattler),
+        .considerZMove = considerZMove,
+    };
+
+    SetBattlerVolatilesForSwitchin(switchinBattler, aiCalc.weather, aiCalc.terrain);
     SetBattlerStatusForSwitchin(switchinBattler);
     gBattlerPartyIndexes[switchinBattler] = monIndex;
     gAiLogicData->switchInCalc = TRUE;
 
-    for (enum BattlerId battlerIndex = 0; battlerIndex < gBattlersCount; battlerIndex++)
+    for (enum BattlerId battler = 0; battler < gBattlersCount; battler++)
     {
         // NOTE: at time of writing, no AI switch logic is dependent up battler -> ally and/or ally -> battler damage being updated
-        if (switchinBattler == battlerIndex || IsBattlerAlly(switchinBattler, battlerIndex) || !IsBattlerAlive(battlerIndex))
+        if (switchinBattler == battler || IsBattlerAlly(switchinBattler, battler) || !IsBattlerAlive(battler))
             continue;
-        SetBattlerStatStagesForSwitchin(switchinBattler, battlerIndex, switchinTerrain);
-        SetBattlerHPChangeForSwitch(switchinBattler, battlerIndex);
-        CalcBattlerAiMovesData(gAiLogicData, switchinBattler, battlerIndex, switchinWeather, switchinTerrain);
-        CalcBattlerAiMovesData(gAiLogicData, battlerIndex, switchinBattler, switchinWeather, switchinTerrain);
+
+        SetBattlerStatStagesForSwitchin(switchinBattler, battler, aiCalc.terrain);
+        SetBattlerHPChangeForSwitch(switchinBattler, battler);
+        SimulateAiMovesData(&aiCalc, gAiLogicData, switchinBattler, battler);
+        SimulateAiMovesData(&aiCalc, gAiLogicData, battler, switchinBattler);
+    }
+
+    if (gimmickSwitchIn != GIMMICK_NONE || primalReversion)
+    {
+        if (!primalReversion)
+        {
+            SetActiveGimmick(switchinBattler, GIMMICK_NONE);
+        }
+        if (formChange)
+        {
+            TryBattleFormChange(switchinBattler, FORM_CHANGE_END_BATTLE, gBattleMons[switchinBattler].ability);
+        }
     }
 
     gAiLogicData->switchInCalc = FALSE;
