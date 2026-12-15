@@ -543,7 +543,7 @@ u8 PickWildMonNature(void)
 
     if (GetSafariZoneFlag() == TRUE && Random() % 100 < 80)
     {
-        safariPokeblock = SafariZoneGetActivePokeblock();
+        safariPokeblock = NULL;
         if (safariPokeblock != NULL)
         {
             for (i = 0; i < NUM_NATURES; i++)

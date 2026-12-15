@@ -251,7 +251,7 @@ u32 GetPokeblockFeederNature(void)
     if (!RandomPercentage(RNG_POKEBLOCK_FEEDER_FORCE_NATURE, OW_POKEFEEDER_FORCE_NATURE_CHANCE))
         return NUM_NATURES;
 
-    safariPokeblock = SafariZoneGetActivePokeblock();
+    safariPokeblock = NULL;
     if (safariPokeblock == NULL)
         return NUM_NATURES;
 
