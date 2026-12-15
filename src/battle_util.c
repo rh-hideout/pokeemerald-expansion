@@ -6685,13 +6685,17 @@ static inline u32 CalcMoveBasePowerAfterModifiers(struct DamageContext *ctx)
            modifier = uq4_12_multiply(modifier, UQ_4_12(1.2));
         break;
     case ABILITY_SHEER_FORCE:
-        if (GetConfig(B_COMMANDER) >= GEN_CHAMPIONS
-            && MoveHasAdditionalEffectSelf(move, MOVE_EFFECT_ORDER_UP))
+        if (GetConfig(B_COMMANDER) >= GEN_CHAMPIONS && MoveHasAdditionalEffectSelf(move, MOVE_EFFECT_ORDER_UP))
         {
             if (gBattleMons[GetPartnerBattler(battlerAtk)].volatiles.semiInvulnerable == STATE_COMMANDER)
+            {
                 modifier = uq4_12_multiply(modifier, UQ_4_12(1.3));
-        } else if (MoveIsAffectedBySheerForce(move))
+            }
+        } 
+        else if (MoveIsAffectedBySheerForce(move))
+        {
             modifier = uq4_12_multiply(modifier, UQ_4_12(1.3));
+        }
         break;
     case ABILITY_SAND_FORCE:
         if ((moveType == TYPE_STEEL || moveType == TYPE_ROCK || moveType == TYPE_GROUND)
