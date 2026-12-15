@@ -44,6 +44,7 @@
 #define _(x)        {x}
 #define __(x)       {x}
 #define COMPOUND_STRING(x) 0
+#define MAYBE_COMPOUND_STRING(x) 0
 #define INCBIN(...) {0}
 #define INCBIN_U8   INCBIN
 #define INCBIN_U16  INCBIN
@@ -624,7 +625,7 @@ struct RankingHall2P
 struct SaveBlock2
 {
     /*0x00*/ u8 playerName[PLAYER_NAME_LENGTH + 1];
-    /*0x08*/ u8 playerGender; // MALE, FEMALE
+    /*0x08*/ u8 playerGender; // TRAINER_GENDER_MALE, TRAINER_GENDER_FEMALE
     /*0x09*/ u8 specialSaveWarpFlags;
     /*0x0A*/ u8 playerTrainerId[TRAINER_ID_LENGTH];
     /*0x0E*/ u16 playTimeHours;
@@ -903,7 +904,7 @@ struct DaycareMon
 struct DayCare
 {
     struct DaycareMon mons[DAYCARE_MON_COUNT];
-    u32 offspringPersonality;
+    u32 offspringPersonality; // Unused in Expansion
     u32 stepCounter;
 };
 

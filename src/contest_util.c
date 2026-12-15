@@ -1950,7 +1950,7 @@ void GiveMonContestRibbon(void)
     {
         ribbonData++;
         SetMonData(mon, ribbon, &ribbonData);
-        if (GetRibbonCount(mon) > NUM_CUTIES_RIBBONS)
+        if (GetMonData(mon, MON_DATA_RIBBON_COUNT) > NUM_CUTIES_RIBBONS)
             TryPutSpotTheCutiesOnAir(mon, ribbon);
     }
 }
@@ -2385,7 +2385,7 @@ void SetLinkContestPlayerGfx(void)
             enum GameVersion version = (u8)gLinkPlayers[i].version;
             if (version == VERSION_RUBY || version == VERSION_SAPPHIRE)
             {
-                if (gLinkPlayers[i].gender == MALE)
+                if (gLinkPlayers[i].gender == TRAINER_GENDER_MALE)
                     gContestMons[i].trainerGfxId = OBJ_EVENT_GFX_LINK_RS_BRENDAN;
                 else
                     gContestMons[i].trainerGfxId = OBJ_EVENT_GFX_LINK_RS_MAY;
@@ -2423,14 +2423,14 @@ void LoadLinkContestPlayerPalettes(void)
             version = (u8)gLinkPlayers[i].version;
             if (version == VERSION_RUBY || version == VERSION_SAPPHIRE)
             {
-                if (gLinkPlayers[i].gender == MALE)
+                if (gLinkPlayers[i].gender == TRAINER_GENDER_MALE)
                     sprite->oam.paletteNum = LoadObjectEventPalette(OBJ_EVENT_PAL_TAG_RS_BRENDAN);
                 else
                     sprite->oam.paletteNum = LoadObjectEventPalette(OBJ_EVENT_PAL_TAG_RS_MAY);
             }
             else
             {
-                if (gLinkPlayers[i].gender == MALE)
+                if (gLinkPlayers[i].gender == TRAINER_GENDER_MALE)
                     sprite->oam.paletteNum = LoadObjectEventPalette(OBJ_EVENT_PAL_TAG_BRENDAN);
                 else
                     sprite->oam.paletteNum = LoadObjectEventPalette(OBJ_EVENT_PAL_TAG_MAY);
@@ -2451,7 +2451,7 @@ bool8 GiveMonArtistRibbon(void)
     {
         hasArtistRibbon = 1;
         SetMonData(&gParties[B_TRAINER_PLAYER][gContestMonPartyIndex], MON_DATA_ARTIST_RIBBON, &hasArtistRibbon);
-        if (GetRibbonCount(&gParties[B_TRAINER_PLAYER][gContestMonPartyIndex]) > NUM_CUTIES_RIBBONS)
+        if (GetMonData(&gParties[B_TRAINER_PLAYER][gContestMonPartyIndex], MON_DATA_RIBBON_COUNT) > NUM_CUTIES_RIBBONS)
             TryPutSpotTheCutiesOnAir(&gParties[B_TRAINER_PLAYER][gContestMonPartyIndex], MON_DATA_ARTIST_RIBBON);
 
         return TRUE;

@@ -64,8 +64,7 @@
     F(B_MEGA_EVO_TURN_ORDER,       megaEvoTurnOrder,        (u32, GEN_COUNT - 1)) \
     F(B_RECALC_TURN_AFTER_ACTIONS, recalcTurnAfterActions,  (u32, GEN_COUNT - 1)) \
     F(B_FAINT_SWITCH_IN,           faintSwitchIn,           (u32, GEN_COUNT - 1)) /* TODO: use in tests */ \
-    F(B_MEGA_EVO_SPEED_SWAP,       megaEvoSpeedSwap,        (u32, GEN_COUNT - 1)) \
-    F(B_FREEZE_TURNS,              freezeTurns,             (u32, GEN_COUNT - 1)) /* TODO: use in tests */ \
+    F(B_FREEZE_TURNS,              freezeTurns,             (u32, GEN_COUNT - 1)) \
     /* Move data settings */ \
     F(B_UPDATED_MOVE_DATA,         updatedMoveData,         (u32, GEN_COUNT - 1)) /* TODO: use in tests */ \
     F(B_UPDATED_MOVE_TYPES,        updatedMoveTypes,        (u32, GEN_COUNT - 1)) /* TODO: use in tests */ \
@@ -174,6 +173,7 @@
     F(B_MOODY_ACC_EVASION,         moodyAccEvasion,         (u32, GEN_COUNT - 1)) \
     F(B_FLASH_FIRE_FROZEN,         flashFireFrozen,         (u32, GEN_COUNT - 1)) /* TODO: use in tests */ \
     F(B_SYNCHRONIZE_TOXIC,         synchronizeToxic,        (u32, GEN_COUNT - 1)) \
+    F(B_PRESSURE_ALLIES,           pressureAllies,          (u32, GEN_COUNT - 1)) \
     F(B_UPDATED_INTIMIDATE,        updatedIntimidate,       (u32, GEN_COUNT - 1)) \
     F(B_OBLIVIOUS_TAUNT,           obliviousTaunt,          (u32, GEN_COUNT - 1)) \
     F(B_STURDY,                    sturdy,                  (u32, GEN_COUNT - 1)) \
@@ -199,10 +199,15 @@
     F(B_MIRROR_ARMOR_STICKY_WEB,   mirrorArmorStickyWeb,    (u32, GEN_COUNT - 1)) \
     F(B_INFILTRATOR_SUBSTITUTE,    infiltratorSubstitute,   (u32, GEN_COUNT - 1)) \
     F(B_DANCER_ORDER,              dancerOrder,             (u32, GEN_COUNT - 1)) \
+    F(B_HEALER,                    healer,                  (u32, GEN_COUNT - 1)) \
     F(B_UNSEEN_FIST_PIERCING_DRILL,unseenFistPiercingDrill, (u32, GEN_COUNT - 1)) \
     F(B_SHEER_FORCE_TIMING,        sheerForceTiming,        (u32, GEN_COUNT - 1)) \
     F(B_RUN_AWAY,                  runAway,                 (u32, GEN_COUNT - 1)) \
     F(B_EMERGENCY_EXIT,            emergencyExit,           (u32, GEN_COUNT - 1)) \
+    F(B_FLASH_FIRE_PERSISTS,       flashFirePersists,       (u32, GEN_COUNT - 1)) \
+    F(B_STALWART_SUBSTITUTE,       stalwartSubstitute,      (u32, GEN_COUNT - 1)) \
+    F(B_TOXIC_BOOST,               toxicBoost,              (u32, GEN_COUNT - 1)) \
+    F(B_COMMANDER,                 commander,               (u32, GEN_COUNT - 1)) \
     /* Item settings */ \
     F(B_CONFUSE_BERRIES_HEAL,      confuseBerriesHeal,      (u32, GEN_COUNT - 1)) /* TODO: use in tests */ \
     F(B_X_ITEMS_BUFF,              xItemsBuff,              (u32, GEN_COUNT - 1)) /* TODO: use in tests */ \
@@ -225,6 +230,7 @@
     F(B_FRIEND_BALL_MODIFIER,      friendBallModifier,      (u32, GEN_COUNT - 1)) /* TODO: use in tests */ \
     F(B_SERENE_GRACE_BOOST,        sereneGraceBoost,        (u32, GEN_COUNT - 1)) /* TODO: use in tests */ \
     F(B_IRON_BALL,                 ironBall,                (u32, GEN_COUNT - 1)) /* TODO: use in tests */ \
+    F(B_SELECT_NO_EFFECT_ITEMS,    selectNoEffectItems,     (u32, GEN_COUNT - 1)) \
     F(B_QUEUED_SWITCH_TIMINGS,     queuedSwitchTimings,     (u32, GEN_COUNT - 1)) \
     /* Weather settings */ \
     F(B_ABILITY_WEATHER,           abilityWeather,          (u32, GEN_COUNT - 1)) \
@@ -269,6 +275,7 @@
     F(NATURE_INHERITANCE,        natureInheritance,       (u32, GEN_COUNT - 1)) \
     F(ABILITY_INHERITANCE,       abilityInheritance,      (u32, GEN_COUNT - 1)) \
     F(EGG_MOVE_TRANSFER,         eggMoveTransfer,         (u32, GEN_COUNT - 1)) \
+    F(NIDORAN_M_DITTO_BREED,     MaleNidoranDittoBreed,   (u32, GEN_COUNT - 1)) \
 
 #define AI_CONFIG_DEFINITIONS(F) \
     F(AI_DOUBLE_TARGET_COORDINATION,           doubleTargetCoordination,   (u32, 1)) \

@@ -88,7 +88,8 @@ static void InitializeSwitchinCandidate(enum BattlerId switchinBattler, enum Par
 
     for (enum BattlerId battlerIndex = 0; battlerIndex < gBattlersCount; battlerIndex++)
     {
-        if (switchinBattler == battlerIndex || !IsBattlerAlive(battlerIndex))
+        // NOTE: at time of writing, no AI switch logic is dependent up battler -> ally and/or ally -> battler damage being updated
+        if (switchinBattler == battlerIndex || IsBattlerAlly(switchinBattler, battlerIndex) || !IsBattlerAlive(battlerIndex))
             continue;
         SetBattlerStatStagesForSwitchin(switchinBattler, battlerIndex, switchinTerrain);
         SetBattlerHPChangeForSwitch(switchinBattler, battlerIndex);
@@ -139,7 +140,7 @@ static void GetIncomingHealInfo(enum BattlerId battler, struct IncomingHealInfo 
     }
 
     // Z-Parting Shot / Z-Memento heal after hazards on switch-in
-    if (gBattleStruct->zmove.healReplacement)
+    if (gBattleStruct->battlerState[battler].zMoveHealReplacement)
     {
         healInfo->hasHealing = TRUE;
         healInfo->healAfterHazards = TRUE;
@@ -675,8 +676,6 @@ static bool32 FindMonThatAbsorbsOpponentsMove(struct SwitchAiContext *switchCont
 // Ideally this is replaced with predicted moves being factored into switchin 1v1 calcs instead, and this can be seen as a "free" switch there; future work :)
 static bool32 ShouldSwitchIfOpponentChargingOrInvulnerable(struct SwitchAiContext *switchContext)
 {
-    enum BattleMoveEffects effect = GetMoveEffect(switchContext->incomingMove);
-
     if (IsDoubleBattle() || !(gAiThinkingStruct->aiFlags[switchContext->battler] & AI_FLAG_SMART_SWITCHING))
         return FALSE;
 
@@ -684,7 +683,7 @@ static bool32 ShouldSwitchIfOpponentChargingOrInvulnerable(struct SwitchAiContex
     // First turn of Fly/Dive/Bounce/Sky Drop: move is selected this turn but user is not yet semi-invulnerable.
     // Opponent is already semi-invulnerable.
     if (!(IsTwoTurnNotSemiInvulnerableMove(switchContext->opposingBattler, switchContext->incomingMove)
-        || ((effect == EFFECT_SEMI_INVULNERABLE || effect == EFFECT_SKY_DROP) && !IsSemiInvulnerable(switchContext->opposingBattler, CHECK_ALL))
+        || (IsTwoTurnSemiInvulnerableMove(switchContext->incomingMove) && !IsSemiInvulnerable(switchContext->opposingBattler, CHECK_ALL))
         || IsSemiInvulnerable(switchContext->opposingBattler, CHECK_ALL)))
     {
         return FALSE;
@@ -911,8 +910,7 @@ static bool32 IsOpponentPhysicalAttacker(enum BattlerId battler, enum BattlerId 
         return TRUE;
 
     enum Move incomingMove = GetIncomingMove(battler, opposingBattler, gAiLogicData);
-    return incomingMove != MOVE_NONE
-        && incomingMove != MOVE_UNAVAILABLE
+    return IsMoveValid(incomingMove)
         && GetBattleMoveCategory(incomingMove) == DAMAGE_CATEGORY_PHYSICAL;
 }
 
@@ -1322,12 +1320,21 @@ static bool32 CanBattlerConsiderSwitch(enum BattlerId battler)
         return FALSE;
     if (gBattleMons[battler].volatiles.root)
         return FALSE;
-    if (IsAbilityPreventingEscape(battler))
-        return FALSE;
     if (gBattleStruct->battlerState[battler].commanderSpecies)
         return FALSE;
-    if (gBattleTypeFlags & BATTLE_TYPE_ARENA)
+    if (HasAnyBattleFlags(BATTLE_TYPE_ARENA))
         return FALSE;
+
+    enum BattlerId opposingBattler = GetOppositeBattler(battler);
+
+    if (AI_IsAbilityOnSide(opposingBattler, ABILITY_SHADOW_TAG)
+     && (B_SHADOW_TAG_ESCAPE >= GEN_4 && gAiLogicData->abilities[battler] != ABILITY_SHADOW_TAG))
+        return FALSE;
+    if (AI_IsAbilityOnSide(opposingBattler, ABILITY_ARENA_TRAP) && AI_IsBattlerGrounded(battler))
+        return FALSE;
+    if (AI_IsAbilityOnSide(opposingBattler, ABILITY_MAGNET_PULL) && IS_BATTLER_OF_TYPE(battler, TYPE_STEEL))
+        return FALSE;
+
     return TRUE;
 }
 
@@ -1408,7 +1415,7 @@ void GetShouldSwitchPartyMonEligibility(struct SwitchAiContext *switchContext)
 {
     for (enum PartySlot monIndex = PARTY_SLOT_0; monIndex < switchContext->lastId; monIndex++)
     {
-        if (!IsValidForBattle(&switchContext->party[monIndex]))
+        if (!IsMonValidAndAliveForBattle(&switchContext->party[monIndex]))
             continue;
         if (IsPartyMonOnFieldOrChosenToSwitch(switchContext->battler, monIndex, switchContext->battlerIn1, switchContext->battlerIn2))
             continue;
@@ -2144,7 +2151,7 @@ static bool32 AI_CanSwitchinAbilityTrapOpponent(enum Ability ability, enum Battl
 {
     if (AI_CanBattlerEscape(opposingBattler))
         return FALSE;
-    if (gBattleTypeFlags & BATTLE_TYPE_TRAINER && CountUsablePartyMons(opposingBattler) == 0)
+    if (IsTrainerBattle() && CountUsablePartyMons(opposingBattler) == 0)
         return FALSE;
     else if (ability == ABILITY_SHADOW_TAG)
     {
@@ -2246,7 +2253,7 @@ static enum PartySlot GetBestMonIntegrated(struct SwitchAiContext *switchContext
     for (enum PartySlot monIndex = PARTY_SLOT_0; monIndex < switchContext->lastId; monIndex++)
     {
         // Check mon validity
-        if (!IsValidForBattle(&switchContext->party[monIndex]))
+        if (!IsMonValidAndAliveForBattle(&switchContext->party[monIndex]))
             continue;
         // Check if mon is already in play or being sent in
         if (IsPartyMonOnFieldOrChosenToSwitch(switchContext->battler, monIndex, switchContext->battlerIn1, switchContext->battlerIn2))
@@ -2518,7 +2525,7 @@ static enum PartySlot GetBestMonVanilla(struct SwitchAiContext *switchContext)
     for (enum PartySlot monIndex = PARTY_SLOT_0; monIndex < switchContext->lastId; monIndex++)
     {
         // Check mon validity
-        if (!IsValidForBattle(&switchContext->party[monIndex]))
+        if (!IsMonValidAndAliveForBattle(&switchContext->party[monIndex]))
             continue;
         // Check if mon is already in play or being sent in
         if (IsPartyMonOnFieldOrChosenToSwitch(switchContext->battler, monIndex, switchContext->battlerIn1, switchContext->battlerIn2))
@@ -2618,7 +2625,7 @@ static enum PartySlot GetNextMonInParty(struct SwitchAiContext *switchContext)
     for (enum PartySlot monIndex = PARTY_SLOT_0; monIndex < switchContext->lastId; monIndex++)
     {
         // Check mon validity
-        if (!IsValidForBattle(&switchContext->party[monIndex]))
+        if (!IsMonValidAndAliveForBattle(&switchContext->party[monIndex]))
         {
             continue;
         }
@@ -2647,7 +2654,7 @@ enum PartySlot GetMostSuitableMonToSwitchInto(enum BattlerId battler, enum Switc
 
     if (gBattleStruct->monToSwitchIntoId[battler] != PARTY_SLOT_NONE)
         return gBattleStruct->monToSwitchIntoId[battler];
-    if (gBattleTypeFlags & BATTLE_TYPE_ARENA)
+    if (HasAnyBattleFlags(BATTLE_TYPE_ARENA))
         return (enum PartySlot)(gBattlerPartyIndexes[battler] + 1);
 
     opposingBattler = GetActiveBattlerIds(battler, &battlerIn1, &battlerIn2);

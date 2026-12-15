@@ -221,7 +221,7 @@ static void CB2_InitWirelessCommunicationScreen(void)
     ChangeBgY(0, 0, BG_COORD_SET);
     ChangeBgX(1, 0, BG_COORD_SET);
     ChangeBgY(1, 0, BG_COORD_SET);
-    LoadPalette(sPalettes, BG_PLTT_ID(0), PLTT_SIZE_4BPP);
+    LoadPalette(sPalettes[0], BG_PLTT_ID(0), PLTT_SIZE_4BPP);
     Menu_LoadStdPalAt(BG_PLTT_ID(15));
     DynamicPlaceholderTextUtil_Reset();
     FillBgTilemapBufferRect(0, 0, 0, 0, 32, 32, 15);

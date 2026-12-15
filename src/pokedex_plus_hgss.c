@@ -4782,11 +4782,10 @@ static void TryLoadDarkModeArrowPalette(void)
         return;
 
     u32 index = IndexOfSpritePaletteTag(gSpritePalette_Arrow.tag);
-    u32 colorArrow = RGB2GBA(72, 72, 72);
-    u32 colorOutline = RGB2GBA(24, 24, 24);
 
-    LoadPalette(&colorArrow, OBJ_PLTT_ID(index) + 1, sizeof(colorArrow));
-    LoadPalette(&colorOutline, OBJ_PLTT_ID(index) + 2, sizeof(colorOutline));
+    u16 color[3] = {RGB2GBA(72, 72, 72), RGB2GBA(24, 24, 24), 0};
+
+    LoadPalette(color, OBJ_PLTT_ID(index) + 1, sizeof(color));
 }
 
 static void FillCryMeterWindowTilemapWithBg(void)

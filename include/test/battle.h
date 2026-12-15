@@ -746,6 +746,7 @@ struct AILogLine
     u16 line:15;
     u16 set:1; // Whether score was set, or added/subtracted
     s16 score;
+    enum BattlerId target;
 };
 
 enum ScoreTieResolution
@@ -993,7 +994,9 @@ bool32 IsAITest(void);
 
 /* Parametrize */
 
-#undef PARAMETRIZE // Override test/test.h's implementation.
+// Override test/test.h's implementation.
+#undef PARAMETRIZE
+#undef PARAMETRIZE_AUTOLABEL
 
 #define PARAMETRIZE if (gBattleTestRunnerState->parametersCount++ == i)
 
