@@ -45,26 +45,34 @@ PalletTown_PlayersHouse_2F_FirstWarpIn::
 # 23 "data/maps/PalletTown_PlayersHouse_2F_Frlg/scripts.pory"
 PalletTown_PlayersHouse_2F_EventScript_NES::
 # 24 "data/maps/PalletTown_PlayersHouse_2F_Frlg/scripts.pory"
-    callnative StartNewPokeballCaseUI
+	msgbox PalletTown_PlayersHouse_2F_Text_PlayedWithNES, MSGBOX_SIGN
 # 25 "data/maps/PalletTown_PlayersHouse_2F_Frlg/scripts.pory"
-    waitstate
-# 26 "data/maps/PalletTown_PlayersHouse_2F_Frlg/scripts.pory"
-    end
-# 27 "data/maps/PalletTown_PlayersHouse_2F_Frlg/scripts.pory"
-
-# 28 "data/maps/PalletTown_PlayersHouse_2F_Frlg/scripts.pory"
-PalletTown_PlayersHouse_2F_EventScript_Sign::
-# 29 "data/maps/PalletTown_PlayersHouse_2F_Frlg/scripts.pory"
-	msgbox PalletTown_PlayersHouse_2F_Text_PressLRForHelp, MSGBOX_SIGN
-# 30 "data/maps/PalletTown_PlayersHouse_2F_Frlg/scripts.pory"
 	end
-# 31 "data/maps/PalletTown_PlayersHouse_2F_Frlg/scripts.pory"
+# 26 "data/maps/PalletTown_PlayersHouse_2F_Frlg/scripts.pory"
 
+# 27 "data/maps/PalletTown_PlayersHouse_2F_Frlg/scripts.pory"
+PalletTown_PlayersHouse_2F_EventScript_Sign::
+# 28 "data/maps/PalletTown_PlayersHouse_2F_Frlg/scripts.pory"
+	msgbox PalletTown_PlayersHouse_2F_Text_PressLRForHelp, MSGBOX_SIGN
+# 29 "data/maps/PalletTown_PlayersHouse_2F_Frlg/scripts.pory"
+	end
+# 30 "data/maps/PalletTown_PlayersHouse_2F_Frlg/scripts.pory"
+
+# 31 "data/maps/PalletTown_PlayersHouse_2F_Frlg/scripts.pory"
+PalletTown_PlayersHouse_2F_Text_PlayedWithNES::
 # 32 "data/maps/PalletTown_PlayersHouse_2F_Frlg/scripts.pory"
-PalletTown_PlayersHouse_2F_Text_PressLRForHelp::
+	.string "{PLAYER} played with the NES.\p"
 # 33 "data/maps/PalletTown_PlayersHouse_2F_Frlg/scripts.pory"
-	.string "It's a posted notice…\p"
+	.string "…Okay!\n"
 # 34 "data/maps/PalletTown_PlayersHouse_2F_Frlg/scripts.pory"
-	.string "If you're confused, ask for HELP!\n"
+	.string "It's time to go!$"
 # 35 "data/maps/PalletTown_PlayersHouse_2F_Frlg/scripts.pory"
+
+# 36 "data/maps/PalletTown_PlayersHouse_2F_Frlg/scripts.pory"
+PalletTown_PlayersHouse_2F_Text_PressLRForHelp::
+# 37 "data/maps/PalletTown_PlayersHouse_2F_Frlg/scripts.pory"
+	.string "It's a posted notice…\p"
+# 38 "data/maps/PalletTown_PlayersHouse_2F_Frlg/scripts.pory"
+	.string "If you're confused, ask for HELP!\n"
+# 39 "data/maps/PalletTown_PlayersHouse_2F_Frlg/scripts.pory"
 	.string "Press the L or R Button!$"
