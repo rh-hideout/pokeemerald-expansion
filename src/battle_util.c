@@ -843,6 +843,7 @@ void HandleAction_TryFinish(void)
         gCurrentActionFuncId = B_ACTION_FINISHED;
     }
 }
+
 static void SetCurrentTurnAndFuncAction(void)
 {
     gCurrentTurnActionNumber++;
@@ -851,7 +852,7 @@ static void SetCurrentTurnAndFuncAction(void)
     {
         gCurrentActionFuncId = gActionsByTurnOrder[gCurrentTurnActionNumber];
     }
-    else 
+    else
     {
         gCurrentActionFuncId = B_ACTION_FINISHED;
     }
@@ -864,19 +865,10 @@ void HandleAction_NothingIsFainted(void)
 
 void HandleAction_ActionFinished(void)
 {
-    bool32 afterYouActive = FALSE;
-    if (gCurrentTurnActionNumber + 1 < gBattlersCount)
-    {
-        afterYouActive = gSpecialStatuses[gBattlerByTurnOrder[gCurrentTurnActionNumber + 1]].afterYou;
-    }
-
     gBattleStruct->monToSwitchIntoId[gBattlerByTurnOrder[gCurrentTurnActionNumber]] = gSelectedMonPartyId = PARTY_SLOT_NONE;
-
     SetCurrentTurnAndFuncAction();
-    if (gCurrentTurnActionNumber >= gBattlersCount) return;
-
+    bool32 afterYouActive = gSpecialStatuses[gBattlerByTurnOrder[gCurrentTurnActionNumber]].afterYou;
     memset(&gSpecialStatuses, 0, sizeof(gSpecialStatuses));
-
     gCurrentMove = MOVE_NONE;
     ClearDamageCalcResults(); // Relies on gCurrentMove
     gBattleScripting.animTurn = 0;
@@ -888,6 +880,8 @@ void HandleAction_ActionFinished(void)
     gBattleCommunication[3] = 0;
     gBattleCommunication[4] = 0;
     gBattleResources->battleScriptsStack->size = 0;
+
+    if (gCurrentTurnActionNumber >= gBattlersCount) return;
 
     if (GetConfig(B_RECALC_TURN_AFTER_ACTIONS) >= GEN_8
      && !afterYouActive
