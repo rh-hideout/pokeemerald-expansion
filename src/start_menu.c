@@ -121,6 +121,7 @@ static bool8 BattlePyramidRetireStartCallback(void);
 static bool8 BattlePyramidRetireReturnCallback(void);
 static bool8 BattlePyramidRetireCallback(void);
 static bool8 HandleStartMenuInput(void);
+static bool8 StartMenuStatEditorCallback(void);
 
 // Save dialog callbacks
 static u8 SaveConfirmSaveCallback(void);
