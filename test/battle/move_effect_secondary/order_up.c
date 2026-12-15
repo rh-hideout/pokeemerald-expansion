@@ -210,7 +210,7 @@ DOUBLE_BATTLE_TEST("Order Up does not provide the boost with Sheer Force (Champi
     }
 }
 
-DOUBLE_BATTLE_TEST("Order Up is always boosted by Sheer Force", s16 damage)
+DOUBLE_BATTLE_TEST("Order Up is boosted by Sheer Force (Gen9)", s16 damage)
 {
     enum Move move;
     enum Ability ability;
@@ -219,6 +219,7 @@ DOUBLE_BATTLE_TEST("Order Up is always boosted by Sheer Force", s16 damage)
     PARAMETRIZE(move = MOVE_ENTRAINMENT, ability = ABILITY_COMMANDER);
 
     GIVEN {
+        WITH_CONFIG(B_COMMANDER, GEN_9);
         ASSUME(GetMoveEffect(MOVE_HAZE) == EFFECT_HAZE);
         ASSUME(GetMoveEffect(MOVE_ENTRAINMENT) == EFFECT_ENTRAINMENT);
         PLAYER(SPECIES_DONDOZO) { Speed(10); }
@@ -240,6 +241,41 @@ DOUBLE_BATTLE_TEST("Order Up is always boosted by Sheer Force", s16 damage)
         HP_BAR(opponentRight, captureDamage: &results[i].damage);
     } FINALLY {
         EXPECT_MUL_EQ(results[0].damage, UQ_4_12(1.3), results[1].damage);
+        EXPECT_MUL_EQ(results[0].damage, UQ_4_12(1.3), results[2].damage);
+    }
+}
+
+DOUBLE_BATTLE_TEST("Order Up is boosted by Sheer Force only if Commander is active (Champions)", s16 damage)
+{
+    enum Move move;
+    enum Ability ability;
+    PARAMETRIZE(move = MOVE_CELEBRATE, ability = ABILITY_STORM_DRAIN);
+    PARAMETRIZE(move = MOVE_ENTRAINMENT, ability = ABILITY_STORM_DRAIN);
+    PARAMETRIZE(move = MOVE_ENTRAINMENT, ability = ABILITY_COMMANDER);
+
+    GIVEN {
+        WITH_CONFIG(B_COMMANDER, GEN_CHAMPIONS);
+        ASSUME(GetMoveEffect(MOVE_HAZE) == EFFECT_HAZE);
+        ASSUME(GetMoveEffect(MOVE_ENTRAINMENT) == EFFECT_ENTRAINMENT);
+        PLAYER(SPECIES_DONDOZO) { Speed(10); }
+        PLAYER(SPECIES_TATSUGIRI_CURLY) { Speed(9); Ability(ability); }
+        OPPONENT(SPECIES_TAUROS) { Speed(21); Ability(ABILITY_SHEER_FORCE); }
+        OPPONENT(SPECIES_WOBBUFFET) { Speed(22); }
+    } WHEN {
+        TURN { MOVE(opponentRight, MOVE_HAZE);
+               MOVE(opponentLeft, move, target: playerLeft);
+               MOVE(playerLeft, MOVE_ORDER_UP, target: opponentRight); }
+    } SCENE {
+        MESSAGE("The opposing Wobbuffet used Haze!");
+        if (move == MOVE_ENTRAINMENT)
+        {
+            MESSAGE("The opposing Tauros used Entrainment!");
+            MESSAGE("Dondozo acquired Sheer Force!");
+        }
+        MESSAGE("Dondozo used Order Up!");
+        HP_BAR(opponentRight, captureDamage: &results[i].damage);
+    } FINALLY {
+        EXPECT_EQ(results[0].damage, results[1].damage);
         EXPECT_MUL_EQ(results[0].damage, UQ_4_12(1.3), results[2].damage);
     }
 }
