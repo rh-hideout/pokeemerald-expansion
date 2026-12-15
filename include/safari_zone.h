@@ -41,5 +41,6 @@ u32 GetSafariBallCount(void);
 u32 GetSafariZoneBallMultiplier(void);
 enum SafariActions GetSafariActions(void);
 void DecrementSafariBalls(void);
+struct Pokeblock *SafariZoneGetActivePokeblock(void);
 
 #endif // GUARD_SAFARI_ZONE_H

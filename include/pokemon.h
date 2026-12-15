@@ -983,6 +983,7 @@ void ResolveEVs(const u16 *evsTemplate, u8 *evs, bool32 ignoreTotalEvCheck);
 void CreateMonFromTemplate(struct Pokemon *mon, const struct PokemonTemplate *monTemplate);
 bool32 IsMonValidAndAliveForBattle(struct Pokemon *mon);
 bool32 IsMonValidForBattle(struct Pokemon *mon);
+enum Species GetFormChangeTargetSpecies(struct Pokemon *mon, enum FormChanges method);
 
 static inline u32 OWE_GetMovementTypeFromSpecies(enum Species speciesId)
 {
