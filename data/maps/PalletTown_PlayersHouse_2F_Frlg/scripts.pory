@@ -21,17 +21,13 @@ PalletTown_PlayersHouse_2F_FirstWarpIn::
 	end
 
 PalletTown_PlayersHouse_2F_EventScript_NES::
-	msgbox PalletTown_PlayersHouse_2F_Text_PlayedWithNES, MSGBOX_SIGN
-	end
+    callnative StartNewPokeballCaseUI
+    waitstate
+    end
 
 PalletTown_PlayersHouse_2F_EventScript_Sign::
 	msgbox PalletTown_PlayersHouse_2F_Text_PressLRForHelp, MSGBOX_SIGN
 	end
-
-PalletTown_PlayersHouse_2F_Text_PlayedWithNES::
-	.string "{PLAYER} played with the NES.\p"
-	.string "…Okay!\n"
-	.string "It's time to go!$"
 
 PalletTown_PlayersHouse_2F_Text_PressLRForHelp::
 	.string "It's a posted notice…\p"
