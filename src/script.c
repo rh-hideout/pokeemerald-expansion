@@ -14,6 +14,9 @@
 #include "field_message_box.h"
 
 #include "dexnav.h"
+#include "ui_birch_case.h"
+#include "task.h"
+#include "field_weather.h"
 
 #define RAM_SCRIPT_MAGIC 51
 

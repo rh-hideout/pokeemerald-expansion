@@ -193,7 +193,7 @@ void GetPokeblockFeederWithinRange(void)
     gSpecialVar_Result = -1;
 }
 
-static struct Pokeblock *SafariZoneGetActivePokeblock(void)
+struct Pokeblock *SafariZoneGetActivePokeblock(void)
 {
     GetPokeblockFeederWithinRange();
 
