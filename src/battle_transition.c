@@ -2593,7 +2593,7 @@ static void Mugshots_CreateTrainerPics(struct Task *task)
     {
         struct Coords16 mugshotCoordsB = GetTrainerFrontPicMugshotCoords(trainerBPicId);
         task->tOpponentSpriteBId = CreateTrainerSprite(trainerBPicId,
-                                                    mugshotCoordsB.x - 240,
+                                                    mugshotCoordsB.x - 128,
                                                     mugshotCoordsB.y + 42,
                                                     0, NULL);
         opponentSpriteB = &gSprites[task->tOpponentSpriteBId];
@@ -2616,7 +2616,7 @@ static void Mugshots_CreateTrainerPics(struct Task *task)
     if (gPartnerTrainerId != TRAINER_PARTNER(PARTNER_NONE) && HasAnyBattleFlags(BATTLE_TYPE_INGAME_PARTNER))
     {
         task->tPartnerSpriteId = CreateTrainerSprite(partnerPicId,
-                                                DISPLAY_WIDTH + 240,
+                                                DISPLAY_WIDTH + 128,
                                                 106,
                                                 0, NULL);
         partnerSprite = &gSprites[task->tPartnerSpriteId];
