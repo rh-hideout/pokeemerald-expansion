@@ -2595,7 +2595,7 @@ static void Mugshots_CreateTrainerPics(struct Task *task)
         task->tOpponentSpriteBId = CreateTrainerSprite(trainerBPicId,
                                                     mugshotCoordsB.x - 128,
                                                     mugshotCoordsB.y + 42,
-                                                    0, NULL);
+                                                    1, NULL);
         opponentSpriteB = &gSprites[task->tOpponentSpriteBId];
         opponentSpriteB->callback = SpriteCB_MugshotTrainerPicPartner;
         opponentSpriteB->oam.affineMode = ST_OAM_AFFINE_DOUBLE;
@@ -2618,7 +2618,7 @@ static void Mugshots_CreateTrainerPics(struct Task *task)
         task->tPartnerSpriteId = CreateTrainerSprite(partnerPicId,
                                                 DISPLAY_WIDTH + 128,
                                                 106,
-                                                0, NULL);
+                                                1, NULL);
         partnerSprite = &gSprites[task->tPartnerSpriteId];
         partnerSprite->callback = SpriteCB_MugshotTrainerPicPartner;
         partnerSprite->oam.affineMode = ST_OAM_AFFINE_DOUBLE;
