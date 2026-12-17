@@ -171,12 +171,26 @@ static bool8 IsPlayerPartyMon(struct Pokemon *mon)
 void NuzlockeMarkMonDead(struct Pokemon *mon)
 {
     bool8 isDead = TRUE;
+    u8 i;
 
     if (!IsNuzlockeActive() || !IsPlayerPartyMon(mon)
      || GetMonData(mon, MON_DATA_SPECIES) == SPECIES_NONE)
         return;
 
     SetMonData(mon, MON_DATA_DEAD, &isDead);
+
+    for (i = 0; i < PARTY_SIZE; i++)
+    {
+        u16 species = GetMonData(&gPlayerParty[i], MON_DATA_SPECIES);
+        u32 hp = GetMonData(&gPlayerParty[i], MON_DATA_HP);
+
+        if (species != SPECIES_NONE
+         && !GetMonData(&gPlayerParty[i], MON_DATA_IS_EGG)
+         && hp != 0)
+            return;
+    }
+
+    FlagClear(FLAG_NUZLOCKE);
 }
 
 void NuzlockeHandleFaint(struct Pokemon *mon)
