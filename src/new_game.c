@@ -27,6 +27,7 @@
 #include "battle_records.h"
 #include "item.h"
 #include "pokedex.h"
+#include "quests.h"
 #include "apprentice.h"
 #include "frontier_util.h"
 #include "pokedex.h"
@@ -162,6 +163,7 @@ void ResetMenuAndMonGlobals(void)
 void NewGameInitData(void)
 {
     bool8 nuzlockeSelected = FlagGet(FLAG_NUZLOCKE);
+    u8 questId;
 
     if (gSaveFileStatus == SAVE_STATUS_EMPTY || gSaveFileStatus == SAVE_STATUS_CORRUPT)
         RtcReset();
@@ -181,6 +183,13 @@ void NewGameInitData(void)
     PlayTimeCounter_Reset();
     ClearPokedexFlags();
     InitEventData();
+    QuestMenu_ResetMenuSaveData();
+    for (questId = QUEST_1; questId <= QUEST_6; questId++)
+    {
+        QuestMenu_GetSetQuestState(questId, FLAG_SET_UNLOCKED);
+        QuestMenu_GetSetQuestState(questId, FLAG_SET_ACTIVE);
+    }
+    FlagSet(FLAG_SYS_QUEST_MENU_GET);
     EnableNationalPokedex();
     ClearTVShowData();
     ResetGabbyAndTy();

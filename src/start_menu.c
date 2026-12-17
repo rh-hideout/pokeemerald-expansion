@@ -30,6 +30,7 @@
 #include "party_menu.h"
 #include "pokedex.h"
 #include "pokenav.h"
+#include "quests.h"
 #include "safari_zone.h"
 #include "save.h"
 #include "scanline_effect.h"
@@ -68,6 +69,7 @@ enum
     MENU_ACTION_PYRAMID_BAG,
     MENU_ACTION_DEBUG,
     MENU_ACTION_DEXNAV,
+    MENU_ACTION_QUESTS,
 };
 
 // Save status
@@ -86,8 +88,10 @@ COMMON_DATA bool8 (*gMenuCallback)(void) = NULL;
 EWRAM_DATA static u8 sSafariBallsWindowId = 0;
 EWRAM_DATA static u8 sBattlePyramidFloorWindowId = 0;
 EWRAM_DATA static u8 sStartMenuCursorPos = 0;
+EWRAM_DATA static u8 sStartMenuScrollOffset = 0;
+EWRAM_DATA static u8 sStartMenuVisibleActions = 0;
 EWRAM_DATA static u8 sNumStartMenuActions = 0;
-EWRAM_DATA static u8 sCurrentStartMenuActions[9] = {0};
+EWRAM_DATA static u8 sCurrentStartMenuActions[10] = {0};
 EWRAM_DATA static s8 sInitStartMenuData[2] = {0};
 
 EWRAM_DATA static u8 (*sSaveDialogCallback)(void) = NULL;
@@ -110,6 +114,7 @@ static bool8 StartMenuBattlePyramidRetireCallback(void);
 static bool8 StartMenuBattlePyramidBagCallback(void);
 static bool8 StartMenuDebugCallback(void);
 static bool8 StartMenuDexNavCallback(void);
+static bool8 StartMenuQuestsCallback(void);
 
 // Menu callbacks
 static bool8 SaveStartCallback(void);
@@ -187,6 +192,7 @@ static const struct WindowTemplate sWindowTemplate_PyramidPeak = {
 };
 
 static const u8 sText_MenuDebug[] = _("DEBUG");
+static const u8 sText_MenuQuests[] = _("QUESTS");
 
 static const struct MenuAction sStartMenuItems[] =
 {
@@ -205,6 +211,7 @@ static const struct MenuAction sStartMenuItems[] =
     [MENU_ACTION_PYRAMID_BAG]     = {gText_MenuBag,     {.u8_void = StartMenuBattlePyramidBagCallback}},
     [MENU_ACTION_DEBUG]           = {sText_MenuDebug,   {.u8_void = StartMenuDebugCallback}},
     [MENU_ACTION_DEXNAV]          = {gText_MenuDexNav,  {.u8_void = StartMenuDexNavCallback}},
+    [MENU_ACTION_QUESTS]          = {sText_MenuQuests, {.u8_void = StartMenuQuestsCallback}},
 };
 
 static const struct BgTemplate sBgTemplates_LinkBattleSave[] =
@@ -259,6 +266,8 @@ static void ShowSafariBallsWindow(void);
 static void ShowPyramidFloorWindow(void);
 static void RemoveExtraStartMenuWindows(void);
 static bool32 PrintStartMenuActions(s8 *pIndex, u32 count);
+static void RefreshStartMenuActions(void);
+static u8 GetSelectedStartMenuAction(void);
 static bool32 InitStartMenuStep(void);
 static void InitStartMenu(void);
 static void CreateStartMenuTask(TaskFunc followupFunc);
@@ -289,6 +298,7 @@ void SetDexPokemonPokenavFlags(void) // unused
 static void BuildStartMenuActions(void)
 {
     sNumStartMenuActions = 0;
+    sStartMenuScrollOffset = 0;
 
     if (IsOverworldLinkActive() == TRUE)
     {
@@ -321,6 +331,10 @@ static void BuildStartMenuActions(void)
         else
             BuildNormalStartMenu();
     }
+
+    sStartMenuVisibleActions = (sNumStartMenuActions > 9) ? 9 : sNumStartMenuActions;
+    if (sStartMenuCursorPos >= sStartMenuVisibleActions)
+        sStartMenuCursorPos = sStartMenuVisibleActions - 1;
 }
 
 static void AddStartMenuAction(u8 action)
@@ -343,6 +357,9 @@ static void BuildNormalStartMenu(void)
 
     if (FlagGet(FLAG_SYS_POKENAV_GET) == TRUE)
         AddStartMenuAction(MENU_ACTION_POKENAV);
+
+    if (FlagGet(FLAG_SYS_QUEST_MENU_GET) == TRUE)
+        AddStartMenuAction(MENU_ACTION_QUESTS);
 
     AddStartMenuAction(MENU_ACTION_PLAYER);
     AddStartMenuAction(MENU_ACTION_SAVE);
@@ -481,18 +498,20 @@ static bool32 PrintStartMenuActions(s8 *pIndex, u32 count)
 
     do
     {
-        if (sStartMenuItems[sCurrentStartMenuActions[index]].func.u8_void == StartMenuPlayerNameCallback)
+        u8 action = sCurrentStartMenuActions[sStartMenuScrollOffset + index];
+
+        if (sStartMenuItems[action].func.u8_void == StartMenuPlayerNameCallback)
         {
-            PrintPlayerNameOnWindow(GetStartMenuWindowId(), sStartMenuItems[sCurrentStartMenuActions[index]].text, 8, (index << 4) + 9);
+            PrintPlayerNameOnWindow(GetStartMenuWindowId(), sStartMenuItems[action].text, 8, (index << 4) + 9);
         }
         else
         {
-            StringExpandPlaceholders(gStringVar4, sStartMenuItems[sCurrentStartMenuActions[index]].text);
+            StringExpandPlaceholders(gStringVar4, sStartMenuItems[action].text);
             AddTextPrinterParameterized(GetStartMenuWindowId(), FONT_NORMAL, gStringVar4, 8, (index << 4) + 9, TEXT_SKIP_DRAW, NULL);
         }
 
         index++;
-        if (index >= sNumStartMenuActions)
+        if (index >= sStartMenuVisibleActions)
         {
             *pIndex = index;
             return TRUE;
@@ -504,6 +523,22 @@ static bool32 PrintStartMenuActions(s8 *pIndex, u32 count)
 
     *pIndex = index;
     return FALSE;
+}
+
+static void RefreshStartMenuActions(void)
+{
+    s8 index = 0;
+
+    ClearStdWindowAndFrame(GetStartMenuWindowId(), FALSE);
+    DrawStdWindowFrame(GetStartMenuWindowId(), FALSE);
+    PrintStartMenuActions(&index, sStartMenuVisibleActions);
+    sStartMenuCursorPos = InitMenuNormal(GetStartMenuWindowId(), FONT_NORMAL, 0, 9, 16, sStartMenuVisibleActions, sStartMenuCursorPos);
+    CopyWindowToVram(GetStartMenuWindowId(), COPYWIN_MAP);
+}
+
+static u8 GetSelectedStartMenuAction(void)
+{
+    return sCurrentStartMenuActions[sStartMenuScrollOffset + sStartMenuCursorPos];
 }
 
 static bool32 InitStartMenuStep(void)
@@ -537,7 +572,7 @@ static bool32 InitStartMenuStep(void)
             sInitStartMenuData[0]++;
         break;
     case 5:
-        sStartMenuCursorPos = InitMenuNormal(GetStartMenuWindowId(), FONT_NORMAL, 0, 9, 16, sNumStartMenuActions, sStartMenuCursorPos);
+        sStartMenuCursorPos = InitMenuNormal(GetStartMenuWindowId(), FONT_NORMAL, 0, 9, 16, sStartMenuVisibleActions, sStartMenuCursorPos);
         CopyWindowToVram(GetStartMenuWindowId(), COPYWIN_MAP);
         return TRUE;
     }
@@ -623,29 +658,49 @@ static bool8 HandleStartMenuInput(void)
 {
     if (JOY_NEW(DPAD_UP))
     {
-        PlaySE(SE_SELECT);
-        sStartMenuCursorPos = Menu_MoveCursor(-1);
+        if (sStartMenuCursorPos > 0)
+        {
+            PlaySE(SE_SELECT);
+            sStartMenuCursorPos--;
+            RefreshStartMenuActions();
+        }
+        else if (sStartMenuScrollOffset > 0)
+        {
+            PlaySE(SE_SELECT);
+            sStartMenuScrollOffset--;
+            RefreshStartMenuActions();
+        }
     }
 
     if (JOY_NEW(DPAD_DOWN))
     {
-        PlaySE(SE_SELECT);
-        sStartMenuCursorPos = Menu_MoveCursor(1);
+        if (sStartMenuCursorPos + 1 < sStartMenuVisibleActions)
+        {
+            PlaySE(SE_SELECT);
+            sStartMenuCursorPos++;
+            RefreshStartMenuActions();
+        }
+        else if (sStartMenuScrollOffset + sStartMenuVisibleActions < sNumStartMenuActions)
+        {
+            PlaySE(SE_SELECT);
+            sStartMenuScrollOffset++;
+            RefreshStartMenuActions();
+        }
     }
 
     if (JOY_NEW(A_BUTTON))
     {
         PlaySE(SE_SELECT);
-        if (sStartMenuItems[sCurrentStartMenuActions[sStartMenuCursorPos]].func.u8_void == StartMenuPokedexCallback)
+        if (sStartMenuItems[GetSelectedStartMenuAction()].func.u8_void == StartMenuPokedexCallback)
         {
             if (GetNationalPokedexCount(FLAG_GET_SEEN) == 0)
                 return FALSE;
         }
-        if (sCurrentStartMenuActions[sStartMenuCursorPos] == MENU_ACTION_DEXNAV
+        if (GetSelectedStartMenuAction() == MENU_ACTION_DEXNAV
           && MapHasNoEncounterData())
             return FALSE;
 
-        gMenuCallback = sStartMenuItems[sCurrentStartMenuActions[sStartMenuCursorPos]].func.u8_void;
+        gMenuCallback = sStartMenuItems[GetSelectedStartMenuAction()].func.u8_void;
 
         if (gMenuCallback != StartMenuSaveCallback
             && gMenuCallback != StartMenuExitCallback
@@ -1496,6 +1551,19 @@ static bool8 StartMenuDexNavCallback(void)
 {
     CreateTask(Task_OpenDexNavFromStartMenu, 0);
     return TRUE;
+}
+
+static bool8 StartMenuQuestsCallback(void)
+{
+    if (!gPaletteFade.active)
+    {
+        PlayRainStoppingSoundEffect();
+        RemoveExtraStartMenuWindows();
+        CreateTask(Task_QuestMenu_OpenFromStartMenu, 0);
+        return TRUE;
+    }
+
+    return FALSE;
 }
 
 void Script_ForceSaveGame(struct ScriptContext *ctx)
