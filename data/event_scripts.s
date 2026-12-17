@@ -1093,6 +1093,27 @@ Common_EventScript_RemoveStaticPokemon::
 	release
 	end
 
+Common_EventScript_RoamingWildPokemon::
+	lock
+	faceplayer
+	specialvar VAR_RESULT, StartRoamingWildPokemonBattle
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_RoamingWildPokemonGone
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, Common_EventScript_RoamingWildPokemonEnd
+	removeobject VAR_LAST_TALKED
+Common_EventScript_RoamingWildPokemonEnd::
+	release
+	end
+
+Common_EventScript_RoamingWildPokemonGone::
+	msgbox Common_Text_RoamingWildPokemonGone, MSGBOX_DEFAULT
+	removeobject VAR_LAST_TALKED
+	release
+	end
+
+Common_Text_RoamingWildPokemonGone:
+	.string "The POKéMON darted into the grass!$"
+
 Common_EventScript_LegendaryFlewAway::
 	fadescreenswapbuffers FADE_TO_BLACK
 	removeobject VAR_LAST_TALKED

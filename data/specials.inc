@@ -568,3 +568,4 @@ gSpecials::
 	def_special SetAbility
 	def_special ObjectEventInteractionGetApricornTreeData
 	def_special ObjectEventInteractionPickApricornTree
+	def_special StartRoamingWildPokemonBattle, requests_effects=TRUE

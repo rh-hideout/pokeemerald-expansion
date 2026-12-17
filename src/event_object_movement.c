@@ -1498,7 +1498,7 @@ u8 Unref_TryInitLocalObjectEvent(u8 localId)
         else if (InTrainerHill())
             objectEventCount = HILL_TRAINERS_PER_FLOOR;
         else
-            objectEventCount = gMapHeader.events->objectEventCount;
+            objectEventCount = gMapHeader.events->objectEventCount + GetNumRoamingWildPokemon();
 
         for (i = 0; i < objectEventCount; i++)
         {
@@ -2764,7 +2764,7 @@ void TrySpawnObjectEvents(s16 cameraX, s16 cameraY)
         else if (InTrainerHill())
             objectCount = HILL_TRAINERS_PER_FLOOR;
         else
-            objectCount = gMapHeader.events->objectEventCount;
+            objectCount = gMapHeader.events->objectEventCount + GetNumRoamingWildPokemon();
 
         for (i = 0; i < objectCount; i++)
         {
@@ -3634,7 +3634,7 @@ const struct ObjectEventTemplate *GetObjectEventTemplateByLocalIdAndMap(u8 local
     if (gSaveBlock1Ptr->location.mapNum == mapNum && gSaveBlock1Ptr->location.mapGroup == mapGroup)
     {
         templates = gSaveBlock1Ptr->objectEventTemplates;
-        count = gMapHeader.events->objectEventCount;
+        count = gMapHeader.events->objectEventCount + GetNumRoamingWildPokemon();
     }
     else
     {

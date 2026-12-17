@@ -3,6 +3,7 @@
 #include "battle_pike.h"
 #include "battle_pyramid.h"
 #include "event_data.h"
+#include "event_object_movement.h"
 #include "nuzlocke.h"
 #include "fieldmap.h"
 #include "fishing_game.h"
@@ -26,11 +27,15 @@
 #include "battle_pyramid.h"
 #include "config/fishing_game.h"
 #include "constants/abilities.h"
+#include "constants/event_object_movement.h"
+#include "constants/event_objects.h"
+#include "constants/flags.h"
 #include "constants/game_stat.h"
 #include "constants/item.h"
 #include "constants/items.h"
 #include "constants/layouts.h"
 #include "constants/region_map_sections.h"
+#include "constants/trainer_types.h"
 #include "constants/weather.h"
 
 extern const u8 EventScript_SprayWoreOff[];
@@ -38,6 +43,9 @@ extern const u8 EventScript_SprayWoreOff[];
 #define MAX_ENCOUNTER_RATE 2880
 
 #define NUM_FEEBAS_SPOTS 6
+#define NUM_ROAMING_WILD_POKEMON 3
+#define LOCALID_ROAMING_WILD_POKEMON_BASE 0xE0
+#define ROAMING_WILD_POKEMON_SEARCH_ATTEMPTS 512
 
 // Number of accessible fishing spots in each section of Route 119
 // Each section is an area of the route between the y coordinates in sRoute119WaterTileData
@@ -51,6 +59,7 @@ extern const u8 EventScript_SprayWoreOff[];
 
 static u16 FeebasRandom(void);
 static void FeebasSeedRng(u16 seed);
+static u16 GetEvolvedSpeciesByLevel(u16 species, u8 level);
 static bool8 IsWildLevelAllowedByRepel(u8 level);
 static void ApplyFluteEncounterRateMod(u32 *encRate);
 static void ApplyCleanseTagEncounterRateMod(u32 *encRate);
@@ -67,8 +76,13 @@ EWRAM_DATA static u32 sFeebasRngValue = 0;
 EWRAM_DATA bool8 gIsFishingEncounter = 0;
 EWRAM_DATA bool8 gIsSurfingEncounter = 0;
 EWRAM_DATA u8 gChainFishingDexNavStreak = 0;
+EWRAM_DATA static u8 sNumRoamingWildPokemon;
+EWRAM_DATA static u16 sOverworldWildMonSpecies[NUM_ROAMING_WILD_POKEMON];
+EWRAM_DATA static u8 sOverworldWildMonLevel[NUM_ROAMING_WILD_POKEMON];
 
 #include "data/wild_encounters.h"
+
+extern const u8 Common_EventScript_RoamingWildPokemon[];
 
 static const struct WildPokemon sWildFeebas = {20, 25, SPECIES_FEEBAS};
 
@@ -494,6 +508,197 @@ enum TimeOfDay GetTimeOfDayForEncounters(u32 headerId, enum WildPokemonArea area
         return OW_TIME_OF_DAY_FALLBACK;
     else
         return GenConfigTimeOfDay(timeOfDay);
+}
+
+static bool8 IsRoamingWildPokemonPositionOccupied(s16 x, s16 y, u8 mapObjectCount)
+{
+    u8 i;
+
+    for (i = 0; i < mapObjectCount; i++)
+    {
+        const struct ObjectEventTemplate *objectEvent = &gSaveBlock1Ptr->objectEventTemplates[i];
+
+        if (objectEvent->localId != LOCALID_NONE
+         && !FlagGet(objectEvent->flagId)
+         && x >= objectEvent->x - 1
+         && x <= objectEvent->x + 1
+         && y >= objectEvent->y - 1
+         && y <= objectEvent->y + 1)
+            return TRUE;
+    }
+
+    for (i = 0; i < sNumRoamingWildPokemon; i++)
+    {
+        const struct ObjectEventTemplate *objectEvent = &gSaveBlock1Ptr->objectEventTemplates[mapObjectCount + i];
+
+        if (x >= objectEvent->x - 2
+         && x <= objectEvent->x + 2
+         && y >= objectEvent->y - 2
+         && y <= objectEvent->y + 2)
+            return TRUE;
+    }
+
+    return FALSE;
+}
+
+static bool8 TryChooseRoamingWildPokemonPosition(s16 *x, s16 *y, u8 *elevation, u8 mapObjectCount)
+{
+    u8 pass;
+    u16 attempt;
+    s16 minX, maxX, minY, maxY;
+    s16 playerX = gSaveBlock1Ptr->pos.x;
+    s16 playerY = gSaveBlock1Ptr->pos.y;
+
+    for (pass = 0; pass < 2; pass++)
+    {
+        if (pass == 0)
+        {
+            minX = max(0, playerX - 2);
+            maxX = min(gBackupMapLayout.width - 1, playerX + MAP_OFFSET_W + 2);
+            minY = max(0, playerY);
+            maxY = min(gBackupMapLayout.height - 1, playerY + MAP_OFFSET_H + 2);
+        }
+        else
+        {
+            minX = 0;
+            maxX = gBackupMapLayout.width - 1;
+            minY = 0;
+            maxY = gBackupMapLayout.height - 1;
+        }
+
+        for (attempt = 0; attempt < ROAMING_WILD_POKEMON_SEARCH_ATTEMPTS; attempt++)
+        {
+            s16 mapX = minX + (s16)(Random() % (maxX - minX + 1));
+            s16 mapY = minY + (s16)(Random() % (maxY - minY + 1));
+            s16 gridX = mapX + MAP_OFFSET;
+            s16 gridY = mapY + MAP_OFFSET;
+            u8 metatileBehavior = (u8)MapGridGetMetatileBehaviorAt(gridX, gridY);
+
+            if (MapGridGetCollisionAt(gridX, gridY)
+             || !MetatileBehavior_IsLandWildEncounter(metatileBehavior)
+             || (mapX >= playerX - 2 && mapX <= playerX + 2 && mapY >= playerY - 2 && mapY <= playerY + 2)
+             || IsRoamingWildPokemonPositionOccupied(mapX, mapY, mapObjectCount))
+                continue;
+
+            *x = mapX;
+            *y = mapY;
+            *elevation = MapGridGetElevationAt(gridX, gridY);
+            return TRUE;
+        }
+    }
+
+    return FALSE;
+}
+
+void ResetRoamingWildPokemon(void)
+{
+    u8 i;
+
+    sNumRoamingWildPokemon = 0;
+    for (i = 0; i < NUM_ROAMING_WILD_POKEMON; i++)
+    {
+        sOverworldWildMonSpecies[i] = SPECIES_NONE;
+        sOverworldWildMonLevel[i] = 0;
+    }
+}
+
+u8 GetNumRoamingWildPokemon(void)
+{
+    return sNumRoamingWildPokemon;
+}
+
+u8 SetupRoamingWildPokemon(void)
+{
+    u8 slot;
+    u8 maxPokemon;
+    u8 mapObjectCount;
+    u16 headerId = GetCurrentMapWildMonHeaderId();
+    enum TimeOfDay timeOfDay;
+    const struct WildPokemonInfo *landMonsInfo;
+    u32 wildMonIndex;
+
+    ResetRoamingWildPokemon();
+    if (gMapHeader.events == NULL || gBackupMapLayout.width == 0 || gBackupMapLayout.height == 0)
+        return 0;
+
+    if (headerId == HEADER_NONE)
+        return 0;
+
+    timeOfDay = GetTimeOfDayForEncounters(headerId, WILD_AREA_LAND);
+    landMonsInfo = gWildMonHeaders[headerId].encounterTypes[timeOfDay].landMonsInfo;
+    if (landMonsInfo == NULL)
+        return 0;
+
+    mapObjectCount = gMapHeader.events->objectEventCount;
+    if (mapObjectCount >= OBJECT_EVENT_TEMPLATES_COUNT)
+        return 0;
+
+    maxPokemon = (u8)min(NUM_ROAMING_WILD_POKEMON, OBJECT_EVENT_TEMPLATES_COUNT - mapObjectCount);
+    for (slot = 0; slot < maxPokemon; slot++)
+    {
+        struct ObjectEventTemplate *objectEvent = &gSaveBlock1Ptr->objectEventTemplates[mapObjectCount + slot];
+        u8 level;
+        u8 elevation;
+        s16 x, y;
+        u16 species;
+
+        if (!TryChooseRoamingWildPokemonPosition(&x, &y, &elevation, mapObjectCount))
+            break;
+
+        wildMonIndex = ChooseWildMonIndex_Land();
+        species = landMonsInfo->wildPokemon[wildMonIndex].species;
+        level = ChooseWildMonLevel(landMonsInfo->wildPokemon, wildMonIndex, WILD_AREA_LAND);
+        if (gSaveBlock2Ptr->optionsDynamicWildLevels)
+            species = GetEvolvedSpeciesByLevel(species, level);
+
+        *objectEvent = (struct ObjectEventTemplate)
+        {
+            .localId = LOCALID_ROAMING_WILD_POKEMON_BASE + slot,
+            .graphicsId = species + OBJ_EVENT_MON,
+            .kind = OBJ_KIND_NORMAL,
+            .x = x,
+            .y = y,
+            .elevation = elevation,
+            .movementType = MOVEMENT_TYPE_WANDER_AROUND,
+            .movementRangeX = 1,
+            .movementRangeY = 1,
+            .trainerType = TRAINER_TYPE_NONE,
+            .trainerRange_berryTreeId = 0,
+            .script = Common_EventScript_RoamingWildPokemon,
+            .flagId = FLAG_TEMP_5 + slot,
+            .filler = 0,
+        };
+        sOverworldWildMonSpecies[slot] = species;
+        sOverworldWildMonLevel[slot] = level;
+        sNumRoamingWildPokemon++;
+    }
+
+    return sNumRoamingWildPokemon;
+}
+
+static u8 GetRoamingWildPokemonSlot(void)
+{
+    u16 localId = VarGet(VAR_LAST_TALKED);
+
+    if (localId < LOCALID_ROAMING_WILD_POKEMON_BASE
+     || localId >= LOCALID_ROAMING_WILD_POKEMON_BASE + NUM_ROAMING_WILD_POKEMON)
+        return NUM_ROAMING_WILD_POKEMON;
+
+    return (u8)(localId - LOCALID_ROAMING_WILD_POKEMON_BASE);
+}
+
+u16 StartRoamingWildPokemonBattle(void)
+{
+    u8 slot = GetRoamingWildPokemonSlot();
+
+    if (slot >= NUM_ROAMING_WILD_POKEMON || sOverworldWildMonSpecies[slot] == SPECIES_NONE)
+        return FALSE;
+
+    CreateWildMon(sOverworldWildMonSpecies[slot], sOverworldWildMonLevel[slot]);
+    Script_RequestEffects(SCREFF_V1 | SCREFF_HARDWARE);
+    BattleSetup_StartScriptedWildBattle();
+    ScriptContext_Stop();
+    return TRUE;
 }
 
 u8 PickWildMonNature(void)
