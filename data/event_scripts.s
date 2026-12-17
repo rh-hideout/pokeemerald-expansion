@@ -116,6 +116,10 @@ gSpecialVars::
 	.set ALLOCATE_SPECIAL_TABLE, 1
 	.include "data/specials.inc"
 
+.if TESTING
+	.include "data/test_runner_overworld.inc"
+.endif
+
 gStdScripts::
 	.4byte Std_ObtainItem              @ STD_OBTAIN_ITEM
 	.4byte Std_FindItem                @ STD_FIND_ITEM
@@ -1050,6 +1054,10 @@ gStdScripts_End::
 	.include "data/scripts/flavor_text.inc"
 	.include "data/scripts/pkmn_center_nurse_frlg.inc"
 
+.endif
+
+.if TESTING
+	.include "data/maps/TestRunner_Map1/scripts.inc"
 .endif
 
 	.include "data/scripts/std_msgbox.inc"

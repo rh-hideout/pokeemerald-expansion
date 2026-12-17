@@ -500,6 +500,9 @@ string generate_groups_text(Json groups_data, vector<string> &invalid_maps) {
             }
         }
 
+        if (group == "gMapGroup_TestRunner")
+            text << ".if TESTING\n";
+
         if (valid_maps.size() > 0) {
             text << group << "::\n";
             for (string map : valid_maps)
@@ -507,15 +510,28 @@ string generate_groups_text(Json groups_data, vector<string> &invalid_maps) {
             text << "\n";
             valid_groups.push_back(group);
         }
+
+        if (group == "gMapGroup_TestRunner")
+            text << ".endif\n";
     }
 
     text << "\t.align 2\n" << "gMapGroups::\n";
     for (auto &group : groups_data["group_order"].array_items()) {
         string group_str = json_to_string(group);
-        if (find(valid_groups.begin(), valid_groups.end(), group_str) != valid_groups.end())
+        if (group_str == "gMapGroup_TestRunner")
+        {
+            text << ".if TESTING\n";
             text << "\t.4byte " << group_str << "\n";
+            text << ".endif\n";
+        }
+        else if (find(valid_groups.begin(), valid_groups.end(), group_str) != valid_groups.end())
+        {
+            text << "\t.4byte " << group_str << "\n";
+        }
         else
+        {
             text << "\t.4byte NULL\n";
+        }
     }
     text << "\n";
 
@@ -552,7 +568,14 @@ string generate_connections_text(Json groups_data, vector<string> &invalid_maps,
     text << get_generated_warning("data/maps/map_groups.json", true);
 
     for (Json map_name : map_names)
-        text << "\t.include \"" << include_path << "/" <<  json_to_string(map_name) << "/connections.inc\"\n";
+    {
+        std::string map_name_ = json_to_string(map_name);
+        if (map_name_.rfind("TestRunner_", 0) == 0)
+            text << ".if TESTING\n";
+        text << "\t.include \"" << include_path << "/" << map_name_ << "/connections.inc\"\n";
+        if (map_name_.rfind("TestRunner_", 0) == 0)
+            text << ".endif\n";
+    }
 
     return text.str();
 }
@@ -574,7 +597,13 @@ string generate_headers_text(Json groups_data, vector<string> &invalid_maps, str
     text << get_generated_warning("data/maps/map_groups.json", true);
 
     for (string map_name : map_names)
+    {
+        if (map_name.rfind("TestRunner_", 0) == 0)
+            text << ".if TESTING\n";
         text << "\t.include \"" << include_path << "/" << map_name << "/header.inc\"\n";
+        if (map_name.rfind("TestRunner_", 0) == 0)
+            text << ".endif\n";
+    }
 
     return text.str();
 }
@@ -597,7 +626,13 @@ string generate_events_text(Json groups_data, vector<string> &invalid_maps, stri
     text << get_generated_warning(include_path + "/map_groups.json", true);
 
     for (string map_name : map_names)
+    {
+        if (map_name.rfind("TestRunner_", 0) == 0)
+            text << ".if TESTING\n";
         text << "\t.include \"" << include_path << "/" << map_name << "/events.inc\"\n";
+        if (map_name.rfind("TestRunner_", 0) == 0)
+            text << ".endif\n";
+    }
 
     return text.str();
 }
@@ -628,6 +663,10 @@ string generate_map_constants_text(string groups_filepath, Json groups_data, vec
     vector<int> map_count_vec; //DEBUG
     for (auto &group : groups_data["group_order"].array_items()) {
         string groupName = json_to_string(group);
+
+        if (groupName == "gMapGroup_TestRunner")
+        text << "#if TESTING\n";
+
         text << "    // " << groupName << "\n";
         vector<string> map_ids;
         size_t max_length = 0;
@@ -654,6 +693,8 @@ string generate_map_constants_text(string groups_filepath, Json groups_data, vec
                  << " = (" << map_id_num++ << " | (" << group_num << " << 8)),\n";
         }
 
+        if (groupName == "gMapGroup_TestRunner")
+            text << "#endif\n";
         text << "\n";
 
         group_num++;
