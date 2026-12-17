@@ -137,7 +137,8 @@ void PreprocAsmFile(std::string filename, bool isStdin, bool doEnum, bool doSize
                 if (doSize)
                     stack.top().OutputLocation();
 
-                prevLabel = label;
+                if (inScriptData)
+                    prevLabel = label;
             }
             else
             {
