@@ -61,6 +61,7 @@ static void PlayerFaceHiddenItem(u8);
 static void CheckForHiddenItemsInMapConnection(u8);
 static void Task_OpenRegisteredPokeblockCase(u8);
 static void Task_AccessPokemonBoxLink(u8);
+static void Task_UseCraftBundle(u8);
 static void ItemUseOnFieldCB_Bike(u8);
 static void ItemUseOnFieldCB_Rod(u8);
 static void ItemUseOnFieldCB_Itemfinder(u8);
@@ -746,9 +747,21 @@ void ItemUseOutOfBattle_PokemonBoxLink(u8 taskId)
     SetUpItemUseOnFieldCallback(taskId);
 }
 
+void ItemUseOutOfBattle_CraftBundle(u8 taskId)
+{
+    sItemUseOnFieldCB = Task_UseCraftBundle;
+    SetUpItemUseOnFieldCallback(taskId);
+}
+
 static void Task_AccessPokemonBoxLink(u8 taskId)
 {
     ScriptContext_SetupScript(EventScript_AccessPokemonBoxLink);
+    DestroyTask(taskId);
+}
+
+static void Task_UseCraftBundle(u8 taskId)
+{
+    ScriptContext_SetupScript(Crafting_EventScript_CraftBundle);
     DestroyTask(taskId);
 }
 

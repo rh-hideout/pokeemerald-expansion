@@ -15057,6 +15057,22 @@ const struct Item gItemsInfo[] =
         .iconPic = gItemIcon_PokeshiDoll,
         .iconPalette = gItemIconPalette_PokeshiDoll,
     },
+
+    [ITEM_CRAFT_BUNDLE] =
+    {
+        .name = ITEM_NAME("Craft Bundle"),
+        .price = 0,
+        .importance = 1,
+        .description = COMPOUND_STRING(
+            "A compact kit of\n"
+            "supplies for\n"
+            "crafting items."),
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_FIELD,
+        .fieldUseFunc = ItemUseOutOfBattle_CraftBundle,
+        .iconPic = gItemIcon_BerryPouch,
+        .iconPalette = gItemIconPalette_BerryPouch,
+    },
 };
 
 #undef ITEM_NAME

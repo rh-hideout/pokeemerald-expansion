@@ -569,3 +569,7 @@ gSpecials::
 	def_special ObjectEventInteractionGetApricornTreeData
 	def_special ObjectEventInteractionPickApricornTree
 	def_special StartRoamingWildPokemonBattle, requests_effects=TRUE
+	def_special Crafting_ClearIngredients
+	def_special Crafting_PushBagItems
+	def_special Crafting_AddIngredient
+	def_special Crafting_TryCraft
