@@ -278,7 +278,7 @@ static bool32 HandleEndTurnFutureSight(struct BattleCalcValues *cv, enum Battler
                 return effect;
         }
 
-        gBattleStruct->eventState.atkCanceler = CANCELER_NO_TARGET;
+        gBattleStruct->eventState.moveResolution = MOVE_RESOLUTION_NO_TARGET;
         SetTargetMoveFailureFlags(gBattlerAttacker, GetMoveTarget(gCurrentMove));
 
         if (isOnField)

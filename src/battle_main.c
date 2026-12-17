@@ -3572,12 +3572,6 @@ static void TryDoEventsBeforeFirstTurn(void)
         for (i = 0; i < BATTLE_COMMUNICATION_ENTRIES_COUNT; i++)
             gBattleCommunication[i] = 0;
 
-        gBattleStruct->eventState.endTurnBlock = 0;
-        gBattleStruct->eventState.endTurnBattler = 0;
-        gBattleScripting.moveendState = 0;
-        gBattleStruct->eventState.faintedAction = 0;
-        gBattleStruct->eventState.endTurn = 0;
-
         if (HasAnyBattleFlags(BATTLE_TYPE_ARENA))
         {
             StopCryAndClearCrySongs();
@@ -3636,7 +3630,6 @@ bool32 EndTurnEvents(void) // Called from Battle Script
     gHitMarker &= ~HITMARKER_PLAYER_FAINTED;
     gBattleScripting.animTurn = 0;
     gBattleScripting.animTargetsHit = 0;
-    gBattleScripting.moveendState = 0;
 
     for (u32 i = 0; i < 5; i++)
         gBattleCommunication[i] = 0;
@@ -4149,7 +4142,7 @@ static void HandleTurnActionSelectionState(void)
                             {
                                 gBattleStruct->baseMoves[battler] = GetBattlerChosenMove(battler);
                             }
-                            
+
                             gBattleCommunication[battler]++;
 
                             if (gTestRunnerEnabled)

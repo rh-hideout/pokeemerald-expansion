@@ -5,7 +5,8 @@
 
 enum BattleScriptOpcode
 {
-    B_SCR_OP_ATTACKCANCELER,
+    B_SCR_OP_MOVERESOLUTION,
+    B_SCR_OP_SETMOVERESOLUTIONSTATE,
     B_SCR_OP_PRINTATTACKSTRING,
     B_SCR_OP_PRINTSELECTIONSTRINGFROMTABLE,
     B_SCR_OP_TYPECALC,
@@ -62,7 +63,6 @@ enum BattleScriptOpcode
     B_SCR_OP_PLAYANIMATION_VAR,
     B_SCR_OP_JUMPFIFSEMIINVULNERABLE,
     B_SCR_OP_TRAINERSLIDEIN,
-    B_SCR_OP_MOVEEND,
     B_SCR_OP_RETURNATKTOBALL,
     B_SCR_OP_GETSWITCHEDMONDATA,
     B_SCR_OP_SWITCHINDATAUPDATE,
@@ -253,6 +253,7 @@ enum BattleScriptOpcode
     B_SCR_OP_UNUSED_96,
     B_SCR_OP_UNUSED_97,
     B_SCR_OP_UNUSED_98,
+    B_SCR_OP_MOVEEND,
 
     B_SCR_OP_CALLNATIVE,
 };
@@ -266,7 +267,7 @@ enum BattleScriptOpcode
 #define sB_ANIM_ARG1                 (gBattleScripting + 0x10) // animArg1
 #define sB_ANIM_ARG2                 (gBattleScripting + 0x11) // animArg2
 #define sSAVED_STRINID               (gBattleScripting + 0x12) // savedStringId
-#define sMOVEEND_STATE               (gBattleScripting + 0x14) // moveendState
+#define sUNUSED_0x14                 (gBattleScripting + 0x14) // unused_0x14
 #define sUNUSED_0x15                 (gBattleScripting + 0x15) // unused_0x15
 #define sSHIFT_SWITCHED              (gBattleScripting + 0x16) // shiftSwitched
 #define sBATTLER                     (gBattleScripting + 0x17) // battler

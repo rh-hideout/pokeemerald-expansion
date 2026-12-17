@@ -23,8 +23,8 @@
 	.section script_data, "aw", %progbits
 
 BattleScript_MoveResolution::
-	attackcanceler
-	goto BattleScript_MoveEnd
+	moveresolution
+	end
 
 BattleScript_TryRevertWeatherForms::
 	savebattlerorderindex
@@ -95,7 +95,8 @@ BattleScript_StatChangeFailed::
 	pause B_WAIT_TIME_SHORT
     printstring STRINGID_BUTITFAILED
 	waitmessage B_WAIT_TIME_LONG
-	goto BattleScript_MoveEnd
+	setmoveresolutionstate
+	goto BattleScript_MoveResolution
 
 BattleScript_PlayMoveAnimAndChangeHP::
 	call BattleScript_PlayMoveAnim
@@ -131,35 +132,41 @@ BattleScript_TakeHeart::
 BattleScript_ToxicThread::
 	seteffectprimary BS_ATTACKER, BS_SCRIPTING, MOVE_EFFECT_POISON
 	trymovestatchanges
-	goto BattleScript_MoveEnd
+	setmoveresolutionstate
+	goto BattleScript_MoveResolution
 
 BattleScript_SwaggerConfusion::
 	seteffectprimary BS_ATTACKER, BS_SCRIPTING, MOVE_EFFECT_CONFUSION
 	trymovestatchanges
-	goto BattleScript_MoveEnd
+	setmoveresolutionstate
+	goto BattleScript_MoveResolution
 
 BattleScript_SwaggerOwnTempoPrevents::
-	call BattleScript_OwnTempoPreventsRet
+	call BattleScript_OwnTempoPrevents
 	trymovestatchanges
-	goto BattleScript_MoveEnd
+	setmoveresolutionstate
+	goto BattleScript_MoveResolution
 
 BattleScript_NoRetreatMessage::
 	printstring STRINGID_CANTESCAPEDUETOUSEDMOVE
 	waitmessage B_WAIT_TIME_LONG
 	trymovestatchanges
-	goto BattleScript_MoveEnd
+	setmoveresolutionstate
+	goto BattleScript_MoveResolution
 
 BattleScript_AutotomizeMessage::
 	printstring STRINGID_BECAMENIMBLE
 	waitmessage B_WAIT_TIME_LONG
 	trymovestatchanges
-	goto BattleScript_MoveEnd
+	setmoveresolutionstate
+	goto BattleScript_MoveResolution
 
 BattleScript_TarShotMessage::
 	printstring STRINGID_PKMNBECAMEWEAKERTOFIRE
 	waitmessage B_WAIT_TIME_LONG
 	trymovestatchanges
-	goto BattleScript_MoveEnd
+	setmoveresolutionstate
+	goto BattleScript_MoveResolution
 
 BattleScript_AbilityStatChange::
 	call BattleScript_AbilityPopUp
@@ -317,7 +324,7 @@ BattleScript_PledgeWaitingForPartner::
 	pause B_WAIT_TIME_MED
 	printstring STRINGID_WAITINGFORPARTNERSMOVE
 	waitmessage B_WAIT_TIME_LONG
-	goto BattleScript_MoveEnd
+	return
 
 BattleScript_EffectHitCombinedPledge::
 	pause B_WAIT_TIME_MED
@@ -406,7 +413,7 @@ BattleScript_EffectRevivalBlessingSendOut:
 	waitstate
 	switchineffects BS_SCRIPTING
 	switchinevents
-	goto BattleScript_MoveEnd
+	return
 
 BattleScript_MoveEffectTeatime::
 	setbyte sBERRY_OVERRIDE, TRUE @ override the requirements for eating berries
@@ -471,7 +478,7 @@ BattleScript_ShellTrapSetUpEncored::
 BattleScript_ShellTrapFailed::
 	printstring STRINGID_SHELLTRAPDIDNTWORK
 	waitmessage B_WAIT_TIME_LONG
-	goto BattleScript_MoveEnd
+	return
 
 BattleScript_BeakBlastSetUp::
 	flushtextbox
@@ -530,7 +537,7 @@ BattleScript_BothCanNoLongerEscape::
 BattleScript_ButHoopaCantUseIt::
 	printstring STRINGID_BUTHOOPACANTUSEIT
 	waitmessage B_WAIT_TIME_LONG
-	goto BattleScript_MoveEnd
+	return
 
 BattleScript_WaitMessage::
 	waitmessage B_WAIT_TIME_LONG
@@ -664,7 +671,7 @@ BattleScript_Bestow::
 	tryactivateabilitywithabilityshield BS_EFFECT_BATTLER, FALSE
 	tryactivateitem BS_EFFECT_BATTLER, ACTIVATION_ON_USABLE_AGAIN
 	trysymbiosis BS_ATTACKER
-	goto BattleScript_MoveEnd
+	return
 
 BattleScript_ActivateSwitchInAbility::
 	switchinabilities BS_SCRIPTING
@@ -749,7 +756,7 @@ BattleScript_EffectHealingWish::
 	return
 
 BattleScript_EffectHealingWishGen4:
-	openpartyscreen BS_ATTACKER, BattleScript_MoveEnd
+	openpartyscreen BS_ATTACKER, BattleScript_SecondHalfMoveRes
 	waitstate
 	switchhandleorder BS_ATTACKER, 2
 	returnatktoball
@@ -766,6 +773,10 @@ BattleScript_EffectHealingWishGen4:
 	switchineffects BS_ATTACKER
 	switchinevents
 	return
+
+BattleScript_SecondHalfMoveRes:
+	setmoveresolutionstate
+	goto BattleScript_MoveResolution
 
 BattleScript_HealingWishActivates::
 	setbyte cMULTISTRING_CHOOSER, 0
@@ -845,19 +856,9 @@ BattleScript_EffectPlaceholder::
 	waitmessage B_WAIT_TIME_LONG
 	return
 
-BattleScript_MoveEnd::
-	moveendall
-	end
-
 BattleScript_MoveAnimation::
 	waitanimation
 	return
-
-BattleScript_MoveMissed::
-	pause B_WAIT_TIME_SHORT
-	printstring STRINGID_PKMNAVOIDEDATTACK
-	waitmessage B_WAIT_TIME_LONG
-	goto BattleScript_MoveEnd
 
 BattleScript_TerrainPrevents::
 	pause B_WAIT_TIME_SHORT
@@ -884,17 +885,6 @@ BattleScript_FlowerVeilProtects::
 	waitmessage B_WAIT_TIME_LONG
 	return
 
-BattleScript_SweetVeilProtectsRet::
-	pause B_WAIT_TIME_SHORT
-	call BattleScript_AbilityPopUp
-	printstring STRINGID_FLOWERVEILPROTECTED
-	waitmessage B_WAIT_TIME_LONG
-	return
-
-BattleScript_SweetVeilProtects:
-	call BattleScript_SweetVeilProtectsRet
-	goto BattleScript_MoveEnd
-
 BattleScript_AromaVeilProtectsRet::
 	pause B_WAIT_TIME_SHORT
 	call BattleScript_AbilityPopUp
@@ -907,7 +897,7 @@ BattleScript_InsomniaProtects::
 	call BattleScript_AbilityPopUp
 	printstring STRINGID_PKMNSTAYEDAWAKEUSING
 	waitmessage B_WAIT_TIME_LONG
-	goto BattleScript_MoveEnd
+	return
 
 BattleScript_AlreadyAsleep::
 	setalreadystatusedmoveattempt
@@ -963,16 +953,11 @@ BattleScript_StatDown::
 BattleScript_SetUpBide::
 	attackanimation
 	waitanimation
-	goto BattleScript_MoveEnd
+	return
 
 BattleScript_EffectRoar::
 	forcerandomswitch BattleScript_ButItFailedRet
     return
-
-BattleScript_RoarBlockedByDynamax:
-	printstring STRINGID_MOVEBLOCKEDBYDYNAMAX
-	waitmessage B_WAIT_TIME_LONG
-	goto BattleScript_MoveEnd
 
 BattleScript_MultiHitPrintStrings::
 	copyarray gBattleTextBuff1, sMULTIHIT_STRING, 6
@@ -1051,14 +1036,14 @@ BattleScript_RestCantSleep::
 	pause B_WAIT_TIME_LONG
 	printfromtable gUproarAwakeStringIds
 	waitmessage B_WAIT_TIME_LONG
-	goto BattleScript_MoveEnd
+	return
 
 BattleScript_RestIsAlreadyAsleep::
 	setalreadystatusedmoveattempt
 	pause B_WAIT_TIME_SHORT
 	printstring STRINGID_PKMNALREADYASLEEP2
 	waitmessage B_WAIT_TIME_LONG
-	goto BattleScript_MoveEnd
+	return
 
 BattleScript_RecoilIfMiss::
 	printstring STRINGID_PKMNCRASHED
@@ -1104,7 +1089,7 @@ BattleScript_SkyDropTargetTooHeavy::
 	pause B_WAIT_TIME_SHORT
 	printstring STRINGID_TARGETTOOHEAVY
 	waitmessage B_WAIT_TIME_LONG
-	goto BattleScript_MoveEnd
+	return
 
 BattleScript_SkyDropFlyingType::
 	makevisible BS_TARGET
@@ -1118,18 +1103,13 @@ BattleScript_SkyDropNoTarget::
 	printstring STRINGID_BUTITFAILED
 	waitmessage B_WAIT_TIME_LONG
 	makevisible BS_ATTACKER
-	goto BattleScript_MoveEnd
+	return
 
 BattleScript_AlreadyHasSubstitute::
 	pause B_WAIT_TIME_SHORT
 	printstring STRINGID_PKMNHASSUBSTITUTE
 	waitmessage B_WAIT_TIME_LONG
 	return
-
-BattleScript_MoveUsedMustRecharge::
-	printstring STRINGID_PKMNMUSTRECHARGE
-	waitmessage B_WAIT_TIME_LONG
-	goto BattleScript_MoveEnd
 
 BattleScript_MoveEffectEncore::
 	printstring STRINGID_PKMNGOTENCORE
@@ -1180,7 +1160,7 @@ BattleScript_Curse::
 	datahpupdate BS_ATTACKER, ASSURANCE_DOUBLE
 	printstring STRINGID_PKMNLAIDCURSE
 	waitmessage B_WAIT_TIME_LONG
-	goto BattleScript_MoveEnd
+	return
 
 BattleScript_TryDestinyKnotTarget:
 	jumpifnoholdeffect BS_ATTACKER, HOLD_EFFECT_DESTINY_KNOT, BattleScript_TryDestinyKnotTargetRet
@@ -1312,13 +1292,13 @@ BattleScript_ForseeFutureSight::
 	waitanimation
 	printfromtable gFutureMoveUsedStringIds
 	waitmessage B_WAIT_TIME_LONG
-	goto BattleScript_MoveEnd
+	return
 
 BattleScript_Teleport::
 	printstring STRINGID_PKMNFLEDFROMBATTLE
 	waitmessage B_WAIT_TIME_LONG
 	setteleportoutcome BS_ATTACKER
-	goto BattleScript_MoveEnd
+	return
 
 BattleScript_BeatUpAttackMessage::
 	printstring STRINGID_PKMNATTACK
@@ -1328,7 +1308,7 @@ BattleScript_AlreadyAtFullHp::
 	pause B_WAIT_TIME_SHORT
 	printstring STRINGID_PKMNHPFULL
 	waitmessage B_WAIT_TIME_LONG
-	goto BattleScript_MoveEnd
+	return
 
 BattleScript_EffBattlerAtFullHp::
 	pause B_WAIT_TIME_SHORT
@@ -1340,7 +1320,8 @@ BattleScript_ButItFailed::
 	pause B_WAIT_TIME_SHORT
 	printstring STRINGID_BUTITFAILED
 	waitmessage B_WAIT_TIME_LONG
-	goto BattleScript_MoveEnd
+	setmoveresolutionstate
+	goto BattleScript_MoveResolution
 
 BattleScript_NotAffectedAbilityPopUp::
 	pause B_WAIT_TIME_SHORT
@@ -1372,7 +1353,7 @@ BattleScript_AlreadyBurned::
 BattleScript_FocusPunchLostFocus::
 	printstring STRINGID_PKMNLOSTFOCUS
 	waitmessage B_WAIT_TIME_LONG
-	goto BattleScript_MoveEnd
+	return
 
 @ TO-DO: The battle messages from this should come after the move has resolved
 BattleScript_BreakScreens::
@@ -1409,16 +1390,12 @@ BattleScript_StealStats::
 	flushtextbox
 	return
 
-BattleScript_PrintAbilityMadeIneffectiveRet::
+BattleScript_PrintAbilityMadeIneffective::
 	pause B_WAIT_TIME_SHORT
 	call BattleScript_AbilityPopUp
 	printstring STRINGID_PKMNSXMADEITINEFFECTIVE
 	waitmessage B_WAIT_TIME_LONG
 	return
-
-BattleScript_PrintAbilityMadeIneffective::
-	call BattleScript_PrintAbilityMadeIneffectiveRet
-	goto BattleScript_MoveEnd
 
 BattleScript_MoveEffectRefresh::
 	printsavedstring BS_EFFECT_BATTLER
@@ -1782,8 +1759,6 @@ BattleScript_DoSwitchOut::
 	waitstate
 	switchineffects BS_ATTACKER
 	switchinevents
-	moveendcase MOVEEND_STATUS_IMMUNITY_ABILITIES_ALLIED_SIDE
-	moveendcase MOVEEND_STATUS_IMMUNITY_ABILITIES_OPPOSING_SIDE
 	end
 
 BattleScript_PauseShort::
@@ -2006,17 +1981,11 @@ BattleScript_GravityEnds::
 	waitmessage B_WAIT_TIME_LONG
 	return
 
-BattleScript_SafeguardProtectedRet::
-	pause B_WAIT_TIME_SHORT
-	printstring STRINGID_PKMNUSEDSAFEGUARD
-	waitmessage B_WAIT_TIME_LONG
-	return
-
 BattleScript_SafeguardProtected::
 	pause B_WAIT_TIME_SHORT
 	printstring STRINGID_PKMNUSEDSAFEGUARD
 	waitmessage B_WAIT_TIME_LONG
-	goto BattleScript_MoveEnd
+	return
 
 BattleScript_SafeguardEnds::
 	pause B_WAIT_TIME_SHORT
@@ -2058,7 +2027,7 @@ BattleScript_LeechSeedTurnDrain:
 BattleScript_BideStoringEnergy::
 	printstring STRINGID_PKMNSTORINGENERGY
 	waitmessage B_WAIT_TIME_LONG
-	goto BattleScript_MoveEnd
+	return
 
 BattleScript_BideAttack::
 	printstring STRINGID_PKMNUNLEASHEDENERGY
@@ -2119,7 +2088,7 @@ BattleScript_RageIsBuildingEnd:
 BattleScript_MoveUsedIsDisabled::
 	printstring STRINGID_PKMNMOVEISDISABLED
 	waitmessage B_WAIT_TIME_LONG
-	goto BattleScript_MoveEnd
+	return
 
 BattleScript_SelectingDisabledMove::
 	printselectionstring STRINGID_PKMNMOVEISDISABLED
@@ -2141,7 +2110,8 @@ BattleScript_EncoredMove::
 BattleScript_EncoredMoveInPalace::
 	printselectionstring STRINGID_PKMNGOTENCOREDMOVE
 BattleScript_SelectingUnusableMoveInPalace::
-	goto BattleScript_MoveEnd
+	setmoveresolutionstate
+	goto BattleScript_MoveResolution
 
 BattleScript_EncoredNoMore::
 	printstring STRINGID_PKMNENCOREENDED
@@ -2325,7 +2295,6 @@ BattleScript_MonTookFutureAttack::
 	printstring STRINGID_PKMNTOOKATTACK
 	waitmessage B_WAIT_TIME_LONG
 	futuresighttargetfailure
-	moveendall
 	checkteamslost BattleScript_FutureAttackClearResults
 BattleScript_FutureAttackClearResults:
 	clearspecialstatuses
@@ -2344,16 +2313,11 @@ BattleScript_NoPPForMove::
 	pause B_WAIT_TIME_SHORT
 	printstring STRINGID_BUTNOPPLEFT
 	waitmessage B_WAIT_TIME_LONG
-	goto BattleScript_MoveEnd
+	return
 
 BattleScript_SelectingTormentedMove::
 	printselectionstring STRINGID_PKMNCANTUSEMOVETORMENT
 	endselectionscript
-
-BattleScript_MoveUsedIsTormented::
-	printstring STRINGID_PKMNCANTUSEMOVETORMENT
-	waitmessage B_WAIT_TIME_LONG
-	goto BattleScript_MoveEnd
 
 BattleScript_SelectingTormentedMoveInPalace::
 	printstring STRINGID_PKMNCANTUSEMOVETORMENT
@@ -2366,7 +2330,7 @@ BattleScript_SelectingNotAllowedMoveTaunt::
 BattleScript_MoveUsedIsTaunted::
 	printstring STRINGID_PKMNCANTUSEMOVETAUNT
 	waitmessage B_WAIT_TIME_LONG
-	goto BattleScript_MoveEnd
+	return
 
 BattleScript_SelectingNotAllowedMoveTauntInPalace::
 	printstring STRINGID_PKMNCANTUSEMOVETAUNT
@@ -2379,7 +2343,7 @@ BattleScript_SelectingNotAllowedMoveThroatChop::
 BattleScript_MoveUsedIsThroatChopPrevented::
 	printstring STRINGID_PKMNCANTUSEMOVETHROATCHOP
 	waitmessage B_WAIT_TIME_LONG
-	goto BattleScript_MoveEnd
+	return
 
 BattleScript_SelectingNotAllowedMoveThroatChopInPalace::
 	printstring STRINGID_PKMNCANTUSEMOVETHROATCHOP
@@ -2421,7 +2385,7 @@ BattleScript_SelectingNotAllowedBelchInPalace::
 BattleScript_MoveUsedGravityPrevents::
 	printstring STRINGID_GRAVITYPREVENTSUSAGE
 	waitmessage B_WAIT_TIME_LONG
-	goto BattleScript_MoveEnd
+	return
 
 BattleScript_SelectingNotAllowedMoveGravityInPalace::
 	printstring STRINGID_GRAVITYPREVENTSUSAGE
@@ -2434,7 +2398,7 @@ BattleScript_SelectingNotAllowedMoveHealBlock::
 BattleScript_MoveUsedHealBlockPrevents::
 	printstring STRINGID_HEALBLOCKPREVENTSUSAGE
 	waitmessage B_WAIT_TIME_LONG
-	goto BattleScript_MoveEnd
+	return
 
 BattleScript_MoveUsedHealBlockPreventsRet::
 	printstring STRINGID_HEALBLOCKPREVENTSUSAGE
@@ -2508,7 +2472,7 @@ BattleScript_KnockedOff::
 BattleScript_MoveUsedIsImprisoned::
 	printstring STRINGID_PKMNCANTUSEMOVESEALED
 	waitmessage B_WAIT_TIME_LONG
-	goto BattleScript_MoveEnd
+	return
 
 BattleScript_SelectingImprisonedMove::
 	printselectionstring STRINGID_PKMNCANTUSEMOVESEALED
@@ -2535,14 +2499,6 @@ BattleScript_MagicCoat::
 	printstring STRINGID_PKMNMOVEBOUNCED
 	waitmessage B_WAIT_TIME_LONG
 	return
-
-BattleScript_MagicCoatPrankster::
-	pause B_WAIT_TIME_SHORT
-	printstring STRINGID_PKMNMOVEBOUNCED
-	waitmessage B_WAIT_TIME_LONG
-	printstring STRINGID_ITDOESNTAFFECT
-	waitmessage B_WAIT_TIME_LONG
-	goto BattleScript_MoveEnd
 
 BattleScript_SnatchedMove::
 	playanimation BS_ATTACKER, B_ANIM_SNATCH_MOVE
@@ -2798,7 +2754,8 @@ BattleScript_MoveUsedIsAsleep::
 	printstring STRINGID_PKMNFASTASLEEP
 	waitmessage B_WAIT_TIME_LONG
 	statusanimation BS_ATTACKER
-	goto BattleScript_MoveEnd
+	setmoveresolutionstate
+	goto BattleScript_MoveResolution
 
 BattleScript_BeforeSnoreMessage::
 	printstring STRINGID_PKMNFASTASLEEP
@@ -2856,7 +2813,8 @@ BattleScript_MoveUsedIsFrozen::
 	printstring STRINGID_PKMNISFROZEN
 	waitmessage B_WAIT_TIME_LONG
 	statusanimation BS_ATTACKER
-	goto BattleScript_MoveEnd
+	setmoveresolutionstate
+	goto BattleScript_MoveResolution
 
 BattleScript_BattlerDefrosted::
 	printfromtable gGotDefrostedStringIds
@@ -2875,7 +2833,7 @@ BattleScript_MoveUsedIsParalyzed::
 	waitmessage B_WAIT_TIME_LONG
 	statusanimation BS_ATTACKER
 	cancelmultiturnmoves
-	goto BattleScript_MoveEnd
+	return
 
 BattleScript_PowderMoveNoEffect::
 	pause B_WAIT_TIME_SHORT
@@ -2895,13 +2853,13 @@ BattleScript_PowderMoveNoEffectWaitMsg:
 BattleScript_MoveUsedFlinched::
 	printstring STRINGID_PKMNFLINCHED
 	waitmessage B_WAIT_TIME_LONG
-	goto BattleScript_MoveEnd
+	return
 
 BattleScript_MoveUsedFlinchedAndSteadfast::
 	printstring STRINGID_PKMNFLINCHED
 	waitmessage B_WAIT_TIME_LONG
     call BattleScript_AbilityStatChange
-	goto BattleScript_MoveEnd
+	return
 
 BattleScript_PrintUproarOverTurns::
 	printfromtable gUproarOverTurnStringIds
@@ -2936,7 +2894,7 @@ BattleScript_DoSelfConfusionDmg::
 	tryselfconfusiondmgformchange
 	healthbarupdate BS_ATTACKER
 	datahpupdate BS_ATTACKER, ASSURANCE_DOUBLE
-	goto BattleScript_MoveEnd
+	return
 BattleScript_MoveUsedIsConfusedRet::
 	return
 
@@ -2952,7 +2910,7 @@ BattleScript_MoveUsedPowder::
 	datahpupdate BS_ATTACKER, ASSURANCE_DOUBLE
 	printstring STRINGID_POWDEREXPLODES
 	waitmessage B_WAIT_TIME_LONG
-	goto BattleScript_MoveEnd
+	return
 
 BattleScript_MoveUsedIsConfusedNoMore::
 	printstring STRINGID_PKMNHEALEDCONFUSION
@@ -2985,7 +2943,8 @@ BattleScript_MoveUsedIsInLove::
 BattleScript_MoveUsedIsInLoveCantAttack::
 	printstring STRINGID_PKMNIMMOBILIZEDBYLOVE
 	waitmessage B_WAIT_TIME_LONG
-	goto BattleScript_MoveEnd
+	setmoveresolutionstate
+	goto BattleScript_MoveResolution
 
 BattleScript_NightmareTurnDmg::
 	printstring STRINGID_PKMNLOCKEDINNIGHTMARE
@@ -3375,7 +3334,7 @@ BattleScript_PrimalWeatherBlocksMove::
 	pause B_WAIT_TIME_SHORT
 	printfromtable gPrimalWeatherBlocksStringIds
 	waitmessage B_WAIT_TIME_LONG
-	goto BattleScript_MoveEnd
+	return
 
 BattleScript_ProtosynthesisActivates::
 	call BattleScript_AbilityPopUpScripting
@@ -3633,10 +3592,6 @@ BattleScript_ItemNoStatLoss::
 	return
 
 BattleScript_OwnTempoPrevents::
-	call BattleScript_OwnTempoPreventsRet
-	goto BattleScript_MoveEnd
-
-BattleScript_OwnTempoPreventsRet::
 	pause B_WAIT_TIME_SHORT
 	call BattleScript_AbilityPopUp
 	copybyte sBATTLER, gBattlerTarget
@@ -3653,7 +3608,7 @@ BattleScript_PokemonCannotUseMove::
 	call BattleScript_AbilityPopUp
 	printstring STRINGID_POKEMONCANNOTUSEMOVE
 	waitmessage B_WAIT_TIME_LONG
-	goto BattleScript_MoveEnd
+	return
 
 BattleScript_MoveUsedPsychicTerrainPrevents::
 	pause B_WAIT_TIME_SHORT
@@ -3670,10 +3625,6 @@ BattleScript_GrassyTerrainHeals::
 	return
 
 BattleScript_StickyHoldActivates::
-	call BattleScript_StickyHoldActivatesRet
-	goto BattleScript_MoveEnd
-
-BattleScript_StickyHoldActivatesRet::
 	pause B_WAIT_TIME_SHORT
 	call BattleScript_AbilityPopUp
 	copybyte sBATTLER, gBattlerAbility
@@ -3909,7 +3860,7 @@ BattleScript_BattlerGotOverItsInfatuation::
 BattleScript_IgnoresWhileAsleep::
 	printstring STRINGID_PKMNIGNORESASLEEP
 	waitmessage B_WAIT_TIME_LONG
-	goto BattleScript_MoveEnd
+	return
 
 BattleScript_IgnoresAndUsesRandomMove::
 	printstring STRINGID_PKMNIGNOREDORDERS
@@ -3926,7 +3877,8 @@ BattleScript_MoveUsedLoafingAround::
 BattleScript_MoveUsedLoafingAroundMsg::
 	printfromtable gInobedientStringIds
 	waitmessage B_WAIT_TIME_LONG
-	goto BattleScript_MoveEnd
+	setmoveresolutionstate
+	goto BattleScript_MoveResolution
 BattleScript_TruantLoafingAround::
 	flushtextbox
 	call BattleScript_AbilityPopUp
@@ -3936,7 +3888,7 @@ BattleScript_IgnoresAndFallsAsleep::
 	printstring STRINGID_PKMNBEGANTONAP
 	waitmessage B_WAIT_TIME_LONG
 	seteffectprimary BS_ATTACKER, BS_ATTACKER, MOVE_EFFECT_SLEEP
-	goto BattleScript_MoveEnd
+	return
 
 BattleScript_IgnoresAndHitsItself::
 	printstring STRINGID_PKMNWONTOBEY
@@ -4784,13 +4736,13 @@ BattleScript_MoveBlockedByDynamax::
 	pause B_WAIT_TIME_SHORT
 	printstring STRINGID_MOVEBLOCKEDBYDYNAMAX
 	waitmessage B_WAIT_TIME_LONG
-	goto BattleScript_MoveEnd
+	return
 
 BattleScript_PokemonCantUseTheMove::
 	pause B_WAIT_TIME_SHORT
 	printstring STRINGID_BUTPOKEMONCANTUSETHEMOVE
 	waitmessage B_WAIT_TIME_LONG
-	goto BattleScript_MoveEnd
+	return
 
 
 BattleScript_BattlerAvoidedAttack_ItemPopup::
@@ -4964,12 +4916,12 @@ BattleScript_TooScaredToMove::
 	printstring STRINGID_MONTOOSCAREDTOMOVE
 	waitmessage B_WAIT_TIME_LONG
 	playanimation BS_ATTACKER, B_ANIM_MON_SCARED
-	goto BattleScript_MoveEnd
+	return
 
 BattleScript_GhostGetOutGetOut::
 	printstring STRINGID_GHOSTGETOUTGETOUT
 	playanimation BS_ATTACKER, B_ANIM_GHOST_GET_OUT
-	goto BattleScript_MoveEnd
+	return
 
 BattleScript_SilphScopeUnveiled::
 	pause B_WAIT_TIME_SHORT
@@ -5000,4 +4952,4 @@ BattleScript_BelchFails::
 	pause B_WAIT_TIME_SHORT
 	printstring STRINGID_BELCHCANTSELECT
 	waitmessage B_WAIT_TIME_LONG
-	goto BattleScript_MoveEnd
+	return
