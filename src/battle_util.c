@@ -10758,6 +10758,8 @@ struct AccuracyCalc GetTotalAccuracy(struct BattleCalcValues *cv, u32 weather)
     accCalc.abilityAtkMissChance = 0;
     accCalc.abilityDefMissChance = 0;
     accCalc.itemDefMissChance = 0;
+    if (accCalc.modifierMissChance < 0)
+        accCalc.modifierMissChance = 0;
 
     // Attacker's ability
     switch (cv->abilities[battlerAtk])
