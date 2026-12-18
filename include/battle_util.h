@@ -57,6 +57,7 @@ struct BattleCalcValues
 struct AccuracyCalc
 {
     u16 baseMissChance;
+    u16 modifierMissChance; // Stat changes like accuracy drops and evasion boosts
     u16 abilityAtkMissChance;
     u16 abilityDefMissChance;
     u16 itemDefMissChance; // Bright Powder, Lax Incense

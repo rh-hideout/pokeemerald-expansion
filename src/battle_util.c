@@ -10753,7 +10753,8 @@ struct AccuracyCalc GetTotalAccuracy(struct BattleCalcValues *cv, u32 weather)
     calc /= gAccuracyStageRatios[buff].divisor;
 
     accCalc.ignorePopups = FALSE;
-    accCalc.baseMissChance = 100 - calc;
+    accCalc.baseMissChance = 100 - moveAcc;
+    accCalc.modifierMissChance = (100 - (gAccuracyStageRatios[buff].dividend * 100) / gAccuracyStageRatios[buff].divisor);
     accCalc.abilityAtkMissChance = 0;
     accCalc.abilityDefMissChance = 0;
     accCalc.itemDefMissChance = 0;
@@ -10942,13 +10943,13 @@ enum AccuracyPopupType DoesMoveMissTarget(struct BattleCalcValues *cv)
 
     if (randomNumber < (100 - accuracy)) // intentionally written this way for tests to pass
     {
-        u32 missChanceTotal = accCalc.baseMissChance + accCalc.abilityAtkMissChance + accCalc.abilityDefMissChance + accCalc.itemDefMissChance;
+        u32 missChanceTotal = accCalc.baseMissChance + accCalc.modifierMissChance + accCalc.abilityAtkMissChance + accCalc.abilityDefMissChance + accCalc.itemDefMissChance;
         u32 missCause = RandomUniform(RNG_MISS_CAUSE, 1, missChanceTotal);
-        if (missCause <= accCalc.baseMissChance)
+        if (missCause <= (accCalc.baseMissChance + accCalc.modifierMissChance))
             return ACCURACY_POPUP_NO_POPUP;
-        else if (missCause <= (accCalc.baseMissChance + accCalc.abilityAtkMissChance))
+        else if (missCause <= (accCalc.baseMissChance + accCalc.modifierMissChance + accCalc.abilityAtkMissChance))
             return (accCalc.ignorePopups) ? ACCURACY_POPUP_NO_POPUP : ACCURACY_POPUP_ATTACKER_ABILITY;
-        else if (missCause <= (accCalc.baseMissChance + accCalc.abilityAtkMissChance + accCalc.abilityDefMissChance))
+        else if (missCause <= (accCalc.baseMissChance + accCalc.modifierMissChance + accCalc.abilityAtkMissChance + accCalc.abilityDefMissChance))
             return (accCalc.ignorePopups) ? ACCURACY_POPUP_NO_POPUP : ACCURACY_POPUP_DEFENDER_ABILITY;
         else
             return (accCalc.ignorePopups) ? ACCURACY_POPUP_NO_POPUP : ACCURACY_POPUP_DEFENDER_ITEM;
