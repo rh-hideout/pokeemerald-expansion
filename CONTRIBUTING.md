@@ -77,6 +77,7 @@ If you have read all of this and still need help, feel free to start a thread in
       - Fixes for bugs that are currently present in the `master` branch
       - PR is only documentation updates / changes
       - PR is only tests
+      - PR is only assets (graphics and/or music files)
     - **`upcoming`**: All other pull requests go to `upcoming`.
 - Create a new branch from the most recent version of the branch you've chosen.
 - If your contribution introduces, removes, or changes a lot of existing code, we reccomend getting a maintainer to agree to review it before you start on the work! We have a table that lists all [current maintainers and their areas of expertise](#maintainers).
