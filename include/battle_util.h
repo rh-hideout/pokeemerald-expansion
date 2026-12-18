@@ -61,7 +61,7 @@ struct AccuracyCalc
     u16 abilityDefMissChance;
     u16 itemDefMissChance; // Bright Powder, Lax Incense
     u16 totalAccuracy:15;
-    u16 ignorePopups:1; // No pop-ups occur if accuracy is modified by Gravity
+    u16 ignorePopups:1; // No pop-ups occur if accuracy is modified by Compound Eyes or Gravity
 };
 
 void HandleAction_ThrowBall(void);
