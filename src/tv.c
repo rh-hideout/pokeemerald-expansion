@@ -807,12 +807,6 @@ void TurnOnTVScreen(void)
     DrawWholeMapView();
 }
 
-// gSpecialVar_0x8004 here is set from GetRandomActiveShowIdx in EventScript_TryDoTVShow
-u8 GetSelectedTVShow(void)
-{
-    return gSaveBlock1Ptr->tvShows[gSpecialVar_0x8004].common.kind;
-}
-
 // IN SEARCH OF TRAINERS
 
 void ResetGabbyAndTy(void)
@@ -1164,7 +1158,7 @@ void PutBattleUpdateOnTheAir(u8 opponentLinkPlayerId, enum Move move, enum Speci
             show->battleUpdate.active = TRUE;
             StringCopy(show->battleUpdate.playerName, gSaveBlock2Ptr->playerName);
 
-            if (gBattleTypeFlags & BATTLE_TYPE_MULTI)
+            if (HasAnyBattleFlags(BATTLE_TYPE_MULTI))
                 show->battleUpdate.battleType = 2;
             else if (IsDoubleBattle())
                 show->battleUpdate.battleType = 1;
@@ -1885,7 +1879,7 @@ static void SecretBaseVisit_CalculatePartyData(TVShow *show)
     } secretBaseVisitMonsTemp[PARTY_SIZE] = {0};
 
     u8 numPokemon = 0;
-    for (u32 i = 0; i < PARTY_SIZE; i++)
+    for (enum PartySlot i = 0; i < PARTY_SIZE; i++)
     {
         if (GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_SPECIES) != SPECIES_NONE && !GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_IS_EGG))
         {
@@ -2081,7 +2075,7 @@ void TryPutSpotTheCutiesOnAir(struct Pokemon *pokemon, u8 ribbonMonDataIdx)
         StringCopy(show->cuties.playerName, gSaveBlock2Ptr->playerName);
         GetMonData(pokemon, MON_DATA_NICKNAME10, show->cuties.nickname);
         StripExtCtrlCodes(show->cuties.nickname);
-        show->cuties.nRibbons = GetRibbonCount(pokemon);
+        show->cuties.nRibbons = GetMonData(pokemon, MON_DATA_RIBBON_COUNT);
         show->cuties.selectedRibbon = MonDataIdxToRibbon(ribbonMonDataIdx);
         StorePlayerIdInRecordMixShow(show);
         show->cuties.language = gGameLanguage;
@@ -2090,31 +2084,6 @@ void TryPutSpotTheCutiesOnAir(struct Pokemon *pokemon, u8 ribbonMonDataIdx)
         else
             show->cuties.pokemonNameLanguage = GetMonData(pokemon, MON_DATA_LANGUAGE);
     }
-}
-
-u8 GetRibbonCount(struct Pokemon *pokemon)
-{
-    u8 nRibbons;
-
-    nRibbons = 0;
-    nRibbons += GetMonData(pokemon, MON_DATA_COOL_RIBBON);
-    nRibbons += GetMonData(pokemon, MON_DATA_BEAUTY_RIBBON);
-    nRibbons += GetMonData(pokemon, MON_DATA_CUTE_RIBBON);
-    nRibbons += GetMonData(pokemon, MON_DATA_SMART_RIBBON);
-    nRibbons += GetMonData(pokemon, MON_DATA_TOUGH_RIBBON);
-    nRibbons += GetMonData(pokemon, MON_DATA_CHAMPION_RIBBON);
-    nRibbons += GetMonData(pokemon, MON_DATA_WINNING_RIBBON);
-    nRibbons += GetMonData(pokemon, MON_DATA_VICTORY_RIBBON);
-    nRibbons += GetMonData(pokemon, MON_DATA_ARTIST_RIBBON);
-    nRibbons += GetMonData(pokemon, MON_DATA_EFFORT_RIBBON);
-    nRibbons += GetMonData(pokemon, MON_DATA_MARINE_RIBBON);
-    nRibbons += GetMonData(pokemon, MON_DATA_LAND_RIBBON);
-    nRibbons += GetMonData(pokemon, MON_DATA_SKY_RIBBON);
-    nRibbons += GetMonData(pokemon, MON_DATA_COUNTRY_RIBBON);
-    nRibbons += GetMonData(pokemon, MON_DATA_NATIONAL_RIBBON);
-    nRibbons += GetMonData(pokemon, MON_DATA_EARTH_RIBBON);
-    nRibbons += GetMonData(pokemon, MON_DATA_WORLD_RIBBON);
-    return nRibbons;
 }
 
 static u8 MonDataIdxToRibbon(u8 monDataIdx)
@@ -2589,21 +2558,6 @@ void ConvertIntToDecimalString(u8 varIdx, int value)
 {
     int nDigits = CountDigits(value);
     ConvertIntToDecimalStringN(GetStringVar(varIdx), value, STR_CONV_MODE_LEFT_ALIGN, nDigits);
-}
-
-size_t CountDigits(int value)
-{
-    u32 count = 0;
-
-    if (value == 0)
-        return 1;
-
-    while (value > 0)
-    {
-        value /= 10;
-        count++;
-    }
-    return count;
 }
 
 static void SmartShopper_BufferPurchaseTotal(u8 varIdx, TVShow *show)
@@ -3147,7 +3101,7 @@ u8 CheckForPlayersHouseNews(void)
         return PLAYERS_HOUSE_TV_NONE;
 
     // Check if not in player's house (dependent on gender)
-    if (gSaveBlock2Ptr->playerGender == MALE)
+    if (gSaveBlock2Ptr->playerGender == TRAINER_GENDER_MALE)
     {
         if (gSaveBlock1Ptr->location.mapNum != MAP_NUM(MAP_LITTLEROOT_TOWN_BRENDANS_HOUSE_1F))
             return PLAYERS_HOUSE_TV_NONE;
@@ -3172,7 +3126,7 @@ void GetMomOrDadStringForTVMessage(void)
     // If the player is checking the TV in their house it will only refer to their Mom.
     if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_LITTLEROOT_TOWN_BRENDANS_HOUSE_1F))
     {
-        if (gSaveBlock2Ptr->playerGender == MALE)
+        if (gSaveBlock2Ptr->playerGender == TRAINER_GENDER_MALE)
         {
             if (gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_LITTLEROOT_TOWN_BRENDANS_HOUSE_1F))
             {
@@ -3982,107 +3936,113 @@ void SanitizeTVShowLocationsForRuby(TVShow *shows)
 // gSpecialVar_0x8004 here is set from GetRandomActiveShowIdx in EventScript_TryDoTVShow
 void DoTVShow(void)
 {
-    if (gSaveBlock1Ptr->tvShows[gSpecialVar_0x8004].common.active)
+    assertf(gSaveBlock1Ptr->tvShows[gSpecialVar_0x8004].common.active, "Trying to start inactive tv show")
     {
-        switch (gSaveBlock1Ptr->tvShows[gSpecialVar_0x8004].common.kind)
-        {
-        case TVSHOW_FAN_CLUB_LETTER:
-            DoTVShowPokemonFanClubLetter();
-            break;
-        case TVSHOW_RECENT_HAPPENINGS:
-            DoTVShowRecentHappenings();
-            break;
-        case TVSHOW_PKMN_FAN_CLUB_OPINIONS:
-            DoTVShowPokemonFanClubOpinions();
-            break;
-        case TVSHOW_DUMMY:
-            DoTVShowDummiedOut();
-            break;
-        case TVSHOW_MASS_OUTBREAK:
-            DoTVShowPokemonNewsMassOutbreak();
-            break;
-        case TVSHOW_BRAVO_TRAINER_POKEMON_PROFILE:
-            DoTVShowBravoTrainerPokemonProfile();
-            break;
-        case TVSHOW_BRAVO_TRAINER_BATTLE_TOWER_PROFILE:
-            DoTVShowBravoTrainerBattleTower();
-            break;
-        case TVSHOW_POKEMON_TODAY_CAUGHT:
-            DoTVShowPokemonTodaySuccessfulCapture();
-            break;
-        case TVSHOW_SMART_SHOPPER:
-            DoTVShowTodaysSmartShopper();
-            break;
-        case TVSHOW_NAME_RATER_SHOW:
-            DoTVShowTheNameRaterShow();
-            break;
-        case TVSHOW_CONTEST_LIVE_UPDATES:
-            DoTVShowPokemonContestLiveUpdates();
-            break;
-        case TVSHOW_BATTLE_UPDATE:
-            DoTVShowPokemonBattleUpdate();
-            break;
-        case TVSHOW_3_CHEERS_FOR_POKEBLOCKS:
-            DoTVShow3CheersForPokeblocks();
-            break;
-        case TVSHOW_POKEMON_TODAY_FAILED:
-            DoTVShowPokemonTodayFailedCapture();
-            break;
-        case TVSHOW_FISHING_ADVICE:
-            DoTVShowPokemonAngler();
-            break;
-        case TVSHOW_WORLD_OF_MASTERS:
-            DoTVShowTheWorldOfMasters();
-            break;
-        case TVSHOW_TODAYS_RIVAL_TRAINER:
-            DoTVShowTodaysRivalTrainer();
-            break;
-        case TVSHOW_TREND_WATCHER:
-            DoTVShowDewfordTrendWatcherNetwork();
-            break;
-        case TVSHOW_TREASURE_INVESTIGATORS:
-            DoTVShowHoennTreasureInvestigators();
-            break;
-        case TVSHOW_FIND_THAT_GAMER:
-            DoTVShowFindThatGamer();
-            break;
-        case TVSHOW_BREAKING_NEWS:
-            DoTVShowBreakingNewsTV();
-            break;
-        case TVSHOW_SECRET_BASE_VISIT:
-            DoTVShowSecretBaseVisit();
-            break;
-        case TVSHOW_LOTTO_WINNER:
-            DoTVShowPokemonLotteryWinnerFlashReport();
-            break;
-        case TVSHOW_BATTLE_SEMINAR:
-            DoTVShowThePokemonBattleSeminar();
-            break;
-        case TVSHOW_FAN_CLUB_SPECIAL:
-            DoTVShowTrainerFanClubSpecial();
-            break;
-        case TVSHOW_TRAINER_FAN_CLUB:
-            DoTVShowTrainerFanClub();
-            break;
-        case TVSHOW_CUTIES:
-            DoTVShowSpotTheCuties();
-            break;
-        case TVSHOW_FRONTIER:
-            DoTVShowPokemonNewsBattleFrontier();
-            break;
-        case TVSHOW_NUMBER_ONE:
-            DoTVShowWhatsNo1InHoennToday();
-            break;
-        case TVSHOW_SECRET_BASE_SECRETS:
-            DoTVShowSecretBaseSecrets();
-            break;
-        case TVSHOW_SAFARI_FAN_CLUB:
-            DoTVShowSafariFanClub();
-            break;
-        case TVSHOW_LILYCOVE_CONTEST_LADY:
-            DoTVShowLilycoveContestLady();
-            break;
-        }
+        TVShowDone();
+        return;
+    }
+    switch (gSaveBlock1Ptr->tvShows[gSpecialVar_0x8004].common.kind)
+    {
+    case TVSHOW_FAN_CLUB_LETTER:
+        DoTVShowPokemonFanClubLetter();
+        break;
+    case TVSHOW_RECENT_HAPPENINGS:
+        DoTVShowRecentHappenings();
+        break;
+    case TVSHOW_PKMN_FAN_CLUB_OPINIONS:
+        DoTVShowPokemonFanClubOpinions();
+        break;
+    case TVSHOW_DUMMY:
+        DoTVShowDummiedOut();
+        break;
+    case TVSHOW_MASS_OUTBREAK:
+        DoTVShowPokemonNewsMassOutbreak();
+        break;
+    case TVSHOW_BRAVO_TRAINER_POKEMON_PROFILE:
+        DoTVShowBravoTrainerPokemonProfile();
+        break;
+    case TVSHOW_BRAVO_TRAINER_BATTLE_TOWER_PROFILE:
+        DoTVShowBravoTrainerBattleTower();
+        break;
+    case TVSHOW_POKEMON_TODAY_CAUGHT:
+        DoTVShowPokemonTodaySuccessfulCapture();
+        break;
+    case TVSHOW_SMART_SHOPPER:
+        DoTVShowTodaysSmartShopper();
+        break;
+    case TVSHOW_NAME_RATER_SHOW:
+        DoTVShowTheNameRaterShow();
+        break;
+    case TVSHOW_CONTEST_LIVE_UPDATES:
+        DoTVShowPokemonContestLiveUpdates();
+        break;
+    case TVSHOW_BATTLE_UPDATE:
+        DoTVShowPokemonBattleUpdate();
+        break;
+    case TVSHOW_3_CHEERS_FOR_POKEBLOCKS:
+        DoTVShow3CheersForPokeblocks();
+        break;
+    case TVSHOW_POKEMON_TODAY_FAILED:
+        DoTVShowPokemonTodayFailedCapture();
+        break;
+    case TVSHOW_FISHING_ADVICE:
+        DoTVShowPokemonAngler();
+        break;
+    case TVSHOW_WORLD_OF_MASTERS:
+        DoTVShowTheWorldOfMasters();
+        break;
+    case TVSHOW_TODAYS_RIVAL_TRAINER:
+        DoTVShowTodaysRivalTrainer();
+        break;
+    case TVSHOW_TREND_WATCHER:
+        DoTVShowDewfordTrendWatcherNetwork();
+        break;
+    case TVSHOW_TREASURE_INVESTIGATORS:
+        DoTVShowHoennTreasureInvestigators();
+        break;
+    case TVSHOW_FIND_THAT_GAMER:
+        DoTVShowFindThatGamer();
+        break;
+    case TVSHOW_BREAKING_NEWS:
+        DoTVShowBreakingNewsTV();
+        break;
+    case TVSHOW_SECRET_BASE_VISIT:
+        DoTVShowSecretBaseVisit();
+        break;
+    case TVSHOW_LOTTO_WINNER:
+        DoTVShowPokemonLotteryWinnerFlashReport();
+        break;
+    case TVSHOW_BATTLE_SEMINAR:
+        DoTVShowThePokemonBattleSeminar();
+        break;
+    case TVSHOW_FAN_CLUB_SPECIAL:
+        DoTVShowTrainerFanClubSpecial();
+        break;
+    case TVSHOW_TRAINER_FAN_CLUB:
+        DoTVShowTrainerFanClub();
+        break;
+    case TVSHOW_CUTIES:
+        DoTVShowSpotTheCuties();
+        break;
+    case TVSHOW_FRONTIER:
+        DoTVShowPokemonNewsBattleFrontier();
+        break;
+    case TVSHOW_NUMBER_ONE:
+        DoTVShowWhatsNo1InHoennToday();
+        break;
+    case TVSHOW_SECRET_BASE_SECRETS:
+        DoTVShowSecretBaseSecrets();
+        break;
+    case TVSHOW_SAFARI_FAN_CLUB:
+        DoTVShowSafariFanClub();
+        break;
+    case TVSHOW_LILYCOVE_CONTEST_LADY:
+        DoTVShowLilycoveContestLady();
+        break;
+    default:
+        errorf("Trying to start unknown tv show %d", gSaveBlock1Ptr->tvShows[gSpecialVar_0x8004].common.kind);
+        TVShowDone();
+        break;
     }
 }
 
@@ -5409,7 +5369,7 @@ static void DoTVShowDewfordTrendWatcherNetwork(void)
     case TRENDWATCHER_STATE_INTRO:
         CopyEasyChatWord(gStringVar1, show->trendWatcher.words[0]);
         CopyEasyChatWord(gStringVar2, show->trendWatcher.words[1]);
-        if (show->trendWatcher.gender == MALE)
+        if (show->trendWatcher.gender == TRAINER_GENDER_MALE)
             sTVShowState = TRENDWATCHER_STATE_TAUGHT_MALE;
         else
             sTVShowState = TRENDWATCHER_STATE_TAUGHT_FEMALE;
@@ -5424,7 +5384,7 @@ static void DoTVShowDewfordTrendWatcherNetwork(void)
     case TRENDWATCHER_STATE_PHRASE_HOPELESS:
         CopyEasyChatWord(gStringVar1, show->trendWatcher.words[0]);
         CopyEasyChatWord(gStringVar2, show->trendWatcher.words[1]);
-        if (show->trendWatcher.gender == MALE)
+        if (show->trendWatcher.gender == TRAINER_GENDER_MALE)
             sTVShowState = TRENDWATCHER_STATE_BIGGER_MALE;
         else
             sTVShowState = TRENDWATCHER_STATE_BIGGER_FEMALE;
