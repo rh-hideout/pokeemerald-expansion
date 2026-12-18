@@ -15,6 +15,7 @@
 #include "battle_message.h"
 #include "battle_util.h"
 #include "battle_script_commands.h"
+#include "battle_setup.h"
 #include "battle_gfx_sfx_util.h"
 #include "battle_util2.h"
 #include "battle_bg.h"
@@ -58,6 +59,8 @@ enum BattleAction
     B_ACTION_UNK_15,
     B_ACTION_DEBUG = 20,
     B_ACTION_THROW_BALL, // R to throw last used ball
+    B_ACTION_SAFARI_BAIT,
+    B_ACTION_SAFARI_ROCK,
     B_ACTION_NONE = 0xFF
 };
 
@@ -70,7 +73,6 @@ struct ProtectStruct
     u32 noValidMoves:1;
     u32 bounceMove:1;
     u32 stealMove:1;
-    u32 chargingTurn:1;
     u32 fleeType:2; // 0: Normal, 1: FLEE_ITEM, 2: FLEE_ABILITY
     u32 laggingTail:1;
     u32 palaceUnableToUseMove:1;
@@ -88,7 +90,7 @@ struct ProtectStruct
     u32 forcedSwitch:1;
     u32 myceliumMight:1;
     u32 survivedOHKO:1; // Used to keep track of effects that allow focus punch when surviving moves like Fissure
-    u32 padding1:3;
+    u32 padding1:4;
     // End of 32-bit bitfield
     u16 helpingHand:3;
     u16 revengeDoubled:4;
@@ -133,7 +135,8 @@ struct SpecialStatus
     u8 resultMessagePrinted:1;
     u8 critMessagePrinted:1;
     u8 protectMessagePrinted:1;
-    u8 padding:5;
+    u8 ateBerry:1;
+    u8 padding:4;
 
     u8 gemParam:7;
     u8 gemBoost:1;
@@ -157,6 +160,8 @@ struct SideTimer
 {
     u16 reflectTimer;
     u16 lightscreenTimer;
+    u16 reflectTimerTotal;
+    u16 lightscreenTimerTotal;
     u16 mistTimer;
     u16 safeguardTimer;
     u8 spikesAmount:4;
@@ -164,6 +169,7 @@ struct SideTimer
     u8 stickyWebBattlerId;
     u8 stickyWebBattlerSide; // Used for Court Change
     u16 auroraVeilTimer;
+    u16 auroraVeilTimerTotal;
     u16 tailwindTimer;
     u16 luckyChantTimer;
     // Timers below this point are not swapped by Court Change
@@ -185,8 +191,10 @@ struct FieldTimer
     u8 wonderRoomTimer;
     u8 magicRoomTimer;
     u8 trickRoomTimer;
-    u8 terrain;
+    u8 terrain:7;
+    u8 terrainSide:1;
     u8 terrainTimer;
+    u8 terrainTimerTotal;
     u8 gravityTimer;
     u8 fairyLockTimer;
 };
@@ -205,7 +213,7 @@ struct AiPartyMon
 {
     enum Species species;
     enum Item item;
-    enum HoldEffect heldEffect;
+    enum HoldEffect holdEffect;
     enum Ability ability;
     u16 level;
     enum Move moves[MAX_MON_MOVES];
@@ -244,8 +252,8 @@ struct AiLogicData
     uq4_12_t effectiveness[MAX_BATTLERS_COUNT][MAX_BATTLERS_COUNT][MAX_MON_MOVES]; // attacker, target, moveIndex
     u8 moveAccuracy[MAX_BATTLERS_COUNT][MAX_BATTLERS_COUNT][MAX_MON_MOVES]; // attacker, target, moveIndex
     u8 moveLimitations[MAX_BATTLERS_COUNT];
-    enum PartyMon monToSwitchInId[MAX_BATTLERS_COUNT]; // ID of the mon to switch in.
-    enum PartyMon mostSuitableMonId[MAX_BATTLERS_COUNT]; // Stores result of GetMostSuitableMonToSwitchInto, which decides which generic mon the AI would switch into if they decide to switch. This can be overruled by specific mons found in ShouldSwitch; the final resulting mon is stored in AI_monToSwitchIntoId.
+    enum PartySlot monToSwitchInId[MAX_BATTLERS_COUNT]; // ID of the mon to switch in.
+    enum PartySlot mostSuitableMonId[MAX_BATTLERS_COUNT]; // Stores result of GetMostSuitableMonToSwitchInto, which decides which generic mon the AI would switch into if they decide to switch. This can be overruled by specific mons found in ShouldSwitch; the final resulting mon is stored in AI_monToSwitchIntoId.
     enum Move predictedMove[MAX_BATTLERS_COUNT];
     u8 resistBerryAffected[MAX_BATTLERS_COUNT][MAX_BATTLERS_COUNT][MAX_MON_MOVES]; // Tracks whether currently calc'd move is affected by a resist berry into given target
 
@@ -344,8 +352,7 @@ struct BattleResults
     enum Species playerMon2Species;    // 0x26
     enum Species caughtMonSpecies;     // 0x28
     u8 caughtMonNick[POKEMON_NAME_LENGTH + 1];     // 0x2A
-    u8 filler35;           // 0x35
-    u8 catchAttempts[POKEBALL_COUNT];     // 0x36
+    u8 catchAttempts[POKEBALL_COUNT];     // 0x35
 };
 
 struct BattleTv_Side
@@ -485,8 +492,10 @@ struct BattleGimmickData
 
 struct LostItem
 {
-    enum Item originalItem:15;
+    enum Item originalItem;
     u16 stolen:1;
+    u16 restoreAfterBattle:1;
+    u16 wildItemPending:1;
 };
 
 struct BattleVideo {
@@ -497,7 +506,7 @@ struct BattleVideo {
 struct Wish
 {
     u16 counter;
-    enum PartyMon partyId;
+    enum PartySlot partyId;
 };
 
 struct FutureSight
@@ -505,13 +514,13 @@ struct FutureSight
     enum Move move;
     u16 counter:10;
     u16 battlerIndex:3;
-    enum PartyMon partyIndex:3;
+    enum PartySlot partyIndex:3;
 };
 
 struct SleepClause
 {
     enum BattleTrainer trainer:3;
-    enum PartyMon partyIndex:3;
+    enum PartySlot partyIndex:3;
     u8 padding:2;
 };
 
@@ -552,7 +561,7 @@ struct PartyState
 {
     u32 intrepidSwordBoost:1;
     u32 dauntlessShieldBoost:1;
-    u32 ateBerry:1;
+    u32 belchActive:1;
     u32 battleBondBoost:1;
     u32 transformZeroToHero:1;
     u32 supersweetSyrup:1;
@@ -599,8 +608,10 @@ struct BattleStruct
     u32 expShareExpValue;
     u32 expValue;
     u8 weatherDuration;
-    enum PartyMon expGettersOrder[PARTY_SIZE]; // First battlers which were sent out, then via exp-share
-    enum PartyMon expGetterMonId;
+    u8 weatherDurationTotal;
+    u8 weatherSide;
+    enum PartySlot expGettersOrder[PARTY_SIZE]; // First battlers which were sent out, then via exp-share
+    enum PartySlot expGetterMonId;
     u8 expOrderId:3;
     u8 teamGotExpMsgPrinted:1; // The 'Rest of your team got msg' has been printed.
     u8 padding0:4;
@@ -613,12 +624,11 @@ struct BattleStruct
     u8 moneyMultiplierItem:1;
     u8 moneyMultiplierMove:1;
     u8 savedTurnActionNumber;
-    enum PartyMon scriptPartyIdx; // for printing the nickname
-    enum PartyMon battlerPartyIndexes[MAX_BATTLERS_COUNT];
-    enum PartyMon monToSwitchIntoId[MAX_BATTLERS_COUNT];
+    enum PartySlot scriptPartyIdx; // for printing the nickname
+    enum PartySlot battlerPartyIndexes[MAX_BATTLERS_COUNT];
+    enum PartySlot monToSwitchIntoId[MAX_BATTLERS_COUNT];
     u8 battlerPartyOrders[MAX_BATTLERS_COUNT][PARTY_SIZE / 2];
     u8 runTries;
-    u8 caughtMonNick[POKEMON_NAME_LENGTH + 1];
     u8 safariGoNearCounter;
     u8 safariPkblThrowCounter;
     u8 safariEscapeFactor;
@@ -627,7 +637,7 @@ struct BattleStruct
     u8 linkBattleVsSpriteId_S; // The letter "S"
     enum MoveSlot chosenMovePositions[MAX_BATTLERS_COUNT];
     u8 stateIdAfterSelScript[MAX_BATTLERS_COUNT];
-    enum PartyMon prevSelectedPartySlot;
+    enum PartySlot prevSelectedPartySlot;
     u8 stringMoveType;
     u8 palaceFlags; // First 4 bits are "is <= 50% HP and not asleep" for each battler, last 4 bits are selected moves to pass to AI
     u8 recordedActionSet; // related to choosing Pokémon?
@@ -657,11 +667,13 @@ struct BattleStruct
         struct BattleVideo battleVideo;
     } multiBuffer;
     u8 battlerKOAnimsRunning:3;
+    u8 ignoreOrbFailure:1; // Toxic / Flame orb aren't prevented by Safeguard / Flower Veil
+    u8 toxicChainPriority:1; // If Toxic Chain will trigger on target, all other non volatiles will be blocked
     u8 messagePrinted:1; // To prevented repeated attackmessages (Perish Song)
-    u8 unused1:4;
+    u8 padding4:2;
     struct BattleTvMovePoints tvMovePoints;
     struct BattleTv tv;
-    enum PartyMon AI_monToSwitchIntoId[MAX_BATTLERS_COUNT];
+    enum PartySlot AI_monToSwitchIntoId[MAX_BATTLERS_COUNT];
     s8 arenaMindPoints[NUM_BATTLE_SIDES];
     s8 arenaSkillPoints[NUM_BATTLE_SIDES];
     u16 arenaStartHp[NUM_BATTLE_SIDES];
@@ -684,7 +696,8 @@ struct BattleStruct
     const u8 *trainerSlideMsg;
     enum Ability tracedAbility[MAX_BATTLERS_COUNT];
     struct Illusion illusion[MAX_BATTLERS_COUNT];
-    struct LostItem itemLost[MAX_BATTLE_TRAINERS][PARTY_SIZE];  // Pokemon that had items consumed or stolen (two bytes per party member per side)
+    enum BattlerId soulheartBattlerId;
+    struct LostItem itemLost[MAX_BATTLE_TRAINERS][PARTY_SIZE];
     u8 blunderPolicy:1; // should blunder policy activate
     u8 redCardActivated:1;
     u8 snatchedMoveIsUsed:1;
@@ -695,6 +708,7 @@ struct BattleStruct
     u8 throwingPokeBall:1;
     u8 ballSpriteIds[2];    // item gfx, window gfx
     u8 moveInfoSpriteId; // move info, window gfx
+    u8 battleStatusHintSpriteId; // battle status hint, window gfx
     // When using a move which hits multiple opponents which is then bounced by a target, we need to make sure, the move hits both opponents, the one with bounce, and the one without.
     enum Species beatUpSpecies[PARTY_SIZE]; // Species for Gen5+ Beat Up, otherwise party indexes
     u8 beatUpSlot:3;
@@ -702,7 +716,7 @@ struct BattleStruct
     enum DamageCategory dynamicMoveCategory:3;
     enum Item flingItem:14;
     enum FlungItem flungItem:2;
-    enum PartyMon itemPartyIndex[MAX_BATTLERS_COUNT];
+    enum PartySlot itemPartyIndex[MAX_BATTLERS_COUNT];
     enum MoveSlot itemMoveIndex[MAX_BATTLERS_COUNT];
     s32 aiDelayTimer; // Counts number of frames AI takes to choose an action.
     s32 aiDelayFrames; // Number of frames it took to choose an action.
@@ -711,13 +725,14 @@ struct BattleStruct
     u8 speedTieBreaks; // MAX_BATTLERS_COUNT! values.
     u32 stellarBoostFlags[MAX_BATTLE_TRAINERS]; // bitfield
     struct SleepClause monCausingSleepClause[NUM_BATTLE_SIDES]; // Stores which Pokémon on a given side is causing Sleep Clause to be active as the mon's index in the party
-    u8 additionalEffectsCounter:4; // A counter for the additionalEffects applied by the current move in Cmd_setadditionaleffects
-    enum PartyMon pursuitStoredSwitch:4; // Stored id for the Pursuit target's switch
+    u8 additionalEffectsCounter:4; // A counter for the additionalEffects applied by the current move in Move Resolution
+    enum PartySlot pursuitStoredSwitch:4; // Stored id for the Pursuit target's switch
     s32 battlerExpReward;
     enum Species prevTurnSpecies[MAX_BATTLERS_COUNT]; // Stores species the AI has in play at start of turn
-    s16 passiveHpUpdate[MAX_BATTLERS_COUNT]; // non-move damage and healing
-    s16 moveDamage[MAX_BATTLERS_COUNT];
-    u16 innardsOutHpLost[MAX_BATTLERS_COUNT];
+    s32 passiveHpUpdate[MAX_BATTLERS_COUNT]; // non-move damage and healing
+    u32 moveDamage[MAX_BATTLERS_COUNT];
+    u32 innardsOutHpLost[MAX_BATTLERS_COUNT];
+    u32 accumulatedDamage;
     u32 moveResultFlags[MAX_BATTLERS_COUNT];
     u32 savedMoveResultFlags[MAX_BATTLERS_COUNT]; // for Bounced moves
     u8 numSpreadTargets:3;
@@ -741,7 +756,8 @@ struct BattleStruct
     u32 statChangeBattler:3;
     u32 overworldWeatherPresent:1;
     u32 setEffectOnAlly:1;
-    u32 padding5:3;
+    u32 setChargeTurnAdditionalEffects:1;
+    u32 padding5:2;
     enum BattlerId statusedBattler:4; // For Synchronize/Poison Puppeteer
     enum BattlerId statusInflicterBattler:4; // For Synchronize/Poison Puppeteer
     enum MoveEffect synchronizeStatus;
@@ -753,7 +769,6 @@ struct BattleStruct
     u8 intimidateActivated:1;
     u8 allowPartingShot:1;
     u8 adrenalineOrbActivated:1; // prevents looping after an adrenaline stat changed
-    s32 accumulatedDamage;
 };
 
 struct AiBattleData
@@ -1017,7 +1032,7 @@ extern u8 *gBattleAnimBgTileBuffer;
 extern u8 *gBattleAnimBgTilemapBuffer;
 extern u32 gBattleControllerExecFlags;
 extern u8 gBattlersCount;
-extern enum PartyMon gBattlerPartyIndexes[MAX_BATTLERS_COUNT];
+extern enum PartySlot gBattlerPartyIndexes[MAX_BATTLERS_COUNT];
 extern u8 gBattlerPositions[MAX_BATTLERS_COUNT];
 extern u8 gActionsByTurnOrder[MAX_BATTLERS_COUNT];
 extern enum BattlerId gBattlerByTurnOrder[MAX_BATTLERS_COUNT];
@@ -1126,6 +1141,58 @@ enum BattlerPosition GetOppositePosition(enum BattlerPosition position);
 enum BattlerId GetBattlerLeftFoe(enum BattlerId battler);
 enum BattlerId GetBattlerRightFoe(enum BattlerId battler);
 enum BattlerId GetDefaultSelectionTarget(enum BattlerId battler, enum MoveTarget moveTarget);
+bool32 IsHalfTeamMultiBattle(void);
+bool32 IsFullTeamMultiBattle(void);
+
+static inline bool32 HasAnyBattleFlags(u32 flags)
+{
+    return (gBattleTypeFlags & flags) != 0;
+}
+
+static inline bool32 HasAllBattleFlags(u32 flags)
+{
+    return (gBattleTypeFlags & flags) == flags;
+}
+
+static inline bool32 BattleTypeHasAi(void)
+{
+    return HasAnyBattleFlags(BATTLE_TYPE_TRAINER | BATTLE_TYPE_FIRST_BATTLE | BATTLE_TYPE_SAFARI | BATTLE_TYPE_ROAMER | BATTLE_TYPE_INGAME_PARTNER);
+}
+
+static inline bool32 IsWildDoubleBattle(void)
+{
+    return (HasAnyBattleFlags(BATTLE_TYPE_DOUBLE) && !HasAnyBattleFlags(BATTLE_TYPE_LINK | BATTLE_TYPE_TRAINER));
+}
+
+static inline bool32 IsRecordedWildBattle(void)
+{
+    return (HasAnyBattleFlags(BATTLE_TYPE_RECORDED) && !HasAnyBattleFlags(BATTLE_TYPE_TRAINER | BATTLE_TYPE_FRONTIER));
+}
+
+static inline bool32 IsTrainerBattle(void)
+{
+    return HasAnyBattleFlags(BATTLE_TYPE_TRAINER);
+}
+
+static inline bool32 IsMultiBattle(void)
+{
+    return HasAnyBattleFlags(BATTLE_TYPE_MULTI);
+}
+
+static inline bool32 IsMultiVsOneOpponentBattle(void)
+{
+    return (HasAnyBattleFlags(BATTLE_TYPE_INGAME_PARTNER) && TRAINER_BATTLE_PARAM.opponentB == 0xFFFF);
+}
+
+static inline bool32 IsTowerLinkMulti(void)
+{
+    return HasAllBattleFlags(BATTLE_TYPE_TOWER_LINK_MULTI);
+}
+
+static inline bool32 IsLinkMultiBattle(void)
+{
+    return HasAllBattleFlags(BATTLE_TYPE_LINK | BATTLE_TYPE_MULTI);
+}
 
 static inline bool32 IsBattlerAlive(enum BattlerId battler)
 {
@@ -1183,7 +1250,12 @@ static inline bool32 IsBattlerAlly(enum BattlerId battlerAtk, enum BattlerId bat
 
 static inline bool32 IsDoubleBattle(void)
 {
-    return !!(gBattleTypeFlags & BATTLE_TYPE_MORE_THAN_TWO_BATTLERS);
+    return HasAnyBattleFlags(BATTLE_TYPE_DOUBLE | BATTLE_TYPE_MULTI | BATTLE_TYPE_INGAME_PARTNER | BATTLE_TYPE_TWO_OPPONENTS) != 0;
+}
+
+static inline bool32 IsMoveValid(enum Move move)
+{
+    return move != MOVE_NONE && move != MOVE_UNAVAILABLE;
 }
 
 static inline bool32 IsSpreadMove(enum MoveTarget moveTarget)

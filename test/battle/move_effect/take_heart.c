@@ -4,6 +4,7 @@
 ASSUMPTIONS
 {
     ASSUME(GetMoveEffect(MOVE_TAKE_HEART) == EFFECT_TAKE_HEART);
+    ASSUME_STAT_CHANGE(MOVE_TAKE_HEART, spAtk: +1, spDef: +1);
 }
 
 SINGLE_BATTLE_TEST("Take Heart increases Sp. Atk and Sp. Def by one stage")
@@ -14,29 +15,46 @@ SINGLE_BATTLE_TEST("Take Heart increases Sp. Atk and Sp. Def by one stage")
     } WHEN {
         TURN { MOVE(player, MOVE_TAKE_HEART); }
     } SCENE {
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_TAKE_HEART, player);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, player);
+    } THEN {
+        EXPECT_EQ(player->statStages[STAT_SPATK], DEFAULT_STAT_STAGE + 1);
+        EXPECT_EQ(player->statStages[STAT_SPDEF], DEFAULT_STAT_STAGE + 1);
     }
 }
 
-SINGLE_BATTLE_TEST("Take Heart cures the user of all status conditions")
+SINGLE_BATTLE_TEST("Take Heart does not print cure messages for a healthy user")
+{
+    GIVEN {
+        PLAYER(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_WOBBUFFET);
+    } WHEN {
+        TURN { MOVE(player, MOVE_TAKE_HEART); }
+    } SCENE {
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_TAKE_HEART, player);
+        NOT MESSAGE("Wobbuffet was cured of paralysis!");
+        ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, player);
+    } THEN {
+        EXPECT_EQ(player->status1, 0);
+    }
+}
+
+SINGLE_BATTLE_TEST("Take Heart cures status conditions")
 {
     u32 status1;
-    PARAMETRIZE { status1 = STATUS1_SLEEP; }
+
     PARAMETRIZE { status1 = STATUS1_POISON; }
-    PARAMETRIZE { status1 = STATUS1_FREEZE; }
     PARAMETRIZE { status1 = STATUS1_BURN; }
     PARAMETRIZE { status1 = STATUS1_PARALYSIS; }
     PARAMETRIZE { status1 = STATUS1_TOXIC_POISON; }
     PARAMETRIZE { status1 = STATUS1_FROSTBITE; }
+
     GIVEN {
         PLAYER(SPECIES_WOBBUFFET) { Status1(status1); }
         OPPONENT(SPECIES_WOBBUFFET);
     } WHEN {
         switch (status1)
         {
-            case STATUS1_FREEZE:
-                TURN { MOVE(player, MOVE_TAKE_HEART, WITH_RNG(RNG_FROZEN, TRUE)); }
-                break;
             case STATUS1_PARALYSIS:
                 TURN { MOVE(player, MOVE_TAKE_HEART, WITH_RNG(RNG_PARALYSIS, FALSE)); }
                 break;
@@ -44,33 +62,52 @@ SINGLE_BATTLE_TEST("Take Heart cures the user of all status conditions")
                 TURN { MOVE(player, MOVE_TAKE_HEART); }
         }
     } SCENE {
-        if (status1 == STATUS1_SLEEP) {
-            MESSAGE("Wobbuffet is fast asleep.");
-        } else if (status1 == STATUS1_FREEZE) {
-            STATUS_ICON(player, none: TRUE);
-            ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, player);
-        } else {
-            STATUS_ICON(player, none: TRUE);
-            switch (status1)
-            {
-                case STATUS1_POISON:
-                    MESSAGE("Wobbuffet was cured of its poisoning!");
-                    break;
-                case STATUS1_BURN:
-                    MESSAGE("Wobbuffet's burn was cured!");
-                    break;
-                case STATUS1_PARALYSIS:
-                    MESSAGE("Wobbuffet was cured of paralysis!");
-                    break;
-                case STATUS1_TOXIC_POISON:
-                    MESSAGE("Wobbuffet was cured of its poisoning!");
-                    break;
-                case STATUS1_FROSTBITE:
-                    MESSAGE("Wobbuffet's frostbite was cured!");
-                    break;
-            }
+        STATUS_ICON(player, none: TRUE);
+        switch (status1)
+        {
+            case STATUS1_POISON:
+                MESSAGE("Wobbuffet was cured of its poisoning!");
+                break;
+            case STATUS1_BURN:
+                MESSAGE("Wobbuffet's burn was cured!");
+                break;
+            case STATUS1_PARALYSIS:
+                MESSAGE("Wobbuffet was cured of paralysis!");
+                break;
+            case STATUS1_TOXIC_POISON:
+                MESSAGE("Wobbuffet was cured of its poisoning!");
+                break;
+            case STATUS1_FROSTBITE:
+                MESSAGE("Wobbuffet's frostbite was cured!");
+                break;
+        }
+        ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, player);
+    }
+}
+
+SINGLE_BATTLE_TEST("Take Heart cures status even when Sp. Atk and Sp. Def are maximized")
+{
+    GIVEN {
+        ASSUME_STAT_CHANGE(MOVE_CALM_MIND, spAtk: +1, spDef: +1);
+        PLAYER(SPECIES_WOBBUFFET) { Status1(STATUS1_PARALYSIS); }
+        OPPONENT(SPECIES_WOBBUFFET);
+    } WHEN {
+        for (u32 i = 0; i < 6; i++)
+            TURN { MOVE(player, MOVE_CALM_MIND, WITH_RNG(RNG_PARALYSIS, FALSE)); }
+        TURN { MOVE(player, MOVE_TAKE_HEART, WITH_RNG(RNG_PARALYSIS, FALSE)); }
+    } SCENE {
+        for (u32 i = 0; i < 6; i++)
+        {
+            ANIMATION(ANIM_TYPE_MOVE, MOVE_CALM_MIND, player);
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, player);
         }
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_TAKE_HEART, player);
+        STATUS_ICON(player, none: TRUE);
+        NOT ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, player);
+    } THEN {
+        EXPECT_EQ(player->status1, 0);
+        EXPECT_EQ(player->statStages[STAT_SPATK], MAX_STAT_STAGE);
+        EXPECT_EQ(player->statStages[STAT_SPDEF], MAX_STAT_STAGE);
     }
 }
 

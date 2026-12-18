@@ -65,3 +65,26 @@ SINGLE_BATTLE_TEST("Electro Ball considers Speed stat stages, status, held items
         EXPECT_EQ(results[3].damage, results[4].damage);
     }
 }
+
+SINGLE_BATTLE_TEST("Electro Ball has 40 power when the target's effective Speed is zero", s16 damage)
+{
+    u32 speed, turn;
+
+    PARAMETRIZE { speed = 100; } // 40 power
+    PARAMETRIZE { speed = 5; } // 40 power
+
+    GIVEN {
+        ASSUME_STAT_CHANGE(MOVE_SCARY_FACE, speed: -2);
+        PLAYER(SPECIES_WOBBUFFET) { Speed(10); }
+        OPPONENT(SPECIES_WOBBUFFET) { Speed(speed); Status1(STATUS1_PARALYSIS); }
+    } WHEN {
+        for (turn = 0; turn < 3; turn++)
+            TURN { MOVE(player, MOVE_SCARY_FACE); }
+        TURN { MOVE(player, MOVE_ELECTRO_BALL); }
+    } SCENE {
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_ELECTRO_BALL, player);
+        HP_BAR(opponent, captureDamage: &results[i].damage);
+    }FINALLY {
+        EXPECT_EQ(results[0].damage, results[1].damage);
+    }
+}

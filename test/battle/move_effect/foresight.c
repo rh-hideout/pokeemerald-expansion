@@ -4,26 +4,42 @@
 ASSUMPTIONS
 {
     ASSUME(GetMoveEffect(MOVE_FORESIGHT) == EFFECT_FORESIGHT);
+    ASSUME(GetMoveEffect(MOVE_ODOR_SLEUTH) == EFFECT_FORESIGHT);
 }
 
-SINGLE_BATTLE_TEST("Foresight removes Ghost's type immunity to Normal and Fighting types")
+SINGLE_BATTLE_TEST("Foresight and Odor Sleuth removes Ghost's type immunity to Normal and Fighting types")
 {
+    enum Move move;
+
+    PARAMETRIZE { move = MOVE_FORESIGHT; }
+    PARAMETRIZE { move = MOVE_ODOR_SLEUTH; }
+    PARAMETRIZE { move = MOVE_CELEBRATE; }
+
     GIVEN {
         ASSUME(GetMoveType(MOVE_SCRATCH) == TYPE_NORMAL);
         ASSUME(GetMoveType(MOVE_LOW_KICK) == TYPE_FIGHTING);
-        ASSUME(GetSpeciesType(SPECIES_GENGAR, 0) == TYPE_GHOST);
-        PLAYER(SPECIES_WOBBUFFET) { Moves(MOVE_FORESIGHT, MOVE_SCRATCH, MOVE_LOW_KICK); }
-        OPPONENT(SPECIES_GENGAR) { Moves(MOVE_SPLASH); }
+        ASSUME(GetSpeciesType(SPECIES_GENGAR, 0) == TYPE_GHOST || GetSpeciesType(SPECIES_GENGAR, 1) == TYPE_GHOST);
+        PLAYER(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_GENGAR);
     } WHEN {
-        TURN { MOVE(player, MOVE_FORESIGHT); MOVE(opponent, MOVE_SPLASH); }
+        TURN { MOVE(player, move); MOVE(opponent, MOVE_SPLASH); }
         TURN { MOVE(player, MOVE_SCRATCH); MOVE(opponent, MOVE_SPLASH); }
         TURN { MOVE(player, MOVE_LOW_KICK); MOVE(opponent, MOVE_SPLASH); }
     } SCENE {
-        ANIMATION(ANIM_TYPE_MOVE, MOVE_FORESIGHT, player);
-        ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, player);
-        HP_BAR(opponent);
-        ANIMATION(ANIM_TYPE_MOVE, MOVE_LOW_KICK, player);
-        HP_BAR(opponent);
+        ANIMATION(ANIM_TYPE_MOVE, move, player);
+        if (move != MOVE_CELEBRATE)
+        {
+            ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, player);
+            HP_BAR(opponent);
+            ANIMATION(ANIM_TYPE_MOVE, MOVE_LOW_KICK, player);
+            HP_BAR(opponent);
+        } else {
+            NONE_OF {
+                ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, player);
+                ANIMATION(ANIM_TYPE_MOVE, MOVE_LOW_KICK, player);
+                HP_BAR(opponent);
+            }
+        }
     }
 }
 
