@@ -214,6 +214,7 @@ static void InitBtlControllersInternal(void)
     bool32 isMulti = HasAnyBattleFlags(BATTLE_TYPE_MULTI);
     bool32 isInGamePartner = HasAnyBattleFlags(BATTLE_TYPE_INGAME_PARTNER);
     bool32 isAIvsAI = IsAiVsAiBattle();
+    bool32 isTower = HasAnyBattleFlags(BATTLE_TYPE_BATTLE_TOWER);
 
     if (!isLink || isMaster)
         gBattleMainFunc = BeginBattleIntro;
@@ -223,15 +224,15 @@ static void InitBtlControllersInternal(void)
     else
         gBattlersCount = MAX_BATTLERS_COUNT;
 
-    if (HasAnyBattleFlags(BATTLE_TYPE_BATTLE_TOWER)
-        || !isMulti
-        || (TESTING && isMulti)
-        || (!isLink && !isRecorded)
-        || (isLink && !isDouble))
+    if (isTower
+     || !isMulti
+     || (TESTING && isMulti)
+     || (!isLink && !isRecorded)
+     || (isLink && !isDouble))
     {
         bool32 isPlayerPrimary;
         if (isLink)
-            isPlayerPrimary = (isMaster || (isDouble && isMulti));
+            isPlayerPrimary = (isMaster || ((gLocalLinkPlayer.id & BIT_SIDE) == 0));
         else if (!isRecorded)
             isPlayerPrimary = TRUE;
         else if (isDouble)
@@ -249,25 +250,58 @@ static void InitBtlControllersInternal(void)
 
         if (isLink)
         {
-            if (isDouble && isMulti && !isMaster)
-                SetBattlerControllerFunc(GetBattlerPosition(B_BATTLER_0), SetControllerToLinkPartner);
-            else
-                SetBattlerControllerFunc(GetBattlerPosition(B_BATTLER_0), SetControllerToPlayer);
-
-            if (!isDouble || !isMulti || !isMaster)
+            if (isMulti)
             {
-                SetBattlerControllerFunc(GetBattlerPosition(B_BATTLER_1), SetControllerToLinkOpponent);
-                if (isDouble)
+                if (isTower)
                 {
-                    SetBattlerControllerFunc(GetBattlerPosition(B_BATTLER_2), SetControllerToPlayer);
-                    SetBattlerControllerFunc(GetBattlerPosition(B_BATTLER_3), SetControllerToLinkOpponent);
+                    if (isMaster) // Tower link multi host
+                    {
+                        SetBattlerControllerFunc(B_POSITION_PLAYER_LEFT, SetControllerToPlayer);
+                        SetBattlerControllerFunc(B_POSITION_PLAYER_RIGHT, SetControllerToLinkPartner);
+                        SetBattlerControllerFunc(B_POSITION_OPPONENT_LEFT, SetControllerToOpponent);
+                        SetBattlerControllerFunc(B_POSITION_OPPONENT_RIGHT, SetControllerToOpponent);
+                    }
+                    else // Tower link multi second player
+                    {
+                        SetBattlerControllerFunc(B_POSITION_PLAYER_LEFT, SetControllerToLinkPartner);
+                        SetBattlerControllerFunc(B_POSITION_PLAYER_RIGHT, SetControllerToPlayer);
+                        SetBattlerControllerFunc(B_POSITION_OPPONENT_LEFT, SetControllerToOpponent);
+                        SetBattlerControllerFunc(B_POSITION_OPPONENT_RIGHT, SetControllerToOpponent);
+                    }
+                }
+                else
+                {
+                    // Cable club multis. Battler ids are consistent across all players, but positions
+                    // are local, ie all players are on B_SIDE_PLAYER on their device.
+                    switch (gLocalLinkPlayer.id)
+                    {
+                    default: // Host
+                    case 1: // Player in B_POSITION_OPPONENT_LEFT from host's perspective
+                        SetBattlerControllerFunc(B_POSITION_PLAYER_LEFT, SetControllerToPlayer);
+                        SetBattlerControllerFunc(B_POSITION_PLAYER_RIGHT, SetControllerToLinkPartner);
+                        SetBattlerControllerFunc(B_POSITION_OPPONENT_LEFT, SetControllerToLinkOpponent);
+                        SetBattlerControllerFunc(B_POSITION_OPPONENT_RIGHT, SetControllerToLinkOpponent);
+                        break;
+                    case 2: // Host's partner
+                    case 3: // Player in B_POSITION_OPPONENT_RIGHT from host's perspective
+                        SetBattlerControllerFunc(B_POSITION_PLAYER_LEFT, SetControllerToLinkPartner);
+                        SetBattlerControllerFunc(B_POSITION_PLAYER_RIGHT, SetControllerToPlayer);
+                        SetBattlerControllerFunc(B_POSITION_OPPONENT_LEFT, SetControllerToLinkOpponent);
+                        SetBattlerControllerFunc(B_POSITION_OPPONENT_RIGHT, SetControllerToLinkOpponent);
+                        break;
+                    }
                 }
             }
             else
             {
-                SetBattlerControllerFunc(GetBattlerPosition(B_BATTLER_1), SetControllerToOpponent);
-                SetBattlerControllerFunc(GetBattlerPosition(B_BATTLER_2), SetControllerToLinkPartner);
-                SetBattlerControllerFunc(GetBattlerPosition(B_BATTLER_3), SetControllerToOpponent);
+                SetBattlerControllerFunc(B_POSITION_PLAYER_LEFT, SetControllerToPlayer);
+                SetBattlerControllerFunc(B_POSITION_OPPONENT_LEFT, SetControllerToLinkOpponent);
+
+                if (isDouble)
+                {
+                    SetBattlerControllerFunc(B_POSITION_PLAYER_RIGHT, SetControllerToPlayer);
+                    SetBattlerControllerFunc(B_POSITION_OPPONENT_RIGHT, SetControllerToLinkOpponent);
+                }
             }
 
             // Set gBattlerBattleController early for link multis so GetBattlerTrainer can use it
