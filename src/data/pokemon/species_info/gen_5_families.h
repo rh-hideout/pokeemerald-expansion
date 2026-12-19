@@ -14059,8 +14059,8 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
             SHADOW_SIZE_M,                                                          \
             TRACKS_FOOT,                                                            \
             sAnimTable_Following,                                                   \
-            gOverworldPalette_Genesect,                                             \
-            gShinyOverworldPalette_Genesect                                         \
+            gOverworldPalette_##form,                                               \
+            gShinyOverworldPalette_##form                                           \
         )                                                                           \
         .levelUpLearnset = sGenesectLevelUpLearnset,                                \
         .teachableLearnset = sGenesectTeachableLearnset,                            \
