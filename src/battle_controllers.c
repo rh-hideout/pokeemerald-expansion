@@ -232,7 +232,7 @@ static void InitBtlControllersInternal(void)
     {
         bool32 isPlayerPrimary;
         if (isLink)
-            isPlayerPrimary = (isMaster || ((gLocalLinkPlayer.id & BIT_SIDE) == 0));
+            isPlayerPrimary = (isMaster || isTower || ((gLocalLinkPlayer.id & BIT_SIDE) == 0));
         else if (!isRecorded)
             isPlayerPrimary = TRUE;
         else if (isDouble)
