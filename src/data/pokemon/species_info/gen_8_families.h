@@ -5165,13 +5165,13 @@ const struct SpeciesInfo gSpeciesInfoGen8[] =
         SHADOW(0, 5, SHADOW_SIZE_S)                                                             \
         FOOTPRINT(Alcremie)                                                                     \
         OVERWORLD(                                                                              \
-            sPicTable_AlcremieStrawberry, /*Alcremie ##sweet*/                                  \
+            sPicTable_Alcremie ##sweet,                                                         \
             SIZE_32x32,                                                                         \
             SHADOW_SIZE_M,                                                                      \
             TRACKS_FOOT,                                                                        \
             sAnimTable_Following,                                                               \
-            gOverworldPalette_AlcremieStrawberryVanillaCream, /*Alcremie ##sweet##cream*/       \
-            gShinyOverworldPalette_AlcremieStrawberry /*Alcremie ##sweet*/                      \
+            gOverworldPalette_Alcremie ##sweet##VanillaCream, /*##cream*/                        \
+            gShinyOverworldPalette_Alcremie ##sweet                                             \
         )                                                                                       \
         .levelUpLearnset = sAlcremieLevelUpLearnset,                                            \
         .teachableLearnset = sAlcremieTeachableLearnset,                                        \

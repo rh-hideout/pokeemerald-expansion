@@ -5840,7 +5840,7 @@ static const struct SpriteFrameImage sPicTable_Milcery[] = {
 static const struct SpriteFrameImage sPicTable_AlcremieStrawberry[] = {
     overworld_ascending_frames(gObjectEventPic_AlcremieStrawberry, 4, 4),
 };
-/*static const struct SpriteFrameImage sPicTable_AlcremieBerry[] = {
+static const struct SpriteFrameImage sPicTable_AlcremieBerry[] = {
     overworld_ascending_frames(gObjectEventPic_AlcremieBerry, 4, 4),
 };
 static const struct SpriteFrameImage sPicTable_AlcremieLove[] = {
@@ -5857,7 +5857,7 @@ static const struct SpriteFrameImage sPicTable_AlcremieFlower[] = {
 };
 static const struct SpriteFrameImage sPicTable_AlcremieRibbon[] = {
     overworld_ascending_frames(gObjectEventPic_AlcremieRibbon, 4, 4),
-};*/
+};
 #if P_GIGANTAMAX_FORMS
 /*static const struct SpriteFrameImage sPicTable_AlcremieGmax[] = {
     overworld_ascending_frames(gObjectEventPic_AlcremieGmax, 4, 4),
