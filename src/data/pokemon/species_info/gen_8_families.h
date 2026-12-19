@@ -5134,49 +5134,49 @@ const struct SpeciesInfo gSpeciesInfoGen8[] =
         .abilities = { ABILITY_SWEET_VEIL, ABILITY_NONE, ABILITY_AROMA_VEIL },  \
         .bodyColor = color
 
-#define ALCREMIE_REGULAR_SPECIES_INFO(sweet, cream, color, iconidx)                             \
-    {                                                                                           \
-        ALCREMIE_MISC_INFO(color),                                                              \
-        .speciesName = _("Alcremie"),                                                           \
-        .cryId = CRY_ALCREMIE,                                                                  \
-        .natDexNum = NATIONAL_DEX_ALCREMIE,                                                     \
-        .categoryName = _("Cream"),                                                             \
-        .height = 3,                                                                            \
-        .weight = 5,                                                                            \
-        .description = gAlcremie ##cream##PokedexText,                                          \
-        .pokemonScale = 530,                                                                    \
-        .pokemonOffset = 13,                                                                    \
-        .trainerScale = 256,                                                                    \
-        .trainerOffset = 0,                                                                     \
-        .frontPic = gMonFrontPic_Alcremie ##sweet,                                              \
-        .frontPicSize = MON_COORDS_SIZE(40, 56),                                                \
-        .frontPicYOffset = 7,                                                                   \
-        .frontAnimFrames = sAnims_SingleFramePlaceHolder,                                       \
-        /*.frontAnimId = ANIM_V_SQUISH_AND_BOUNCE,*/                                            \
-        .backPic = gMonBackPic_Alcremie ##sweet,                                                \
-        .backPicSize = MON_COORDS_SIZE(48, 56),                                                 \
-        .backPicYOffset = 9,                                                                    \
-        /*.backAnimId = BACK_ANIM_NONE,*/                                                       \
-        .palette = gMonPalette_Alcremie ##sweet##cream,                                         \
-        .shinyPalette = gMonShinyPalette_Alcremie ##sweet,                                      \
-        .iconSprite = gMonIcon_Alcremie ##cream,                                                \
-        .iconPalIndex = iconidx,                                                                \
-        .pokemonJumpType = PKMN_JUMP_TYPE_SLOW,                                                 \
-        SHADOW(0, 5, SHADOW_SIZE_S)                                                             \
-        FOOTPRINT(Alcremie)                                                                     \
-        OVERWORLD(                                                                              \
-            sPicTable_Alcremie ##sweet,                                                         \
-            SIZE_32x32,                                                                         \
-            SHADOW_SIZE_M,                                                                      \
-            TRACKS_FOOT,                                                                        \
-            sAnimTable_Following,                                                               \
-            gOverworldPalette_Alcremie ##sweet##VanillaCream, /*##cream*/                        \
-            gShinyOverworldPalette_Alcremie ##sweet                                             \
-        )                                                                                       \
-        .levelUpLearnset = sAlcremieLevelUpLearnset,                                            \
-        .teachableLearnset = sAlcremieTeachableLearnset,                                        \
-        .formSpeciesIdTable = sAlcremieFormSpeciesIdTable,                                      \
-        .formChangeTable = sAlcremieFormChangeTable,                                            \
+#define ALCREMIE_REGULAR_SPECIES_INFO(sweet, cream, color, iconidx)  \
+    {                                                                \
+        ALCREMIE_MISC_INFO(color),                                   \
+        .speciesName = _("Alcremie"),                                \
+        .cryId = CRY_ALCREMIE,                                       \
+        .natDexNum = NATIONAL_DEX_ALCREMIE,                          \
+        .categoryName = _("Cream"),                                  \
+        .height = 3,                                                 \
+        .weight = 5,                                                 \
+        .description = gAlcremie ##cream##PokedexText,               \
+        .pokemonScale = 530,                                         \
+        .pokemonOffset = 13,                                         \
+        .trainerScale = 256,                                         \
+        .trainerOffset = 0,                                          \
+        .frontPic = gMonFrontPic_Alcremie ##sweet,                   \
+        .frontPicSize = MON_COORDS_SIZE(40, 56),                     \
+        .frontPicYOffset = 7,                                        \
+        .frontAnimFrames = sAnims_SingleFramePlaceHolder,            \
+        /*.frontAnimId = ANIM_V_SQUISH_AND_BOUNCE,*/                 \
+        .backPic = gMonBackPic_Alcremie ##sweet,                     \
+        .backPicSize = MON_COORDS_SIZE(48, 56),                      \
+        .backPicYOffset = 9,                                         \
+        /*.backAnimId = BACK_ANIM_NONE,*/                            \
+        .palette = gMonPalette_Alcremie ##sweet##cream,              \
+        .shinyPalette = gMonShinyPalette_Alcremie ##sweet,           \
+        .iconSprite = gMonIcon_Alcremie ##cream,                     \
+        .iconPalIndex = iconidx,                                     \
+        .pokemonJumpType = PKMN_JUMP_TYPE_SLOW,                      \
+        SHADOW(0, 5, SHADOW_SIZE_S)                                  \
+        FOOTPRINT(Alcremie)                                          \
+        OVERWORLD(                                                   \
+            sPicTable_Alcremie ##sweet,                              \
+            SIZE_32x32,                                              \
+            SHADOW_SIZE_M,                                           \
+            TRACKS_FOOT,                                             \
+            sAnimTable_Following,                                    \
+            gOverworldPalette_Alcremie ##sweet##cream,               \
+            gShinyOverworldPalette_Alcremie ##sweet                  \
+        )                                                            \
+        .levelUpLearnset = sAlcremieLevelUpLearnset,                 \
+        .teachableLearnset = sAlcremieTeachableLearnset,             \
+        .formSpeciesIdTable = sAlcremieFormSpeciesIdTable,           \
+        .formChangeTable = sAlcremieFormChangeTable,                 \
     }
 
     [SPECIES_ALCREMIE_STRAWBERRY_VANILLA_CREAM] = ALCREMIE_REGULAR_SPECIES_INFO(Strawberry, VanillaCream, BODY_COLOR_WHITE,  0),
