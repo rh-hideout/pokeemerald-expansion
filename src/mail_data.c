@@ -69,7 +69,7 @@ u8 GiveMailToMonByItemId(struct Pokemon *mon, enum Item itemId)
 
             species = GetBoxMonData(&mon->box, MON_DATA_SPECIES);
             personality = GetBoxMonData(&mon->box, MON_DATA_PERSONALITY);
-            gSaveBlock1Ptr->mail[id].species = SpeciesToMailSpecies(species, personality);
+            gSaveBlock1Ptr->mail[id].species = GetIconSpecies(species, personality);
             gSaveBlock1Ptr->mail[id].itemId = itemId;
             SetMonData(mon, MON_DATA_MAIL, &id);
             SetMonData(mon, MON_DATA_HELD_ITEM, heldItem);
@@ -80,32 +80,23 @@ u8 GiveMailToMonByItemId(struct Pokemon *mon, enum Item itemId)
     return MAIL_NONE;
 }
 
-u16 SpeciesToMailSpecies(enum Species species, u32 personality)
+// It's supposed to handle Unown but expansion has its own species system for the unown form so MailSpeciesToSpecies
+// only exist to preserve compatibility with save files using the old system, it could be removed in 2.0
+enum Species MailSpeciesToSpecies(u16 mailSpecies)
 {
-    if (species == SPECIES_UNOWN)
-    {
-        enum Species species = GetUnownLetterByPersonality(personality) + UNOWN_OFFSET;
-        return species;
-    }
-
-    return species;
-}
-
-enum Species MailSpeciesToSpecies(u16 mailSpecies, u16 *buffer)
-{
-    u16 result;
-
     if (mailSpecies >= UNOWN_OFFSET && mailSpecies < UNOWN_OFFSET + NUM_UNOWN_FORMS)
     {
-        result = SPECIES_UNOWN;
-        *buffer = mailSpecies - UNOWN_OFFSET;
+        if (mailSpecies - UNOWN_OFFSET > 0)
+            return (SPECIES_UNOWN_B + mailSpecies - UNOWN_OFFSET);
+        else
+            return SPECIES_UNOWN;
     }
-    else
+    if (mailSpecies < NUM_SPECIES)
     {
-        result = mailSpecies;
+        return mailSpecies;
     }
-
-    return result;
+    errorf("Unkwnon species %d", mailSpecies);
+    return SPECIES_NONE;
 }
 
 u8 GiveMailToMon(struct Pokemon *mon, struct Mail *mail)
