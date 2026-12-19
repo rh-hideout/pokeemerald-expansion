@@ -27,7 +27,8 @@
 #include "constants/trainers.h"
 #include "constants/rgb.h"
 
-#define PALTAG_UNUSED_MUGSHOT 0x100A
+#define PALTAG_UNUSED_MUGSHOT   0x100A
+#define B_MUGSHOT_OFFSET        16      // Additional distance mugshot trainer sprites slide when two trainers are on one side
 
 #define B_TRANS_DMA_FLAGS (1 | ((DMA_SRC_INC | DMA_DEST_FIXED | DMA_REPEAT | DMA_16BIT | DMA_START_HBLANK | DMA_ENABLE) << 16))
 
@@ -2582,20 +2583,21 @@ static void Mugshots_CreateTrainerPics(struct Task *task)
     struct Sprite *opponentSpriteA, *opponentSpriteB=0, *playerSprite, *partnerSprite=0;
 
     enum TrainerPicID trainerAPicId = GetTrainerPicFromId(TRAINER_BATTLE_PARAM.opponentA);
-    enum TrainerPicID trainerBPicId = GetTrainerPicFromId(TRAINER_BATTLE_PARAM.opponentB);
-    enum TrainerPicID partnerPicId = GetTrainerPicFromId(gPartnerTrainerId);
+    enum TrainerPicID playerPicId = PlayerGenderToFrontTrainerPicId(gSaveBlock2Ptr->playerGender);
     struct Coords16 mugshotCoordsA = GetTrainerFrontPicMugshotCoords(trainerAPicId);
+    struct Coords16 mugshotCoordsPlayer = GetTrainerFrontPicMugshotCoords(playerPicId);
     s16 opponentARotationScales = 0;
     s16 opponentBRotationScales = 0;
 
     gReservedSpritePaletteCount = 10;
     if (TRAINER_BATTLE_PARAM.opponentB != TRAINER_NONE && HasAnyBattleFlags(BATTLE_TYPE_TWO_OPPONENTS))
     {
+        enum TrainerPicID trainerBPicId = GetTrainerPicFromId(TRAINER_BATTLE_PARAM.opponentB);
         struct Coords16 mugshotCoordsB = GetTrainerFrontPicMugshotCoords(trainerBPicId);
         task->tOpponentSpriteBId = CreateTrainerSprite(trainerBPicId,
-                                                    mugshotCoordsB.x - 240,
+                                                    mugshotCoordsB.x - 128,
                                                     mugshotCoordsB.y + 42,
-                                                    0, NULL);
+                                                    1, NULL);
         opponentSpriteB = &gSprites[task->tOpponentSpriteBId];
         opponentSpriteB->callback = SpriteCB_MugshotTrainerPicPartner;
         opponentSpriteB->oam.affineMode = ST_OAM_AFFINE_DOUBLE;
@@ -2615,10 +2617,12 @@ static void Mugshots_CreateTrainerPics(struct Task *task)
     gReservedSpritePaletteCount = 12;
     if (gPartnerTrainerId != TRAINER_PARTNER(PARTNER_NONE) && HasAnyBattleFlags(BATTLE_TYPE_INGAME_PARTNER))
     {
+        enum TrainerPicID partnerPicId = GetTrainerPicFromId(gPartnerTrainerId);
+        struct Coords16 mugshotCoordsPartner = GetTrainerFrontPicMugshotCoords(partnerPicId);
         task->tPartnerSpriteId = CreateTrainerSprite(partnerPicId,
-                                                DISPLAY_WIDTH + 240,
-                                                106,
-                                                0, NULL);
+                                                DISPLAY_WIDTH - mugshotCoordsPartner.x + 128,
+                                                mugshotCoordsPartner.y + 106,
+                                                1, NULL);
         partnerSprite = &gSprites[task->tPartnerSpriteId];
         partnerSprite->callback = SpriteCB_MugshotTrainerPicPartner;
         partnerSprite->oam.affineMode = ST_OAM_AFFINE_DOUBLE;
@@ -2629,9 +2633,9 @@ static void Mugshots_CreateTrainerPics(struct Task *task)
         SetOamMatrixRotationScaling(partnerSprite->oam.matrixNum, -512, 512, 0);
     }
 
-    task->tPlayerSpriteId = CreateTrainerSprite(PlayerGenderToFrontTrainerPicId(gSaveBlock2Ptr->playerGender),
-                                                DISPLAY_WIDTH + 32,
-                                                106,
+    task->tPlayerSpriteId = CreateTrainerSprite(playerPicId,
+                                                DISPLAY_WIDTH - mugshotCoordsPlayer.x + 32,
+                                                mugshotCoordsPlayer.y + 106,
                                                 0, NULL);
 
     opponentSpriteA = &gSprites[task->tOpponentSpriteAId];
@@ -2695,11 +2699,13 @@ static bool8 MugshotTrainerPic_Init(struct Sprite *sprite)
 static bool8 MugshotTrainerPic_Slide(struct Sprite *sprite)
 {
     sprite->x += sprite->sSlideSpeed;
+    bool32 partner = (gPartnerTrainerId != TRAINER_NONE && gPartnerTrainerId != TRAINER_PARTNER(TRAINER_NONE));
+    bool32 oppB = (TRAINER_BATTLE_PARAM.opponentB != TRAINER_NONE && TRAINER_BATTLE_PARAM.opponentB != 0xFFFF);
 
     // Advance state when pic passes ~40% of screen
-    if (sprite->sSlideDir && sprite->x < DISPLAY_WIDTH - 107)
+    if (sprite->sSlideDir && sprite->x < (DISPLAY_WIDTH - (107 + (partner ? B_MUGSHOT_OFFSET : 0))))
         sprite->sState++;
-    else if (!sprite->sSlideDir && sprite->x > 103)
+    else if (!sprite->sSlideDir && sprite->x > (107 + (oppB ? B_MUGSHOT_OFFSET : 0)))
         sprite->sState++;
     return FALSE;
 }
@@ -2709,9 +2715,9 @@ static bool8 MugshotTrainerPic_SlidePartner(struct Sprite *sprite)
     sprite->x += sprite->sSlideSpeed;
 
     // Advance state when pic passes ~40% of screen
-    if (sprite->sSlideDir && sprite->x < DISPLAY_WIDTH - 60)
+    if (sprite->sSlideDir && sprite->x < (DISPLAY_WIDTH - (60 + B_MUGSHOT_OFFSET)))
         sprite->sState++;
-    else if (!sprite->sSlideDir && sprite->x > 60)
+    else if (!sprite->sSlideDir && sprite->x > (60 + B_MUGSHOT_OFFSET))
         sprite->sState++;
     return FALSE;
 }
