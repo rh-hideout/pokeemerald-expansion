@@ -72,34 +72,34 @@ SINGLE_BATTLE_TEST("Micle Berry raises the holder's accuracy by 1.2")
 SINGLE_BATTLE_TEST("Micle Berry increases the accuracy of the next used move across turns")
 {
     GIVEN {
-        ASSUME(GetMoveAccuracy(MOVE_HYPER_BEAM) == 90);
+        ASSUME(GetMoveAccuracy(MOVE_SONIC_BOOM) == 90);
         PASSES_RANDOMLY(100, 100, RNG_ACCURACY);
         PLAYER(SPECIES_WOBBUFFET) { MaxHP(100); HP(26); Item(ITEM_MICLE_BERRY); }
         OPPONENT(SPECIES_WOBBUFFET);
     } WHEN {
         TURN { MOVE(opponent, MOVE_SCRATCH); }
-        TURN { MOVE(player, MOVE_HYPER_BEAM); }
+        TURN { MOVE(player, MOVE_SONIC_BOOM); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponent);
         ITEM_POPUP(player, ITEM_MICLE_BERRY);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_BERRY, player);
-        ANIMATION(ANIM_TYPE_MOVE, MOVE_HYPER_BEAM, player);
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_SONIC_BOOM, player);
     }
 }
 
 SINGLE_BATTLE_TEST("Micle Berry increases the accuracy of the next used move the same turn the berry was triggered")
 {
     GIVEN {
-        ASSUME(GetMoveAccuracy(MOVE_HYPER_BEAM) == 90);
+        ASSUME(GetMoveAccuracy(MOVE_SONIC_BOOM) == 90);
         PASSES_RANDOMLY(100, 100, RNG_ACCURACY);
         PLAYER(SPECIES_WOBBUFFET) { MaxHP(100); HP(26); Item(ITEM_MICLE_BERRY); }
         OPPONENT(SPECIES_WOBBUFFET);
     } WHEN {
-        TURN { MOVE(opponent, MOVE_SCRATCH); MOVE(player, MOVE_HYPER_BEAM); }
+        TURN { MOVE(opponent, MOVE_SCRATCH); MOVE(player, MOVE_SONIC_BOOM); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponent);
         ITEM_POPUP(player, ITEM_MICLE_BERRY);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_BERRY, player);
-        ANIMATION(ANIM_TYPE_MOVE, MOVE_HYPER_BEAM, player);
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_SONIC_BOOM, player);
     }
 }
