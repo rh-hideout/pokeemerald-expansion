@@ -247,6 +247,11 @@ static void InitBtlControllersInternal(void)
             gBattlerPositions[B_BATTLER_2] = isPlayerPrimary ? B_POSITION_PLAYER_RIGHT : B_POSITION_OPPONENT_RIGHT;
             gBattlerPositions[B_BATTLER_3] = isPlayerPrimary ? B_POSITION_OPPONENT_RIGHT : B_POSITION_PLAYER_RIGHT;
         }
+        else
+        {
+            gBattlerPositions[B_BATTLER_2] = B_POSITION_ABSENT;
+            gBattlerPositions[B_BATTLER_3] = B_POSITION_ABSENT;
+        }
 
         if (isLink)
         {
