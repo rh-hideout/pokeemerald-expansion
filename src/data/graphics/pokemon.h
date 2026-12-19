@@ -19497,6 +19497,18 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
 #if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
     const u16 gOverworldPalette_Genesect[] = INCGFX_U16("graphics/pokemon/genesect/overworld_normal.pal", ".gbapal");
     const u16 gShinyOverworldPalette_Genesect[] = INCGFX_U16("graphics/pokemon/genesect/overworld_shiny.pal", ".gbapal");
+
+    const u16 gOverworldPalette_GenesectDouseDrive[] = INCGFX_U16("graphics/pokemon/genesect/douse_drive/overworld_normal.pal", ".gbapal");
+    const u16 gShinyOverworldPalette_GenesectDouseDrive[] = INCGFX_U16("graphics/pokemon/genesect/douse_drive/overworld_shiny.pal", ".gbapal");
+
+    const u16 gOverworldPalette_GenesectShockDrive[] = INCGFX_U16("graphics/pokemon/genesect/shock_drive/overworld_normal.pal", ".gbapal");
+    const u16 gShinyOverworldPalette_GenesectShockDrive[] = INCGFX_U16("graphics/pokemon/genesect/shock_drive/overworld_shiny.pal", ".gbapal");
+
+    const u16 gOverworldPalette_GenesectBurnDrive[] = INCGFX_U16("graphics/pokemon/genesect/burn_drive/overworld_normal.pal", ".gbapal");
+    const u16 gShinyOverworldPalette_GenesectBurnDrive[] = INCGFX_U16("graphics/pokemon/genesect/burn_drive/overworld_shiny.pal", ".gbapal");
+
+    const u16 gOverworldPalette_GenesectChillDrive[] = INCGFX_U16("graphics/pokemon/genesect/chill_drive/overworld_normal.pal", ".gbapal");
+    const u16 gShinyOverworldPalette_GenesectChillDrive[] = INCGFX_U16("graphics/pokemon/genesect/chill_drive/overworld_shiny.pal", ".gbapal");
 #endif //OW_PKMN_OBJECTS_SHARE_PALETTES
 #endif //OW_POKEMON_OBJECT_EVENTS
 
