@@ -188,7 +188,6 @@ EWRAM_DATA u16 gLastUsedMoveType[MAX_BATTLERS_COUNT] = {0};
 EWRAM_DATA u16 gLastResultingMoves[MAX_BATTLERS_COUNT] = {0};
 EWRAM_DATA u16 gLockedMoves[MAX_BATTLERS_COUNT] = {0};
 EWRAM_DATA u16 gLastUsedMove = 0;
-EWRAM_DATA u8 gLastHitBy[MAX_BATTLERS_COUNT] = {0};
 EWRAM_DATA u32 gHitMarker = 0;
 EWRAM_DATA u8 gBideTarget[MAX_BATTLERS_COUNT] = {0};
 EWRAM_DATA u32 gSideStatuses[NUM_BATTLE_SIDES] = {0};
@@ -2783,7 +2782,6 @@ static void BattleStartClearSetData(void)
         gLastHitByType[i] = 0;
         gLastUsedMoveType[i] = 0;
         gLastResultingMoves[i] = MOVE_NONE;
-        gLastHitBy[i] = 0xFF;
         gLockedMoves[i] = MOVE_NONE;
         gLastPrintedMoves[i] = MOVE_NONE;
         gSelectionBattleScripts[i] = NULL;
@@ -2921,7 +2919,6 @@ static void ClearSetDataOnLeave(enum BattlerId battlerLeavingField)
     gLastUsedMoveType[battlerLeavingField] = 0;
     gLastResultingMoves[battlerLeavingField] = MOVE_NONE;
     gLastPrintedMoves[battlerLeavingField] = MOVE_NONE;
-    gLastHitBy[battlerLeavingField] = 0xFF;
 
     for (u32 side = 0; side < NUM_BATTLE_SIDES; side++)
     {
@@ -4149,7 +4146,7 @@ static void HandleTurnActionSelectionState(void)
                             {
                                 gBattleStruct->baseMoves[battler] = GetBattlerChosenMove(battler);
                             }
-                            
+
                             gBattleCommunication[battler]++;
 
                             if (gTestRunnerEnabled)
