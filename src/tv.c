@@ -181,8 +181,8 @@ static const u8 sText_SoSo[] = _("So-so");
 static const u8 sText_Bad[] = _("Bad");
 static const u8 sText_TheWorst[] = _("The worst");
 
-static const u8 sText_Slots[] = _("SLOTS");
-static const u8 sText_Roulette[] = _("ROULETTE");
+static const u8 sText_Slots[] = _("[Slots]");
+static const u8 sText_Roulette[] = _("[Roulette]");
 static const u8 sText_Jackpot[] = _("jackpot");
 
 static const u16 sNumberOneVarsAndThresholds[][2] = {
@@ -2560,21 +2560,6 @@ void ConvertIntToDecimalString(u8 varIdx, int value)
     ConvertIntToDecimalStringN(GetStringVar(varIdx), value, STR_CONV_MODE_LEFT_ALIGN, nDigits);
 }
 
-size_t CountDigits(int value)
-{
-    u32 count = 0;
-
-    if (value == 0)
-        return 1;
-
-    while (value > 0)
-    {
-        value /= 10;
-        count++;
-    }
-    return count;
-}
-
 static void SmartShopper_BufferPurchaseTotal(u8 varIdx, TVShow *show)
 {
     u8 i;
@@ -3116,7 +3101,7 @@ u8 CheckForPlayersHouseNews(void)
         return PLAYERS_HOUSE_TV_NONE;
 
     // Check if not in player's house (dependent on gender)
-    if (gSaveBlock2Ptr->playerGender == MALE)
+    if (gSaveBlock2Ptr->playerGender == TRAINER_GENDER_MALE)
     {
         if (gSaveBlock1Ptr->location.mapNum != MAP_NUM(MAP_LITTLEROOT_TOWN_BRENDANS_HOUSE_1F))
             return PLAYERS_HOUSE_TV_NONE;
@@ -3141,7 +3126,7 @@ void GetMomOrDadStringForTVMessage(void)
     // If the player is checking the TV in their house it will only refer to their Mom.
     if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_LITTLEROOT_TOWN_BRENDANS_HOUSE_1F))
     {
-        if (gSaveBlock2Ptr->playerGender == MALE)
+        if (gSaveBlock2Ptr->playerGender == TRAINER_GENDER_MALE)
         {
             if (gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_LITTLEROOT_TOWN_BRENDANS_HOUSE_1F))
             {
@@ -5384,7 +5369,7 @@ static void DoTVShowDewfordTrendWatcherNetwork(void)
     case TRENDWATCHER_STATE_INTRO:
         CopyEasyChatWord(gStringVar1, show->trendWatcher.words[0]);
         CopyEasyChatWord(gStringVar2, show->trendWatcher.words[1]);
-        if (show->trendWatcher.gender == MALE)
+        if (show->trendWatcher.gender == TRAINER_GENDER_MALE)
             sTVShowState = TRENDWATCHER_STATE_TAUGHT_MALE;
         else
             sTVShowState = TRENDWATCHER_STATE_TAUGHT_FEMALE;
@@ -5399,7 +5384,7 @@ static void DoTVShowDewfordTrendWatcherNetwork(void)
     case TRENDWATCHER_STATE_PHRASE_HOPELESS:
         CopyEasyChatWord(gStringVar1, show->trendWatcher.words[0]);
         CopyEasyChatWord(gStringVar2, show->trendWatcher.words[1]);
-        if (show->trendWatcher.gender == MALE)
+        if (show->trendWatcher.gender == TRAINER_GENDER_MALE)
             sTVShowState = TRENDWATCHER_STATE_BIGGER_MALE;
         else
             sTVShowState = TRENDWATCHER_STATE_BIGGER_FEMALE;

@@ -69,15 +69,15 @@ SINGLE_BATTLE_TEST("Rest fails if the user is protected by Shields Down")
 SINGLE_BATTLE_TEST("Rest fails if the user is protected by Electric/Misty Terrain")
 {
     enum Move move;
+
     PARAMETRIZE { move = MOVE_ELECTRIC_TERRAIN; }
     PARAMETRIZE { move = MOVE_MISTY_TERRAIN; }
+
     GIVEN {
         ASSUME(GetMoveEffect(move) == EFFECT_TERRAIN);
-
         ASSUME(GetMoveTerrainType(MOVE_ELECTRIC_TERRAIN) == B_TERRAIN_ELECTRIC);
         ASSUME(GetMoveTerrainType(MOVE_MISTY_TERRAIN) == B_TERRAIN_MISTY);
-
-        ASSUME(GetSpeciesType(SPECIES_WYNAUT, 0) != TYPE_FLYING && GetSpeciesType(SPECIES_WYNAUT, 1) != TYPE_FLYING);
+        ASSUME(!IsSpeciesOfType(SPECIES_WYNAUT, TYPE_FLYING));
         PLAYER(SPECIES_WYNAUT) { HP(1); }
         OPPONENT(SPECIES_WOBBUFFET);
     } WHEN {
@@ -138,7 +138,7 @@ SINGLE_BATTLE_TEST("Rest doesn't fail if the user is protected by Safeguard")
 DOUBLE_BATTLE_TEST("Rest doesn't fail if the user is protected by Flower Veil")
 {
     GIVEN {
-        ASSUME(GetSpeciesType(SPECIES_CHIKORITA, 0) == TYPE_GRASS || GetSpeciesType(SPECIES_CHIKORITA, 1) == TYPE_GRASS);
+        ASSUME(IsSpeciesOfType(SPECIES_CHIKORITA, TYPE_GRASS));
         PLAYER(SPECIES_CHIKORITA) { HP(1); }
         PLAYER(SPECIES_FLORGES) { Ability(ABILITY_FLOWER_VEIL); }
         OPPONENT(SPECIES_WOBBUFFET);
@@ -149,6 +149,21 @@ DOUBLE_BATTLE_TEST("Rest doesn't fail if the user is protected by Flower Veil")
         ANIMATION(ANIM_TYPE_MOVE, MOVE_REST, playerLeft);
     } THEN {
         EXPECT(playerLeft->status1 & STATUS1_SLEEP);
+    }
+}
+
+SINGLE_BATTLE_TEST("Rest fails for healthy Shedinja at 1 HP without putting it to sleep")
+{
+    GIVEN {
+        PLAYER(SPECIES_SHEDINJA) { Ability(ABILITY_WONDER_GUARD); }
+        OPPONENT(SPECIES_WOBBUFFET);
+    } WHEN {
+        TURN { MOVE(player, MOVE_REST); }
+    } SCENE {
+        NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_REST, player);
+    } THEN {
+        EXPECT_EQ(player->hp, 1);
+        EXPECT_EQ(player->status1, 0);
     }
 }
 

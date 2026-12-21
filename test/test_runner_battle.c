@@ -737,6 +737,19 @@ static u32 BattleTest_RandomUniform(enum RandomTag tag, u32 lo, u32 hi, bool32 (
     if (IsTieBreakTag(tag))
         SanitizeTieCounts();
 
+    if (tag == RNG_ACCURACY && turn)
+    {
+        switch (turn->hit)
+        {
+            case 2:
+                return 100;
+            case 1:
+                return 0;
+            default:
+                break;
+        }
+    }
+
     //trials
     switch (tag)
     {

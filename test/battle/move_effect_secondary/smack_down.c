@@ -4,6 +4,7 @@
 ASSUMPTIONS
 {
     ASSUME(GetMoveEffect(MOVE_SMACK_DOWN) == EFFECT_SMACK_DOWN);
+    ASSUME(MoveHasAdditionalEffect(MOVE_SMACK_DOWN, MOVE_EFFECT_SMACK_DOWN));
 }
 
 SINGLE_BATTLE_TEST("Smack Down doesn't affect pokemon behind Substitute")
@@ -31,6 +32,7 @@ SINGLE_BATTLE_TEST("Thousand Arrows does not ground mons behind substitutes")
 {
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_THOUSAND_ARROWS) == EFFECT_SMACK_DOWN);
+        ASSUME(MoveHasAdditionalEffect(MOVE_THOUSAND_ARROWS, MOVE_EFFECT_SMACK_DOWN));
         PLAYER(SPECIES_WOBBUFFET);
         OPPONENT(SPECIES_SKARMORY);
     } WHEN {
@@ -105,7 +107,7 @@ SINGLE_BATTLE_TEST("Smack Down hits airborne pokemon and grounds them")
 {
     GIVEN {
         ASSUME(IsSpeciesOfType(SPECIES_PIDGEY, TYPE_FLYING));
-        ASSUME(GetMoveEffect(MOVE_FLY) == EFFECT_SEMI_INVULNERABLE);
+        ASSUME(IsTwoTurnSemiInvulnerableMove(MOVE_FLY));
         ASSUME(GetTwoTurnMoveSemiInvulnerability(MOVE_FLY) == STATE_ON_AIR);
         PLAYER(SPECIES_WOBBUFFET);
         OPPONENT(SPECIES_PIDGEY);

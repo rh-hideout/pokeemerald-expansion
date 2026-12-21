@@ -518,7 +518,6 @@ struct BattlerState
     u32 storedHealingWish:1;
     u32 storedLunarDance:1;
     u32 zMoveHealReplacement:1;
-    u32 usedEjectItem:1;
     u32 sleepClauseEffectExempt:1; // Stores whether effect should be exempt from triggering Sleep Clause (Effect Spore)
     u32 usedMicleBerry:1;
     u32 pursuitTarget:1;
@@ -535,8 +534,8 @@ struct BattlerState
     u16 notOnField:1;
     u16 originalBattlerPartyId:4;
     u16 isFirstTurn:2; // Starts at 2 on switch in and counts down during end turn
+    u32 substituteBlocked:1;
     u16 toxicChainActivates:1;
-    u16 substituteBlocked:1;
     u16 padding:6;
     // End of Word
 };
@@ -655,9 +654,8 @@ struct BattleStruct
     } multiBuffer;
     u8 battlerKOAnimsRunning:3;
     u8 ignoreOrbFailure:1; // Toxic / Flame orb aren't prevented by Safeguard / Flower Veil
-    u8 toxicChainPriority:1; // If Toxic Chain will trigger on target, all other non volatiles will be blocked
     u8 messagePrinted:1; // To prevented repeated attackmessages (Perish Song)
-    u8 padding4:2;
+    u8 padding4:3;
     struct BattleTvMovePoints tvMovePoints;
     struct BattleTv tv;
     enum PartySlot AI_monToSwitchIntoId[MAX_BATTLERS_COUNT];
@@ -1057,8 +1055,6 @@ extern u16 gLastUsedMoveType[MAX_BATTLERS_COUNT];
 extern u16 gLastResultingMoves[MAX_BATTLERS_COUNT];
 extern u16 gLockedMoves[MAX_BATTLERS_COUNT];
 extern u16 gLastUsedMove;
-extern u8 gLastHitBy[MAX_BATTLERS_COUNT];
-extern u16 gChosenMoveByBattler[MAX_BATTLERS_COUNT];
 extern u32 gHitMarker;
 extern u8 gBideTarget[MAX_BATTLERS_COUNT];
 extern u32 gSideStatuses[NUM_BATTLE_SIDES];

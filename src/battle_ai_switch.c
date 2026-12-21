@@ -676,8 +676,6 @@ static bool32 FindMonThatAbsorbsOpponentsMove(struct SwitchAiContext *switchCont
 // Ideally this is replaced with predicted moves being factored into switchin 1v1 calcs instead, and this can be seen as a "free" switch there; future work :)
 static bool32 ShouldSwitchIfOpponentChargingOrInvulnerable(struct SwitchAiContext *switchContext)
 {
-    enum BattleMoveEffects effect = GetMoveEffect(switchContext->incomingMove);
-
     if (IsDoubleBattle() || !IsAiFlagOnBattler(switchContext->battler, AI_FLAG_SMART_SWITCHING))
         return FALSE;
 
@@ -685,7 +683,7 @@ static bool32 ShouldSwitchIfOpponentChargingOrInvulnerable(struct SwitchAiContex
     // First turn of Fly/Dive/Bounce/Sky Drop: move is selected this turn but user is not yet semi-invulnerable.
     // Opponent is already semi-invulnerable.
     if (!(IsTwoTurnNotSemiInvulnerableMove(switchContext->opposingBattler, switchContext->incomingMove)
-        || ((effect == EFFECT_SEMI_INVULNERABLE || effect == EFFECT_SKY_DROP) && !IsSemiInvulnerable(switchContext->opposingBattler, CHECK_ALL))
+        || (IsTwoTurnSemiInvulnerableMove(switchContext->incomingMove) && !IsSemiInvulnerable(switchContext->opposingBattler, CHECK_ALL))
         || IsSemiInvulnerable(switchContext->opposingBattler, CHECK_ALL)))
     {
         return FALSE;
@@ -1322,12 +1320,21 @@ static bool32 CanBattlerConsiderSwitch(enum BattlerId battler)
         return FALSE;
     if (gBattleMons[battler].volatiles.root)
         return FALSE;
-    if (IsAbilityPreventingEscape(battler))
-        return FALSE;
     if (gBattleStruct->battlerState[battler].commanderSpecies)
         return FALSE;
     if (HasAnyBattleFlags(BATTLE_TYPE_ARENA))
         return FALSE;
+
+    enum BattlerId opposingBattler = GetOppositeBattler(battler);
+
+    if (AI_IsAbilityOnSide(opposingBattler, ABILITY_SHADOW_TAG)
+     && (B_SHADOW_TAG_ESCAPE >= GEN_4 && gAiLogicData->abilities[battler] != ABILITY_SHADOW_TAG))
+        return FALSE;
+    if (AI_IsAbilityOnSide(opposingBattler, ABILITY_ARENA_TRAP) && AI_IsBattlerGrounded(battler))
+        return FALSE;
+    if (AI_IsAbilityOnSide(opposingBattler, ABILITY_MAGNET_PULL) && IS_BATTLER_OF_TYPE(battler, TYPE_STEEL))
+        return FALSE;
+
     return TRUE;
 }
 

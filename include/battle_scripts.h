@@ -459,6 +459,8 @@ extern const u8 BattleScript_UnseenFist[];
 extern const u8 BattleScript_TargetProtected[];
 extern const u8 BattleScript_CouldntFullyProtect[];
 extern const u8 BattleScript_TargetAvoidsAttack[];
+extern const u8 BattleScript_BattlerAvoidedAttack_ItemPopup[];
+extern const u8 BattleScript_BattlerAvoidedAttack_AbilityPopUp[];
 extern const u8 BattleScript_BattlerAvoidedAttack[];
 extern const u8 BattleScript_EffBattlerAvoidedAttack[];
 extern const u8 BattleScript_MoveEffectStockpileWoreOff[];

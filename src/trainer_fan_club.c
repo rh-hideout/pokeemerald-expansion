@@ -272,8 +272,8 @@ void Script_BufferFanClubTrainerName(void)
 #endif //FREE_LINK_BATTLE_RECORDS
 }
 
-static const u8 sText_LtSurge[] = _("LT. SURGE");
-static const u8 sText_Koga[] = _("KOGA");
+static const u8 sText_LtSurge[] = _("[Lt. Surge]");
+static const u8 sText_Koga[] = _("[Koga]");
 
 #if FREE_LINK_BATTLE_RECORDS == FALSE
 static void BufferFanClubTrainerName(struct LinkBattleRecords *linkRecords, u8 whichLinkTrainer, u8 whichNPCTrainer)
@@ -288,7 +288,7 @@ static void BufferFanClubTrainerName(struct LinkBattleRecords *linkRecords, u8 w
 #if IS_FRLG
             StringCopy(gStringVar1, gSaveBlock1Ptr->rivalName);
 #else
-            if (gSaveBlock2Ptr->playerGender == MALE)
+            if (gSaveBlock2Ptr->playerGender == TRAINER_GENDER_MALE)
                 StringCopy(gStringVar1, gText_ExpandedPlaceholder_May);
             else
                 StringCopy(gStringVar1, gText_ExpandedPlaceholder_Brendan);
@@ -304,7 +304,7 @@ static void BufferFanClubTrainerName(struct LinkBattleRecords *linkRecords, u8 w
 #if IS_FRLG
                 StringCopy(gStringVar1, gSaveBlock1Ptr->rivalName);
 #else
-            if (gSaveBlock2Ptr->playerGender == MALE)
+            if (gSaveBlock2Ptr->playerGender == TRAINER_GENDER_MALE)
                 StringCopy(gStringVar1, gText_ExpandedPlaceholder_May);
             else
                 StringCopy(gStringVar1, gText_ExpandedPlaceholder_Brendan);

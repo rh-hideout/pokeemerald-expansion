@@ -396,7 +396,6 @@ static void Cmd_tryselfconfusiondmgformchange(void);
 static void Cmd_return(void);
 static void Cmd_end(void);
 static void Cmd_end3(void);
-static void Cmd_setchargingturn(void);
 static void Cmd_call(void);
 static void Cmd_jumpifabilitypresent(void);
 static void Cmd_endselectionscript(void);
@@ -548,7 +547,6 @@ void (*const gBattleScriptingCommandsTable[])(void) =
     [B_SCR_OP_RETURN]                                = Cmd_return,
     [B_SCR_OP_END]                                   = Cmd_end,
     [B_SCR_OP_END3]                                  = Cmd_end3,
-    [B_SCR_OP_SETCHARGINGTURN]                       = Cmd_setchargingturn,
     [B_SCR_OP_CALL]                                  = Cmd_call,
     [B_SCR_OP_JUMPIFABILITYPRESENT]                  = Cmd_jumpifabilitypresent,
     [B_SCR_OP_ENDSELECTIONSCRIPT]                    = Cmd_endselectionscript,
@@ -742,6 +740,7 @@ void (*const gBattleScriptingCommandsTable[])(void) =
     [B_SCR_OP_UNUSED_95]                             = Cmd_dummy,
     [B_SCR_OP_UNUSED_96]                             = Cmd_dummy,
     [B_SCR_OP_UNUSED_97]                             = Cmd_dummy,
+    [B_SCR_OP_UNUSED_98]                             = Cmd_dummy,
 
     [B_SCR_OP_CALLNATIVE]                            = Cmd_callnative,
 };
@@ -880,7 +879,7 @@ static inline bool32 IsBattlerUsingBeakBlast(enum BattlerId battler)
 {
     if (gChosenActionByBattler[battler] != B_ACTION_USE_MOVE)
         return FALSE;
-    if (GetMoveEffect(gChosenMoveByBattler[battler]) != EFFECT_BEAK_BLAST)
+    if (GetMoveEffect(GetBattlerChosenMove(battler)) != EFFECT_BEAK_BLAST)
         return FALSE;
     return !HasBattlerActedThisTurn(battler);
 }
@@ -890,13 +889,6 @@ static void Cmd_attackcanceler(void)
     CMD_ARGS();
     assertf(gBattlerAttacker < MAX_BATTLERS_COUNT, "invalid gBattlerAttacker: %d\nmove: %S", gBattlerAttacker, GetMoveName(gCurrentMove));
     assertf(gBattlerTarget < MAX_BATTLERS_COUNT, "invalid gBattlerTarget: %d\nmove: %S", gBattlerTarget, GetMoveName(gCurrentMove));
-
-    if (gBattleStruct->battlerState[gBattlerAttacker].usedEjectItem)
-    {
-        gBattleStruct->battlerState[gBattlerAttacker].usedEjectItem = FALSE;
-        gCurrentActionFuncId = B_ACTION_TRY_FINISH;
-        return;
-    }
 
     if (gBattleOutcome != 0)
     {
@@ -910,19 +902,6 @@ static void Cmd_attackcanceler(void)
     gBattlescriptCurrInstr = cmd->nextInstr;
 }
 
-static void Cmd_setchargingturn(void)
-{
-    CMD_ARGS();
-
-    if (!gBattleMons[gBattlerAttacker].volatiles.multipleTurns)
-    {
-        gBattleMons[gBattlerAttacker].volatiles.multipleTurns = TRUE;
-        gLockedMoves[gBattlerAttacker] = gCurrentMove;
-        gBattleMons[gBattlerAttacker].volatiles.chargeTurn = TRUE;
-    }
-    gBattlescriptCurrInstr = cmd->nextInstr;
-}
-
 static void Cmd_printattackstring(void)
 {
     CMD_ARGS();
@@ -931,12 +910,16 @@ static void Cmd_printattackstring(void)
         return;
 
     PrepareStringBattle(STRINGID_USEDMOVE, gBattlerAttacker);
-    gBattleCommunication[MSG_DISPLAY] = MSG_DISPLAY_CONTINUE;
-    if (gBattleMoveEffects[GetMoveEffect(gCurrentMove)].twoTurnEffect
-     && !gBattleMons[gBattlerAttacker].volatiles.multipleTurns)
+
+    if (IsTwoTurnMove(gCurrentMove) && !gBattleMons[gBattlerAttacker].volatiles.multipleTurns)
     {
         gBattleCommunication[MSG_DISPLAY] = MSG_DISPLAY_WAIT;
     }
+    else
+    {
+        gBattleCommunication[MSG_DISPLAY] = MSG_DISPLAY_CONTINUE;
+    }
+    
     gBattlescriptCurrInstr = cmd->nextInstr;
 }
 
@@ -1024,6 +1007,7 @@ static void Cmd_attackanimation(void)
         if (!(moveResultFlags & MOVE_RESULT_NO_EFFECT) || moveTarget == TARGET_ALL_BATTLERS)
         {
             BtlController_EmitMoveAnimation(gBattlerAttacker,
+                                            gBattlerTarget,
                                             B_COMM_TO_CONTROLLER,
                                             gCurrentMove,
                                             gBattleScripting.animTurn,
@@ -1406,8 +1390,6 @@ static void Cmd_clearvolatile(void)
     enum BattlerId battler = GetBattlerForBattleScript(cmd->battler);
 
     SetMonVolatile(battler, cmd->_volatile, 0);
-    if (cmd->_volatile == VOLATILE_MULTIPLETURNS)
-        gBattleMons[battler].volatiles.chargeTurn = FALSE;
 
     gBattlescriptCurrInstr = cmd->nextInstr;
 }
@@ -1743,7 +1725,7 @@ static void Cmd_getexp(void)
             else
                 calculatedExp /= 7;
 
-            if (GetConfig(B_TRAINER_EXP_MULTIPLIER) <= GEN_7 && IsTrainerBattle())
+            if (GetConfig(B_TRAINER_EXP_MULTIPLIER) <= GEN_6 && IsTrainerBattle())
                 calculatedExp = (calculatedExp * 150) / 100;
 
             if (GetConfig(B_SPLIT_EXP) < GEN_6)
@@ -1921,7 +1903,7 @@ static void Cmd_getexp(void)
                     }
                     else
                     {
-                        CopyMonLevelAndBaseStatsToBattleMon(battler, &gParties[B_TRAINER_PLAYER][*expMonId], TRUE);
+                        CopyMonLevelAndBaseStatsToBattleMon(battler, &gParties[B_TRAINER_PLAYER][*expMonId]);
                     }
                     if (gBattleMons[battler].volatiles.powerTrick)
                         SWAP(gBattleMons[battler].attack, gBattleMons[battler].defense, temp);
@@ -4678,13 +4660,15 @@ static void Cmd_forcerandomswitch(void)
 {
     CMD_ARGS(const u8 *failInstr);
 
+    enum BattlerId battlerCausedSwitch = gBattleScripting.battler;
+    enum BattlerId battlerForcedToSwitch = gEffectBattler;
     bool32 redCardForcedSwitch = FALSE;
 
     // Red card checks against wild Pokémon. If we have reached here, the player has a mon to switch into
     // Red card swaps attacker with target to get the animation correct, so here we check attacker which is really the target. Thanks GF...
     if (gBattleScripting.switchCase == B_SWITCH_RED_CARD
       && !IsTrainerBattle()
-      && !IsOnPlayerSide(gBattlerAttacker))   // Check opponent's red card activating
+      && !IsOnPlayerSide(battlerCausedSwitch))   // Check opponent's red card activating
     {
         if (!IsWildDoubleBattle())
         {
@@ -4695,7 +4679,7 @@ static void Cmd_forcerandomswitch(void)
         else
         {
             // Wild double battle, wild mon red card activation on player
-            if (IsWholeSideAlive(gBattlerTarget))
+            if (IsWholeSideAlive(battlerForcedToSwitch))
             {
                 // Both player's battlers are alive
                 redCardForcedSwitch = FALSE;
@@ -4714,19 +4698,19 @@ static void Cmd_forcerandomswitch(void)
     // wild double battle when a player Pokémon uses it against its partner
     if ((IsTrainerBattle())
         || (IsWildDoubleBattle()
-            && !IsOnPlayerSide(gBattlerAttacker)
-            && IsOnPlayerSide(gBattlerTarget)
-            && IsWholeSideAlive(gBattlerTarget))
+            && !IsOnPlayerSide(battlerCausedSwitch)
+            && IsOnPlayerSide(battlerForcedToSwitch)
+            && IsWholeSideAlive(battlerForcedToSwitch))
         || (IsWildDoubleBattle()
-            && IsOnPlayerSide(gBattlerAttacker)
-            && IsOnPlayerSide(gBattlerTarget))
+            && IsOnPlayerSide(battlerCausedSwitch)
+            && IsOnPlayerSide(battlerForcedToSwitch))
         || redCardForcedSwitch
        )
     {
         enum PartySlot validMons[PARTY_SIZE];
         s32 validMonsCount = 0;
 
-        enum BattlerId battlerIn1 = gBattlerTarget;
+        enum BattlerId battlerIn1 = battlerForcedToSwitch;
         enum BattlerId battlerIn2 = IsDoubleBattle() ? GetPartnerBattler(battlerIn1) : battlerIn1;
 
         struct Pokemon *party = GetBattlerParty(battlerIn1);
@@ -4751,30 +4735,31 @@ static void Cmd_forcerandomswitch(void)
         {
             for (enum BattlerId battler = 0; battler < gBattlersCount; battler++)
                 gBattleMons[battler].volatiles.tryEjectPack = FALSE; // Disable Eject Pack activations
-            gBattleStruct->battlerPartyIndexes[gBattlerTarget] = gBattlerPartyIndexes[gBattlerTarget];
-            gBattlescriptCurrInstr = BattleScript_RoarSuccessSwitch;
-            gProtectStructs[gBattlerTarget].forcedSwitch = TRUE;
-            gBattleStruct->monToSwitchIntoId[gBattlerTarget] = validMons[RandomUniform(RNG_FORCE_RANDOM_SWITCH, 0, validMonsCount - 1)];
+            gBattleStruct->battlerPartyIndexes[battlerForcedToSwitch] = gBattlerPartyIndexes[battlerForcedToSwitch];
+            gProtectStructs[battlerForcedToSwitch].forcedSwitch = TRUE;
+            gBattleStruct->monToSwitchIntoId[battlerForcedToSwitch] = validMons[RandomUniform(RNG_FORCE_RANDOM_SWITCH, 0, validMonsCount - 1)];
             if (!IsMultiBattle())
-                SwitchPartyOrder(gBattlerTarget);
+                SwitchPartyOrder(battlerForcedToSwitch);
 
             if (HasAllBattleFlags(BATTLE_TYPE_LINK | BATTLE_TYPE_BATTLE_TOWER)
                 || HasAllBattleFlags(BATTLE_TYPE_LINK | BATTLE_TYPE_MULTI)
                 || HasAllBattleFlags(BATTLE_TYPE_RECORDED_LINK | BATTLE_TYPE_BATTLE_TOWER)
                 || HasAllBattleFlags(BATTLE_TYPE_RECORDED_LINK | BATTLE_TYPE_MULTI))
             {
-                SwitchPartyOrderLinkMulti(gBattlerTarget, gBattleStruct->monToSwitchIntoId[gBattlerTarget], PARTY_BATTLE_ORDER_0);
-                SwitchPartyOrderLinkMulti(GetPartnerBattler(gBattlerTarget), gBattleStruct->monToSwitchIntoId[gBattlerTarget], PARTY_BATTLE_ORDER_1);
+                SwitchPartyOrderLinkMulti(battlerForcedToSwitch, gBattleStruct->monToSwitchIntoId[battlerForcedToSwitch], PARTY_BATTLE_ORDER_0);
+                SwitchPartyOrderLinkMulti(GetPartnerBattler(battlerForcedToSwitch), gBattleStruct->monToSwitchIntoId[battlerForcedToSwitch], PARTY_BATTLE_ORDER_1);
             }
 
             if (HasAnyBattleFlags(BATTLE_TYPE_INGAME_PARTNER))
-                SwitchPartyOrderInGameMulti(gBattlerTarget, gBattleStruct->monToSwitchIntoId[gBattlerTarget]);
+                SwitchPartyOrderInGameMulti(battlerForcedToSwitch, gBattleStruct->monToSwitchIntoId[battlerForcedToSwitch]);
+
+            gBattlescriptCurrInstr = BattleScript_RoarSuccessSwitch;
         }
     }
     else
     {
         // In normal wild doubles, Roar will always fail if the user's level is less than the target's.
-        if (gBattleMons[gBattlerAttacker].level >= gBattleMons[gBattlerTarget].level)
+        if (gBattleMons[battlerCausedSwitch].level >= gBattleMons[battlerForcedToSwitch].level)
             gBattlescriptCurrInstr = BattleScript_RoarSuccessEndBattle;
         else
             gBattlescriptCurrInstr = cmd->failInstr;
@@ -4899,19 +4884,18 @@ static void Cmd_updatestatusicon(void)
 
 static void Cmd_setmist(void)
 {
-    CMD_ARGS();
+    CMD_ARGS(const u8 *failInstr);
 
     if (gSideTimers[GetBattlerSide(gBattlerAttacker)].mistTimer)
     {
         AddBattlerMoveResultFlag(gBattlerTarget, MOVE_RESULT_FAILED);
         gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_MIST_FAILED;
+        gBattlescriptCurrInstr = cmd->failInstr;
+        return;
     }
-    else
-    {
-        gSideTimers[GetBattlerSide(gBattlerAttacker)].mistTimer = 5;
-        gSideStatuses[GetBattlerSide(gBattlerAttacker)] |= SIDE_STATUS_MIST;
-        gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_SET_MIST;
-    }
+    gSideTimers[GetBattlerSide(gBattlerAttacker)].mistTimer = 5;
+    gSideStatuses[GetBattlerSide(gBattlerAttacker)] |= SIDE_STATUS_MIST;
+    gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_SET_MIST;
     gBattlescriptCurrInstr = cmd->nextInstr;
 }
 
@@ -4955,7 +4939,7 @@ static void Cmd_transformdataexecution(void)
 static void Cmd_setcalledmove(void)
 {
     CMD_ARGS();
-    gCurrentMove = gBattleStruct->baseMove = gCalledMove;
+    gCurrentMove = gCalledMove;
     ClearDamageCalcResults();
     gBattlescriptCurrInstr = cmd->nextInstr;
 }
@@ -5193,13 +5177,14 @@ static void Cmd_setsemiinvulnerablebit(void)
 {
     CMD_ARGS(bool8 clear);
 
-    if (gBattleMoveEffects[GetMoveEffect(gCurrentMove)].semiInvulnerableEffect == TRUE)
+    enum SemiInvulnerableState state = GetTwoTurnMoveSemiInvulnerability(gCurrentMove);
+
+    if (state != STATE_NONE)
     {
-        u32 semiInvulnerableEffect = GetTwoTurnMoveSemiInvulnerability(gCurrentMove);
         if (cmd->clear)
             gBattleMons[gBattlerAttacker].volatiles.semiInvulnerable = STATE_NONE;
         else
-            gBattleMons[gBattlerAttacker].volatiles.semiInvulnerable = semiInvulnerableEffect;
+            gBattleMons[gBattlerAttacker].volatiles.semiInvulnerable = state;
     }
 
     gBattlescriptCurrInstr = cmd->nextInstr;
@@ -5378,11 +5363,11 @@ bool32 IsSubstituteProtected(enum BattlerId battlerAtk, enum BattlerId battlerDe
         return FALSE;
     else if (MoveIgnoresSubstitute(move))
         return FALSE;
-    else if (GetConfig(B_INFILTRATOR_SUBSTITUTE) < GEN_6)
-        return TRUE;
     else if (GetMoveEffect(move) == EFFECT_TRANSFORM || GetMoveEffect(move) == EFFECT_SKY_DROP)
         return TRUE;
-    else if (IsAbilityAndRecord(battlerAtk, abilityAtk, ABILITY_INFILTRATOR))
+    else if (GetConfig(B_INFILTRATOR_SUBSTITUTE) >= GEN_6 && IsAbilityAndRecord(battlerAtk, abilityAtk, ABILITY_INFILTRATOR))
+        return FALSE;
+    else if (GetConfig(B_STALWART_SUBSTITUTE) >= GEN_CHAMPIONS && IsAbilityAndRecord(battlerAtk, abilityAtk, ABILITY_STALWART))
         return FALSE;
     else
         return TRUE;
@@ -7202,13 +7187,19 @@ void BS_ItemCureStatus(void)
 
 void BS_ItemIncreaseStat(void)
 {
-    NATIVE_ARGS();
+    NATIVE_ARGS(u8 *failInstr);
 
     if (gBattlerPartyIndexes[gBattlerAttacker] != gBattleStruct->itemPartyIndex[gBattlerAttacker])
         gBattlerAttacker = GetPartnerBattler(gBattlerAttacker);
 
+    enum Ability ability = GetBattlerAbility(gBattlerAttacker);
     if (GetItemBattleUsage(gLastUsedItem) == EFFECT_ITEM_INCREASE_STAT)
     {
+        if (CompareStat(gBattlerAttacker, GetItemEffect(gLastUsedItem)[1], MAX_STAT_STAGE, CMP_EQUAL, ability))
+        {
+            gBattlescriptCurrInstr = cmd->failInstr;
+            return;
+        }
         if (GetConfig(B_X_ITEMS_BUFF) >= GEN_7)
             SetStatChange(gBattlerAttacker, GetItemEffect(gLastUsedItem)[1], 2);
         else
@@ -7216,17 +7207,32 @@ void BS_ItemIncreaseStat(void)
     }
     else
     {
-        for (enum Stat i = STAT_ATK; i < NUM_STATS; i++)
-            SetStatChange(gBattlerAttacker, i, 1);
+        bool32 doStatChange = FALSE;
 
-    } // else EFFECT_ITEM_INCREASE_ALL_STATS or EFFECT_ITEM_SET_FOCUS_ENERGY
+        for (enum Stat stat = STAT_ATK; stat < NUM_STATS; stat++)
+        {
+            if (!CompareStat(gBattlerAttacker, stat, MAX_STAT_STAGE, CMP_EQUAL, ability))
+            {
+                doStatChange = TRUE;
+                break;
+            }
+        }
+        if (!doStatChange)
+        {
+            gBattlescriptCurrInstr = cmd->failInstr;
+            return;
+        }
+        for (enum Stat stat = STAT_ATK; stat < NUM_STATS; stat++)
+            SetStatChange(gBattlerAttacker, stat, 1);
+
+    } // else EFFECT_ITEM_INCREASE_ALL_STATS
 
     gBattlescriptCurrInstr = cmd->nextInstr;
 }
 
 void BS_ItemRestorePP(void)
 {
-    NATIVE_ARGS();
+    NATIVE_ARGS(const u8 *failInstr);
     const u8 *effect = GetItemEffect(gLastUsedItem);
     u32 i, pp, maxPP, loopEnd;
     enum BattlerId battler = MAX_BATTLERS_COUNT;
@@ -7258,6 +7264,7 @@ void BS_ItemRestorePP(void)
     }
 
     // Heal PP!
+    bool32 noEffect = TRUE;
     for (; i < loopEnd; i++)
     {
         pp = GetMonData(mon, MON_DATA_PP1 + i);
@@ -7265,6 +7272,7 @@ void BS_ItemRestorePP(void)
         maxPP = CalculatePPWithBonus(moveId, GetMonData(mon, MON_DATA_PP_BONUSES), i);
         if (pp != maxPP)
         {
+            noEffect = FALSE;
             pp += effect[6];
             if (pp > maxPP)
                 pp = maxPP;
@@ -7279,9 +7287,22 @@ void BS_ItemRestorePP(void)
             }
         }
     }
+    if (noEffect)
+    {
+        gBattlescriptCurrInstr = cmd->failInstr;
+        return;
+    }
     gBattleScripting.battler = battler;
     PREPARE_SPECIES_BUFFER(gBattleTextBuff1, GetMonData(mon, MON_DATA_SPECIES));
     PREPARE_MOVE_BUFFER(gBattleTextBuff2, moveId);
+    gBattlescriptCurrInstr = cmd->nextInstr;
+}
+
+void BS_CancelItemUsage(void)
+{
+    NATIVE_ARGS();
+    if (GetConfig(B_SELECT_NO_EFFECT_ITEMS) >= GEN_5)
+        AddBagItem(gLastUsedItem, 1);
     gBattlescriptCurrInstr = cmd->nextInstr;
 }
 
@@ -7498,7 +7519,7 @@ void BS_TryRevivalBlessing(void)
     {
         struct Pokemon *party = GetBattlerParty(gBattlerAttacker);
 
-        u16 hp = GetMonData(&party[gSelectedMonPartyId], MON_DATA_MAX_HP) / 2;
+        u16 hp = max(1, GetMonData(&party[gSelectedMonPartyId], MON_DATA_MAX_HP) / 2);
         BtlController_EmitSetMonData(gBattlerAttacker, B_COMM_TO_CONTROLLER, REQUEST_HP_BATTLE, 1u << gSelectedMonPartyId, sizeof(hp), &hp);
         MarkBattlerForControllerExec(gBattlerAttacker);
         PREPARE_SPECIES_BUFFER(gBattleTextBuff1, GetMonData(&party[gSelectedMonPartyId], MON_DATA_SPECIES));
@@ -8185,6 +8206,10 @@ void BS_ClearStatus(void)
 {
     NATIVE_ARGS(u8 battler);
     enum BattlerId battler = GetBattlerForBattleScript(cmd->battler);
+
+    if (gBattleMons[battler].status1 & STATUS1_SLEEP)
+        TryDeactivateSleepClause(battler, gBattlerPartyIndexes[battler]);
+
     gBattleMons[battler].status1 = 0;
     BtlController_EmitSetMonData(
         battler,
@@ -8216,14 +8241,15 @@ void BS_RestoreMovePp(void)
 
 void BS_PlayMoveAnimation(void)
 {
-    NATIVE_ARGS(u16 move);
+    NATIVE_ARGS(u16 move, u8 animAttacker, u8 animTarget);
 
     enum Move move = cmd->move;
     if (move == MOVE_NONE)
         move = gCurrentMove;
 
     BtlController_EmitMoveAnimation(
-        gBattlerAttacker,
+        GetBattlerForBattleScript(cmd->animAttacker),
+        GetBattlerForBattleScript(cmd->animTarget),
         B_COMM_TO_CONTROLLER,
         move,
         gBattleScripting.animTurn,
@@ -8231,7 +8257,7 @@ void BS_PlayMoveAnimation(void)
         0,
         gBattleMons[gBattlerAttacker].friendship,
         gMultiHitCounter);
-    MarkBattlerForControllerExec(gBattlerAttacker);
+    MarkBattlerForControllerExec(GetBattlerForBattleScript(cmd->animAttacker));
     gBattlescriptCurrInstr = cmd->nextInstr;
 }
 
@@ -8293,76 +8319,6 @@ void BS_JumpIfTargetAlly(void)
         gBattlescriptCurrInstr = cmd->nextInstr;
     else
         gBattlescriptCurrInstr = cmd->jumpInstr;
-}
-
-void BS_TryPsychoShift(void)
-{
-    NATIVE_ARGS(const u8 *failInstr, const u8 *sleepClauseFailInstr);
-    enum Ability attackerAbility = GetBattlerAbility(gBattlerAttacker);
-    enum Ability targetAbility = GetBattlerAbility(gBattlerTarget);
-    enum MoveEffect synchronizeEffect = MOVE_EFFECT_NONE;
-
-    // Psycho shift works
-    if ((gBattleMons[gBattlerAttacker].status1 & STATUS1_POISON)
-     && CanSetNonVolatileStatus(gBattlerAttacker, gBattlerTarget, attackerAbility, targetAbility, MOVE_EFFECT_TOXIC, CHECK_TRIGGER))
-    {
-        gBattleCommunication[MULTISTRING_CHOOSER] = 0;
-        synchronizeEffect = MOVE_EFFECT_POISON;
-    }
-    else if ((gBattleMons[gBattlerAttacker].status1 & STATUS1_TOXIC_POISON)
-          && CanSetNonVolatileStatus(gBattlerAttacker, gBattlerTarget, attackerAbility, targetAbility, MOVE_EFFECT_TOXIC, CHECK_TRIGGER))
-    {
-        gBattleCommunication[MULTISTRING_CHOOSER] = 1;
-        synchronizeEffect = MOVE_EFFECT_TOXIC;
-    }
-    else if ((gBattleMons[gBattlerAttacker].status1 & STATUS1_BURN)
-          && CanSetNonVolatileStatus(gBattlerAttacker, gBattlerTarget, attackerAbility, targetAbility, MOVE_EFFECT_BURN, CHECK_TRIGGER))
-    {
-        gBattleCommunication[MULTISTRING_CHOOSER] = 2;
-        synchronizeEffect = MOVE_EFFECT_BURN;
-    }
-    else if ((gBattleMons[gBattlerAttacker].status1 & STATUS1_PARALYSIS)
-          && CanSetNonVolatileStatus(gBattlerAttacker, gBattlerTarget, attackerAbility, targetAbility, MOVE_EFFECT_PARALYSIS, CHECK_TRIGGER))
-    {
-        gBattleCommunication[MULTISTRING_CHOOSER] = 3;
-        synchronizeEffect = MOVE_EFFECT_PARALYSIS;
-    }
-    else if ((gBattleMons[gBattlerAttacker].status1 & STATUS1_SLEEP)
-          && !IsSleepClauseActiveForSide(GetBattlerSide(gBattlerTarget))
-          && CanSetNonVolatileStatus(gBattlerAttacker, gBattlerTarget, attackerAbility, targetAbility, MOVE_EFFECT_SLEEP, CHECK_TRIGGER))
-    {
-        gBattleCommunication[MULTISTRING_CHOOSER] = 4;
-    }
-    else if ((gBattleMons[gBattlerAttacker].status1 & STATUS1_FROSTBITE)
-          && CanSetNonVolatileStatus(gBattlerAttacker, gBattlerTarget, attackerAbility, targetAbility, MOVE_EFFECT_FREEZE_OR_FROSTBITE, CHECK_TRIGGER))
-    {
-        gBattleCommunication[MULTISTRING_CHOOSER] = 5;
-    }
-    else if (IsSleepClauseActiveForSide(GetBattlerSide(gBattlerTarget)))
-    {
-        gBattlescriptCurrInstr = cmd->sleepClauseFailInstr;
-        return;
-    }
-    else
-    {
-        gBattlescriptCurrInstr = cmd->failInstr;
-        return;
-    }
-    gBattleMons[gBattlerTarget].status1 = gBattleMons[gBattlerAttacker].status1 & STATUS1_ANY;
-    gBattleStruct->statusedBattler = gEffectBattler = gBattlerTarget;
-    gBattleStruct->statusInflicterBattler = gBattlerAttacker;
-
-    BtlController_EmitSetMonData(
-        gBattlerTarget,
-        B_COMM_TO_CONTROLLER,
-        REQUEST_STATUS_BATTLE,
-        0,
-        sizeof(gBattleMons[gBattlerTarget].status1),
-        &gBattleMons[gBattlerTarget].status1);
-    MarkBattlerForControllerExec(gBattlerTarget);
-    TryActivateSleepClause(gBattlerTarget, gBattlerPartyIndexes[gBattlerTarget]);
-    TrySynchronizeActivation(gBattlerAttacker, gBattlerTarget, synchronizeEffect);
-    gBattlescriptCurrInstr = cmd->nextInstr;
 }
 
 void BS_CureStatus(void)
@@ -8851,11 +8807,11 @@ void BS_UpdateDynamax(void)
     gBattlescriptCurrInstr = cmd->nextInstr;
 }
 
-// Goes to the jump instruction if the target is Dynamaxed.
+// Goes to the jump instruction if the effect battler is Dynamaxed. Used by Red Card
 void BS_JumpIfDynamaxed(void)
 {
     NATIVE_ARGS(const u8 *jumpInstr);
-    if ((GetActiveGimmick(gBattlerTarget) == GIMMICK_DYNAMAX))
+    if ((GetActiveGimmick(gEffectBattler) == GIMMICK_DYNAMAX))
         gBattlescriptCurrInstr = cmd->jumpInstr;
     else
         gBattlescriptCurrInstr = cmd->nextInstr;
