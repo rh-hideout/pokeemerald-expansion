@@ -187,7 +187,7 @@ ifeq ($(UNUSED_ERROR),0)
   endif
 endif
 
-ifeq ($(FREE_LABELS_ERROR),0)
+ifeq ($(FREE_LABELS_ERROR),1)
   ifeq ($(GITHUB_REPOSITORY_OWNER),rh-hideout)
     override CFLAGS += -Werror=free-labels
   endif
