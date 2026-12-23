@@ -3324,7 +3324,7 @@ function setBoxMon(address, newNature, IVs, moveSlot, moveName, level, species, 
                      (IVs[5] << 25)
     end
 
---GRINT
+--TODO implement Alex's hidden nature fix
     if (newNature ~= nil) then
         local natureIx = indexOf(nature, newNature)
         if (natureIx == nil) then
