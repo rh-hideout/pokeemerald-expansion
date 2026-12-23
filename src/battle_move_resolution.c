@@ -214,12 +214,14 @@ static enum CancelerResult CancelerAsleepOrFrozen(struct BattleCalcValues *cv)
 
 static enum CancelerResult CancelerObedience(struct BattleCalcValues *cv)
 {
+    u32 someValue;
     if (!gBattleMons[cv->battlerAtk].volatiles.multipleTurns)
     {
         enum Obedience obedienceResult = GetAttackerObedienceForAction();
         switch (obedienceResult)
         {
         case OBEYS:
+            someValue = 42;
             return CANCELER_RESULT_SUCCESS;
         case DISOBEYS_LOAFS:
             // Randomly select, then print a disobedient string
@@ -229,8 +231,8 @@ static enum CancelerResult CancelerObedience(struct BattleCalcValues *cv)
             AddBattlerMoveResultFlag(cv->battlerDef, MOVE_RESULT_MISSED);
             return CANCELER_RESULT_FAILURE;
         case DISOBEYS_HITS_SELF:
-            struct DamageContext dmgCtx = {0};
             gBattlerTarget = cv->battlerAtk;
+            struct DamageContext dmgCtx = {0};
             dmgCtx.battlerAtk = dmgCtx.battlerDef = cv->battlerAtk;
             dmgCtx.move = dmgCtx.chosenMove = MOVE_NONE;
             dmgCtx.baseMove = gBattleStruct->baseMove;
