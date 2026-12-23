@@ -919,7 +919,7 @@ static void Cmd_printattackstring(void)
     {
         gBattleCommunication[MSG_DISPLAY] = MSG_DISPLAY_CONTINUE;
     }
-    
+
     gBattlescriptCurrInstr = cmd->nextInstr;
 }
 
@@ -7456,11 +7456,13 @@ void BS_JumpIfBlockedBySoundproof(void)
 
 void BS_TryWindRiderPower(void)
 {
-    NATIVE_ARGS(u8 battler, const u8 *failInstr);
+    NATIVE_ARGS(const u8 *failInstr);
 
     gBattlescriptCurrInstr = cmd->nextInstr;
-    enum BattlerId battler = GetBattlerForBattleScript(cmd->battler);
+
+    enum BattlerId battler = gBattlersBySpeed[gBattlerOrderIndex];
     enum Ability ability = GetBattlerAbility(battler);
+
     if (IsBattlerAlive(battler) && IsBattlerAlly(battler, gBattlerAttacker))
     {
         switch (ability)
@@ -8523,9 +8525,11 @@ void BS_ActivateItemEffects(void)
 
 void BS_TryRoomService(void)
 {
-    NATIVE_ARGS(u8 battler, const u8 *failInstr);
-    enum BattlerId battler = GetBattlerForBattleScript(cmd->battler);
+    NATIVE_ARGS(const u8 *failInstr);
+
+    enum BattlerId battler = gBattlersBySpeed[gBattlerOrderIndex];
     enum HoldEffect holdEffect = GetBattlerHoldEffect(battler);
+
     if (holdEffect == HOLD_EFFECT_ROOM_SERVICE && ItemBattleEffects(battler, 0, holdEffect, IsOnEffectActivation))
         return;
     gBattlescriptCurrInstr = cmd->failInstr;
