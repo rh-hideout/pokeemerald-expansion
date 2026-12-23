@@ -229,8 +229,8 @@ static enum CancelerResult CancelerObedience(struct BattleCalcValues *cv)
             AddBattlerMoveResultFlag(cv->battlerDef, MOVE_RESULT_MISSED);
             return CANCELER_RESULT_FAILURE;
         case DISOBEYS_HITS_SELF:
-            gBattlerTarget = cv->battlerAtk;
             struct DamageContext dmgCtx = {0};
+            gBattlerTarget = cv->battlerAtk;
             dmgCtx.battlerAtk = dmgCtx.battlerDef = cv->battlerAtk;
             dmgCtx.move = dmgCtx.chosenMove = MOVE_NONE;
             dmgCtx.baseMove = gBattleStruct->baseMove;
