@@ -13,6 +13,7 @@ env:
   COMPARE: 0
   UNUSED_ERROR: 1
   DEPRECATED_ERROR: 1
+  FREE_LABELS_ERROR: 1
 
 jobs:
   build-emerald:

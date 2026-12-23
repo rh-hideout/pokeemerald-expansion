@@ -39,6 +39,8 @@ ANALYZE      ?= 0
 UNUSED_ERROR ?= 0
 # Count deprecated warnings as errors. Used by RH-Hideout's repo
 DEPRECATED_ERROR ?= 0
+# Count declarations after labels as errors. Used by RH-Hideout's repo
+FREE_LABELS_ERROR ?= 0
 # Adds -Og and -g flags, which optimize the build for debugging and include debug info respectively
 DEBUG        ?= 0
 # Adds -flto flag, which increases link time but results in a more efficient binary (especially in audio processing)
@@ -181,7 +183,13 @@ endif
 # Only throw an error for unused elements if its RH-Hideout's repo
 ifeq ($(UNUSED_ERROR),0)
   ifneq ($(GITHUB_REPOSITORY_OWNER),rh-hideout)
-    override CFLAGS += -Wno-error=unused-variable -Wno-error=unused-const-variable -Wno-error=unused-parameter -Wno-error=unused-function -Wno-error=unused-but-set-parameter -Wno-error=unused-but-set-variable -Wno-error=unused-value -Wno-error=unused-local-typedefs -Werror=free-labels
+    override CFLAGS += -Wno-error=unused-variable -Wno-error=unused-const-variable -Wno-error=unused-parameter -Wno-error=unused-function -Wno-error=unused-but-set-parameter -Wno-error=unused-but-set-variable -Wno-error=unused-value -Wno-error=unused-local-typedefs
+  endif
+endif
+
+ifeq ($(FREE_LABELS_ERROR),0)
+  ifneq ($(GITHUB_REPOSITORY_OWNER),rh-hideout)
+    override CFLAGS += -Werror=free-labels
   endif
 endif
 
