@@ -1970,7 +1970,7 @@ static u32 AI_GetAbilityWeather(enum BattlerId battler)
     }
 }
 
-u32 AI_GetSwitchinWeather(enum BattlerId battler)
+u32 AI_GetSimulatedWeather(enum BattlerId battler)
 {
     // Forced weather behaviour
     if (!AI_WeatherHasEffect())

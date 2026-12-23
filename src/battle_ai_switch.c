@@ -95,7 +95,7 @@ static void InitializeSwitchinCandidate(enum BattlerId switchinBattler, enum Par
     SetBattlerAiData(switchinBattler, gAiLogicData);
 
     struct AiCalcValues aiCalc = {
-        .weather = AI_GetSwitchinWeather(switchinBattler),
+        .weather = AI_GetSimulatedWeather(switchinBattler),
         .terrain = AI_GetSwitchinTerrain(switchinBattler),
         .considerZMove = considerZMove,
     };
@@ -1733,7 +1733,7 @@ static s32 GetSwitchinWeatherImpact(enum BattlerId battler)
     s32 weatherImpact = 0, maxHP = gBattleMons[battler].maxHP;
     enum Ability ability = gAiLogicData->abilities[battler];
     enum HoldEffect holdEffect = gAiLogicData->holdEffects[battler];
-    u32 weather = AI_GetSwitchinWeather(battler);
+    u32 weather = AI_GetSimulatedWeather(battler);
 
     // Damage
     if (holdEffect != HOLD_EFFECT_SAFETY_GOGGLES && ability != ABILITY_MAGIC_GUARD && ability != ABILITY_OVERCOAT)

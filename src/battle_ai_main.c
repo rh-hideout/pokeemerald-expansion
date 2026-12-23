@@ -911,7 +911,7 @@ static void SetUpBattlersForDamageCalc(struct AiLogicData *aiData, u32 battlersC
             // Recalc values after form change.
             aiData->abilities[battler] = AI_DecideKnownAbilityForTurn(battler);
             aiData->speedStats[battler] = GetBattlerTotalSpeedStat(battler, aiData->abilities[battler], aiData->holdEffects[battler]);
-            aiCalc.weather = AI_GetSwitchinWeather(battler);
+            aiCalc.weather = AI_GetSimulatedWeather(battler);
             aiCalc.terrain = AI_GetSwitchinTerrain(battler);
             aiData->moveLimitations[battler] = CheckMoveLimitations(battler, 0, ~(MOVE_LIMITATION_UNUSABLE));
         }
