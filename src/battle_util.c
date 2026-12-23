@@ -10947,14 +10947,14 @@ enum AccuracyPopupType DoesMoveMissTarget(struct BattleCalcValues *cv)
     {
         u32 missChanceTotal = accCalc.baseMissChance + accCalc.modifierMissChance + accCalc.abilityAtkMissChance + accCalc.abilityDefMissChance + accCalc.itemDefMissChance;
         u32 missCause = RandomUniform(RNG_MISS_CAUSE, 1, missChanceTotal);
-        if (missCause <= (accCalc.baseMissChance + accCalc.modifierMissChance))
+        if (accCalc.ignorePopups || missCause <= (accCalc.baseMissChance + accCalc.modifierMissChance))
             return ACCURACY_POPUP_NO_POPUP;
         else if (missCause <= (accCalc.baseMissChance + accCalc.modifierMissChance + accCalc.abilityAtkMissChance))
-            return (accCalc.ignorePopups) ? ACCURACY_POPUP_NO_POPUP : ACCURACY_POPUP_ATTACKER_ABILITY;
+            return ACCURACY_POPUP_ATTACKER_ABILITY;
         else if (missCause <= (accCalc.baseMissChance + accCalc.modifierMissChance + accCalc.abilityAtkMissChance + accCalc.abilityDefMissChance))
-            return (accCalc.ignorePopups) ? ACCURACY_POPUP_NO_POPUP : ACCURACY_POPUP_DEFENDER_ABILITY;
+            return ACCURACY_POPUP_DEFENDER_ABILITY;
         else
-            return (accCalc.ignorePopups) ? ACCURACY_POPUP_NO_POPUP : ACCURACY_POPUP_DEFENDER_ITEM;
+            return ACCURACY_POPUP_DEFENDER_ITEM;
     }
     return ACCURACY_POPUP_MOVE_LANDS;
 }
