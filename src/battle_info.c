@@ -1805,7 +1805,6 @@ static void Detail_RefreshItemAbilityWindow(void)
      || isInfoAlwaysShown
      || isInfoShownForOpposingTrainer
      || isInfoShownForWildPokemon)
-
     {
         struct PrintText text = {
             .windowId = windowId,
