@@ -1215,7 +1215,7 @@ static const u8 sWeatherNames[WEATHER_COUNT][24] = {
     [WEATHER_DOWNPOUR]           = _("[Downpour]"),
     [WEATHER_UNDERWATER_BUBBLES] = _("[Underwater Bubbles]"),
     [WEATHER_ABNORMAL]           = _("[Abnormal (not working)]"),
-    [WEATHER_ROUTE119_CYCLE]     = _("[Route 199 Cycle]"),
+    [WEATHER_ROUTE119_CYCLE]     = _("[Route 119 Cycle]"),
     [WEATHER_ROUTE123_CYCLE]     = _("[Route 123 Cycle]"),
     [WEATHER_FOG]                = _("[Fog]"),
 };

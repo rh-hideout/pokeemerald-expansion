@@ -102,7 +102,7 @@ BerryBlender_Text_DontHaveAnyBerries2:
 BerryBlender_Text_PokeblockCaseIsFull2:
 	.string "Oh, but wait a second here…\n"
 	.string "Your {POKEBLOCK} [Case] is full.\p"
-	.string "You should use some {POKEBLOCK}[S] and\n"
+	.string "You should use some {POKEBLOCK}[s] and\n"
 	.string "then come back.$"
 
 BerryBlender_Text_DontHavePokeblockCase2:
@@ -152,7 +152,7 @@ BerryBlender_Text_DontHaveAnyBerries3:
 BerryBlender_Text_PokeblockCaseIsFull3:
 	.string "Your {POKEBLOCK} [Case] is full,\n"
 	.string "it looks like.\p"
-	.string "You should use some {POKEBLOCK}[S] up\n"
+	.string "You should use some {POKEBLOCK}[s] up\n"
 	.string "and then come back.$"
 
 BerryBlender_Text_DontHavePokeblockCase3:

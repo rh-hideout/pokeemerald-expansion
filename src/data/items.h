@@ -14261,7 +14261,7 @@ const struct ItemInfo gItemsInfo[] =
         .price = 0,
         .description = COMPOUND_STRING(
             "A case for holding\n"
-            "{POKEBLOCK}s made with\n"
+            "{POKEBLOCK}[s] made with\n"
             "a [Berry Blender]."),
         .importance = 1,
         .pocket = POCKET_KEY_ITEMS,
