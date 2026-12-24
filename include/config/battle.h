@@ -236,7 +236,7 @@
 #define B_COMMANDER                     GEN_LATEST // In Champions, Commander received significant nerfs while in effect:
                                                    // - Moves targeting Tatsugiri will redirect to Dondozo
                                                    // - Spread damage moves deal single-target damage against Dondozo
-                                                   // - Order Up no longer provides a boost if Tatsugiri faints
+                                                   // - Order Up no longer provides a boost if Tatsugiri faints or if the user has Sheer Force
 
 // Various volatile timers
 #define B_CONFUSION_TURNS    5
