@@ -1796,7 +1796,15 @@ static void Detail_RefreshItemAbilityWindow(void)
     u32 windowId = sData->windowIds[WIN_DETAIL_HEADER];
     u32 statsWindowId = sData->windowIds[WIN_DETAIL_STATS];
 
-    if (IsOnPlayerSide(battler) || B_INFO_OPPOSING_INFORMATION)
+    bool32 isInfoShownForPlayer = IsOnPlayerSide(battler);
+    bool32 isInfoAlwaysShown = B_INFO_OPPOSING_INFORMATION == B_INFO_OPPOSING_INFORMATION_SHOW_ALWAYS;
+    bool32 isInfoShownForOpposingTrainer = IsTrainerBattle() && (B_INFO_OPPOSING_INFORMATION == B_INFO_OPPOSING_INFORMATION_SHOW_TRAINER);
+    bool32 isInfoShownForWildPokemon = !IsTrainerBattle() && (B_INFO_OPPOSING_INFORMATION == B_INFO_OPPOSING_INFORMATION_SHOW_WILD);
+
+    if (isInfoShownForPlayer
+     || isInfoAlwaysShown
+     || isInfoShownForOpposingTrainer
+     || isInfoShownForWildPokemon)
     {
         struct PrintText text = {
             .windowId = windowId,
