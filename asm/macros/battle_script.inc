@@ -1031,9 +1031,8 @@
 	callnative BS_ApplyTerastallization
 	.endm
 
-	.macro trywindriderpower battler:req, failInstr:req
+	.macro trywindriderpower failInstr:req
 	callnative BS_TryWindRiderPower
-	.byte \battler
 	.4byte \failInstr
 	.endm
 
@@ -1461,9 +1460,8 @@
 	callnative BS_ActivateItemEffects
 	.endm
 
-	.macro tryroomservice battler:req, failInstr:req
+	.macro tryroomservice failInstr:req
 	callnative BS_TryRoomService
-	.byte \battler
 	.4byte \failInstr
 	.endm
 

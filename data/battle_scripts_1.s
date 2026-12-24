@@ -807,29 +807,27 @@ BattleScript_MoveEffectGastroAcid::
 	return
 
 BattleScript_TryRoomServiceLoop::
-	savetarget
-	setbyte gBattlerTarget, 0
+	setbyte gBattlerOrderIndex, 0
+	sortbattlers
 BattleScript_RoomServiceLoop:
-	copybyte sBATTLER, gBattlerTarget
-	tryroomservice BS_TARGET, BattleScript_RoomServiceLoop_NextBattler
-	removeitem BS_TARGET
+	tryroomservice BattleScript_RoomServiceLoop_NextBattler
+	copyarraywithindex sBATTLER, gBattlersBySpeed, gBattlerOrderIndex, 1
+	removeitem BS_SCRIPTING
 BattleScript_RoomServiceLoop_NextBattler:
-	addbyte gBattlerTarget, 0x1
-	jumpifbytenotequal gBattlerTarget, gBattlersCount, BattleScript_RoomServiceLoop
-	restoretarget
+	addbyte gBattlerOrderIndex, 1
+	jumpifbytenotequal gBattlerOrderIndex, gBattlersCount, BattleScript_RoomServiceLoop
 	return
 
 BattleScript_TailwindMessageWait::
 	waitmessage B_WAIT_TIME_LONG
 BattleScript_TryTailwindAbilitiesLoop::
-	savetarget
-	setbyte gBattlerTarget, 0
+	setbyte gBattlerOrderIndex, 0
+	sortbattlers
 BattleScript_TryTailwindAbilitiesLoop_Iter:
-	trywindriderpower BS_TARGET, BattleScript_TryTailwindAbilitiesLoop_Increment
+	trywindriderpower BattleScript_TryTailwindAbilitiesLoop_Increment
 BattleScript_TryTailwindAbilitiesLoop_Increment:
-	addbyte gBattlerTarget, 0x1
-	jumpifbytenotequal gBattlerTarget, gBattlersCount, BattleScript_TryTailwindAbilitiesLoop_Iter
-	restoretarget
+	addbyte gBattlerOrderIndex, 1
+	jumpifbytenotequal gBattlerOrderIndex, gBattlersCount, BattleScript_TryTailwindAbilitiesLoop_Iter
 	return
 
 BattleScript_EffectHitEscape::
