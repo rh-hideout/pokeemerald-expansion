@@ -379,6 +379,8 @@ void BattleSetup_StartMultiBattle(struct ScriptContext *ctx)
         gBattleTypeFlags |= BATTLE_TYPE_TRAINER;
         if (multiType == MULTI_BATTLE_2_VS_2)
             gBattleTypeFlags |= BATTLE_TYPE_TWO_OPPONENTS;
+        else
+            TRAINER_BATTLE_PARAM.opponentB = 0xFFFF;
         DoTrainerBattle();
     }
 
