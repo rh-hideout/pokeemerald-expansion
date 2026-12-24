@@ -2,9 +2,11 @@
 #define GUARD_CONSTANTS_BATTLE_SPECIAL_H
 
 // Ids for special multi battle types
-#define MULTI_BATTLE_2_VS_2 0
-#define MULTI_BATTLE_2_VS_WILD 1
-#define MULTI_BATTLE_2_VS_1 2
-#define MULTI_BATTLE_CHOOSE_MONS 0x80
+enum MultiBattleType
+{
+    MULTI_BATTLE_2_VS_2,
+    MULTI_BATTLE_2_VS_WILD,
+    MULTI_BATTLE_2_VS_1
+};
 
 #endif // GUARD_CONSTANTS_BATTLE_SPECIAL_H

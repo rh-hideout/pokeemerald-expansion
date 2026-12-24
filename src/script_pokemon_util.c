@@ -232,10 +232,8 @@ static void CB2_ReturnFromChooseBattleFrontierParty(void)
 
 void ReducePlayerPartyToSelectedMons(void)
 {
-    // No selected party order present - return early
-    if (gSelectedOrderFromParty[0] == 0)
+    assertf(gSelectedOrderFromParty[0] != 0, "Trying to reduce player party but no order was selected")
     {
-        CalculatePlayerPartyCount();
         return;
     }
 
