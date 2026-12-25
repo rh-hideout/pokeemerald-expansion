@@ -83,3 +83,21 @@ SINGLE_BATTLE_TEST("Confusion damage Breaks Ice Face")
         EXPECT_EQ(player->species, SPECIES_EISCUE_NOICE);
     }
 }
+
+SINGLE_BATTLE_TEST("Confusion damage is considered a physical move", s16 damage)
+{
+    enum Move move;
+    PARAMETRIZE { move = MOVE_CONFUSE_RAY; }
+    PARAMETRIZE { move = MOVE_FLATTER; }
+    GIVEN {
+        PLAYER(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_WOBBUFFET);
+    } WHEN {
+        TURN { MOVE(opponent, move); MOVE(player, MOVE_CELEBRATE); }
+    } SCENE {
+        ANIMATION(ANIM_TYPE_MOVE, move, opponent);
+        HP_BAR(player, captureDamage: &results[i].damage);
+    } FINALLY {
+        EXPECT_EQ(results[0].damage, results[1].damage);
+    }
+}
