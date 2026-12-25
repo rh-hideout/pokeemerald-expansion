@@ -844,21 +844,31 @@ void HandleAction_TryFinish(void)
     }
 }
 
-void HandleAction_NothingIsFainted(void)
+static void SetCurrentTurnAndFuncAction(void)
 {
     gCurrentTurnActionNumber++;
-    gCurrentActionFuncId = gActionsByTurnOrder[gCurrentTurnActionNumber];
+
+    if (gCurrentTurnActionNumber < gBattlersCount)
+    {
+        gCurrentActionFuncId = gActionsByTurnOrder[gCurrentTurnActionNumber];
+    }
+    else
+    {
+        gCurrentActionFuncId = B_ACTION_FINISHED;
+    }
+}
+
+void HandleAction_NothingIsFainted(void)
+{
+    SetCurrentTurnAndFuncAction();
 }
 
 void HandleAction_ActionFinished(void)
 {
-    u32 i, j;
-    bool32 afterYouActive = gSpecialStatuses[gBattlerByTurnOrder[gCurrentTurnActionNumber + 1]].afterYou;
     gBattleStruct->monToSwitchIntoId[gBattlerByTurnOrder[gCurrentTurnActionNumber]] = gSelectedMonPartyId = PARTY_SLOT_NONE;
-    gCurrentTurnActionNumber++;
-    gCurrentActionFuncId = gActionsByTurnOrder[gCurrentTurnActionNumber];
+    SetCurrentTurnAndFuncAction();
+    bool32 afterYouActive = gSpecialStatuses[gBattlerByTurnOrder[gCurrentTurnActionNumber]].afterYou;
     memset(&gSpecialStatuses, 0, sizeof(gSpecialStatuses));
-
     gCurrentMove = MOVE_NONE;
     ClearDamageCalcResults(); // Relies on gCurrentMove
     gBattleScripting.animTurn = 0;
@@ -870,6 +880,8 @@ void HandleAction_ActionFinished(void)
     gBattleCommunication[3] = 0;
     gBattleCommunication[4] = 0;
     gBattleResources->battleScriptsStack->size = 0;
+
+    if (gCurrentTurnActionNumber >= gBattlersCount) return;
 
     if (GetConfig(B_RECALC_TURN_AFTER_ACTIONS) >= GEN_8
      && !afterYouActive
@@ -885,9 +897,9 @@ void HandleAction_ActionFinished(void)
             calcValues.abilities[battler] = GetBattlerAbility(battler);
             calcValues.holdEffects[battler] = GetBattlerHoldEffect(battler);
         }
-        for (i = gCurrentTurnActionNumber; i < gBattlersCount - 1; i++)
+        for (u32 i = gCurrentTurnActionNumber; i < gBattlersCount - 1; i++)
         {
-            for (j = i + 1; j < gBattlersCount; j++)
+            for (u32 j = i + 1; j < gBattlersCount; j++)
             {
                 calcValues.battlerAtk = gBattlerByTurnOrder[i];
                 calcValues.battlerDef = gBattlerByTurnOrder[j];
