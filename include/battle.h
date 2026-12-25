@@ -1194,16 +1194,27 @@ static inline bool32 IsLinkMultiBattle(void)
     return HasAllBattleFlags(BATTLE_TYPE_LINK | BATTLE_TYPE_MULTI);
 }
 
+// TO DO: link battle flag check and the mon data check are a temporary measure until
+// link battles transfer updated battlemon data to client players
 static inline bool32 IsBattlerAlive(enum BattlerId battler)
 {
     if (battler >= gBattlersCount)
         return FALSE;
+
+    if (HasAnyBattleFlags(BATTLE_TYPE_IS_MASTER))
+    {
+        if (gBattleMons[battler].hp == 0)
+            return FALSE;
+    }
     else if (GetMonData(GetBattlerMon(battler),MON_DATA_HP) == 0)
+    {
         return FALSE;
-    else if (gAbsentBattlerFlags & (1u << battler))
+    }
+
+    if (gAbsentBattlerFlags & (1u << battler))
         return FALSE;
-    else
-        return TRUE;
+
+    return TRUE;
 }
 
 // Some effects, like most end of turn effects only activate on active battlers (on the field)
