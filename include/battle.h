@@ -1198,7 +1198,7 @@ static inline bool32 IsBattlerAlive(enum BattlerId battler)
 {
     if (battler >= gBattlersCount)
         return FALSE;
-    else if (gBattleMons[battler].hp == 0)
+    else if (GetMonData(GetBattlerMon(battler),MON_DATA_HP) == 0)
         return FALSE;
     else if (gAbsentBattlerFlags & (1u << battler))
         return FALSE;
