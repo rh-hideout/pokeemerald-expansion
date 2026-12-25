@@ -703,12 +703,12 @@ static bool32 CanSelectBattler(enum MoveTarget target)
     case TARGET_ALLY:
     case TARGET_USER_OR_ALLY:
     case TARGET_USER_AND_ALLY:
-        return TRUE;
+        return FALSE;
     default:
         break;
     }
 
-    return FALSE;
+    return TRUE;
 }
 
 void HandleInputChooseMove(enum BattlerId battler)
@@ -746,7 +746,7 @@ void HandleInputChooseMove(enum BattlerId battler)
 
         if (gBattleResources->bufferA[battler][1]) // a double battle
         {
-            if (!CanSelectBattler(moveTarget))
+            if (CanSelectBattler(moveTarget))
                 canSelectTarget = 1; // either selected or user
             if (moveTarget == TARGET_USER_OR_ALLY && IsBattlerAlive(partner))
                 canSelectTarget = 1;
