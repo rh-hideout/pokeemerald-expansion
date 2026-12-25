@@ -3462,17 +3462,19 @@ static void Cmd_yesnoboxlearnmove(void)
                     RemoveMonPPBonus(&gParties[B_TRAINER_PLAYER][gBattleStruct->expGetterMonId], movePosition);
                     SetMonMoveSlot(&gParties[B_TRAINER_PLAYER][gBattleStruct->expGetterMonId], gMoveToLearn, movePosition);
 
-                    if (gBattlerPartyIndexes[0] == gBattleStruct->expGetterMonId && MOVE_IS_PERMANENT(0, movePosition))
+                    if (BattlerIsPlayer(B_BATTLER_0)
+                     && gBattlerPartyIndexes[B_BATTLER_0] == gBattleStruct->expGetterMonId
+                     && MOVE_IS_PERMANENT(B_BATTLER_0, movePosition))
                     {
-                        RemoveBattleMonPPBonus(&gBattleMons[0], movePosition);
-                        SetBattleMonMoveSlot(&gBattleMons[0], gMoveToLearn, movePosition);
+                        RemoveBattleMonPPBonus(&gBattleMons[B_BATTLER_0], movePosition);
+                        SetBattleMonMoveSlot(&gBattleMons[B_BATTLER_0], gMoveToLearn, movePosition);
                     }
-                    if (IsDoubleBattle()
-                        && gBattlerPartyIndexes[2] == gBattleStruct->expGetterMonId
-                        && MOVE_IS_PERMANENT(2, movePosition))
+                    else if (IsDoubleBattle() && BattlerIsPlayer(B_BATTLER_2)
+                     && gBattlerPartyIndexes[B_BATTLER_2] == gBattleStruct->expGetterMonId
+                     && MOVE_IS_PERMANENT(B_BATTLER_2, movePosition))
                     {
-                        RemoveBattleMonPPBonus(&gBattleMons[2], movePosition);
-                        SetBattleMonMoveSlot(&gBattleMons[2], gMoveToLearn, movePosition);
+                        RemoveBattleMonPPBonus(&gBattleMons[B_BATTLER_2], movePosition);
+                        SetBattleMonMoveSlot(&gBattleMons[B_BATTLER_2], gMoveToLearn, movePosition);
                     }
                 }
             }
