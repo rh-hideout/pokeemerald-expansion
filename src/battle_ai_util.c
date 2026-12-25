@@ -341,7 +341,7 @@ static void AI_SetFutureStatChangeLogicAdditionalEffect(struct StatConsideration
             const struct AdditionalEffect *additionalEffect = GetMoveAdditionalEffectById(ctx->statMove, effectId);
 
             // Only consider effects with a guaranteed chance to happen
-            if (!MoveEffectIsGuaranteed(ctx->battlerMoveUser, abilityAtk, additionalEffect))
+            if (!MoveEffectIsGuaranteed(ctx->battlerMoveUser, abilityAtk, additionalEffect, ctx->statMove))
                 continue;
 
             if (additionalEffect->moveEffect == STAT_CHANGE_EFFECT_PLUS
@@ -480,7 +480,7 @@ static void AI_SetFutureStatChangeLogicAdditionalEffect(struct StatConsideration
                                 stage *= 2;
 
                             s8 *statChangePtr = GetAiLogicStatChangePointer(ctx->battlerMoveTarget, stat);
-                            statChangePtr += stage;
+                            *statChangePtr += stage;
 
                             AI_SetFutureStatChangeLogicCopied(ctx->battlerMoveUser, ctx->battlerMoveTarget, stat, stage, ctx->isTargetingPartner, aiData);
                         }
@@ -504,7 +504,7 @@ static void AI_SetFutureStatChangeLogicAdditionalEffect(struct StatConsideration
                                 continue;
 
                             s8 *statChangePtr = GetAiLogicStatChangePointer(ctx->battlerMoveTarget, stat);
-                            statChangePtr += stage;
+                            *statChangePtr += stage;
                             AI_SetFutureStatChangeLogicCopied(ctx->battlerMoveUser, ctx->battlerMoveTarget, stat, stage, ctx->isTargetingPartner, aiData);
                         }
                         break;
@@ -695,7 +695,7 @@ static void AI_SetFutureStatChangeLogicAbilities(struct StatConsiderationContext
                 if (CanIndexMoveFaintTarget(ctx->battlerMoveUser, GetPartnerBattler(ctx->battlerMoveUser), ctx->statMoveIndex, AI_ATTACKING))
                     stage += 1;
             }
-            // Fallthrough
+            [[fallthrough]];
         case TARGET_SELECTED:
             if (CanIndexMoveFaintTarget(ctx->battlerMoveUser, ctx->battlerMoveTarget, ctx->statMoveIndex, AI_ATTACKING))
                 stage += 1;
@@ -785,7 +785,7 @@ static void AI_SetFutureStatChangeLogicAbilities(struct StatConsiderationContext
                 const struct AdditionalEffect *additionalEffect = GetMoveAdditionalEffectById(ctx->statMove, effectId);
 
                 // Only consider effects with a guaranteed stat drops on target
-                if (!MoveEffectIsGuaranteed(ctx->battlerMoveUser, abilityAtk, additionalEffect)
+                if (!MoveEffectIsGuaranteed(ctx->battlerMoveUser, abilityAtk, additionalEffect, ctx->statMove)
                  || additionalEffect->moveEffect != MOVE_EFFECT_STAT_MINUS
                  || additionalEffect->self)
                 {
@@ -885,7 +885,7 @@ static void AI_SetFutureStatChangeLogicAbilities(struct StatConsiderationContext
             {
                 runCheck = TRUE;
             }
-        // Fallthrough
+        [[fallthrough]];
         case ABILITY_JUSTIFIED:
             if (moveType == TYPE_DARK)
                 runCheck = TRUE;
@@ -1279,7 +1279,7 @@ enum StatChangeDecision BattlerShouldChangeStats(struct StatConsiderationContext
         s8 savedStatStages[MAX_BATTLERS_COUNT][NUM_BATTLE_STATS] = {0};
         u32 hitsToKO, expectedTurnsToKOAtk = 0xFFFF, expectedTurnsToKOModifiedAtk = 0xFFFF, expectedTurnsToKODef = 0xFFFF, expectedTurnsToKOModifiedDef = 0xFFFF;
         u32 bestTurnsToKOAtk = 0xFFFF, bestTurnsToKOModifiedAtk = 0xFFFF, bestTurnsToKODef = 0xFFFF, bestTurnsToKOModifiedDef = 0xFFFF;
-        u32 totalAccuracy = 100, totalAccuracyModified;
+        struct AccuracyCalc accCalc = {0}, accCalcModified = {0};
         u32 weather = GetWeather();
         struct BattleCalcValues cv = {
             .battlerAtk = ctx->battlerDef,
@@ -1299,9 +1299,9 @@ enum StatChangeDecision BattlerShouldChangeStats(struct StatConsiderationContext
             if (hitsToKO == 0)
                 continue;
 
-            totalAccuracy = GetTotalAccuracy(&cv, weather);
-            expectedTurnsToKODef = ((hitsToKO * 100) / totalAccuracy);
-            DebugPrintf("Check21 %S atk %d def %d %d %d", GetMoveName(cv.move), ctx->battlerDef, ctx->battlerAtk, expectedTurnsToKODef, totalAccuracy);
+            accCalc = GetTotalAccuracy(&cv, weather);
+            expectedTurnsToKODef = ((hitsToKO * 100) / accCalc.totalAccuracy);
+            DebugPrintf("Check21 %S atk %d def %d %d %d", GetMoveName(cv.move), ctx->battlerDef, ctx->battlerAtk, expectedTurnsToKODef, accCalc.totalAccuracy);
             
             if (hitsToKO > 0 && bestTurnsToKODef > expectedTurnsToKODef)
                 bestTurnsToKODef = expectedTurnsToKODef;
@@ -1321,9 +1321,9 @@ enum StatChangeDecision BattlerShouldChangeStats(struct StatConsiderationContext
             if (hitsToKO == 0)
                 return STAT_CHANGE_NEUTRAL;
 
-            totalAccuracy = GetTotalAccuracy(&cv, weather);
+            accCalc = GetTotalAccuracy(&cv, weather);
                 
-            expectedTurnsToKOAtk = (hitsToKO * 100)/totalAccuracy;
+            expectedTurnsToKOAtk = (hitsToKO * 100) / accCalc.totalAccuracy;
 
                 DebugPrintf("expectedTurnsToKOAtk %d", expectedTurnsToKOAtk);
 
@@ -1336,11 +1336,11 @@ enum StatChangeDecision BattlerShouldChangeStats(struct StatConsiderationContext
             AI_SetFutureStatChangeLogic(ctx, aiData);
             AI_SetBattlerStatChanges();
 
-            totalAccuracyModified = GetTotalAccuracy(&cv, weather);
+            accCalcModified = GetTotalAccuracy(&cv, weather);
 
             AI_RestoreBattlerStatStages(savedStatStages);
 
-            expectedTurnsToKOModifiedAtk = ((hitsToKO * 100) / totalAccuracyModified);
+            expectedTurnsToKOModifiedAtk = ((hitsToKO * 100) / accCalcModified.totalAccuracy);
 
             // Stat changes mean more turns to KO
             if (expectedTurnsToKOModifiedAtk > 0 && expectedTurnsToKOModifiedAtk > expectedTurnsToKOAtk)
@@ -1363,9 +1363,9 @@ enum StatChangeDecision BattlerShouldChangeStats(struct StatConsiderationContext
                     break;
 
                 hitsToKO = GetNoOfHitsToKOBattler(ctx->battlerAtk, ctx->battlerDef, i, AI_ATTACKING, DONT_CONSIDER_ENDURE);
-                totalAccuracy = GetTotalAccuracy(&cv, weather);
-                expectedTurnsToKOAtk = ((hitsToKO * 100) / totalAccuracy);
-                DebugPrintf("Check20 %S atk %d def %d %d %d", GetMoveName(atkMon->moves[i]), ctx->battlerAtk, ctx->battlerDef, expectedTurnsToKOAtk, totalAccuracy);
+                accCalc = GetTotalAccuracy(&cv, weather);
+                expectedTurnsToKOAtk = ((hitsToKO * 100) / accCalc.totalAccuracy);
+                DebugPrintf("Check20 %S atk %d def %d %d %d", GetMoveName(atkMon->moves[i]), ctx->battlerAtk, ctx->battlerDef, expectedTurnsToKOAtk, accCalc.totalAccuracy);
                 
                 if (hitsToKO > 0 && bestTurnsToKOAtk > expectedTurnsToKOAtk)
                     bestTurnsToKOAtk = expectedTurnsToKOAtk;
@@ -1397,9 +1397,9 @@ enum StatChangeDecision BattlerShouldChangeStats(struct StatConsiderationContext
                 cv.battlerDef = ctx->battlerDef;                
 
                 hitsToKO = GetNoOfHitsToKOBattler(ctx->battlerAtk, ctx->battlerDef, i, AI_ATTACKING, DONT_CONSIDER_ENDURE);
-                totalAccuracyModified = GetTotalAccuracy(&cv, weather);
-                expectedTurnsToKOModifiedAtk = (((hitsToKO * 100) / totalAccuracyModified) + 1); // +1 turn to use the move
-                DebugPrintf("Check22 %S atk %d def %d %d %d", GetMoveName(atkMon->moves[i]), ctx->battlerAtk, ctx->battlerDef, expectedTurnsToKOModifiedAtk, totalAccuracyModified);
+                accCalcModified = GetTotalAccuracy(&cv, weather);
+                expectedTurnsToKOModifiedAtk = (((hitsToKO * 100) / accCalcModified.totalAccuracy) + 1); // +1 turn to use the move
+                DebugPrintf("Check22 %S atk %d def %d %d %d", GetMoveName(atkMon->moves[i]), ctx->battlerAtk, ctx->battlerDef, expectedTurnsToKOModifiedAtk, accCalcModified.totalAccuracy);
                 
                 if (hitsToKO > 0 && bestTurnsToKOModifiedAtk > expectedTurnsToKOModifiedAtk)
                     bestTurnsToKOModifiedAtk = expectedTurnsToKOModifiedAtk;
@@ -1426,9 +1426,9 @@ enum StatChangeDecision BattlerShouldChangeStats(struct StatConsiderationContext
                 cv.battlerDef = ctx->battlerAtk;                
 
                 hitsToKO = GetNoOfHitsToKOBattler(ctx->battlerDef, ctx->battlerAtk, i, AI_DEFENDING, DONT_CONSIDER_ENDURE);
-                totalAccuracyModified = GetTotalAccuracy(&cv, weather);
-                expectedTurnsToKOModifiedDef = ((hitsToKO * 100) / totalAccuracyModified);
-                DebugPrintf("Check23 %S atk %d def %d %d %d", GetMoveName(defMon->moves[i]), ctx->battlerDef, ctx->battlerAtk, expectedTurnsToKOModifiedDef, totalAccuracyModified);
+                accCalcModified = GetTotalAccuracy(&cv, weather);
+                expectedTurnsToKOModifiedDef = ((hitsToKO * 100) / accCalcModified.totalAccuracy);
+                DebugPrintf("Check23 %S atk %d def %d %d %d", GetMoveName(defMon->moves[i]), ctx->battlerDef, ctx->battlerAtk, expectedTurnsToKOModifiedDef, accCalcModified.totalAccuracy);
                 
                 if (hitsToKO > 0 && bestTurnsToKOModifiedDef > expectedTurnsToKOModifiedDef)
                     bestTurnsToKOModifiedDef = expectedTurnsToKOModifiedDef;
@@ -1452,7 +1452,7 @@ enum StatChangeDecision BattlerShouldChangeStats(struct StatConsiderationContext
             // Neutral if there's a minor inprovement to odds
             else if ((bestTurnsToKOAtk == bestTurnsToKODef)
              && (bestTurnsToKOModifiedAtk == bestTurnsToKOModifiedDef || bestTurnsToKOModifiedAtk == bestTurnsToKOModifiedDef)
-             && (totalAccuracy < 100))
+             && (accCalc.totalAccuracy < 100))
             {
         DebugPrintf("Check19");
                 return STAT_CHANGE_NEUTRAL;
@@ -1467,6 +1467,7 @@ enum StatChangeDecision BattlerShouldChangeStats(struct StatConsiderationContext
         DebugPrintf("Check15");
             return STAT_CHANGE_NEUTRAL;
         }
+        return STAT_CHANGE_NEUTRAL;
     default:
         DebugPrintf("Check16");
         // Default to not do it
@@ -1481,6 +1482,7 @@ bool32 AI_AdjustFutureStatChangeScore(struct StatConsiderationContext *ctx, stru
 
 #if TESTING
     enum BattlerId battlerAtk = ctx->battlerMoveUser;
+    enum BattlerId battlerDef = ctx->battlerMoveTarget;
 #endif
 
     if (ctx->context == CHANGE_STAT_CONTEXT_COUNT) // Check all

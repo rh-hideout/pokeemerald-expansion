@@ -3572,6 +3572,7 @@ static s32 AI_DoubleBattle(enum BattlerId battlerAtk, enum BattlerId battlerDef,
                     }
                 }
             }
+            break;
         default:
             if (gAiThinkingStruct->aiFlags[battlerAtk] & AI_FLAG_CONSIDER_STAT_CHANGES)
             {
@@ -4900,7 +4901,7 @@ static s32 AI_CalcMoveEffectScore(enum BattlerId battlerAtk, enum BattlerId batt
                 break;
             }
         }
-        // Fallthrough
+        [[fallthrough]];
     case EFFECT_STUFF_CHEEKS:
     case EFFECT_STAT_CHANGE_MAGNETIC:
     case EFFECT_MINIMIZE:
