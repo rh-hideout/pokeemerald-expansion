@@ -64,7 +64,6 @@
     F(B_MEGA_EVO_TURN_ORDER,       megaEvoTurnOrder,        (u32, GEN_COUNT - 1)) \
     F(B_RECALC_TURN_AFTER_ACTIONS, recalcTurnAfterActions,  (u32, GEN_COUNT - 1)) \
     F(B_FAINT_SWITCH_IN,           faintSwitchIn,           (u32, GEN_COUNT - 1)) /* TODO: use in tests */ \
-    F(B_MEGA_EVO_SPEED_SWAP,       megaEvoSpeedSwap,        (u32, GEN_COUNT - 1)) \
     F(B_FREEZE_TURNS,              freezeTurns,             (u32, GEN_COUNT - 1)) \
     /* Move data settings */ \
     F(B_UPDATED_MOVE_DATA,         updatedMoveData,         (u32, GEN_COUNT - 1)) /* TODO: use in tests */ \
@@ -200,6 +199,7 @@
     F(B_MIRROR_ARMOR_STICKY_WEB,   mirrorArmorStickyWeb,    (u32, GEN_COUNT - 1)) \
     F(B_INFILTRATOR_SUBSTITUTE,    infiltratorSubstitute,   (u32, GEN_COUNT - 1)) \
     F(B_DANCER_ORDER,              dancerOrder,             (u32, GEN_COUNT - 1)) \
+    F(B_HEALER,                    healer,                  (u32, GEN_COUNT - 1)) \
     F(B_UNSEEN_FIST_PIERCING_DRILL,unseenFistPiercingDrill, (u32, GEN_COUNT - 1)) \
     F(B_SHEER_FORCE_TIMING,        sheerForceTiming,        (u32, GEN_COUNT - 1)) \
     F(B_RUN_AWAY,                  runAway,                 (u32, GEN_COUNT - 1)) \
@@ -278,11 +278,13 @@
     F(NIDORAN_M_DITTO_BREED,     MaleNidoranDittoBreed,   (u32, GEN_COUNT - 1)) \
 
 #define AI_CONFIG_DEFINITIONS(F) \
-    F(AI_DOUBLE_TARGET_COORDINATION,           doubleTargetCoordination,   (u32, 1)) \
-    F(AI_REVERSE_BATTLER_LOGIC_ORDER_CHANCE,    reverseBattlerLogicChance,  (u32, 100)) \
-    F(SHOULD_SWITCH_ALL_MOVES_BAD_PERCENTAGE,   switchAllBadMovesChance,    (u32, 100)) \
-    F(SHOULD_SWITCH_LOSES_1V1_PERCENTAGE,       switchLoses1v1Chance,       (u32, 100)) \
-    F(AI_ROLL_ATTACKING,                        aiRollAttacking,            (u32, AI_ROLL_TYPE_COUNT - 1)) \
+    F(AI_DOUBLE_TARGET_COORDINATION,            doubleTargetCoordination,     (u32, 1)) \
+    F(AI_REVERSE_BATTLER_LOGIC_ORDER_CHANCE,    reverseBattlerLogicChance,    (u32, 100)) \
+    F(SHOULD_SWITCH_ALL_MOVES_BAD_PERCENTAGE,   switchAllBadMovesChance,      (u32, 100)) \
+    F(SHOULD_SWITCH_LOSES_1V1_PERCENTAGE,       switchLoses1v1Chance,         (u32, 100)) \
+    F(AI_ROLL_ATTACKING,                        aiRollAttacking,              (u32, AI_ROLL_TYPE_COUNT - 1)) \
+    F(AI_SHOULD_CALC_DMG_WITH_FORM_CHANGE,      shouldCalcDmgWithFormChange,  (u32, 1)) \
+    F(AI_CALCS_PLAYER_FORM_CHANGE_CHANCE,       calcsPlayerFormChangeChance,  (u32, 100)) \
 
 #define GET_CONFIG_MAXIMUM(_typeMaxValue, ...) INVOKE_WITH_B(GET_CONFIG_MAXIMUM_, _typeMaxValue)
 #define GET_CONFIG_MAXIMUM_(_type, ...) FIRST(__VA_OPT__(FIRST(__VA_ARGS__),) MAX_BITS((sizeof(_type) * 8)))

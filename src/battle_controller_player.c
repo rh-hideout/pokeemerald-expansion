@@ -2154,9 +2154,9 @@ void PlayerHandleChooseMove(enum BattlerId battler)
     }
     else
     {
+        gBattleStruct->gimmick.playerSelect = FALSE;
         TryHideLastUsedBallAndBattleInfoMenu();
         InitMoveSelectionsVarsAndStrings(battler);
-        gBattleStruct->gimmick.playerSelect = FALSE;
         TryToAddMoveInfoWindow();
         gBattleStruct->zMoveViable = IsViableZMove(battler, gBattleMons[battler].moves[gMoveSelectionCursor[battler]]);
 
@@ -2436,7 +2436,7 @@ static u32 CheckTypeEffectiveness(enum BattlerId battlerAtk, enum BattlerId batt
     ctx.abilities[ctx.battlerAtk] = GetBattlerAbility(battlerAtk);
     ctx.holdEffects[ctx.battlerAtk] = GetBattlerHoldEffect(battlerAtk);
 
-    bool32 alwaysConsider = IsBattlerAlly(battlerAtk, battlerDef) || IsAiFlagPresent(AI_FLAG_OMNISCIENT);
+    bool32 alwaysConsider = IsBattlerAlly(battlerAtk, battlerDef) || IsAiFlagOnField(AI_FLAG_OMNISCIENT);
 
     if (GetRecordedPartyMonData(battlerDef)->ability != ABILITY_NONE || alwaysConsider)
     {

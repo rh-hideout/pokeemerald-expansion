@@ -74,27 +74,59 @@ static void InitializeSwitchinCandidate(enum BattlerId switchinBattler, enum Par
     enum PartySlot storeCurrBattlerPartyIndex = gBattlerPartyIndexes[switchinBattler]; // Rage Fist fix
     PokemonToBattleMon(mon, &gBattleMons[switchinBattler]);
     gBattlerPartyIndexes[switchinBattler] = monIndex;
-    CopyMonAbilityAndTypesToBattleMon(switchinBattler, mon);
+    gBattleMons[switchinBattler].ability = GetPartyMonAbilityForSwitchCalc(switchinBattler, monIndex, mon);
+
+    u32 considerZMove = 0;
+    bool32 formChange = FALSE;
+    bool32 primalReversion = FALSE;
+    enum Gimmick gimmickSwitchIn = AI_TryGimmick(switchinBattler, gBattleMons[switchinBattler].ability, GetUsableGimmick(switchinBattler), &formChange);
+
+    if (gimmickSwitchIn == GIMMICK_Z_MOVE)
+    {
+        considerZMove |= 1u << switchinBattler;
+    }
+    else if (gimmickSwitchIn == GIMMICK_NONE)
+    {
+        formChange = primalReversion = TryBattleFormChange(switchinBattler, FORM_CHANGE_BATTLE_PRIMAL_REVERSION, ABILITY_NONE);
+    }
+
     // Setup switchin battler data
     gAiThinkingStruct->saved[switchinBattler].saved = TRUE;
     SetBattlerAiData(switchinBattler, gAiLogicData);
-    u32 switchinWeather = AI_GetSwitchinWeather(switchinBattler);
-    u32 switchinTerrain = AI_GetSwitchinTerrain(switchinBattler);
-    SetBattlerVolatilesForSwitchin(switchinBattler, switchinWeather, switchinTerrain);
 
+    struct AiCalcValues aiCalc = {
+        .weather = AI_GetSimulatedWeather(switchinBattler),
+        .terrain = AI_GetSwitchinTerrain(switchinBattler),
+        .considerZMove = considerZMove,
+    };
+
+    SetBattlerVolatilesForSwitchin(switchinBattler, aiCalc.weather, aiCalc.terrain);
     SetBattlerStatusForSwitchin(switchinBattler);
     gBattlerPartyIndexes[switchinBattler] = monIndex;
     gAiLogicData->switchInCalc = TRUE;
 
-    for (enum BattlerId battlerIndex = 0; battlerIndex < gBattlersCount; battlerIndex++)
+    for (enum BattlerId battler = 0; battler < gBattlersCount; battler++)
     {
         // NOTE: at time of writing, no AI switch logic is dependent up battler -> ally and/or ally -> battler damage being updated
-        if (switchinBattler == battlerIndex || IsBattlerAlly(switchinBattler, battlerIndex) || !IsBattlerAlive(battlerIndex))
+        if (switchinBattler == battler || IsBattlerAlly(switchinBattler, battler) || !IsBattlerAlive(battler))
             continue;
-        SetBattlerStatStagesForSwitchin(switchinBattler, battlerIndex, switchinTerrain);
-        SetBattlerHPChangeForSwitch(switchinBattler, battlerIndex);
-        CalcBattlerAiMovesData(gAiLogicData, switchinBattler, battlerIndex, switchinWeather, switchinTerrain);
-        CalcBattlerAiMovesData(gAiLogicData, battlerIndex, switchinBattler, switchinWeather, switchinTerrain);
+
+        SetBattlerStatStagesForSwitchin(switchinBattler, battler, aiCalc.terrain);
+        SetBattlerHPChangeForSwitch(switchinBattler, battler);
+        SimulateAiMovesData(&aiCalc, gAiLogicData, switchinBattler, battler);
+        SimulateAiMovesData(&aiCalc, gAiLogicData, battler, switchinBattler);
+    }
+
+    if (gimmickSwitchIn != GIMMICK_NONE || primalReversion)
+    {
+        if (!primalReversion)
+        {
+            SetActiveGimmick(switchinBattler, GIMMICK_NONE);
+        }
+        if (formChange)
+        {
+            TryBattleFormChange(switchinBattler, FORM_CHANGE_END_BATTLE, gBattleMons[switchinBattler].ability);
+        }
     }
 
     gAiLogicData->switchInCalc = FALSE;
@@ -240,13 +272,13 @@ bool32 IsAceMon(enum BattlerId battler, enum PartySlot monPartyId)
 {
     enum BattleTrainer trainer = GetBattlerTrainer(battler);
 
-    if (gAiThinkingStruct->aiFlags[battler] & AI_FLAG_ACE_POKEMON
+    if (IsAiFlagOnBattler(battler, AI_FLAG_ACE_POKEMON)
      && !gProtectStructs[battler].forcedSwitch
      && monPartyId == CalculatePartyCount(trainer)-1)
     {
         return TRUE;
     }
-    if (gAiThinkingStruct->aiFlags[battler] & AI_FLAG_DOUBLE_ACE_POKEMON
+    if (IsAiFlagOnBattler(battler, AI_FLAG_DOUBLE_ACE_POKEMON)
      && !gProtectStructs[battler].forcedSwitch
      && (monPartyId == CalculatePartyCount(trainer)-1 || monPartyId == CalculatePartyCount(trainer)-2))
     {
@@ -367,7 +399,7 @@ static bool32 DoesMostSuitableSwitchinBenefitFromWish(enum BattlerId battler)
 static bool32 ShouldSwitchIfHasBadOdds(struct SwitchAiContext *switchContext)
 {
     // Only use this if AI_FLAG_SMART_SWITCHING is set for the trainer
-    if (!(gAiThinkingStruct->aiFlags[switchContext->battler] & AI_FLAG_SMART_SWITCHING))
+    if (!IsAiFlagOnBattler(switchContext->battler, AI_FLAG_SMART_SWITCHING))
         return FALSE;
 
     // Double Battles aren't included in AI_FLAG_SMART_MON_CHOICE. Defaults to regular switch in logic
@@ -581,11 +613,11 @@ static bool32 FindMonThatAbsorbsOpponentsMove(struct SwitchAiContext *switchCont
     if (incomingType == TYPE_NONE)
         incomingType = GetMoveType(switchContext->incomingMove);
 
-    if (!(gAiThinkingStruct->aiFlags[switchContext->battler] & AI_FLAG_SMART_SWITCHING))
+    if (!IsAiFlagOnBattler(switchContext->battler, AI_FLAG_SMART_SWITCHING))
         return FALSE;
     if (GetMoveEffect(switchContext->incomingMove) == EFFECT_HIDDEN_POWER && RandomPercentage(RNG_AI_SWITCH_ABSORBING_HIDDEN_POWER, SHOULD_SWITCH_ABSORBS_HIDDEN_POWER_PERCENTAGE))
         return FALSE;
-    if (gBattleStruct->prevTurnSpecies[switchContext->battler] != gBattleMons[switchContext->battler].species && !(gAiThinkingStruct->aiFlags[switchContext->battler] & AI_FLAG_PREDICT_MOVE)) // AI mon has changed, player's behaviour no longer reliable; override this if using AI_FLAG_PREDICT_MOVE
+    if (gBattleStruct->prevTurnSpecies[switchContext->battler] != gBattleMons[switchContext->battler].species && !IsAiFlagOnBattler(switchContext->battler, AI_FLAG_PREDICT_MOVE)) // AI mon has changed, player's behaviour no longer reliable; override this if using AI_FLAG_PREDICT_MOVE
         return FALSE;
     if (CanUseSuperEffectiveMoveAgainstOpponents(switchContext->battler, switchContext->opposingBattler) && (RandomPercentage(RNG_AI_SWITCH_ABSORBING_STAY_IN, STAY_IN_ABSORBING_PERCENTAGE) || gAiLogicData->aiPredictionInProgress))
         return FALSE;
@@ -676,7 +708,7 @@ static bool32 FindMonThatAbsorbsOpponentsMove(struct SwitchAiContext *switchCont
 // Ideally this is replaced with predicted moves being factored into switchin 1v1 calcs instead, and this can be seen as a "free" switch there; future work :)
 static bool32 ShouldSwitchIfOpponentChargingOrInvulnerable(struct SwitchAiContext *switchContext)
 {
-    if (IsDoubleBattle() || !(gAiThinkingStruct->aiFlags[switchContext->battler] & AI_FLAG_SMART_SWITCHING))
+    if (IsDoubleBattle() || !IsAiFlagOnBattler(switchContext->battler, AI_FLAG_SMART_SWITCHING))
         return FALSE;
 
     // Two-turn attacks that charge without entering semi-invulnerable state (e.g. Solar Beam).
@@ -703,7 +735,7 @@ static bool32 ShouldSwitchIfTrapperInParty(struct SwitchAiContext *switchContext
     enum Ability partyMonAbility;
 
     // Only use this if AI_FLAG_SMART_SWITCHING is set for the trainer
-    if (!(gAiThinkingStruct->aiFlags[switchContext->battler] & AI_FLAG_SMART_SWITCHING))
+    if (!IsAiFlagOnBattler(switchContext->battler, AI_FLAG_SMART_SWITCHING))
         return FALSE;
 
     // Check if opposing battler is already trapped
@@ -740,7 +772,7 @@ static bool32 ShouldSwitchIfBadlyStatused(struct SwitchAiContext *switchContext)
         && RandomPercentage(RNG_AI_SWITCH_PERISH_SONG, GetSwitchChance(SHOULD_SWITCH_PERISH_SONG)))
         return SetSwitchinAndSwitch(switchContext->battler, PARTY_SLOT_NONE);
 
-    if (gAiThinkingStruct->aiFlags[switchContext->battler] & AI_FLAG_SMART_SWITCHING)
+    if (IsAiFlagOnBattler(switchContext->battler, AI_FLAG_SMART_SWITCHING))
     {
         //Yawn
         if (gBattleMons[switchContext->battler].volatiles.yawn
@@ -965,7 +997,7 @@ static bool32 CanIntimidateLowerOpponentAtk(enum BattlerId battler, enum Battler
 static bool32 ShouldSwitchIfIntimidateBenefit(struct SwitchAiContext *switchContext)
 {
     // Keep Intimidate cycling behavior restricted to smart-switching AI
-    if (!(gAiThinkingStruct->aiFlags[switchContext->battler] & AI_FLAG_SMART_SWITCHING))
+    if (!IsAiFlagOnBattler(switchContext->battler, AI_FLAG_SMART_SWITCHING))
         return FALSE;
 
     enum BattlerId opposingPartner = GetPartnerBattler(switchContext->opposingBattler);
@@ -1069,7 +1101,7 @@ static bool32 ShouldSwitchIfAbilityBenefit(struct SwitchAiContext *switchContext
 static bool32 ShouldSwitchIfWishPassing(struct SwitchAiContext *switchContext)
 {
     // Only use with smart switching flag
-    if (!(gAiThinkingStruct->aiFlags[switchContext->battler] & AI_FLAG_SMART_SWITCHING))
+    if (!IsAiFlagOnBattler(switchContext->battler, AI_FLAG_SMART_SWITCHING))
         return FALSE;
 
     // Only singles for now (consistent with ShouldSwitchIfHasBadOdds)
@@ -1164,7 +1196,7 @@ static bool32 ShouldSwitchIfEncored(struct SwitchAiContext *switchContext)
     enum Move encoredMove = gBattleMons[switchContext->battler].volatiles.encoredMove;
 
     // Only use this if AI_FLAG_SMART_SWITCHING is set for the trainer
-    if (!(gAiThinkingStruct->aiFlags[switchContext->battler] & AI_FLAG_SMART_SWITCHING))
+    if (!IsAiFlagOnBattler(switchContext->battler, AI_FLAG_SMART_SWITCHING))
         return FALSE;
 
     // If not Encore'd don't switch
@@ -1238,7 +1270,7 @@ static bool32 ShouldSwitchIfAttackingStatsLowered(struct SwitchAiContext *switch
     s8 spAttackingStage = gBattleMons[switchContext->battler].statStages[STAT_SPATK];
 
     // Only use this if AI_FLAG_SMART_SWITCHING is set for the trainer
-    if (!(gAiThinkingStruct->aiFlags[switchContext->battler] & AI_FLAG_SMART_SWITCHING))
+    if (!IsAiFlagOnBattler(switchContext->battler, AI_FLAG_SMART_SWITCHING))
         return FALSE;
 
     // Physical attacker
@@ -1281,7 +1313,7 @@ bool32 ShouldSwitchIfLoses1v1(struct SwitchAiContext *switchContext)
 {
     if (IsDoubleBattle())
         return FALSE;
-    if (!(gAiThinkingStruct->aiFlags[switchContext->battler] & AI_FLAG_SMART_SWITCHING))
+    if (IsAiFlagOnBattler(switchContext->battler, AI_FLAG_SMART_SWITCHING))
         return FALSE;
     if (gAiLogicData->mostSuitableMonId[switchContext->battler] == PARTY_SLOT_NONE)
         return FALSE;
@@ -1320,12 +1352,21 @@ static bool32 CanBattlerConsiderSwitch(enum BattlerId battler)
         return FALSE;
     if (gBattleMons[battler].volatiles.root)
         return FALSE;
-    if (IsAbilityPreventingEscape(battler))
-        return FALSE;
     if (gBattleStruct->battlerState[battler].commanderSpecies)
         return FALSE;
     if (HasAnyBattleFlags(BATTLE_TYPE_ARENA))
         return FALSE;
+
+    enum BattlerId opposingBattler = GetOppositeBattler(battler);
+
+    if (AI_IsAbilityOnSide(opposingBattler, ABILITY_SHADOW_TAG)
+     && (B_SHADOW_TAG_ESCAPE >= GEN_4 && gAiLogicData->abilities[battler] != ABILITY_SHADOW_TAG))
+        return FALSE;
+    if (AI_IsAbilityOnSide(opposingBattler, ABILITY_ARENA_TRAP) && AI_IsBattlerGrounded(battler))
+        return FALSE;
+    if (AI_IsAbilityOnSide(opposingBattler, ABILITY_MAGNET_PULL) && IS_BATTLER_OF_TYPE(battler, TYPE_STEEL))
+        return FALSE;
+
     return TRUE;
 }
 
@@ -1359,7 +1400,7 @@ void GetShouldSwitchMoveData(struct SwitchAiContext *switchContext)
     }
 
     switchContext->battlerGetsOHKOd = minHitsToKOAI == 1 ? TRUE : FALSE;
-    expectedMove = gAiThinkingStruct->aiFlags[switchContext->battler] & AI_FLAG_PREDICT_MOVE ? GetIncomingMove(switchContext->battler, switchContext->opposingBattler, gAiLogicData) : bestPlayerMove;
+    expectedMove = IsAiFlagOnBattler(switchContext->battler, AI_FLAG_PREDICT_MOVE) ? GetIncomingMove(switchContext->battler, switchContext->opposingBattler, gAiLogicData) : bestPlayerMove;
 
     for (u32 moveIndex = 0; moveIndex < MAX_MON_MOVES; moveIndex++)
     {
@@ -1437,7 +1478,7 @@ bool32 ShouldSwitch(enum BattlerId battler)
         return FALSE;
 
     // Sequence Switching AI never switches mid-battle
-    if (gAiThinkingStruct->aiFlags[switchContext.battler] & AI_FLAG_SEQUENCE_SWITCHING)
+    if (IsAiFlagOnBattler(switchContext.battler, AI_FLAG_SEQUENCE_SWITCHING))
         return FALSE;
 
     if (switchContext.eligiblePartyMons == 0)
@@ -1455,7 +1496,7 @@ bool32 ShouldSwitch(enum BattlerId battler)
     // The rest can prompt a switch to party member returned by GetMostSuitableMonToSwitchInto
     if (ShouldSwitchIfWonderGuard(&switchContext))
         return TRUE;
-    if ((gAiThinkingStruct->aiFlags[switchContext.battler] & AI_FLAG_SMART_SWITCHING) && (CanMonSurviveHazardSwitchin(&switchContext) == FALSE))
+    if (IsAiFlagOnBattler(switchContext.battler, AI_FLAG_SMART_SWITCHING) && !CanMonSurviveHazardSwitchin(&switchContext))
         return FALSE;
     if (ShouldSwitchIfTrapperInParty(&switchContext))
         return TRUE;
@@ -1489,7 +1530,7 @@ bool32 ShouldSwitch(enum BattlerId battler)
 bool32 ShouldSwitchIfAllScoresBad(struct SwitchAiContext *switchContext)
 {
     u32 score;
-    if (!(gAiThinkingStruct->aiFlags[switchContext->battler] & AI_FLAG_SMART_SWITCHING))
+    if (!IsAiFlagOnBattler(switchContext->battler, AI_FLAG_SMART_SWITCHING))
         return FALSE;
 
     for (u32 moveIndex = 0; moveIndex < MAX_MON_MOVES; moveIndex++)
@@ -1553,7 +1594,7 @@ void ModifySwitchAfterMoveScoring(enum BattlerId battler)
         return;
 
     // Sequence Switching AI never switches mid-battle
-    if (gAiThinkingStruct->aiFlags[battler] & AI_FLAG_SEQUENCE_SWITCHING)
+    if (IsAiFlagOnBattler(battler, AI_FLAG_SEQUENCE_SWITCHING))
         return;
 
     if (switchContext.eligiblePartyMons == 0)
@@ -1699,7 +1740,7 @@ static s32 GetSwitchinWeatherImpact(enum BattlerId battler)
     s32 weatherImpact = 0, maxHP = gBattleMons[battler].maxHP;
     enum Ability ability = gAiLogicData->abilities[battler];
     enum HoldEffect holdEffect = gAiLogicData->holdEffects[battler];
-    u32 weather = AI_GetSwitchinWeather(battler);
+    u32 weather = AI_GetSimulatedWeather(battler);
 
     // Damage
     if (holdEffect != HOLD_EFFECT_SAFETY_GOGGLES && ability != ABILITY_MAGIC_GUARD && ability != ABILITY_OVERCOAT)
@@ -2036,7 +2077,7 @@ static enum PartySlot GetSwitchinCandidate(u32 switchinCategory, struct SwitchAi
         return PARTY_SLOT_NONE;
 
     // Randomize between eligible mons
-    if (gAiThinkingStruct->aiFlags[switchContext->battler] & AI_FLAG_RANDOMIZE_SWITCHIN)
+    if (IsAiFlagOnBattler(switchContext->battler, AI_FLAG_RANDOMIZE_SWITCHIN))
     {
         // This split is necessary because the test system can't handle multiple calls with the same random tag in the same turn
         if (switchContext->switchType == SWITCH_AFTER_KO)
@@ -2061,7 +2102,7 @@ static enum PartySlot GetValidSwitchinCandidate(u32 validMonIds, struct SwitchAi
         return PARTY_SLOT_NONE;
 
     // Randomize between valid mons
-    if ((gAiThinkingStruct->aiFlags[switchContext->battler] & AI_FLAG_RANDOMIZE_SWITCHIN) && RANDOMIZE_SWITCHIN_ANY_VALID)
+    if (IsAiFlagOnBattler(switchContext->battler, AI_FLAG_RANDOMIZE_SWITCHIN) && RANDOMIZE_SWITCHIN_ANY_VALID)
     {
         // This split is necessary because the test system can't handle multiple calls with the same random tag in the same turn
         if (switchContext->switchType == SWITCH_AFTER_KO)
@@ -2332,7 +2373,7 @@ static enum PartySlot GetBestMonIntegrated(struct SwitchAiContext *switchContext
             // Track max hits to KO and set defensive mon
             if (hitsToKOAI > AI_DEFENSIVE_KO_THRESHOLD)
             {
-                if (canSwitchinWin1v1 || gAiThinkingStruct->aiFlags[switchContext->battler] & AI_FLAG_STALL)
+                if (canSwitchinWin1v1 || IsAiFlagOnBattler(switchContext->battler, AI_FLAG_STALL))
                 {
                     defensiveMonIds |= (1u << monIndex);
                     if (hitsToKOAI > maxHitsToKO)
@@ -2451,7 +2492,7 @@ static enum PartySlot GetBestMonIntegrated(struct SwitchAiContext *switchContext
     // GetSwitchinCandidate returns either the *last* party mon that met a threshold (without AI_FLAG_RANDOMIZE_SWITCHIN), or a random one that met a threshold
     // If we aren't using AI_FLAG_RANDOMIZE_SWITCHIN there are cases where we don't want the *last* mon, we want the *best* mon
     // Last revenge killer is fine, but if we're picking based on type matchup, we want the best one; so we track that and return accordingly
-    bool32 getRandom = (gAiThinkingStruct->aiFlags[switchContext->battler] & AI_FLAG_RANDOMIZE_SWITCHIN) ? TRUE : FALSE;
+    bool32 getRandom = IsAiFlagOnBattler(switchContext->battler, AI_FLAG_RANDOMIZE_SWITCHIN);
 
     // Different switching priorities depending on switching mid battle vs switching after a KO or slow switch
     if (isFreeSwitch)
@@ -2588,7 +2629,7 @@ static enum PartySlot GetBestMonVanilla(struct SwitchAiContext *switchContext)
     FreeRestoreBattleMons(savedBattleMons);
     SetBattlerAiData(switchContext->battler, gAiLogicData);
 
-    bool32 getRandom = (gAiThinkingStruct->aiFlags[switchContext->battler] & AI_FLAG_RANDOMIZE_SWITCHIN) ? TRUE : FALSE;
+    bool32 getRandom = IsAiFlagOnBattler(switchContext->battler, AI_FLAG_RANDOMIZE_SWITCHIN);
 
     // Dynamic > Baton Pass > Type Matchup > Best Damage
     if (switchContext->dynamicMultipleIds != 0) return getRandom ? GetSwitchinCandidate(switchContext->dynamicMultipleIds, switchContext) : switchContext->dynamicSingleId;
@@ -2662,14 +2703,14 @@ enum PartySlot GetMostSuitableMonToSwitchInto(enum BattlerId battler, enum Switc
     switchContext.dynamicSingleId = PARTY_SLOT_NONE;
     switchContext.dynamicMultipleIds = 0;
 
-    if (gAiThinkingStruct->aiFlags[battler] & AI_FLAG_SEQUENCE_SWITCHING)
+    if (IsAiFlagOnBattler(battler, AI_FLAG_SEQUENCE_SWITCHING))
     {
         bestMonId = GetNextMonInParty(&switchContext);
         return bestMonId;
     }
 
     // Only use better mon selection if AI_FLAG_SMART_MON_CHOICES is set for the trainer.
-    if (gAiThinkingStruct->aiFlags[battler] & AI_FLAG_SMART_MON_CHOICES && !IsDoubleBattle()) // Double Battles aren't included in AI_FLAG_SMART_MON_CHOICE. Defaults to regular switch in logic
+    if (IsAiFlagOnBattler(battler, AI_FLAG_SMART_MON_CHOICES) && !IsDoubleBattle()) // Double Battles aren't included in AI_FLAG_SMART_MON_CHOICE. Defaults to regular switch in logic
     {
         bestMonId = GetBestMonIntegrated(&switchContext);
         return bestMonId;

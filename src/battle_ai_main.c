@@ -384,9 +384,9 @@ void SetupAIPredictionData(enum BattlerId battler, enum SwitchType switchType)
     gAiLogicData->aiPredictionInProgress = TRUE;
 
     // Switch prediction
-    if (IsAiFlagPresent(AI_FLAG_PREDICT_SWITCH))
+    if (IsAiFlagOnField(AI_FLAG_PREDICT_SWITCH))
     {
-        enum SwitchType switchType = (gAiThinkingStruct->aiFlags[battler] & AI_FLAG_RISKY) ? SWITCH_AFTER_KO : SWITCH_MID_BATTLE_OPTIONAL; // Risky AI switches aggressively even mid battle
+        enum SwitchType switchType = IsAiFlagOnBattler(battler, AI_FLAG_RISKY) ? SWITCH_AFTER_KO : SWITCH_MID_BATTLE_OPTIONAL; // Risky AI switches aggressively even mid battle
         gAiLogicData->mostSuitableMonId[battler] = GetMostSuitableMonToSwitchInto(battler, switchType);
         if (ShouldSwitch(battler))
             gAiLogicData->shouldSwitch |= (1u << battler);
@@ -394,7 +394,7 @@ void SetupAIPredictionData(enum BattlerId battler, enum SwitchType switchType)
     }
 
     // Move prediction
-    if (IsAiFlagPresent(AI_FLAG_PREDICT_MOVE))
+    if (IsAiFlagOnField(AI_FLAG_PREDICT_MOVE))
     {
         gAiBattleData->chosenMoveIndex[battler] = BattleAI_ChooseMoveIndex(battler);
         gAiLogicData->predictedMove[battler] = gBattleMons[battler].moves[gAiBattleData->chosenMoveIndex[battler]];
@@ -415,11 +415,11 @@ void ComputeAiBattlerDecisions(enum BattlerId battler)
 
     // Determine whether AI will use predictions this turn
 
-    gAiLogicData->predictingSwitch = (gAiThinkingStruct->aiFlags[battler] & AI_FLAG_PREDICT_SWITCH) ? RandomPercentage(RNG_AI_PREDICT_SWITCH, PREDICT_SWITCH_CHANCE) : FALSE;
-    gAiLogicData->predictingMove = (gAiThinkingStruct->aiFlags[battler] & AI_FLAG_PREDICT_MOVE) ? RandomPercentage(RNG_AI_PREDICT_MOVE, PREDICT_MOVE_CHANCE) : FALSE;
+    gAiLogicData->predictingSwitch = IsAiFlagOnBattler(battler, AI_FLAG_PREDICT_SWITCH) ? RandomPercentage(RNG_AI_PREDICT_SWITCH, PREDICT_SWITCH_CHANCE) : FALSE;
+    gAiLogicData->predictingMove = IsAiFlagOnBattler(battler, AI_FLAG_PREDICT_MOVE) ? RandomPercentage(RNG_AI_PREDICT_MOVE, PREDICT_MOVE_CHANCE) : FALSE;
 
     // AI's switching data
-    enum SwitchType switchType = (gAiThinkingStruct->aiFlags[battler] & AI_FLAG_RISKY) ? SWITCH_AFTER_KO : SWITCH_MID_BATTLE_OPTIONAL; // Risky AI switches aggressively even mid battle
+    enum SwitchType switchType = IsAiFlagOnBattler(battler, AI_FLAG_RISKY) ? SWITCH_AFTER_KO : SWITCH_MID_BATTLE_OPTIONAL; // Risky AI switches aggressively even mid battle
     gAiLogicData->mostSuitableMonId[battler] = GetMostSuitableMonToSwitchInto(battler, switchType);
 
     if (ShouldSwitch(battler))
@@ -490,7 +490,7 @@ static struct ChosenAction ChooseMoveOrAction(enum BattlerId battler)
 {
     if (IsDoubleBattle())
     {
-        if (gAiThinkingStruct->aiFlags[battler] & AI_FLAG_DEEP_PARTNER_THINKING)
+        if (IsAiFlagOnBattler(battler, AI_FLAG_DEEP_PARTNER_THINKING))
         {
             return ChooseMoveOrAction_DoublesDeep(battler);
         }
@@ -638,11 +638,11 @@ static void CopyBattlerDataToAIParty(u32 bPosition, enum BattleTrainer trainer)
 
 void Ai_InitPartyStruct(void)
 {
-    bool32 isOmniscient = (gAiThinkingStruct->aiFlags[B_POSITION_OPPONENT_LEFT] & AI_FLAG_OMNISCIENT) || (gAiThinkingStruct->aiFlags[B_POSITION_OPPONENT_RIGHT] & AI_FLAG_OMNISCIENT);
-    bool32 isAbilityOmniscient = (gAiThinkingStruct->aiFlags[B_POSITION_OPPONENT_LEFT] & AI_FLAG_ABILITY_OMNISCIENCE) || (gAiThinkingStruct->aiFlags[B_POSITION_OPPONENT_RIGHT] & AI_FLAG_ABILITY_OMNISCIENCE);
-    bool32 isItemOmniscient = (gAiThinkingStruct->aiFlags[B_POSITION_OPPONENT_LEFT] & AI_FLAG_ITEM_OMNISCIENCE) || (gAiThinkingStruct->aiFlags[B_POSITION_OPPONENT_RIGHT] & AI_FLAG_ITEM_OMNISCIENCE);
-    bool32 isMoveOmniscient = (gAiThinkingStruct->aiFlags[B_POSITION_OPPONENT_LEFT] & AI_FLAG_MOVE_OMNISCIENCE) || (gAiThinkingStruct->aiFlags[B_POSITION_OPPONENT_RIGHT] & AI_FLAG_MOVE_OMNISCIENCE);
-    bool32 hasPartyKnowledge = (gAiThinkingStruct->aiFlags[B_POSITION_OPPONENT_LEFT] & AI_FLAG_KNOW_OPPONENT_PARTY) || (gAiThinkingStruct->aiFlags[B_POSITION_OPPONENT_RIGHT] & AI_FLAG_KNOW_OPPONENT_PARTY);
+    bool32 isOmniscient = IsAiFlagOnField(AI_FLAG_OMNISCIENT);
+    bool32 isAbilityOmniscient = IsAiFlagOnField(AI_FLAG_ABILITY_OMNISCIENCE);
+    bool32 isItemOmniscient = IsAiFlagOnField(AI_FLAG_ITEM_OMNISCIENCE);
+    bool32 isMoveOmniscient = IsAiFlagOnField(AI_FLAG_MOVE_OMNISCIENCE);
+    bool32 hasPartyKnowledge = IsAiFlagOnField(AI_FLAG_KNOW_OPPONENT_PARTY);
     struct Pokemon *mon;
 
     for (enum BattleTrainer trainer = B_TRAINER_PLAYER; trainer < MAX_BATTLE_TRAINERS; trainer++)
@@ -766,10 +766,10 @@ void SetBattlerAiData(enum BattlerId battler, struct AiLogicData *aiData)
     aiData->speedStats[battler] = GetBattlerTotalSpeedStat(battler, ability, holdEffect);
     aiData->dragonDartsHitsBothTarget = 0;
 
-    if (IsAiBattlerAssumingStab(battler))
+    if (IsAiFlagOnField(AI_FLAG_ASSUME_STAB))
         RecordMovesBasedOnStab(battler);
 
-    if (IsAiBattlerAssumingStatusMoves(battler))
+    if (IsAiFlagOnField(AI_FLAG_ASSUME_STATUS_MOVES))
         RecordStatusMoves(battler);
 }
 
@@ -813,48 +813,37 @@ static u32 Ai_SetMoveAccuracy(struct AiLogicData *aiData, enum BattlerId battler
 }
 #undef BYPASSES_ACCURACY_CALC
 
-void CalcBattlerAiMovesData(struct AiLogicData *aiData, enum BattlerId battlerAtk, enum BattlerId battlerDef, u32 weather, enum BattleTerrain terrain)
+void SimulateAiMovesData(struct AiCalcValues *aiCalc, struct AiLogicData *aiData, enum BattlerId battlerAtk, enum BattlerId battlerDef)
 {
     enum Move *moves = GetMovesArray(battlerAtk);
     u32 moveLimitations = aiData->moveLimitations[battlerAtk];
 
-    struct AiCalcValues aiCalc = {
-        .gimmickAtk = GetUsableGimmick(battlerAtk),
-        .gimmickDef = GIMMICK_NONE,
-        .weather = weather,
-        .terrain = terrain,
-    };
-
     for (u32 moveIndex = 0; moveIndex < MAX_MON_MOVES; moveIndex++)
     {
         struct SimulatedDamage dmg = {0};
-        aiCalc.typeEffectiveness = Q_4_12(0.0);
-        aiCalc.move = moves[moveIndex];
+        aiCalc->typeEffectiveness = Q_4_12(0.0);
+        aiCalc->move = moves[moveIndex];
 
         // Move data is reused for consecutive switch-in candidates, so reset every slot before skipping unusable moves.
         aiData->simulatedDmg[battlerAtk][battlerDef][moveIndex] = dmg;
-        aiData->effectiveness[battlerAtk][battlerDef][moveIndex] = aiCalc.typeEffectiveness;
+        aiData->effectiveness[battlerAtk][battlerDef][moveIndex] = Q_4_12(0.0);
         aiData->moveAccuracy[battlerAtk][battlerDef][moveIndex] = 0;
         aiData->resistBerryAffected[battlerAtk][battlerDef][moveIndex] = FALSE;
 
-        if (IsMoveUnusable(moveIndex, aiCalc.move, moveLimitations))
+        if (IsMoveUnusable(moveIndex, aiCalc->move, moveLimitations))
             continue;
 
         // Also get effectiveness of status moves
-        dmg = AI_CalcDamage(&aiCalc, battlerAtk, battlerDef);
-        aiData->moveAccuracy[battlerAtk][battlerDef][moveIndex] = Ai_SetMoveAccuracy(aiData, battlerAtk, battlerDef, aiCalc.move);
+        dmg = AI_CalcDamage(aiCalc, battlerAtk, battlerDef);
 
         aiData->simulatedDmg[battlerAtk][battlerDef][moveIndex] = dmg;
-        aiData->effectiveness[battlerAtk][battlerDef][moveIndex] = aiCalc.typeEffectiveness;
+        aiData->effectiveness[battlerAtk][battlerDef][moveIndex] = aiCalc->typeEffectiveness;
+        aiData->moveAccuracy[battlerAtk][battlerDef][moveIndex] = Ai_SetMoveAccuracy(aiData, battlerAtk, battlerDef, aiCalc->move);
     }
 }
 
-static void SetBattlerAiMovesData(struct AiLogicData *aiData, enum BattlerId battlerAtk, u32 battlersCount, u32 weather)
+static void SetUpTargetForDamageCalc(struct AiCalcValues *aiCalc, struct AiLogicData *aiData, enum BattlerId battlerAtk, u32 battlersCount)
 {
-    SaveBattlerData(battlerAtk);
-    SetBattlerData(battlerAtk);
-
-    // Simulate dmg for both ai controlled mons and for player controlled mons.
     for (enum BattlerId battlerDef = 0; battlerDef < battlersCount; battlerDef++)
     {
         if (battlerAtk == battlerDef || !IsBattlerAlive(battlerDef))
@@ -862,10 +851,96 @@ static void SetBattlerAiMovesData(struct AiLogicData *aiData, enum BattlerId bat
 
         SaveBattlerData(battlerDef);
         SetBattlerData(battlerDef);
-        CalcBattlerAiMovesData(aiData, battlerAtk, battlerDef, weather, gFieldTimers.terrain);
+        SimulateAiMovesData(aiCalc, aiData, battlerAtk, battlerDef);
         RestoreBattlerData(battlerDef);
     }
-    RestoreBattlerData(battlerAtk);
+}
+
+static void SetUpAttackerForDamageCalc(struct AiCalcValues *aiCalc, struct AiLogicData *aiData, u32 battlersCount)
+{
+    for (enum BattlerId battlerAtk = 0; battlerAtk < battlersCount; battlerAtk++)
+    {
+        if (!IsBattlerAlive(battlerAtk))
+            continue;
+
+        SaveBattlerData(battlerAtk);
+        SetBattlerData(battlerAtk);
+        SetUpTargetForDamageCalc(aiCalc, aiData, battlerAtk, battlersCount);
+        RestoreBattlerData(battlerAtk);
+    }
+}
+
+static void SetUpBattlersForDamageCalc(struct AiLogicData *aiData, u32 battlersCount)
+{
+    struct AiCalcValues aiCalc = {
+        .weather = AI_GetWeather(),
+        .terrain = gFieldTimers.terrain,
+    };
+
+    u32 storedValues = 0;
+    enum Ability storedAbilities[MAX_BATTLERS_COUNT] = { ABILITY_NONE };
+    enum Gimmick gimmick[MAX_BATTLERS_COUNT] = { GIMMICK_NONE };
+    u32 storedSpeed[MAX_BATTLERS_COUNT] = {0};
+    u32 storedMoveLimitations[MAX_BATTLERS_COUNT] = {0};
+    u32 formChanges[MAX_BATTLERS_COUNT] = {FALSE};
+
+    for (enum BattlerId battler = 0; battler < battlersCount; battler++)
+    {
+        if (!IsBattlerAlive(battler) || GetActiveGimmick(battler) != GIMMICK_NONE)
+            continue;
+
+        storedValues |= 1u << battler;
+        storedAbilities[battler] = aiData->abilities[battler];
+        storedSpeed[battler] = aiData->speedStats[battler];
+        storedMoveLimitations[battler] = aiData->moveLimitations[battler];
+
+        bool32 formChange = FALSE;
+        gimmick[battler] = AI_TryGimmick(battler, storedAbilities[battler], GetUsableGimmick(battler), &formChange);
+        formChanges[battler] = formChange;
+
+        if (gimmick[battler] == GIMMICK_Z_MOVE)
+        {
+            aiCalc.considerZMove |= 1u << battler;
+        }
+        else if (gimmick[battler] != GIMMICK_NONE)
+        {
+            SetActiveGimmick(battler, gimmick[battler]);
+        }
+
+        if (formChange)
+        {
+            // Recalc values after form change.
+            aiData->abilities[battler] = AI_DecideKnownAbilityForTurn(battler);
+            aiData->speedStats[battler] = GetBattlerTotalSpeedStat(battler, aiData->abilities[battler], aiData->holdEffects[battler]);
+            aiCalc.weather = AI_GetSimulatedWeather(battler);
+            aiCalc.terrain = AI_GetSwitchinTerrain(battler);
+            aiData->moveLimitations[battler] = CheckMoveLimitations(battler, 0, ~(MOVE_LIMITATION_UNUSABLE));
+        }
+        else if (gimmick[battler] == GIMMICK_DYNAMAX)
+        {
+            aiData->moveLimitations[battler] = CheckMoveLimitations(battler, 0, ~(MOVE_LIMITATION_UNUSABLE));
+        }
+    }
+
+    SetUpAttackerForDamageCalc(&aiCalc, aiData, battlersCount);
+
+    for (enum BattlerId battler = 0; battler < battlersCount; battler++)
+    {
+        if (gimmick[battler] != GIMMICK_NONE)
+        {
+            SetActiveGimmick(battler, GIMMICK_NONE);
+        }
+        if (formChanges[battler])
+        {
+            TryBattleFormChange(battler, FORM_CHANGE_END_BATTLE, gBattleMons[battler].ability);
+        }
+        if (storedValues & 1u << battler) // only restore if something was actually stored
+        {
+            aiData->abilities[battler] = storedAbilities[battler];
+            aiData->speedStats[battler] = storedSpeed[battler];
+            aiData->moveLimitations[battler] = storedMoveLimitations[battler];
+        }
+    }
 }
 
 void SetAiLogicDataForTurn(struct AiLogicData *aiData)
@@ -894,15 +969,7 @@ void SetAiLogicDataForTurn(struct AiLogicData *aiData)
         SetBattlerAiData(battler, aiData);
     }
 
-    u32 weather = AI_GetWeather(); // Needs SetBattlerAiData
-
-    for (enum BattlerId battler = 0; battler < battlersCount; battler++)
-    {
-        if (!IsBattlerAlive(battler))
-            continue;
-
-        SetBattlerAiMovesData(aiData, battler, battlersCount, weather);
-    }
+    SetUpBattlersForDamageCalc(aiData, battlersCount);
 
     for (enum BattlerId battler = 0; battler < battlersCount; battler++)
     {
@@ -978,7 +1045,7 @@ static void DoAIScoreProcessing(enum BattlerId battlerAtk, enum BattlerId battle
     {
         if (flags & 1)
         {
-            if (IsBattlerPredictedToSwitch(battlerDef) && (gAiThinkingStruct->aiFlags[battlerAtk] & AI_FLAG_PREDICT_INCOMING_MON))
+            if (IsBattlerPredictedToSwitch(battlerDef) && IsAiFlagOnBattler(battlerAtk, AI_FLAG_PREDICT_INCOMING_MON))
                 BattleAI_DoAIProcessing_PredictedSwitchin(gAiThinkingStruct, gAiLogicData, battlerAtk, battlerDef);
             else
                 BattleAI_DoAIProcessing(gAiThinkingStruct, battlerAtk, battlerDef);
@@ -987,7 +1054,7 @@ static void DoAIScoreProcessing(enum BattlerId battlerAtk, enum BattlerId battle
         gAiThinkingStruct->aiLogicId++;
     }
 
-    if (gAiThinkingStruct->aiFlags[battlerAtk] & AI_FLAG_CHECK_VIABILITY)
+    if (IsAiFlagOnBattler(battlerAtk, AI_FLAG_CHECK_VIABILITY))
         AI_CompareDamagingMoves(battlerAtk, battlerDef);
 }
 
@@ -1330,7 +1397,14 @@ void BattleAI_DoAIProcessing_PredictedSwitchin(struct AiThinkingStruct *aiThink,
     gBattleMons[battlerDef] = switchinCandidate;
     gAiThinkingStruct->saved[battlerDef].saved = TRUE;
     SetBattlerAiData(battlerDef, aiData);
-    CalcBattlerAiMovesData(aiData, battlerAtk, battlerDef, AI_GetWeather(), gFieldTimers.terrain);
+
+    struct AiCalcValues aiCalc = {
+        .weather = AI_GetWeather(),
+        .terrain = gFieldTimers.terrain,
+    };
+
+    SimulateAiMovesData(&aiCalc, aiData, battlerAtk, battlerDef);
+
     gAiThinkingStruct->saved[battlerDef].saved = FALSE;
 
     // Regular processing with new battler
@@ -1957,7 +2031,7 @@ static s32 AI_CheckBadMove(enum BattlerId battlerAtk, enum BattlerId battlerDef,
             ADJUST_SCORE(-1);
         if ((incomingMove == MOVE_NONE || GetBattleMoveCategory(incomingMove) == DAMAGE_CATEGORY_STATUS
           || DoesSubstituteBlockMove(battlerAtk, GetPartnerBattler(battlerDef), incomingMove))
-          && !(incomingMove == MOVE_NONE && (gAiThinkingStruct->aiFlags[battlerAtk] & AI_FLAG_RISKY))) // Let Risky AI predict blindly based on stats
+          && !(incomingMove == MOVE_NONE && IsAiFlagOnBattler(battlerAtk, AI_FLAG_RISKY))) // Let Risky AI predict blindly based on stats
             ADJUST_SCORE(-10);
         break;
     case EFFECT_ROAR:
@@ -2445,7 +2519,7 @@ static s32 AI_CheckBadMove(enum BattlerId battlerAtk, enum BattlerId battlerDef,
         break;
     case EFFECT_RECOIL_IF_MISS:
         if (aiData->abilities[battlerAtk] != ABILITY_MAGIC_GUARD && gAiLogicData->moveAccuracy[battlerAtk][battlerDef][gAiThinkingStruct->movesetIndex] < 75
-        && !(gAiThinkingStruct->aiFlags[battlerAtk] & AI_FLAG_RISKY))
+        && !IsAiFlagOnBattler(battlerAtk, AI_FLAG_RISKY))
             ADJUST_SCORE(-6);
         break;
     case EFFECT_TRANSFORM:
@@ -2866,7 +2940,7 @@ static s32 AI_CheckBadMove(enum BattlerId battlerAtk, enum BattlerId battlerDef,
             else
                 ADJUST_SCORE(-10);
         }
-        else if (!(gAiThinkingStruct->aiFlags[battlerAtk] & AI_FLAG_POWERFUL_STATUS))
+        else if (!IsAiFlagOnBattler(battlerAtk, AI_FLAG_POWERFUL_STATUS))
         {
             // Don't set a trick room you don't benefit from.
             if (!(gFieldStatuses & STATUS_FIELD_TRICK_ROOM) && !ShouldSetFieldStatus(battlerAtk, STATUS_FIELD_TRICK_ROOM))
@@ -3059,7 +3133,7 @@ static s32 AI_CheckBadMove(enum BattlerId battlerAtk, enum BattlerId battlerDef,
         break;
     case EFFECT_SUCKER_PUNCH:
         if ((HasMoveWithCategory(battlerDef, DAMAGE_CATEGORY_STATUS) && RandomPercentage(RNG_AI_SUCKER_PUNCH, SUCKER_PUNCH_CHANCE)) // Player has a status move
-        || (IsBattleMoveStatus(incomingMove) && RandomPercentage(RNG_AI_SUCKER_PUNCH, SUCKER_PUNCH_PREDICTION_CHANCE) && (gAiThinkingStruct->aiFlags[battlerAtk] & AI_FLAG_PREDICT_MOVE)) // AI actively predicting incoming status move
+        || (IsBattleMoveStatus(incomingMove) && RandomPercentage(RNG_AI_SUCKER_PUNCH, SUCKER_PUNCH_PREDICTION_CHANCE) && IsAiFlagOnBattler(battlerAtk, AI_FLAG_PREDICT_MOVE)) // AI actively predicting incoming status move
         || AI_IsSlower(battlerAtk, battlerDef, move, predictedMove, CONSIDER_PRIORITY)) // Opponent going first
             ADJUST_SCORE(-10);
         break;
@@ -3682,7 +3756,7 @@ static s32 AI_DoubleBattle(enum BattlerId battlerAtk, enum BattlerId battlerDef,
             {
                 if (IsExplosionMove(move))
                 {
-                    if (gAiThinkingStruct->aiFlags[battlerAtk] & (AI_FLAG_RISKY | AI_FLAG_WILL_SUICIDE))
+                    if (IsAiFlagOnBattler(battlerAtk, (AI_FLAG_RISKY | AI_FLAG_WILL_SUICIDE)))
                     {
                         RETURN_SCORE_PLUS(10);
                     }
@@ -3726,7 +3800,7 @@ static s32 AI_DoubleBattle(enum BattlerId battlerAtk, enum BattlerId battlerDef,
             else if (CanIndexMoveFaintTarget(battlerAtk, GetOppositeBattler(battlerAtk), gAiThinkingStruct->movesetIndex, AI_ATTACKING)
                 || CanIndexMoveFaintTarget(battlerAtk, GetOppositeBattler(battlerAtkPartner), gAiThinkingStruct->movesetIndex, AI_ATTACKING))
             {
-                if (gAiThinkingStruct->aiFlags[battlerAtk] & AI_FLAG_WILL_SUICIDE)
+                if (IsAiFlagOnBattler(battlerAtk, AI_FLAG_WILL_SUICIDE))
                 {
                     RETURN_SCORE_PLUS(10);
                 }
@@ -3840,7 +3914,7 @@ static s32 AI_DoubleBattle(enum BattlerId battlerAtk, enum BattlerId battlerDef,
                         if (ShouldTriggerPartnerAbility(battlerAtk, move, atkPartnerAbility))
                             ADJUST_SCORE(DECENT_EFFECT);
                     }
-                    else if (!(gAiThinkingStruct->aiFlags[battlerAtk] & AI_FLAG_HP_AWARE))
+                    else if (!IsAiFlagOnBattler(battlerAtk, AI_FLAG_HP_AWARE))
                     {
                         RETURN_SCORE_MINUS(10);
                     }
@@ -4346,7 +4420,7 @@ static enum MoveComparisonResult CompareGuaranteeFaintTarget(enum BattlerId batt
     s32 dmg1, dmg2;
     bool32 guarantee1, guarantee2;
 
-    if (!(gAiThinkingStruct->aiFlags[battlerAtk] & AI_FLAG_TRY_TO_FAINT))
+    if (!IsAiFlagOnBattler(battlerAtk, AI_FLAG_TRY_TO_FAINT))
         return 0;
 
     // Explictly care about guaranteed KOs universally
@@ -4450,7 +4524,7 @@ static bool32 ShouldCompareMove(enum BattlerId battlerAtk, enum BattlerId battle
         return FALSE;
     if (GetNoOfHitsToKOBattler(battlerAtk, battlerDef, moveIndex, AI_ATTACKING, DONT_CONSIDER_ENDURE) == 0)
         return FALSE;
-    if (gAiThinkingStruct->aiFlags[battlerAtk] & (AI_FLAG_RISKY | AI_FLAG_PREFER_HIGHEST_DAMAGE_MOVE) && IsBestDmgMove(battlerAtk, battlerDef, AI_ATTACKING, move))
+    if (IsAiFlagOnBattler(battlerAtk, (AI_FLAG_RISKY | AI_FLAG_PREFER_HIGHEST_DAMAGE_MOVE)) && IsBestDmgMove(battlerAtk, battlerDef, AI_ATTACKING, move))
         return FALSE;
     return TRUE;
 }
@@ -4686,7 +4760,7 @@ static s32 AI_CalcMoveEffectScore(enum BattlerId battlerAtk, enum BattlerId batt
     }
 
     // check status move preference
-    if (gAiThinkingStruct->aiFlags[battlerAtk] & AI_FLAG_PREFER_STATUS_MOVES && IsBattleMoveStatus(move) && effectiveness != UQ_4_12(0.0))
+    if (IsAiFlagOnBattler(battlerAtk, AI_FLAG_PREFER_STATUS_MOVES) && IsBattleMoveStatus(move) && effectiveness != UQ_4_12(0.0))
         ADJUST_SCORE(10);
 
     // don't get baited into encore
@@ -4708,7 +4782,7 @@ static s32 AI_CalcMoveEffectScore(enum BattlerId battlerAtk, enum BattlerId batt
         ADJUST_SCORE(10);
 
     // check burn / frostbite
-    if (gAiThinkingStruct->aiFlags[battlerAtk] & AI_FLAG_SMART_SWITCHING && aiData->abilities[battlerAtk] == ABILITY_NATURAL_CURE)
+    if (IsAiFlagOnBattler(battlerAtk, AI_FLAG_SMART_SWITCHING) && aiData->abilities[battlerAtk] == ABILITY_NATURAL_CURE)
     {
         if ((gBattleMons[battlerAtk].status1 & STATUS1_BURN && HasOnlyMovesWithCategory(battlerAtk, DAMAGE_CATEGORY_PHYSICAL, TRUE))
         || (gBattleMons[battlerAtk].status1 & STATUS1_FROSTBITE && HasOnlyMovesWithCategory(battlerAtk, DAMAGE_CATEGORY_SPECIAL, TRUE)))
@@ -4719,7 +4793,7 @@ static s32 AI_CalcMoveEffectScore(enum BattlerId battlerAtk, enum BattlerId batt
     if (IsFlinchGuaranteed(battlerAtk, battlerDef, move) && !IsDoubleBattle())
         ADJUST_SCORE(BEST_EFFECT);
 
-    if (IsExplosionMove(move) && gAiThinkingStruct->aiFlags[battlerAtk] & AI_FLAG_WILL_SUICIDE && gBattleMons[battlerDef].statStages[STAT_EVASION] <= DEFAULT_STAT_STAGE)
+    if (IsExplosionMove(move) && IsAiFlagOnBattler(battlerAtk, AI_FLAG_WILL_SUICIDE) && gBattleMons[battlerDef].statStages[STAT_EVASION] <= DEFAULT_STAT_STAGE)
         ADJUST_SCORE(DECENT_EFFECT);
 
     // Non-volatile statuses
@@ -4785,11 +4859,11 @@ static s32 AI_CalcMoveEffectScore(enum BattlerId battlerAtk, enum BattlerId batt
         break;
     }
     case EFFECT_MEMENTO:
-        if (gAiThinkingStruct->aiFlags[battlerAtk] & AI_FLAG_WILL_SUICIDE && gBattleMons[battlerDef].statStages[STAT_EVASION] <= DEFAULT_STAT_STAGE)
+        if (IsAiFlagOnBattler(battlerAtk, AI_FLAG_WILL_SUICIDE) && gBattleMons[battlerDef].statStages[STAT_EVASION] <= DEFAULT_STAT_STAGE)
             ADJUST_SCORE(DECENT_EFFECT);
         break;
     case EFFECT_FINAL_GAMBIT:
-        if (gAiThinkingStruct->aiFlags[battlerAtk] & AI_FLAG_WILL_SUICIDE)
+        if (IsAiFlagOnBattler(battlerAtk, AI_FLAG_WILL_SUICIDE))
             ADJUST_SCORE(DECENT_EFFECT);
         break;
     case EFFECT_MIRROR_MOVE:
@@ -5802,7 +5876,7 @@ static s32 AI_CalcMoveEffectScore(enum BattlerId battlerAtk, enum BattlerId batt
         break;
         break;
     case EFFECT_TRICK_ROOM:
-        if (!(gAiThinkingStruct->aiFlags[battlerAtk] & AI_FLAG_POWERFUL_STATUS))
+        if (!IsAiFlagOnBattler(battlerAtk, AI_FLAG_POWERFUL_STATUS))
         {
             if (!(gFieldStatuses & STATUS_FIELD_TRICK_ROOM) && ShouldSetFieldStatus(battlerAtk, STATUS_FIELD_TRICK_ROOM))
                 ADJUST_SCORE(GOOD_EFFECT);
@@ -6470,7 +6544,7 @@ static s32 AI_CheckViability(enum BattlerId battlerAtk, enum BattlerId battlerDe
             ADJUST_AND_RETURN_SCORE(NO_DAMAGE_OR_FAILS); // No point in checking the move further so return early
         else
         {
-            if (gAiThinkingStruct->aiFlags[battlerAtk] & (AI_FLAG_RISKY | AI_FLAG_PREFER_HIGHEST_DAMAGE_MOVE)
+            if (IsAiFlagOnBattler(battlerAtk, (AI_FLAG_RISKY | AI_FLAG_PREFER_HIGHEST_DAMAGE_MOVE))
                 && IsBestDmgMove(battlerAtk, battlerDef, AI_ATTACKING, move))
                 ADJUST_SCORE(BEST_DAMAGE_MOVE);
         }
@@ -6498,7 +6572,7 @@ static s32 AI_ForceSetupFirstTurn(enum BattlerId battlerAtk, enum BattlerId batt
 
     enum Move predictedMove = GetPredictedMove(battlerAtk, battlerDef, gAiLogicData);
 
-    if (gAiThinkingStruct->aiFlags[battlerAtk] & AI_FLAG_SMART_SWITCHING
+    if (IsAiFlagOnBattler(battlerAtk, AI_FLAG_SMART_SWITCHING)
       && AI_IsSlower(battlerAtk, battlerDef, move, predictedMove, CONSIDER_PRIORITY)
       && CanTargetFaintAi(battlerDef, battlerAtk)
       && GetBattleMovePriority(battlerAtk, gAiLogicData->abilities[battlerAtk], move) == 0)
@@ -7012,7 +7086,7 @@ static s32 AI_PredictSwitch(enum BattlerId battlerAtk, enum BattlerId battlerDef
 
     case EFFECT_FOCUS_PUNCH:
         ADJUST_SCORE(DECENT_EFFECT);
-        if (gAiThinkingStruct->aiFlags[battlerAtk] & AI_FLAG_CHECK_BAD_MOVE)
+        if (IsAiFlagOnBattler(battlerAtk, AI_FLAG_CHECK_BAD_MOVE))
         {
             if (aiData->abilities[battlerDef] == ABILITY_WONDER_GUARD && effectiveness < UQ_4_12(2.0))
                 ADJUST_SCORE(10);

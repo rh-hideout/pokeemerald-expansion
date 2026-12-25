@@ -969,7 +969,7 @@ static void UNUSED BtlController_EmitPause(enum BattlerId battler, u32 bufferId,
     PrepareBufferDataTransfer(battler, bufferId, gBattleResources->transferBuffer, toWait * 3 + 2);
 }
 
-void BtlController_EmitMoveAnimation(enum BattlerId battler, u32 bufferId, enum Move move, u8 turnOfMove, u16 movePower, s32 dmg, u8 friendship, u8 multihit)
+void BtlController_EmitMoveAnimation(enum BattlerId battler, enum BattlerId animTarget, u32 bufferId, enum Move move, u8 turnOfMove, u16 movePower, s32 dmg, u8 friendship, u8 multihit)
 {
     gBattleResources->transferBuffer[0] = CONTROLLER_MOVEANIMATION;
     gBattleResources->transferBuffer[1] = move;
@@ -993,7 +993,7 @@ void BtlController_EmitMoveAnimation(enum BattlerId battler, u32 bufferId, enum 
         gBattleResources->transferBuffer[12] = 0;
         gBattleResources->transferBuffer[13] = 0;
     }
-    gBattleResources->transferBuffer[14] = 0;
+    gBattleResources->transferBuffer[14] = animTarget;
     gBattleResources->transferBuffer[15] = 0;
 
     struct LinkBattleAnim anim = {0};
@@ -2131,6 +2131,8 @@ static void Controller_DoMoveAnimation(enum BattlerId battler)
     case 1:
         if (!gBattleSpritesDataPtr->healthBoxesData[battler].specialAnimActive)
         {
+            gBattleAnimAttacker = battler;
+            gBattleAnimTarget = gBattleResources->bufferA[battler][14];
             SetBattlerSpriteAffineMode(ST_OAM_AFFINE_OFF);
             DoMoveAnim(move);
             gBattleSpritesDataPtr->healthBoxesData[battler].animationState = 2;

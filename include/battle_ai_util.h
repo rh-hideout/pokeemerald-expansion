@@ -81,12 +81,12 @@ enum AIConsiderWrapDamage
 
 struct AiCalcValues
 {
-    enum Move move;
     uq4_12_t typeEffectiveness;
-    u32 weather:8;
-    enum BattleTerrain terrain:8;
-    enum Gimmick gimmickAtk:8;
-    enum Gimmick gimmickDef:8;
+    u32 weather;
+    enum Move move:16;
+    enum BattleTerrain terrain:3;
+    u32 considerZMove:4;
+    u32 padding:9;
 };
 
 static inline bool32 IsMoveUnusable(enum MoveSlot moveIndex, enum Move move, u32 moveLimitations)
@@ -125,11 +125,9 @@ u32 AI_GetDamage(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move
 u32 AI_GetDamageWithStatChanges(struct StatConsiderationContext *ctx, enum DamageCalcContext calcContext, struct AiLogicData *aiData);
 enum StatChangeDecision BattlerShouldChangeStats(struct StatConsiderationContext *ctx, struct AiLogicData *aiData);
 bool32 AI_AdjustFutureStatChangeScore(struct StatConsiderationContext *ctx, struct AiLogicData *aiData, s32 *score);
-bool32 IsAiFlagPresent(u64 flag);
+bool32 IsAiFlagOnField(u64 flag);
+bool32 IsAiFlagOnBattler(enum BattlerId battler, u64 flag);
 bool32 IsAiBattlerAware(enum BattlerId battlerId);
-bool32 IsAiBattlerAssumingStab(enum BattlerId battlerId);
-bool32 IsAiBattlerAssumingStatusMoves(enum BattlerId battlerId);
-bool32 IsAiBattlerPredictingAbility(enum BattlerId battlerId);
 bool32 ShouldRecordStatusMove(enum Move move);
 void SaveBattlerData(enum BattlerId battlerId);
 void SetBattlerData(enum BattlerId battlerId);
@@ -155,7 +153,7 @@ enum Ability AI_DecideKnownAbilityForTurn(enum BattlerId battlerId);
 enum HoldEffect AI_DecideHoldEffectForTurn(enum BattlerId battlerId);
 bool32 DoesBattlerIgnoreAbilityChecks(enum BattlerId battlerAtk, enum Ability atkAbility, enum Move move);
 u32 AI_GetWeather(void);
-u32 AI_GetSwitchinWeather(enum BattlerId battler);
+u32 AI_GetSimulatedWeather(enum BattlerId battler);
 u32 AI_GetSwitchinTerrain(enum BattlerId battler);
 enum WeatherState IsWeatherActive(u32 flags);
 bool32 CanAIFaintTarget(enum BattlerId battlerAtk, enum BattlerId battlerDef, u32 numHits);
@@ -200,8 +198,9 @@ u32 CountNegativeStatStages(enum BattlerId battlerId);
 // move checks
 bool32 Ai_IsPriorityBlocked(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move move, struct AiLogicData *aiData);
 bool32 AI_CanMoveBeBlockedByTarget(struct DamageContext *ctx);
+enum Gimmick AI_TryGimmick(enum BattlerId battler, enum Ability ability, enum Gimmick gimmick, bool32 *formChange);
 enum MoveComparisonResult CompareMoveEffects(enum Move move1, enum Move move2, enum BattlerId battlerAtk, enum BattlerId battlerDef, s32 noOfHitsToKo);
-struct SimulatedDamage AI_CalcDamageSaveBattlers(enum Move move, enum BattlerId battlerAtk, enum BattlerId battlerDef, uq4_12_t *typeEffectiveness, enum Gimmick gimmickAtk, enum Gimmick gimmickDef);
+struct SimulatedDamage AI_CalcDamageSaveBattlers(enum Move move, enum BattlerId battlerAtk, enum BattlerId battlerDef, uq4_12_t *typeEffectiveness);
 bool32 IsAdditionalEffectBlocked(enum BattlerId battlerAtk, enum Ability abilityAtk, enum BattlerId battlerDef, enum Ability abilityDef, enum Move move);
 struct SimulatedDamage AI_CalcDamage(struct AiCalcValues *aiCalc, enum BattlerId battlerAtk, enum BattlerId battlerDef);
 bool32 AI_IsDamagedByRecoil(enum BattlerId battler);

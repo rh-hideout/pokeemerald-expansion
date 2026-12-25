@@ -25885,7 +25885,8 @@ CreateConstrictBinding:
 	return
 
 gBattleAnimMove_Curse::
-	choosetwoturnanim CurseGhost, CurseStats
+	jumpifuseroftype TYPE_GHOST, CurseGhost
+	goto CurseStats
 CurseGhost:
 	monbg ANIM_ATK_PARTNER
 	createvisualtask AnimTask_CurseStretchingBlackBg, 5

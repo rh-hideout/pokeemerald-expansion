@@ -123,49 +123,49 @@ u32 AI_GetDamage(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move
 {
     if (calcContext == AI_ATTACKING && BattlerHasAi(battlerAtk))
     {
-        if ((gAiThinkingStruct->aiFlags[battlerAtk] & AI_FLAG_RISKY) && !(gAiThinkingStruct->aiFlags[battlerAtk] & AI_FLAG_CONSERVATIVE)) // Risky assumes it deals max damage
+        if (IsAiFlagOnBattler(battlerAtk, AI_FLAG_RISKY) && !IsAiFlagOnBattler(battlerAtk, AI_FLAG_CONSERVATIVE)) // Risky assumes it deals max damage
             return aiData->simulatedDmg[battlerAtk][battlerDef][moveIndex].maximum;
-        if ((gAiThinkingStruct->aiFlags[battlerAtk] & AI_FLAG_CONSERVATIVE) && !(gAiThinkingStruct->aiFlags[battlerAtk] & AI_FLAG_RISKY)) // Conservative assumes it deals min damage
+        if (IsAiFlagOnBattler(battlerAtk, AI_FLAG_CONSERVATIVE) && !IsAiFlagOnBattler(battlerAtk, AI_FLAG_RISKY)) // Conservative assumes it deals min damage
             return aiData->simulatedDmg[battlerAtk][battlerDef][moveIndex].minimum;
         return AI_GetDefaultDamageRollForContext(battlerAtk, battlerDef, moveIndex, aiData, GetConfig(AI_ROLL_ATTACKING));
     }
     else if (calcContext == AI_DEFENDING && BattlerHasAi(battlerDef))
     {
-        if ((gAiThinkingStruct->aiFlags[battlerDef] & AI_FLAG_RISKY) && !(gAiThinkingStruct->aiFlags[battlerDef] & AI_FLAG_CONSERVATIVE)) // Risky assumes it takes min damage
+        if (IsAiFlagOnBattler(battlerDef, AI_FLAG_RISKY) && !IsAiFlagOnBattler(battlerDef, AI_FLAG_CONSERVATIVE)) // Risky assumes it takes min damage
             return aiData->simulatedDmg[battlerAtk][battlerDef][moveIndex].minimum;
-        if ((gAiThinkingStruct->aiFlags[battlerDef] & AI_FLAG_CONSERVATIVE) && !(gAiThinkingStruct->aiFlags[battlerDef] & AI_FLAG_RISKY)) // Conservative assumes it takes max damage
+        if (IsAiFlagOnBattler(battlerDef, AI_FLAG_CONSERVATIVE) && !IsAiFlagOnBattler(battlerDef, AI_FLAG_RISKY)) // Conservative assumes it takes max damage
             return aiData->simulatedDmg[battlerAtk][battlerDef][moveIndex].maximum;
         return AI_GetDefaultDamageRollForContext(battlerAtk, battlerDef, moveIndex, aiData, AI_ROLL_DEFENDING);
     }
     else if (calcContext == AI_SWITCHIN_ATTACKING && BattlerHasAi(battlerAtk))
     {
-        if ((gAiThinkingStruct->aiFlags[battlerAtk] & AI_FLAG_RISKY) && !(gAiThinkingStruct->aiFlags[battlerAtk] & AI_FLAG_CONSERVATIVE)) // Risky assumes it deals max damage
+        if (IsAiFlagOnBattler(battlerAtk, AI_FLAG_RISKY) && !IsAiFlagOnBattler(battlerAtk, AI_FLAG_CONSERVATIVE)) // Risky assumes it deals max damage
             return aiData->simulatedDmg[battlerAtk][battlerDef][moveIndex].maximum;
-        if ((gAiThinkingStruct->aiFlags[battlerAtk] & AI_FLAG_CONSERVATIVE) && !(gAiThinkingStruct->aiFlags[battlerAtk] & AI_FLAG_RISKY)) // Conservative assumes it deals min damage
+        if (IsAiFlagOnBattler(battlerAtk, AI_FLAG_CONSERVATIVE) && !IsAiFlagOnBattler(battlerAtk, AI_FLAG_RISKY)) // Conservative assumes it deals min damage
             return aiData->simulatedDmg[battlerAtk][battlerDef][moveIndex].minimum;
         return AI_GetDefaultDamageRollForContext(battlerAtk, battlerDef, moveIndex, aiData, AI_ROLL_SWITCHIN_ATTACKING);
     }
     else if (calcContext == AI_SWITCHIN_DEFENDING && BattlerHasAi(battlerDef))
     {
-        if ((gAiThinkingStruct->aiFlags[battlerDef] & AI_FLAG_RISKY) && !(gAiThinkingStruct->aiFlags[battlerDef] & AI_FLAG_CONSERVATIVE)) // Risky assumes it takes min damage
+        if (IsAiFlagOnBattler(battlerDef, AI_FLAG_RISKY) && !IsAiFlagOnBattler(battlerDef, AI_FLAG_CONSERVATIVE)) // Risky assumes it takes min damage
             return aiData->simulatedDmg[battlerAtk][battlerDef][moveIndex].minimum;
-        if ((gAiThinkingStruct->aiFlags[battlerDef] & AI_FLAG_CONSERVATIVE) && !(gAiThinkingStruct->aiFlags[battlerDef] & AI_FLAG_RISKY)) // Conservative assumes it takes max damage
+        if (IsAiFlagOnBattler(battlerDef, AI_FLAG_CONSERVATIVE) && !IsAiFlagOnBattler(battlerDef, AI_FLAG_RISKY)) // Conservative assumes it takes max damage
             return aiData->simulatedDmg[battlerAtk][battlerDef][moveIndex].maximum;
         return AI_GetDefaultDamageRollForContext(battlerAtk, battlerDef, moveIndex, aiData, AI_ROLL_SWITCHIN_DEFENDING);
     }
     else if (calcContext == AI_SHOULD_SETUP_DEFENDING && BattlerHasAi(battlerDef))
     {
-        if ((gAiThinkingStruct->aiFlags[battlerDef] & AI_FLAG_RISKY) && !(gAiThinkingStruct->aiFlags[battlerDef] & AI_FLAG_CONSERVATIVE)) // Risky assumes it takes min damage
+        if (IsAiFlagOnBattler(battlerDef, AI_FLAG_RISKY) && !IsAiFlagOnBattler(battlerDef, AI_FLAG_CONSERVATIVE)) // Risky assumes it takes min damage
             return aiData->simulatedDmg[battlerAtk][battlerDef][moveIndex].minimum;
-        if ((gAiThinkingStruct->aiFlags[battlerDef] & AI_FLAG_CONSERVATIVE) && !(gAiThinkingStruct->aiFlags[battlerDef] & AI_FLAG_RISKY)) // Conservative assumes it takes max damage
+        if (IsAiFlagOnBattler(battlerDef, AI_FLAG_CONSERVATIVE) && !IsAiFlagOnBattler(battlerDef, AI_FLAG_RISKY)) // Conservative assumes it takes max damage
             return aiData->simulatedDmg[battlerAtk][battlerDef][moveIndex].maximum;
         return AI_GetDefaultDamageRollForContext(battlerAtk, battlerDef, moveIndex, aiData, AI_ROLL_SHOULD_SETUP_DEFENDING);
     }
     else if (calcContext == AI_ATTACKING_PARTNER && BattlerHasAi(battlerAtk))
     {
-        if ((gAiThinkingStruct->aiFlags[battlerAtk] & AI_FLAG_RISKY) && !(gAiThinkingStruct->aiFlags[battlerAtk] & AI_FLAG_CONSERVATIVE)) // Risky assumes it deals max damage
+        if (IsAiFlagOnBattler(battlerAtk, AI_FLAG_RISKY) && !IsAiFlagOnBattler(battlerAtk, AI_FLAG_CONSERVATIVE)) // Risky assumes it deals max damage
             return aiData->simulatedDmg[battlerAtk][battlerDef][moveIndex].maximum;
-        if ((gAiThinkingStruct->aiFlags[battlerAtk] & AI_FLAG_CONSERVATIVE) && !(gAiThinkingStruct->aiFlags[battlerAtk] & AI_FLAG_RISKY)) // Conservative assumes it deals min damage
+        if (IsAiFlagOnBattler(battlerAtk, AI_FLAG_CONSERVATIVE) && !IsAiFlagOnBattler(battlerAtk, AI_FLAG_RISKY)) // Conservative assumes it deals min damage
             return aiData->simulatedDmg[battlerAtk][battlerDef][moveIndex].minimum;
         return AI_GetDefaultDamageRollForContext(battlerAtk, battlerDef, moveIndex, aiData, AI_ROLL_ATTACKING_PARTNER);
     }
@@ -1541,47 +1541,31 @@ bool32 AI_RandLessThan(u32 val)
     return FALSE;
 }
 
-bool32 IsAiFlagPresent(u64 flag)
+// The correct functionality of the flag is only guaranteed if it's applied on all trainers
+bool32 IsAiFlagOnField(u64 flag)
 {
-    for (enum BattlerId battlerIndex = 0; battlerIndex < MAX_BATTLERS_COUNT; battlerIndex++)
+    for (enum BattlerId battler = 0; battler < gBattlersCount; battler++)
     {
-        if (gAiThinkingStruct->aiFlags[battlerIndex] & flag)
+        if (gAiThinkingStruct->aiFlags[battler] & flag)
             return TRUE;
     }
 
     return FALSE;
 }
 
+bool32 IsAiFlagOnBattler(enum BattlerId battler, u64 flag)
+{
+    if (gAiThinkingStruct->aiFlags[battler] & flag)
+        return TRUE;
+    return FALSE;
+}
+
 bool32 IsAiBattlerAware(enum BattlerId battlerId)
 {
-    if (IsAiFlagPresent(AI_FLAG_OMNISCIENT))
+    if (IsAiFlagOnField(AI_FLAG_OMNISCIENT))
         return TRUE;
 
     return BattlerHasAi(battlerId);
-}
-
-bool32 IsAiBattlerAssumingStab(enum BattlerId battlerId)
-{
-    if (IsAiFlagPresent(AI_FLAG_ASSUME_STAB))
-        return TRUE;
-
-    return FALSE;
-}
-
-bool32 IsAiBattlerAssumingStatusMoves(enum BattlerId battlerId)
-{
-    if (IsAiFlagPresent(AI_FLAG_ASSUME_STATUS_MOVES))
-        return TRUE;
-
-    return FALSE;
-}
-
-bool32 IsAiBattlerPredictingAbility(enum BattlerId battlerId)
-{
-    if (IsAiFlagPresent(AI_FLAG_WEIGH_ABILITY_PREDICTION))
-        return TRUE;
-
-    return FALSE;
 }
 
 bool32 IsBattlerPredictedToSwitch(enum BattlerId battler)
@@ -1885,14 +1869,73 @@ bool32 AI_CanMoveBeBlockedByTarget(struct DamageContext *ctx)
     return CanMoveBeBlockedByTarget(ctx, GetBattleMovePriority(ctx->battlerAtk, ctx->abilities[ctx->battlerAtk], ctx->move));
 }
 
+static bool32 ShouldCalcFormChange(enum BattlerId battler, enum Gimmick gimmick)
+{
+    if (!GetConfig(AI_SHOULD_CALC_DMG_WITH_FORM_CHANGE))
+        return FALSE;
+
+    if (BattlerHasAi(battler))
+        return TRUE;
+
+    return RandomPercentage(RNG_AI_PLAYERS_FORM_CHANGE, GetConfig(AI_CALCS_PLAYER_FORM_CHANGE_CHANCE));
+}
+
+enum Gimmick AI_TryGimmick(enum BattlerId battler, enum Ability ability, enum Gimmick gimmick, bool32 *formChange)
+{
+    if (GetActiveGimmick(battler) != GIMMICK_NONE)
+        return GIMMICK_NONE;
+
+    switch (gimmick)
+    {
+    case GIMMICK_MEGA:
+        if (!ShouldCalcFormChange(battler, gimmick))
+            return GIMMICK_NONE;
+        SetActiveGimmick(battler, gimmick);
+        *formChange = TryBattleFormChange(battler, FORM_CHANGE_BATTLE_MEGA_EVOLUTION_ITEM, ability);
+        if (*formChange == FALSE)
+        {
+            *formChange = TryBattleFormChange(battler, FORM_CHANGE_BATTLE_MEGA_EVOLUTION_MOVE, ability);
+        }
+        break;
+    case GIMMICK_ULTRA_BURST:
+        if (!ShouldCalcFormChange(battler, gimmick))
+            return GIMMICK_NONE;
+        SetActiveGimmick(battler, gimmick);
+        *formChange = TryBattleFormChange(battler, FORM_CHANGE_BATTLE_ULTRA_BURST, ability);
+        break;
+    case GIMMICK_TERA: // We always had Tera calcs so no guard here
+        if (!BattlerHasAi(battler))
+            return GIMMICK_NONE;
+        if (GetMonData(GetBattlerMon(battler), MON_DATA_TERA_TYPE) == TYPE_MYSTERY)
+            return GIMMICK_NONE;
+        SetActiveGimmick(battler, gimmick);
+        *formChange = TryBattleFormChange(battler, FORM_CHANGE_BATTLE_TERASTALLIZATION, ability);
+        break;
+    case GIMMICK_DYNAMAX: // We always had dynamax calcs so no guard here
+        if (!BattlerHasAi(battler))
+            return GIMMICK_NONE;
+        if (GetMonData(GetBattlerMon(battler), MON_DATA_DYNAMAX_LEVEL) == BLOCK_AI_DYNAMAX)
+            return GIMMICK_NONE;
+        SetActiveGimmick(battler, gimmick);
+        *formChange = TryBattleFormChange(battler, FORM_CHANGE_BATTLE_GIGANTAMAX, ability);
+        break;
+    case GIMMICK_Z_MOVE:
+        // Z moves are handled directly in AI_CalcDamage since they depend on the move
+        break;
+    case GIMMICK_NONE:
+    case GIMMICKS_COUNT:
+        return GIMMICK_NONE;
+    }
+
+    return gimmick;
+}
+
 // To save computation time this function has 2 variants. One saves, sets and restores battlers, while the other doesn't.
-struct SimulatedDamage AI_CalcDamageSaveBattlers(enum Move move, enum BattlerId battlerAtk, enum BattlerId battlerDef, uq4_12_t *typeEffectiveness, enum Gimmick gimmickAtk, enum Gimmick gimmickDef)
+struct SimulatedDamage AI_CalcDamageSaveBattlers(enum Move move, enum BattlerId battlerAtk, enum BattlerId battlerDef, uq4_12_t *typeEffectiveness)
 {
     struct SimulatedDamage dmg;
     struct AiCalcValues aiCalc = {
         .move = move,
-        .gimmickAtk = gimmickAtk,
-        .gimmickDef = gimmickDef,
         .weather = AI_GetWeather(),
         .terrain = gFieldTimers.terrain,
     };
@@ -2189,11 +2232,11 @@ static inline bool32 ShouldCalcCritDamage(struct DamageContext *ctx)
     if (GetCriticalHitOdds(critChanceIndex) == 1)
         return TRUE;
     if (critChanceIndex >= RISKY_AI_CRIT_STAGE_THRESHOLD // Not guaranteed but above Risky threshold
-        && (gAiThinkingStruct->aiFlags[ctx->battlerAtk] & AI_FLAG_RISKY)
+        && IsAiFlagOnBattler(ctx->battlerAtk, AI_FLAG_RISKY)
         && GetConfig(B_CRIT_CHANCE) != GEN_1)
         return TRUE;
     if (critChanceIndex >= RISKY_AI_CRIT_THRESHOLD_GEN_1 // Not guaranteed but above Risky threshold
-        && (gAiThinkingStruct->aiFlags[ctx->battlerAtk] & AI_FLAG_RISKY)
+        && IsAiFlagOnBattler(ctx->battlerAtk, AI_FLAG_RISKY)
         && GetConfig(B_CRIT_CHANCE) == GEN_1)
         return TRUE;
 
@@ -2266,8 +2309,6 @@ struct SimulatedDamage AI_CalcDamage(struct AiCalcValues *aiCalc, enum BattlerId
     struct SimulatedDamage simDamage = {0};
     enum Move move = aiCalc->move;
     enum BattleMoveEffects moveEffect = GetMoveEffect(move);
-    bool32 toggledGimmickAtk = FALSE;
-    bool32 toggledGimmickDef = FALSE;
     struct AiLogicData *aiData = gAiLogicData;
     gAiLogicData->aiCalcInProgress = TRUE;
     enum Move baseMove = move;
@@ -2285,17 +2326,11 @@ struct SimulatedDamage AI_CalcDamage(struct AiCalcValues *aiCalc, enum BattlerId
         moveEffect = GetMoveEffect(move);
     }
 
-    // Temporarily enable gimmicks for damage calcs if planned
-    if (aiCalc->gimmickAtk != GIMMICK_NONE && GetActiveGimmick(battlerAtk) == GIMMICK_NONE)
+    bool32 zMoveActive = FALSE;
+    if (aiCalc->considerZMove & 1u << battlerAtk && IsViableZMove(battlerAtk, move))
     {
-        toggledGimmickAtk = TRUE;
-        SetActiveGimmick(battlerAtk, aiCalc->gimmickAtk);
-    }
-
-    if (aiCalc->gimmickDef != GIMMICK_NONE && GetActiveGimmick(battlerDef) == GIMMICK_NONE)
-    {
-        toggledGimmickDef = TRUE;
-        SetActiveGimmick(battlerDef, aiCalc->gimmickDef);
+        zMoveActive = TRUE;
+        SetActiveGimmick(battlerAtk, GIMMICK_Z_MOVE);
     }
 
     // We can set those globals because they are going to get rerolled on attack execution
@@ -2385,10 +2420,8 @@ struct SimulatedDamage AI_CalcDamage(struct AiCalcValues *aiCalc, enum BattlerId
     }
 
     // Undo temporary settings
-    if (toggledGimmickAtk)
+    if (zMoveActive)
         SetActiveGimmick(battlerAtk, GIMMICK_NONE);
-    if (toggledGimmickDef)
-        SetActiveGimmick(battlerDef, GIMMICK_NONE);
 
     gBattleStruct->dynamicMoveType = TYPE_NONE;
     gBattleStruct->dynamicMoveCategory = DAMAGE_CATEGORY_NONE;
@@ -3158,7 +3191,7 @@ enum Ability AI_DecideKnownAbilityForTurn(enum BattlerId battlerId)
         return gBattleMons[battlerId].volatiles.overwrittenAbility;
 
     // The AI knows its own ability, and omniscience handling
-    if (IsAiBattlerAware(battlerId) || (IsAiBattlerAssumingStab(battlerId) && ASSUME_STAB_SEES_ABILITY) || IsAiFlagPresent(AI_FLAG_ABILITY_OMNISCIENCE))
+    if (IsAiBattlerAware(battlerId) || (IsAiFlagOnField(AI_FLAG_ASSUME_STAB) && ASSUME_STAB_SEES_ABILITY) || IsAiFlagOnField(AI_FLAG_ABILITY_OMNISCIENCE))
         return knownAbility;
 
     // Check neutralizing gas, gastro acid
@@ -3183,7 +3216,7 @@ enum Ability AI_DecideKnownAbilityForTurn(enum BattlerId battlerId)
         }
     }
 
-    if (numValidAbilities > 0 && IsAiBattlerPredictingAbility(battlerId))
+    if (numValidAbilities > 0 && IsAiFlagOnField(AI_FLAG_WEIGH_ABILITY_PREDICTION))
         return validAbilities[RandomWeighted(RNG_AI_PREDICT_ABILITY, abilityAiRatings[0], abilityAiRatings[1], abilityAiRatings[2])];
 
     if (numValidAbilities > 0)
@@ -3199,12 +3232,12 @@ enum HoldEffect AI_DecideHoldEffectForTurn(enum BattlerId battlerId)
     if (gBattleMons[battlerId].item == ITEM_NONE) // Failsafe for when user recorded an item but it was consumed
         return holdEffect;
 
-    if (!IsAiBattlerAware(battlerId) && !IsAiFlagPresent(AI_FLAG_ITEM_OMNISCIENCE))
+    if (!IsAiBattlerAware(battlerId) && !IsAiFlagOnField(AI_FLAG_ITEM_OMNISCIENCE))
         holdEffect = GetRecordedPartyMonData(battlerId)->holdEffect;
     else
         holdEffect = GetBattlerHoldEffectIgnoreNegation(battlerId);
 
-    if (gAiThinkingStruct->aiFlags[battlerId] & AI_FLAG_NEGATE_UNAWARE)
+    if (IsAiFlagOnBattler(battlerId, AI_FLAG_NEGATE_UNAWARE))
         return holdEffect;
 
     if (gBattleMons[battlerId].volatiles.embargoTimer)
@@ -3219,7 +3252,7 @@ enum HoldEffect AI_DecideHoldEffectForTurn(enum BattlerId battlerId)
 
 bool32 DoesBattlerIgnoreAbilityChecks(enum BattlerId battlerAtk, enum Ability atkAbility, enum Move move)
 {
-    if (gAiThinkingStruct->aiFlags[battlerAtk] & AI_FLAG_NEGATE_UNAWARE)
+    if (IsAiFlagOnBattler(battlerAtk, AI_FLAG_NEGATE_UNAWARE))
         return FALSE;   // AI handicap flag: doesn't understand ability suppression concept
 
     if (atkAbility == ABILITY_MYCELIUM_MIGHT && IsBattleMoveStatus(move))
@@ -3233,13 +3266,13 @@ bool32 DoesBattlerIgnoreAbilityChecks(enum BattlerId battlerAtk, enum Ability at
 
 static inline bool32 AI_WeatherHasEffect(void)
 {
-    if (gAiThinkingStruct->aiFlags[B_POSITION_OPPONENT_LEFT] & AI_FLAG_NEGATE_UNAWARE
-     || gAiThinkingStruct->aiFlags[B_POSITION_OPPONENT_RIGHT] & AI_FLAG_NEGATE_UNAWARE)
+    if (IsAiFlagOnBattler(B_BATTLER_1, AI_FLAG_NEGATE_UNAWARE) || IsAiFlagOnBattler(B_BATTLER_3, AI_FLAG_NEGATE_UNAWARE))
         return TRUE;   // AI doesn't understand weather supression (handicap)
 
+    enum Ability *abilities = gAiLogicData->abilities;
     for (enum BattlerId battler = 0; battler < gBattlersCount; battler++)
     {
-        switch (gAiLogicData->abilities[battler])
+        switch (abilities[battler])
         {
         case ABILITY_CLOUD_NINE:
         case ABILITY_AIR_LOCK:
@@ -3261,33 +3294,34 @@ u32 AI_GetWeather(void)
     return gBattleWeather;
 }
 
-u32 AI_GetSwitchinWeather(enum BattlerId battler)
+static u32 AI_GetAbilityWeather(enum BattlerId battler)
 {
-    enum Ability ability = gAiLogicData->abilities[battler];
+    switch (gAiLogicData->abilities[battler])
+    {
+    case ABILITY_DRIZZLE:          return B_WEATHER_RAIN_NORMAL;
+    case ABILITY_DROUGHT:
+    case ABILITY_ORICHALCUM_PULSE: return B_WEATHER_SUN_NORMAL;
+    case ABILITY_SAND_STREAM:      return B_WEATHER_SANDSTORM;
+    case ABILITY_SNOW_WARNING:     return GetConfig(B_SNOW_WARNING) >= GEN_9 ? B_WEATHER_SNOW : B_WEATHER_HAIL;
+    case ABILITY_DESOLATE_LAND:    return B_WEATHER_SUN_PRIMAL;
+    case ABILITY_PRIMORDIAL_SEA:   return B_WEATHER_RAIN_PRIMAL;
+    case ABILITY_DELTA_STREAM:     return B_WEATHER_STRONG_WINDS;
+    default:                       return gBattleWeather;
+    }
+}
 
+u32 AI_GetSimulatedWeather(enum BattlerId battler)
+{
     // Forced weather behaviour
     if (!AI_WeatherHasEffect())
         return B_WEATHER_NONE;
-    if (ability == ABILITY_CLOUD_NINE || ability == ABILITY_AIR_LOCK)
-        return B_WEATHER_NONE;
-    if (gBattleWeather & B_WEATHER_PRIMAL_ANY)
+
+    u32 weather = AI_GetAbilityWeather(battler);
+
+    if (gBattleWeather & B_WEATHER_PRIMAL_ANY && !(weather & B_WEATHER_PRIMAL_ANY))
         return gBattleWeather;
 
-    // Switchin will introduce new weather
-    switch (ability)
-    {
-    case ABILITY_DRIZZLE:
-        return B_WEATHER_RAIN_NORMAL;
-    case ABILITY_DROUGHT:
-    case ABILITY_ORICHALCUM_PULSE:
-        return B_WEATHER_SUN_NORMAL;
-    case ABILITY_SAND_STREAM:
-        return B_WEATHER_SANDSTORM;
-    case ABILITY_SNOW_WARNING:
-        return GetConfig(B_SNOW_WARNING) >= GEN_9 ? B_WEATHER_SNOW : B_WEATHER_HAIL;
-    default:
-        return gBattleWeather;
-    }
+    return weather;
 }
 
 u32 AI_GetSwitchinTerrain(enum BattlerId battler)
@@ -3493,7 +3527,7 @@ bool32 IsAllyProtectingFromMove(enum BattlerId battlerAtk, enum Move attackerMov
 
 bool32 IsMoveRedirectionPrevented(enum BattlerId battlerAtk, enum Move move, enum Ability atkAbility)
 {
-    if (gAiThinkingStruct->aiFlags[battlerAtk] & AI_FLAG_NEGATE_UNAWARE)
+    if (IsAiFlagOnBattler(battlerAtk, AI_FLAG_NEGATE_UNAWARE))
         return FALSE;
 
     enum BattleMoveEffects effect = GetMoveEffect(move);
@@ -3947,7 +3981,7 @@ bool32 CanIndexMoveFaintTarget(enum BattlerId battlerAtk, enum BattlerId battler
 
 enum Move *GetMovesArray(enum BattlerId battler)
 {
-    if (IsAiBattlerAware(battler) || IsAiBattlerAware(GetPartnerBattler(battler)) || IsAiFlagPresent(AI_FLAG_MOVE_OMNISCIENCE))
+    if (IsAiBattlerAware(battler) || IsAiBattlerAware(GetPartnerBattler(battler)) || IsAiFlagOnField(AI_FLAG_MOVE_OMNISCIENCE))
         return gBattleMons[battler].moves;
     else
         return gBattleHistory->usedMoves[battler];
@@ -5252,7 +5286,7 @@ bool32 ShouldTrap(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Mov
     if (shouldTrap)
         return TRUE;
 
-    if (gAiThinkingStruct->aiFlags[battlerAtk] & AI_FLAG_STALL)
+    if (IsAiFlagOnBattler(battlerAtk, AI_FLAG_STALL))
     {
         if (!CanTargetFaintAi(battlerDef, battlerAtk))
             return TRUE;    // attacker goes first and opponent can't kill us
@@ -5616,7 +5650,7 @@ bool32 HasPartner(enum BattlerId battler)
 {
     if (IsDoubleBattle() && IsBattlerAlive(GetPartnerBattler(battler)))
     {
-        if (gAiThinkingStruct->aiFlags[battler] & AI_FLAG_ATTACKS_PARTNER)
+        if (IsAiFlagOnBattler(battler, AI_FLAG_ATTACKS_PARTNER))
             return FALSE;
         else
             return TRUE;
@@ -5635,7 +5669,7 @@ bool32 HasPartnerIgnoreFlags(enum BattlerId battler)
 
 bool32 IsTargetingPartner(enum BattlerId battlerAtk, enum BattlerId battlerDef)
 {
-    if (gAiThinkingStruct->aiFlags[battlerAtk] & AI_FLAG_ATTACKS_PARTNER)
+    if (IsAiFlagOnBattler(battlerAtk, AI_FLAG_ATTACKS_PARTNER))
         return FALSE;
     return ((battlerAtk) == (battlerDef ^ BIT_FLANK));
 }
@@ -5787,7 +5821,7 @@ static u32 GetAIEffectGroupFromMove(enum BattlerId battler, enum Move move)
 
 static bool32 ShouldConsiderSpecificPartnerMove(enum BattlerId battlerAtkPartner)
 {
-    return ((gAiThinkingStruct->aiFlags[battlerAtkPartner] & AI_FLAG_DEEP_PARTNER_THINKING)
+    return (IsAiFlagOnBattler(battlerAtkPartner, AI_FLAG_DEEP_PARTNER_THINKING)
          || !IsThinkingBeforePartner(GetPartnerBattler(battlerAtkPartner), battlerAtkPartner));
 }
 
@@ -6237,7 +6271,7 @@ static enum AIScore IncreaseStatUpScoreInternal(enum BattlerId battlerAtk, enum 
 
         if (defRelevant || bodyPressCheck)
         {
-            if (defRelevant && (gAiThinkingStruct->aiFlags[battlerAtk] & AI_FLAG_STALL))
+            if (defRelevant && IsAiFlagOnBattler(battlerAtk, AI_FLAG_STALL))
                 tempScore += WEAK_EFFECT;
             if (stages == 1)
                 tempScore += bodyPressCheck ? DECENT_EFFECT : WEAK_EFFECT;
@@ -6272,7 +6306,7 @@ static enum AIScore IncreaseStatUpScoreInternal(enum BattlerId battlerAtk, enum 
 
         if (spDefRelevant || bodyPressCheck)
         {
-            if (spDefRelevant && (gAiThinkingStruct->aiFlags[battlerAtk] & AI_FLAG_STALL))
+            if (spDefRelevant && IsAiFlagOnBattler(battlerAtk, AI_FLAG_STALL))
                 tempScore += WEAK_EFFECT;
             if (stages == 1)
                 tempScore += bodyPressCheck ? DECENT_EFFECT : WEAK_EFFECT;
@@ -6335,8 +6369,9 @@ enum AIScore IncreaseStatUpScoreContrary(enum BattlerId battlerAtk, enum Battler
 
 void IncreasePoisonScore(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move move, s32 *score)
 {
-    if (((gAiThinkingStruct->aiFlags[battlerAtk] & AI_FLAG_TRY_TO_FAINT) && CanAIFaintTarget(battlerAtk, battlerDef, 0))
-            || gAiLogicData->holdEffects[battlerDef] == HOLD_EFFECT_CURE_PSN || gAiLogicData->holdEffects[battlerDef] == HOLD_EFFECT_CURE_STATUS)
+    if ((IsAiFlagOnBattler(battlerAtk, AI_FLAG_TRY_TO_FAINT) && CanAIFaintTarget(battlerAtk, battlerDef, 0))
+     || gAiLogicData->holdEffects[battlerDef] == HOLD_EFFECT_CURE_PSN
+     || gAiLogicData->holdEffects[battlerDef] == HOLD_EFFECT_CURE_STATUS)
         return;
 
     if (AI_CanPoison(battlerAtk, battlerDef, gAiLogicData->abilities[battlerDef], move, gAiLogicData->partnerMove) && GetHealthPercentage(battlerDef) > 20)
@@ -6344,7 +6379,7 @@ void IncreasePoisonScore(enum BattlerId battlerAtk, enum BattlerId battlerDef, e
         if (!HasDamagingMove(battlerDef))
             ADJUST_SCORE_PTR(DECENT_EFFECT);
 
-        if (gAiThinkingStruct->aiFlags[battlerAtk] & AI_FLAG_STALL && HasMoveWithEffect(battlerAtk, EFFECT_PROTECT))
+        if (IsAiFlagOnBattler(battlerAtk, AI_FLAG_STALL) && HasMoveWithEffect(battlerAtk, EFFECT_PROTECT))
             ADJUST_SCORE_PTR(WEAK_EFFECT);    // stall tactic
 
         if (IsPowerBasedOnStatus(battlerAtk, EFFECT_DOUBLE_POWER_ON_ARG_STATUS, STATUS1_PSN_ANY)
@@ -6358,14 +6393,14 @@ void IncreasePoisonScore(enum BattlerId battlerAtk, enum BattlerId battlerDef, e
 
 void IncreaseBurnScore(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move move, s32 *score)
 {
-    if (((gAiThinkingStruct->aiFlags[battlerAtk] & AI_FLAG_TRY_TO_FAINT) && CanAIFaintTarget(battlerAtk, battlerDef, 0))
+    if ((IsAiFlagOnBattler(battlerAtk, AI_FLAG_TRY_TO_FAINT) && CanAIFaintTarget(battlerAtk, battlerDef, 0))
             || gAiLogicData->holdEffects[battlerDef] == HOLD_EFFECT_CURE_BRN || gAiLogicData->holdEffects[battlerDef] == HOLD_EFFECT_CURE_STATUS)
         return;
 
     if (AI_CanBurn(battlerAtk, battlerDef, gAiLogicData->abilities[battlerDef], GetPartnerBattler(battlerAtk), move, gAiLogicData->partnerMove))
     {
         if (HasMoveWithCategory(battlerDef, DAMAGE_CATEGORY_PHYSICAL)
-            || (!(gAiThinkingStruct->aiFlags[battlerAtk] & AI_FLAG_OMNISCIENT) // Not Omniscient but expects physical attacker
+            || (!IsAiFlagOnBattler(battlerAtk, AI_FLAG_OMNISCIENT) // Not Omniscient but expects physical attacker
                 && GetSpeciesBaseAttack(gBattleMons[battlerDef].species) >= GetSpeciesBaseSpAttack(gBattleMons[battlerDef].species) + 10))
         {
             enum Move defBestMoves[MAX_MON_MOVES] = {MOVE_NONE};
@@ -6399,7 +6434,7 @@ void IncreaseBurnScore(enum BattlerId battlerAtk, enum BattlerId battlerDef, enu
 
 void IncreaseParalyzeScore(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move move, s32 *score)
 {
-    if (((gAiThinkingStruct->aiFlags[battlerAtk] & AI_FLAG_TRY_TO_FAINT) && CanAIFaintTarget(battlerAtk, battlerDef, 0))
+    if ((IsAiFlagOnBattler(battlerAtk, AI_FLAG_TRY_TO_FAINT) && CanAIFaintTarget(battlerAtk, battlerDef, 0))
             || gAiLogicData->holdEffects[battlerDef] == HOLD_EFFECT_CURE_PAR || gAiLogicData->holdEffects[battlerDef] == HOLD_EFFECT_CURE_STATUS)
         return;
 
@@ -6424,7 +6459,7 @@ void IncreaseSleepScore(enum BattlerId battlerAtk, enum BattlerId battlerDef, en
     if (gAiLogicData->holdEffects[battlerDef] == HOLD_EFFECT_CURE_SLP || gAiLogicData->holdEffects[battlerDef] == HOLD_EFFECT_CURE_STATUS)
         return;
 
-    if (((gAiThinkingStruct->aiFlags[battlerAtk] & AI_FLAG_TRY_TO_FAINT) && CanAIFaintTarget(battlerAtk, battlerDef, 0)))
+    if (IsAiFlagOnBattler(battlerAtk, AI_FLAG_TRY_TO_FAINT) && CanAIFaintTarget(battlerAtk, battlerDef, 0))
     {
         enum Move bestMoves[MAX_MON_MOVES] = {MOVE_NONE};
 
@@ -6453,17 +6488,18 @@ void IncreaseSleepScore(enum BattlerId battlerAtk, enum BattlerId battlerDef, en
 
 void IncreaseConfusionScore(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move move, s32 *score)
 {
-    if (((gAiThinkingStruct->aiFlags[battlerAtk] & AI_FLAG_TRY_TO_FAINT) && CanAIFaintTarget(battlerAtk, battlerDef, 0))
-            || gAiLogicData->holdEffects[battlerDef] == HOLD_EFFECT_CURE_CONFUSION || gAiLogicData->holdEffects[battlerDef] == HOLD_EFFECT_CURE_STATUS)
+    if ((IsAiFlagOnBattler(battlerAtk, AI_FLAG_TRY_TO_FAINT) && CanAIFaintTarget(battlerAtk, battlerDef, 0))
+     || gAiLogicData->holdEffects[battlerDef] == HOLD_EFFECT_CURE_CONFUSION
+     || gAiLogicData->holdEffects[battlerDef] == HOLD_EFFECT_CURE_STATUS)
         return;
 
     if (AI_CanConfuse(battlerAtk, battlerDef, gAiLogicData->abilities[battlerDef], GetPartnerBattler(battlerAtk), move, gAiLogicData->partnerMove)
-      && gAiLogicData->holdEffects[battlerDef] != HOLD_EFFECT_CURE_CONFUSION
-      && gAiLogicData->holdEffects[battlerDef] != HOLD_EFFECT_CURE_STATUS)
+     && gAiLogicData->holdEffects[battlerDef] != HOLD_EFFECT_CURE_CONFUSION
+     && gAiLogicData->holdEffects[battlerDef] != HOLD_EFFECT_CURE_STATUS)
     {
         if (gBattleMons[battlerDef].status1 & STATUS1_PARALYSIS
-          || gBattleMons[battlerDef].volatiles.infatuation
-          || (gAiLogicData->abilities[battlerAtk] == ABILITY_SERENE_GRACE && HasMoveWithMoveEffectExcept(battlerAtk, MOVE_EFFECT_FLINCH, EFFECT_FIRST_TURN_ONLY)))
+         || gBattleMons[battlerDef].volatiles.infatuation
+         || (gAiLogicData->abilities[battlerAtk] == ABILITY_SERENE_GRACE && HasMoveWithMoveEffectExcept(battlerAtk, MOVE_EFFECT_FLINCH, EFFECT_FIRST_TURN_ONLY)))
             ADJUST_SCORE_PTR(GOOD_EFFECT);
         else
             ADJUST_SCORE_PTR(DECENT_EFFECT);
@@ -6472,13 +6508,13 @@ void IncreaseConfusionScore(enum BattlerId battlerAtk, enum BattlerId battlerDef
 
 void IncreaseFrostbiteScore(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move move, s32 *score)
 {
-    if ((gAiThinkingStruct->aiFlags[battlerAtk] & AI_FLAG_TRY_TO_FAINT) && CanAIFaintTarget(battlerAtk, battlerDef, 0))
+    if (IsAiFlagOnBattler(battlerAtk, AI_FLAG_TRY_TO_FAINT) && CanAIFaintTarget(battlerAtk, battlerDef, 0))
         return;
 
     if (AI_CanGiveFrostbite(battlerAtk, battlerDef, gAiLogicData->abilities[battlerDef], GetPartnerBattler(battlerAtk), move, gAiLogicData->partnerMove))
     {
         if (HasMoveWithCategory(battlerDef, DAMAGE_CATEGORY_SPECIAL)
-            || (!(gAiThinkingStruct->aiFlags[battlerAtk] & AI_FLAG_OMNISCIENT) // Not Omniscient but expects special attacker
+            || (!IsAiFlagOnBattler(battlerAtk, AI_FLAG_OMNISCIENT) // Not Omniscient but expects special attacker
                 && GetSpeciesBaseSpAttack(gBattleMons[battlerDef].species) >= GetSpeciesBaseAttack(gBattleMons[battlerDef].species) + 10))
         {
             enum Move defBestMoves[MAX_MON_MOVES] = {MOVE_NONE};
@@ -6726,18 +6762,18 @@ bool32 ShouldUseZMove(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum
             && gBattleMons[battlerDef].species == SPECIES_EISCUE_ICE && IsBattleMovePhysical(chosenMove))
             return FALSE; // Don't waste a Z-Move busting Ice Face
 
-        dmg = AI_CalcDamageSaveBattlers(chosenMove, battlerAtk, battlerDef, &effectiveness, GIMMICK_NONE, GIMMICK_NONE);
+        dmg = AI_CalcDamageSaveBattlers(chosenMove, battlerAtk, battlerDef, &effectiveness);
 
         // don't waste a damaging z move if the normal move will KO
         if (!IsBattleMoveStatus(chosenMove) && dmg.minimum >= gBattleMons[battlerDef].hp)
         {
             // Risky AI skips accuracy check.
-            if (gAiThinkingStruct->aiFlags[battlerAtk] & AI_FLAG_RISKY)
+            if (IsAiFlagOnBattler(battlerAtk, AI_FLAG_RISKY))
                 return FALSE;
 
             u32 acc = gAiLogicData->moveAccuracy[battlerAtk][battlerDef][gAiThinkingStruct->movesetIndex];
 
-            if (gAiThinkingStruct->aiFlags[battlerAtk] & AI_FLAG_CONSERVATIVE)
+            if (IsAiFlagOnBattler(battlerAtk, AI_FLAG_CONSERVATIVE))
                 return (acc < 100);
 
             return acc < LOW_ACCURACY_THRESHOLD;
@@ -6760,6 +6796,7 @@ void SetAIUsingGimmick(enum BattlerId battler, enum AIConsiderGimmick use)
 struct AltTeraCalcs
 {
     struct SimulatedDamage takenWithTera[MAX_MON_MOVES];
+    struct SimulatedDamage takenWithoutTera[MAX_MON_MOVES];
     struct SimulatedDamage dealtWithoutTera[MAX_MON_MOVES];
 };
 
@@ -6773,7 +6810,7 @@ void DecideTerastal(enum BattlerId battler)
     if (!CanTerastallize(battler))
         return;
 
-    if (!(gAiThinkingStruct->aiFlags[battler] & AI_FLAG_SMART_TERA))
+    if (!IsAiFlagOnBattler(battler, AI_FLAG_SMART_TERA))
         return;
 
     // TODO: Currently only single battles are considered.
@@ -6795,46 +6832,43 @@ void DecideTerastal(enum BattlerId battler)
 
     enum Move *aiMoves = GetMovesArray(battler);
     enum Move *oppMoves = GetMovesArray(opposingBattler);
-    u32 weather = AI_GetWeather();
 
-    struct AiCalcValues aiCalcNoTera = {
-        .gimmickAtk = GIMMICK_NONE,
-        .gimmickDef = GIMMICK_NONE,
-        .weather = weather,
-        .terrain = gFieldTimers.terrain,
-    };
-
-    struct AiCalcValues aiCalcWithTera = {
-        .gimmickAtk = GetUsableGimmick(opposingBattler),
-        .gimmickDef = GetUsableGimmick(battler),
-        .weather = weather,
+    struct AiCalcValues aiCalc = {
+        .weather = AI_GetWeather(),
         .terrain = gFieldTimers.terrain,
     };
 
     for (u32 moveIndex = 0; moveIndex < MAX_MON_MOVES; moveIndex++)
     {
-        aiCalcNoTera.move = aiMoves[moveIndex];
-        if (!IsMoveUnusable(moveIndex, aiCalcNoTera.move, gAiLogicData->moveLimitations[battler]) && !IsBattleMoveStatus(aiCalcNoTera.move))
-            altCalcs.dealtWithoutTera[moveIndex] = AI_CalcDamage(&aiCalcNoTera, battler, opposingBattler);
-        else
-            altCalcs.dealtWithoutTera[moveIndex] = noDmg;
+        // Ai damage without tera
+        aiCalc.move = aiMoves[moveIndex];
+        aiCalc.typeEffectiveness = Q_4_12(0.0);
+        altCalcs.dealtWithoutTera[moveIndex] = noDmg;
+        if (!IsMoveUnusable(moveIndex, aiCalc.move, gAiLogicData->moveLimitations[battler]) && !IsBattleMoveStatus(aiCalc.move))
+            altCalcs.dealtWithoutTera[moveIndex] = AI_CalcDamage(&aiCalc, battler, opposingBattler);
 
-        aiCalcWithTera.move = oppMoves[moveIndex];
-        if (!IsMoveUnusable(moveIndex, aiCalcWithTera.move, gAiLogicData->moveLimitations[opposingBattler]) && !IsBattleMoveStatus(aiCalcWithTera.move))
+        // Opposing mon damage (player) without tera
+        aiCalc.move = oppMoves[moveIndex];
+        aiCalc.typeEffectiveness = Q_4_12(0.0);
+        altCalcs.takenWithoutTera[moveIndex] = noDmg;
+        if (!IsMoveUnusable(moveIndex, aiCalc.move, gAiLogicData->moveLimitations[opposingBattler]) && !IsBattleMoveStatus(aiCalc.move))
+            altCalcs.takenWithoutTera[moveIndex] = AI_CalcDamage(&aiCalc, opposingBattler, battler);
+
+        // Opposing mon damage (player) with tera
+        SetActiveGimmick(battler, GIMMICK_TERA);
+        aiCalc.move = oppMoves[moveIndex];
+        aiCalc.typeEffectiveness = Q_4_12(0.0);
+        altCalcs.takenWithTera[moveIndex] = noDmg;
+        effectivenessTakenWithTera[moveIndex] = Q_4_12(0.0);
+        if (!IsMoveUnusable(moveIndex, aiCalc.move, gAiLogicData->moveLimitations[opposingBattler]) && !IsBattleMoveStatus(aiCalc.move))
         {
-            altCalcs.takenWithTera[moveIndex] = AI_CalcDamage(&aiCalcWithTera, opposingBattler, battler);
-            effectivenessTakenWithTera[moveIndex] = aiCalcWithTera.typeEffectiveness;
+            altCalcs.takenWithTera[moveIndex] = AI_CalcDamage(&aiCalc, opposingBattler, battler);
+            effectivenessTakenWithTera[moveIndex] = aiCalc.typeEffectiveness;
         }
-        else
-        {
-            altCalcs.takenWithTera[moveIndex] = noDmg;
-            effectivenessTakenWithTera[moveIndex] = Q_4_12(0.0);
-        }
+        SetActiveGimmick(battler, GIMMICK_NONE);
     }
 
-
     enum AIConsiderGimmick res = ShouldTeraFromCalcs(battler, opposingBattler, &altCalcs);
-
 
     if (res == USE_GIMMICK)
     {
@@ -6853,14 +6887,13 @@ void DecideTerastal(enum BattlerId battler)
     }
 
     SetAIUsingGimmick(battler, res);
-    return;
 }
 
 // macros are not expanded recursively
 #define dealtWithTera gAiLogicData->simulatedDmg[battler][opposingBattler]
 #define dealtWithoutTera altCalcs->dealtWithoutTera
 #define takenWithTera altCalcs->takenWithTera
-#define takenWithoutTera gAiLogicData->simulatedDmg[opposingBattler][battler]
+#define takenWithoutTera altCalcs->takenWithoutTera
 
 enum AIConsiderGimmick ShouldTeraFromCalcs(enum BattlerId battler, enum BattlerId opposingBattler, struct AltTeraCalcs *altCalcs)
 {
@@ -7051,7 +7084,7 @@ bool32 AI_ShouldCopyStatChanges(enum BattlerId battlerAtk, enum BattlerId battle
                 return TRUE;
             case STAT_DEF:
             case STAT_SPDEF:
-                return (gAiThinkingStruct->aiFlags[battlerAtk] & AI_FLAG_STALL);
+                return IsAiFlagOnBattler(battlerAtk, AI_FLAG_STALL);
             default:
                 break;
             }
@@ -7147,7 +7180,7 @@ u32 IncreaseSubstituteMoveScore(enum BattlerId battlerAtk, enum BattlerId battle
 
 bool32 IsBattlerItemEnabled(enum BattlerId battler)
 {
-    if (gAiThinkingStruct->aiFlags[battler] & AI_FLAG_NEGATE_UNAWARE)
+    if (IsAiFlagOnBattler(battler, AI_FLAG_NEGATE_UNAWARE))
         return TRUE;
     if (gFieldStatuses & STATUS_FIELD_MAGIC_ROOM)
         return FALSE;
@@ -7160,11 +7193,11 @@ bool32 IsBattlerItemEnabled(enum BattlerId battler)
 
 u32 GetFriendlyFireKOThreshold(enum BattlerId battler)
 {
-    if (gAiThinkingStruct->aiFlags[battler] & AI_FLAG_RISKY)
+    if (IsAiFlagOnBattler(battler, AI_FLAG_RISKY))
         return FRIENDLY_FIRE_RISKY_THRESHOLD;
-    if (gAiThinkingStruct->aiFlags[battler] & AI_FLAG_CONSERVATIVE)
+    if (IsAiFlagOnBattler(battler, AI_FLAG_CONSERVATIVE))
         return FRIENDLY_FIRE_CONSERVATIVE_THRESHOLD;
-    if (gAiThinkingStruct->aiFlags[battler] & AI_FLAG_ATTACKS_PARTNER)
+    if (IsAiFlagOnBattler(battler, AI_FLAG_ATTACKS_PARTNER))
         return 0;
 
     return FRIENDLY_FIRE_NORMAL_THRESHOLD;
@@ -7247,7 +7280,7 @@ bool32 ShouldTriggerAbility(enum BattlerId battlerAtk, enum BattlerId battlerDef
         case ABILITY_DRY_SKIN:
         case ABILITY_VOLT_ABSORB:
         case ABILITY_WATER_ABSORB:
-            return (gAiThinkingStruct->aiFlags[battlerDef] & AI_FLAG_HP_AWARE);
+            return (IsAiFlagOnBattler(battlerDef, AI_FLAG_HP_AWARE));
 
         case ABILITY_RATTLED:
         case ABILITY_STEAM_ENGINE:
@@ -7611,7 +7644,7 @@ bool32 ShouldFinalGambit(enum BattlerId battlerAtk, enum BattlerId battlerDef, b
     if (!gAiLogicData->shouldConsiderFinalGambit)
         return FALSE;
     // Note to use GetScaledHPFraction
-    if (gAiThinkingStruct->aiFlags[battlerAtk] & AI_FLAG_OMNISCIENT)
+    if (IsAiFlagOnBattler(battlerAtk, AI_FLAG_OMNISCIENT))
     {
         if (gBattleMons[battlerAtk].hp >= gBattleMons[battlerDef].hp && aiIsFaster)
             return TRUE;
@@ -7627,7 +7660,7 @@ bool32 ShouldFinalGambit(enum BattlerId battlerAtk, enum BattlerId battlerDef, b
 
 bool32 ShouldConsiderSelfSacrificeDamageEffect(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move move, bool32 aiIsFaster)
 {
-    if (gAiThinkingStruct->aiFlags[battlerAtk] & AI_FLAG_WILL_SUICIDE)
+    if (IsAiFlagOnBattler(battlerAtk, AI_FLAG_WILL_SUICIDE))
         return TRUE;
     if (!IsDoubleBattle() && IsExplosionMove(move) && gAiLogicData->shouldConsiderExplosion)
         return TRUE;
