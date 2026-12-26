@@ -26,7 +26,7 @@ If you want the best performance and least amount of issues with Windows interfe
 
 2. Like before, once the project finishes, restart your machine.
 
-3. Open Windows Powershell **as Administrator** again (after restarting), and run the following command to configure Ubuntu to use WSL2.
+3. Open Windows Powershell **as Administrator** again (after restarting), and run the following command to configure Fedora to use WSL2.
     ```powershell
     wsl --set-version FedoraLinux-45 2
     ```
