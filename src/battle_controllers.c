@@ -372,7 +372,7 @@ static void InitBtlControllersInternal(void)
         gBattlerPartyIndexes[3] = BattleSideHasTwoTrainers(B_SIDE_OPPONENT) ? PARTY_SLOT_0 : PARTY_SLOT_1;
     }
 }
-    
+
 static inline bool32 IsControllerPlayer(enum BattlerId battler)
 {
     return (gBattlerBattleController[battler] == BATTLE_CONTROLLER_PLAYER);
