@@ -329,17 +329,32 @@ static void InitBtlControllersInternal(void)
         {
             // Player 1
             if (isRecorded)
-                SetBattlerControllerFunc(GetBattlerPosition(B_BATTLER_0), SetControllerToRecordedPlayer);
+            {
+                if (isRecordedLink && isMulti && !isMaster)
+                    SetBattlerControllerFunc(GetBattlerPosition(B_BATTLER_0), SetControllerToRecordedPartner);
+                else
+                    SetBattlerControllerFunc(GetBattlerPosition(B_BATTLER_0), SetControllerToRecordedPlayer);
+            }
             else if (HasAnyBattleFlags(BATTLE_TYPE_SAFARI))
+            {
                 SetBattlerControllerFunc(GetBattlerPosition(B_BATTLER_0), SetControllerToSafari);
+            }
             else if (HasAnyBattleFlags(BATTLE_TYPE_CATCH_TUTORIAL))
+            {
                 SetBattlerControllerFunc(GetBattlerPosition(B_BATTLER_0), IS_FRLG ? SetControllerToOakOrOldMan : SetControllerToWally);
+            }
             else if (IS_FRLG && HasAnyBattleFlags(BATTLE_TYPE_FIRST_BATTLE))
+            {
                 SetBattlerControllerFunc(GetBattlerPosition(B_BATTLER_0), SetControllerToOakOrOldMan);
+            }
             else if (isAIvsAI)
+            {
                 SetBattlerControllerFunc(GetBattlerPosition(B_BATTLER_0), SetControllerToPlayerPartner);
+            }
             else
+            {
                 SetBattlerControllerFunc(GetBattlerPosition(B_BATTLER_0), SetControllerToPlayer);
+            }
 
             // Opponent 1
             bool32 isOpponent1Recorded;
@@ -371,9 +386,16 @@ static void InitBtlControllersInternal(void)
                         SetBattlerControllerFunc(GetBattlerPosition(B_BATTLER_2), SetControllerToRecordedPartner);
                 }
                 else if ((isInGamePartner && !isRecorded)
-                        || isAIvsAI)
+                      || isAIvsAI)
                 {
                     SetBattlerControllerFunc(GetBattlerPosition(B_BATTLER_2), SetControllerToPlayerPartner);
+                }
+                else if (isMulti && isRecordedLink)
+                {
+                    if (isMaster)
+                        SetBattlerControllerFunc(GetBattlerPosition(B_BATTLER_2), SetControllerToRecordedPartner);
+                    else
+                        SetBattlerControllerFunc(GetBattlerPosition(B_BATTLER_2), SetControllerToRecordedPlayer);
                 }
                 else if (isRecorded)
                 {
@@ -3346,7 +3368,7 @@ void FreeShinyStars(void)
 
 enum BattleTrainer GetBattlerTrainer(enum BattlerId battler)
 {
-    if (HasAnyBattleFlags(BATTLE_TYPE_LINK))
+    if (HasAnyBattleFlags(BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED_LINK))
     {
         switch (gBattlerBattleController[battler])
         {
@@ -3359,7 +3381,7 @@ enum BattleTrainer GetBattlerTrainer(enum BattlerId battler)
         case BATTLE_CONTROLLER_LINK_OPPONENT:
         case BATTLE_CONTROLLER_RECORDED_OPPONENT:
         case BATTLE_CONTROLLER_OPPONENT:
-            if (HasAnyBattleFlags(BATTLE_TYPE_MULTI))
+            if (HasAnyBattleFlags(BATTLE_TYPE_TWO_OPPONENTS))
                 return (battler & BIT_FLANK) ? B_TRAINER_OPPONENT_B : B_TRAINER_OPPONENT_A;
             return B_TRAINER_OPPONENT_A;
         default:
@@ -3380,7 +3402,7 @@ bool32 BattleSideHasTwoTrainers(enum BattleSide side)
     if (side == B_SIDE_PLAYER)
         return HasAnyBattleFlags(BATTLE_TYPE_MULTI);
     else
-        return ((HasAnyBattleFlags(BATTLE_TYPE_TWO_OPPONENTS) && TRAINER_BATTLE_PARAM.opponentB != 0xFFFF) || HasAllBattleFlags(BATTLE_TYPE_LINK | BATTLE_TYPE_MULTI));
+        return (HasAnyBattleFlags(BATTLE_TYPE_TWO_OPPONENTS));
 }
 
 bool32 BattlersShareParty(enum BattlerId battler1, enum BattlerId battler2)
