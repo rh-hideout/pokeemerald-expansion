@@ -525,7 +525,7 @@ static const struct BattleInfoEffectData sBattleInfoEffects[INFO_COUNT] =
     [INFO_INGRAIN] =
     {
         COMPOUND_STRING("Ingrained"),
-        COMPOUND_STRING("The Pokémon has 1/16 of its max HP restored at the end of every turn but is forced to be grounded and can't switch out.")
+        COMPOUND_STRING("The Pokémon has 1/16 of its max HP restored at the end of every turn. It also becomes grounded and cannot be switched out of battle.")
     },
     [INFO_CURSE] =
     {
