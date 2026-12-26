@@ -217,7 +217,23 @@ static void RecordedPartnerHandleDrawTrainerPic(enum BattlerId battler)
 
     enum DifficultyLevel difficulty = GetBattlePartnerDifficultyLevel(gPartnerTrainerId);
 
-    if (gPartnerTrainerId > TRAINER_PARTNER(PARTNER_NONE))
+        enum Gender gender;
+    if (!TESTING && HasAnyBattleFlags(BATTLE_TYPE_RECORDED_LINK))
+    {
+        if (HasAnyBattleFlags(BATTLE_TYPE_MULTI))
+            gender = GetBattlerLinkPlayerGender(battler);
+        else
+            gender = gLinkPlayers[gRecordedBattleMultiplayerId].gender;
+        trainerPicId = GetPlayerTrainerPic(gender, GAME_VERSION);
+
+        if ((GetBattlerPosition(battler) & BIT_FLANK) != 0) // second mon
+            xPos = 90;
+        else // first mon
+            xPos = 32;
+
+        yPos = (8 - GetTrainerBackPicCoords(trainerPicId)->size) * 4 + 80;
+    }
+    else if (gPartnerTrainerId > TRAINER_PARTNER(PARTNER_NONE))
     {
         trainerPicId = gBattlePartners[difficulty][gPartnerTrainerId - TRAINER_PARTNER(PARTNER_NONE)].trainerPic;
         xPos = 90;
@@ -237,7 +253,7 @@ static void RecordedPartnerHandleDrawTrainerPic(enum BattlerId battler)
     }
 
     // Use back pic only if the partner Steven or is custom.
-    if (gPartnerTrainerId > TRAINER_PARTNER(PARTNER_NONE))
+    if (gPartnerTrainerId > TRAINER_PARTNER(PARTNER_NONE) || HasAnyBattleFlags(BATTLE_TYPE_RECORDED_LINK))
         isFrontPic = FALSE;
     else
         isFrontPic = TRUE;
