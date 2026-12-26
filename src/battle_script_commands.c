@@ -3354,22 +3354,22 @@ static void Cmd_handlelearnnewmove(void)
     }
     else
     {
-        enum BattlerId battler = GetBattlerAtPosition(B_POSITION_PLAYER_LEFT);
+        enum BattlerId battlerLeft = GetBattlerAtPosition(B_POSITION_PLAYER_LEFT);
 
-        if (BattlerIsPlayer(battler)
-         && gBattlerPartyIndexes[battler] == monId
-         && !(gBattleMons[battler].volatiles.transformed))
+        if (BattlerIsPlayer(battlerLeft)
+         && gBattlerPartyIndexes[battlerLeft] == monId
+         && !(gBattleMons[battlerLeft].volatiles.transformed))
         {
-            GiveMoveToBattleMon(&gBattleMons[battler], learnMove);
+            GiveMoveToBattleMon(&gBattleMons[battlerLeft], learnMove);
         }
         if (IsDoubleBattle())
         {
-            battler = GetBattlerAtPosition(B_POSITION_PLAYER_RIGHT);
-            if (BattlerIsPlayer(battler)
-             && gBattlerPartyIndexes[battler] == monId
-             && !(gBattleMons[battler].volatiles.transformed))
+            enum BattlerId battlerRight = GetBattlerAtPosition(B_POSITION_PLAYER_RIGHT);
+            if (BattlerIsPlayer(battlerRight)
+             && gBattlerPartyIndexes[battlerRight] == monId
+             && !(gBattleMons[battlerRight].volatiles.transformed))
             {
-                GiveMoveToBattleMon(&gBattleMons[battler], learnMove);
+                GiveMoveToBattleMon(&gBattleMons[battlerRight], learnMove);
             }
         }
 
@@ -7879,7 +7879,8 @@ void BS_UpdateChoiceMoveOnLvlUp(void)
         if (slot == MAX_MON_MOVES)
             gBattleStruct->choicedMove[B_BATTLER_0] = MOVE_NONE;
     }
-    if (IsDoubleBattle() && BattlerIsPlayer(B_BATTLER_2)
+    if (IsDoubleBattle()
+     && BattlerIsPlayer(B_BATTLER_2)
      && gBattlerPartyIndexes[B_BATTLER_2] == gBattleStruct->expGetterMonId)
     {
         enum MoveSlot slot;
