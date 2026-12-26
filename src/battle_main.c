@@ -5300,7 +5300,6 @@ static void HandleEndTurn_FinishBattle(void)
         // Set Battle Controllers to BATTLE_CONTROLLER_NONE
         for (enum BattlerId i = 0; i < MAX_BATTLERS_COUNT; i++)
         {
-            gBattlerControllerFuncs[i] = BattleControllerDummy;
             gBattlerBattleController[i] = BATTLE_CONTROLLER_NONE;
         }
 
