@@ -525,7 +525,7 @@ static const struct BattleInfoEffectData sBattleInfoEffects[INFO_COUNT] =
     [INFO_INGRAIN] =
     {
         COMPOUND_STRING("Ingrained"),
-        COMPOUND_STRING("The Pokémon loses 1/4 of its max HP at the end of every turn.")
+        COMPOUND_STRING("The Pokémon has 1/16 of its max HP restored at the end of every turn but is forced to be grounded and can't switch out.")
     },
     [INFO_CURSE] =
     {
@@ -1825,6 +1825,9 @@ static void PrintAbilityText(struct PrintText text, enum BattlerId battler)
     PrintTextOnWindow(&text);
 
     enum Ability ability = gBattleMons[battler].ability;
+    if (GetBattlerVisualSpecies(battler) != gBattleMons[battler].species)
+        ability = GetAbilityBySpecies(GetBattlerVisualSpecies(battler), GetMonData(GetIllusionMonPtr(battler), MON_DATA_ABILITY_NUM));
+
     const u8 *string = (ability != ABILITY_NONE) ? gAbilitiesInfo[ability].name : COMPOUND_STRING("None");
 
     text.font = GetFontIdToFit(string, FONT_SMALL, 0, MAX_VALUE_WIDTH);
@@ -1837,7 +1840,12 @@ static void PrintAbilityText(struct PrintText text, enum BattlerId battler)
 static void Detail_RefreshHeader(void)
 {
     u32 windowId = sData->windowIds[WIN_DETAIL_HEADER];
-    struct Pokemon *mon = GetBattlerMon(GetSelectedBattler());
+    enum BattlerId battler = GetSelectedBattler();
+    struct Pokemon *mon = GetBattlerMon(battler);
+    struct Pokemon *illusionMon = GetIllusionMonPtr(battler);
+
+    if (illusionMon != NULL)
+        mon = illusionMon;
 
     Detail_ResetWithTransparentTextColor(windowId);
     s32 genderX = WindowWidthPx(windowId) - 2 - B_INFO_GENDER_W;
@@ -1931,14 +1939,19 @@ static void Detail_DisplayGimmickIndicator(struct PrintText text)
 
 static void Detail_RefreshIcon(void)
 {
+    enum BattlerId battler = GetSelectedBattler();
     struct Pokemon *mon;
     enum Species species;
     u32 personality;
 
     Detail_DestroyIconSprite();
 
-    mon = GetBattlerMon(GetSelectedBattler());
-    species = GetMonData(mon, MON_DATA_SPECIES_OR_EGG);
+    mon = GetBattlerMon(battler);
+    species = GetBattlerVisualSpecies(battler);
+    
+    if (species != GetMonData(mon, MON_DATA_SPECIES))
+        mon = GetIllusionMonPtr(battler);
+
     personality = GetMonData(mon, MON_DATA_PERSONALITY);
 
     sData->iconSpriteId = CreateMonIcon(species, SpriteCB_MonIcon, 33, 52, 0, personality);
@@ -1955,6 +1968,7 @@ static void Detail_DestroyTypeIcons(void)
 static void Detail_RefreshTypeIcons(void)
 {
     enum BattlerId battler = GetSelectedBattler();
+    enum Species visualSpecies = GetBattlerVisualSpecies(battler);
     enum Type type1 = gBattleMons[battler].types[0];
     enum Type type2 = gBattleMons[battler].types[1];
     u32 windowId = sData->windowIds[WIN_DETAIL_HEADER];
@@ -1965,6 +1979,11 @@ static void Detail_RefreshTypeIcons(void)
     {
         type1 = GetBattlerTeraType(battler);
         type2 = type1;
+    }
+    else if (visualSpecies != gBattleMons[battler].species)
+    {
+        type1 = GetSpeciesType(visualSpecies, 0);
+        type2 = GetSpeciesType(visualSpecies, 1);
     }
 
     s32 windowLeftPx = GetWindowAttribute(windowId, WINDOW_TILEMAP_LEFT) * 8;
@@ -2996,7 +3015,10 @@ static void Overview_DrawCard(struct BattleInfoCard *card)
 {
     s32 contentYOffset = (card->y == B_INFO_ROW_Y_ENEMY) ? -2 : -2;
     struct Pokemon *mon = GetBattlerMon(card->battler);
-    enum Species species = GetMonData(mon, MON_DATA_SPECIES);
+    enum Species species = GetBattlerVisualSpecies(card->battler);
+
+    if (species != GetMonData(mon, MON_DATA_SPECIES))
+        mon = GetIllusionMonPtr(card->battler);
 
     Overview_PrintMonAndGender(card, mon, species, contentYOffset);
     CreateGimmickIndicator(card, card->y + 28 + contentYOffset);
