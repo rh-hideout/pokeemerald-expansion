@@ -179,8 +179,7 @@
 #define B_MOVES_THAT_REMOVE_TYPE        GEN_LATEST // In Champions, Burn Up cannot be selected if the user is not Fire-type
 #define B_LAST_RESORT_SELECTABLE        GEN_LATEST // In Champions, Last Resort cannot be selected if the user hasn't used all its other moves
 #define B_FAINT_MOVE_EFFECT_TIMING      GEN_LATEST // In Champions, some move effects now apply even if the user faints from Rough Skin, Iron Barbs, etc.
-                                                   // Effects include: Knock Off, Thief, Rapid Spin, Mortal Spin, Ice Spinner
-                                                   // This does not include: Ceaseless Edge, Stone Axe
+                                                   // Effects include: Knock Off, Thief, Rapid Spin, Mortal Spin, Ice Spinner, Ceaseless Edge, Stone Axe
 #define B_SHEER_FORCE_TIMING            GEN_LATEST // As of Champions, Sheer Force no longer prevents the activation of Berserk, Pickpocket, Shell Bell, Eject Button, Red Card, and Emergency Exit
 #define B_ENCORE_PRIORITY               GEN_LATEST // In Champions, Encore uses the priority of the Encored move instead of the selected move
                                                    // In Gen9-, Encore allows the target to use the Encored move using the priority of the selected move
