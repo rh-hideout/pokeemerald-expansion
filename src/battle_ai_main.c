@@ -471,7 +471,6 @@ static void SetAllyMove(u32 battler)
     }
     else if (IsThinkingBeforePartner(battler, partnerBattler))
     {
-        // DebugPrintf("partnerBattler %d", partnerBattler );
         gAiLogicData->partnerMoveSimulation = TRUE;
         struct ChosenAction chosen = ChooseMoveOrAction_Doubles(partnerBattler);
         gAiLogicData->partnerMoveSimulation = FALSE;
