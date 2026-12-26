@@ -1283,6 +1283,7 @@ const enum NationalDexOrder gPokedexOrder_Weight[] =
     // 9.7 lbs / 4.4 kg
     NATIONAL_DEX_MISMAGIUS,
     NATIONAL_DEX_GRUBBIN,
+    NATIONAL_DEX_DIPPLIN,
     // 9.9 lbs / 4.5 kg
     NATIONAL_DEX_SHROOMISH,
     NATIONAL_DEX_TYMPOLE,
@@ -1512,8 +1513,6 @@ const enum NationalDexOrder gPokedexOrder_Weight[] =
     NATIONAL_DEX_SHINX,
     NATIONAL_DEX_ARCHEN,
     //NATIONAL_DEX_GOURGEIST_SMALL,
-    // 21.6 lbs / 9.7 kg
-    NATIONAL_DEX_DIPPLIN,
     // 21.6 lbs / 9.8 kg
     NATIONAL_DEX_FUECOCO,
     // 21.8 lbs / 9.9 kg
