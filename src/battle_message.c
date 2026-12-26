@@ -2682,7 +2682,7 @@ void BufferStringBattle(enum StringID stringID, enum BattlerId battler)
             else // Opponent A
             {
                 if (HasAnyBattleFlags(BATTLE_TYPE_IS_MASTER))
-                    stringPtr = sText_Trainer1SentOutPkmn
+                    stringPtr = sText_Trainer1SentOutPkmn;
                 else
                     stringPtr = sText_Trainer1SentOutPkmn2;
             }
