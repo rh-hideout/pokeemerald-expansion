@@ -582,13 +582,17 @@ static void CB2_InitBattleInternal(void)
     SetVBlankCallback(VBlankCB_Battle);
     SetUpBattleVarsAndBirchZigzagoon();
 
-    if (HasAnyBattleFlags(BATTLE_TYPE_MULTI)
-     && (TESTING || HasAnyBattleFlags(BATTLE_TYPE_BATTLE_TOWER | BATTLE_TYPE_INGAME_PARTNER)))
-        SetMainCallback2(CB2_HandleStartMultiPartnerBattle);
-    else if (HasAnyBattleFlags(BATTLE_TYPE_MULTI))
-        SetMainCallback2(CB2_HandleStartMultiBattle);
+    if (HasAnyBattleFlags(BATTLE_TYPE_MULTI))
+    {
+        if (TESTING || HasAnyBattleFlags(BATTLE_TYPE_BATTLE_TOWER | BATTLE_TYPE_INGAME_PARTNER))
+            SetMainCallback2(CB2_HandleStartMultiPartnerBattle);
+        else
+            SetMainCallback2(CB2_HandleStartMultiBattle);
+    }
     else
+    {
         SetMainCallback2(CB2_HandleStartBattle);
+    }
 
     gMain.inBattle = TRUE;
     gSaveBlock2Ptr->frontier.disableRecordBattle = FALSE;
