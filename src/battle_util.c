@@ -10953,8 +10953,7 @@ enum AccuracyPopupType DoesMoveMissTarget(struct BattleCalcValues *cv)
             return ACCURACY_POPUP_ATTACKER_ABILITY;
         else if (missCause <= (accCalc.baseMissChance + accCalc.modifierMissChance + accCalc.abilityAtkMissChance + accCalc.abilityDefMissChance))
             return ACCURACY_POPUP_DEFENDER_ABILITY;
-        else
-            return ACCURACY_POPUP_DEFENDER_ITEM;
+        return ACCURACY_POPUP_DEFENDER_ITEM;
     }
     return ACCURACY_POPUP_MOVE_LANDS;
 }
