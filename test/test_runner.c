@@ -843,10 +843,11 @@ static s32 MgbaPutchar_(s32 i, s32 c)
 // - %s, %.*s: print an ASCII string.
 // - %S, %.*S: print a GF-encoded string.
 // - %U: print a GF-encoded upper-case string.
-// - %d: print a signed integer.
+// - %d, %i: print a signed integer.
 // - %q: print a Q20.12 fixed-point number.
 // - %p: print a pointer (which mgba-rom-test-hydra will convert into a
 //   symbol, if possible).
+// - %u: print an unsigned integer.
 static s32 MgbaVPrintf_(const char *fmt, va_list va)
 {
     extern char mini_pchar_decode(u8);
@@ -854,7 +855,7 @@ static s32 MgbaVPrintf_(const char *fmt, va_list va)
     s32 i = 0;
     s32 n;
     s32 c, d;
-    u32 p;
+    u32 p, u;
     const char *s;
     const u8 *pokeS;
     while (*fmt)
@@ -886,6 +887,7 @@ static s32 MgbaVPrintf_(const char *fmt, va_list va)
                 i = MgbaPutchar_(i, mini_pchar_decode(c));
                 break;
             case 'd':
+            case 'i':
                 d = va_arg(va, int);
                 if (d == 0)
                 {
@@ -895,7 +897,7 @@ static s32 MgbaVPrintf_(const char *fmt, va_list va)
                 {
                     char buffer[10];
                     s32 n = 0;
-                    u32 u = abs(d);
+                    u = abs(d);
                     if (d < 0)
                         i = MgbaPutchar_(i, '-');
                     while (u > 0)
@@ -1010,6 +1012,25 @@ static s32 MgbaVPrintf_(const char *fmt, va_list va)
                         i = MgbaPutchar_(i, '_');
                         wasUnderscore = TRUE;
                     }
+                }
+                break;
+            case 'u':
+                u = va_arg(va, unsigned);
+                if (u == 0)
+                {
+                    i = MgbaPutchar_(i, '0');
+                }
+                else
+                {
+                    char buffer[10];
+                    s32 n = 0;
+                    while (u > 0)
+                    {
+                        buffer[n++] = '0' + (u % 10);
+                        u /= 10;
+                    }
+                    while (n > 0)
+                        i = MgbaPutchar_(i, buffer[--n]);
                 }
                 break;
             }

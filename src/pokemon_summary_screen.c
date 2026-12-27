@@ -756,7 +756,7 @@ static const TaskFunc sTextPrinterTasks[] =
     [PSS_PAGE_CONTEST_MOVES] = Task_PrintContestMoves
 };
 
-static const u8 sText_Relearn[] = _("{START_BUTTON} RELEARN"); // future note: don't decap this, because it mimics the summary screen BG graphics which will not get decapped
+static const u8 sText_Relearn[] = _("{START_BUTTON} RELEARN");
 
 static const u8 sMemoNatureTextColor[] = _("{COLOR LIGHT_RED}{SHADOW GREEN}");
 static const u8 sMemoMiscTextColor[] = _("{COLOR WHITE}{SHADOW DARK_GRAY}"); // This is also affected by palettes, apparently
@@ -1476,7 +1476,7 @@ static bool8 DecompressGraphics(void)
         break;
     case 6:
         LoadPalette(gSummaryScreen_Pal, BG_PLTT_ID(0), 8 * PLTT_SIZE_4BPP);
-        LoadPalette(&gPPTextPalette, BG_PLTT_ID(8) + 1, PLTT_SIZEOF(16 - 1));
+        LoadPalette(gPPTextPalette, BG_PLTT_ID(8) + 1, PLTT_SIZEOF(16 - 1));
         sMonSummaryScreen->switchCounter++;
         break;
     case 7:
@@ -1983,7 +1983,7 @@ static void ChangeSummaryPokemon(u8 taskId, s8 delta)
             }
             monId = AdvanceStorageMonIndex(sMonSummaryScreen->monList.boxMons, sMonSummaryScreen->curMonIndex, sMonSummaryScreen->maxMonIndex, delta);
         }
-        else if (IsMultiBattle() == TRUE && !AreMultiPartiesFullTeams())
+        else if (IsMultiBattle() && PlayerAndPartnerSharePartyMenu())
         {
             monId = AdvanceMultiBattleMonIndex(delta);
         }
@@ -3716,7 +3716,7 @@ static bool8 IsInGamePartnerMon(void)
     {
         return TRUE;
     }
-    else if ((gBattleTypeFlags & BATTLE_TYPE_INGAME_PARTNER) && gMain.inBattle)
+    else if (HasAnyBattleFlags(BATTLE_TYPE_INGAME_PARTNER) && gMain.inBattle)
     {
         if (sMonSummaryScreen->curMonIndex == 1 || sMonSummaryScreen->curMonIndex == 4 || sMonSummaryScreen->curMonIndex == 5)
             return TRUE;
@@ -3839,10 +3839,11 @@ static void PrintHeldItemName(void)
     const u8 *text;
     u32 fontId;
     int x;
+    u32 index = sMonSummaryScreen->curMonIndex;
 
     if (sMonSummaryScreen->summary.item == ITEM_ENIGMA_BERRY_E_READER
-        && IsMultiBattle() == TRUE
-        && (sMonSummaryScreen->curMonIndex == 1 || sMonSummaryScreen->curMonIndex == 4 || sMonSummaryScreen->curMonIndex == 5))
+        && IsMultiBattle()
+        && (index == 1 || index == 4 || index == 5))
     {
         text = GetItemName(ITEM_ENIGMA_BERRY_E_READER);
     }
@@ -4902,11 +4903,11 @@ static inline bool32 ShouldShowIvEvPrompt(void)
 
 static inline void ShowUtilityPrompt(s16 mode)
 {
-    const u8* promptText = NULL;
-    const u8* gText_SkillPageIvs = COMPOUND_STRING("IVs");
-    const u8* gText_SkillPageEvs = COMPOUND_STRING("EVs");
-    const u8* gText_SkillPageStats = COMPOUND_STRING("STATS");
-    const u8* gText_Rename = COMPOUND_STRING("RENAME");
+    const u8 *promptText = NULL;
+    const u8 *gText_SkillPageIvs = COMPOUND_STRING("IVs");
+    const u8 *gText_SkillPageEvs = COMPOUND_STRING("EVs");
+    const u8 *gText_SkillPageStats = COMPOUND_STRING("[Stats]");
+    const u8 *gText_Rename = COMPOUND_STRING("[Rename]");
 
     if (sMonSummaryScreen->currPageIndex == PSS_PAGE_INFO)
     {

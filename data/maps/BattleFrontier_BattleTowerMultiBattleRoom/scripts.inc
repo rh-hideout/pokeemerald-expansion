@@ -18,7 +18,7 @@ BattleFrontier_BattleTowerMultiBattleRoom_OnTransition:
 BattleFrontier_BattleTowerMultiBattleRoom_EventScript_SetObjGfx::
 	tower_setpartnergfx
 	checkplayergender
-	goto_if_eq VAR_RESULT, FEMALE, BattleFrontier_BattleTowerMultiBattleRoom_EventScript_SetPlayerGfxFemale
+	goto_if_eq VAR_RESULT, TRAINER_GENDER_FEMALE, BattleFrontier_BattleTowerMultiBattleRoom_EventScript_SetPlayerGfxFemale
 	setvar VAR_OBJ_GFX_ID_F, OBJ_EVENT_GFX_BRENDAN_NORMAL
 	return
 
@@ -496,5 +496,5 @@ gText_LinkStandby3::
 
 gText_YourPartnerHasRetired::
 	.string "Your partner has retired.\p"
-	.string "Your BATTLE ROOM challenge\n"
+	.string "Your [Battle Room] challenge\n"
 	.string "will be canceled.$"

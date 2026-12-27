@@ -65,10 +65,6 @@
 	.4byte \ptr
 	.endm
 
-	.macro setadditionaleffects
-	.byte B_SCR_OP_SETADDITIONALEFFECTS
-	.endm
-
 	.macro seteffectprimary battler:req, effectBattler:req, moveEffect=0
 	.if \moveEffect != 0
 		setmoveeffect \moveEffect
@@ -297,10 +293,6 @@
 	.macro pause frames:req
 	.byte B_SCR_OP_PAUSE
 	.2byte \frames
-	.endm
-
-	.macro setchargingturn
-	.byte B_SCR_OP_SETCHARGINGTURN
 	.endm
 
 	.macro waitstate
@@ -675,8 +667,9 @@
 	.byte \battler
 	.endm
 
-	.macro setmist
+	.macro setmist failInstr:req
 	.byte B_SCR_OP_SETMIST
+	.4byte \failInstr
 	.endm
 
 	.macro setfocusenergy battler:req
@@ -926,12 +919,18 @@
 	.4byte \restoreBattlerInstr
 	.endm
 
-	.macro itemincreasestat
+	.macro itemincreasestat failInstr:req
 	callnative BS_ItemIncreaseStat
+	.4byte \failInstr
 	.endm
 
-	.macro itemrestorepp
+	.macro itemrestorepp failInstr:req
 	callnative BS_ItemRestorePP
+	.4byte \failInstr
+	.endm
+
+	.macro cancelitemusage
+	callnative BS_CancelItemUsage
 	.endm
 
 	.macro tryrevertweatherform
@@ -975,61 +974,6 @@
 	.byte \battler
 	.byte \terrainFlags
 	.4byte \jumpInstr
-	.endm
-
-	@ Used to active a different Max Move effects.
-	.macro setmaxmoveeffect
-	callnative BS_SetMaxMoveEffect
-	.endm
-
-	.macro trysetparalysis, ptr:req
-	callnative BS_TrySetParalysis
-	.4byte \ptr
-	.endm
-
-	.macro trysetpoison, ptr:req
-	callnative BS_TrySetPoison
-	.4byte \ptr
-	.endm
-
-	.macro trysetpoisonparalysis, ptr:req
-	callnative BS_TrySetPoisonParalyzis
-	.4byte \ptr
-	.endm
-
-	.macro tryseteffectspore, ptr:req
-	callnative BS_TrySetEffectSpore
-	.4byte \ptr
-	.endm
-
-	.macro trysetconfusion, ptr:req
-	callnative BS_TrySetConfusion
-	.4byte \ptr
-	.endm
-
-	.macro trysetinfatuation, ptr:req
-	callnative BS_TrySetInfatuation
-	.4byte \ptr
-	.endm
-
-	.macro trysetescapeprevention, ptr:req
-	callnative BS_TrySetEscapePrevention
-	.4byte \ptr
-	.endm
-
-	.macro trysettorment, ptr:req
-	callnative BS_TrySetTorment
-	.4byte \ptr
-	.endm
-
-	.macro tryhealsixthhealth, ptr:req
-	callnative BS_HealOneSixth
-	.4byte \ptr
-	.endm
-
-	.macro tryrecycleberry, ptr:req
-	callnative BS_TryRecycleBerry
-	.4byte \ptr
 	.endm
 
 	.macro updatedynamax
@@ -1316,8 +1260,8 @@
 	callnative BS_CancelMultiTurnMoves
 	.endm
 
-	.macro getmovetarget
-	callnative BS_GetMoveTarget
+	.macro isrunningimpossible
+	callnative BS_IsRunningImpossible
 	.endm
 
 	@ Will jump to script pointer if the specified battler has or has not fainted.
@@ -1453,9 +1397,11 @@
 	.byte \battler
 	.endm
 
-	.macro playmoveanimation move:req
+	.macro playmoveanimation move:req, attacker=BS_ATTACKER, target=BS_TARGET
 	callnative BS_PlayMoveAnimation
 	.2byte \move
+	.byte \attacker
+	.byte \target
 	.endm
 
 	.macro setluckychant failInstr:req
@@ -1489,12 +1435,6 @@
 	.macro jumpiftargetally jumpInstr:req
 	callnative BS_JumpIfTargetAlly
 	.4byte \jumpInstr
-	.endm
-
-	.macro trypsychoshift failInstr:req sleepClauseFailInstr:req
-	callnative BS_TryPsychoShift
-	.4byte \failInstr
-	.4byte \sleepClauseFailInstr
 	.endm
 
 	.macro curestatus battler:req
@@ -1692,6 +1632,11 @@
 
 	.macro multihitplurality
 	callnative BS_MultiHitPlurality
+	.endm
+
+	.macro jumpifnotendofsafari jumpInstr:req
+	callnative BS_JumpIfNotEndOfSafari
+	.4byte \jumpInstr
 	.endm
 
 	.macro jumpifterrain comparison:req, terrain:req, jumpInstr:req

@@ -5,18 +5,18 @@ BUILD_NAME   ?= emerald
 MAP_VERSION  ?= emerald
 
 ifeq (firered, $(or $(BUILD), $(MAKECMDGOALS)))
-  	GAME_VERSION 	:= FIRERED
-	TITLE       	:= POKEMON FIRE
-	GAME_CODE   	:= BPRE
-	BUILD_NAME  	:= firered
-	MAP_VERSION 	:= firered
+    GAME_VERSION    := FIRERED
+    TITLE           := POKEMON FIRE
+    GAME_CODE       := BPRE
+    BUILD_NAME      := firered
+    MAP_VERSION     := firered
 else
 ifeq (leafgreen, $(or $(BUILD), $(MAKECMDGOALS)))
-	GAME_VERSION 	:= LEAFGREEN
-	TITLE       	:= POKEMON LEAF
-	GAME_CODE   	:= BPGE
-	BUILD_NAME  	:= leafgreen
-	MAP_VERSION 	:= firered
+    GAME_VERSION    := LEAFGREEN
+    TITLE           := POKEMON LEAF
+    GAME_CODE       := BPGE
+    BUILD_NAME      := leafgreen
+    MAP_VERSION     := firered
 endif
 endif
 
@@ -151,6 +151,13 @@ INCLUDE_DIRS := include
 INCLUDE_CPP_ARGS := $(INCLUDE_DIRS:%=-iquote %)
 INCLUDE_SCANINC_ARGS := $(INCLUDE_DIRS:%=-I %)
 
+PREPROC1_FLAGS :=
+
+TEXT_CAPITALIZE := $(shell PATH="$(PATH)"; echo 'TEXT_CAPITALIZE' | $(CPP) $(CPPFLAGS) -imacros include/gba/defines.h -imacros include/config/text.h | tail -n1)
+ifeq ($(TEXT_CAPITALIZE),1)
+PREPROC1_FLAGS += -c
+endif
+
 ifeq ($(DEBUG),1)
 O_LEVEL ?= g
 else
@@ -205,6 +212,11 @@ endif
 ifeq ($(NOOPT),1)
 override CFLAGS := $(filter-out -O1 -Og -O2,$(CFLAGS))
 override CFLAGS += -O0
+endif
+
+# This warning is spurious at low optimization levels
+ifneq ($(filter -O0 -O1 -Og,$(CFLAGS)),)
+override CFLAGS += -Wno-error=maybe-uninitialized
 endif
 
 # Variable filled out in other make files
@@ -439,10 +451,7 @@ generated: $(AUTO_GEN_TARGETS)
 %.rl:       %      ; $(GFX) $< $@
 
 clean-teachables_intermediates:
-	rm -f $(DATA_SRC_SUBDIR)/tutor_moves.h
-	rm -f $(DATA_SRC_SUBDIR)/pokemon/teachable_learnsets.h
-	@rm -Rf $(LEARNSET_HELPERS_BUILD_DIR)
-	@echo "rm -Rf <LEARNSET_HELPERS_BUILD_DIR>"
+	@python3 $(LEARNSET_HELPERS_DIR)/clean_teachable_intermediates.py
 
 clean-generated: clean-teachables_intermediates
 	@rm -f $(AUTO_GEN_TARGETS)
@@ -466,6 +475,9 @@ $(C_BUILDDIR)/graphics.o: override CFLAGS += -Wno-missing-braces
 # Have to be explicit or else missing files won't be reported.
 $(C_BUILDDIR)/move_relearner.o: $(C_SUBDIR)/move_relearner.c $(DATA_SRC_SUBDIR)/tutor_moves.h
 $(C_BUILDDIR)/pokemon.o: $(C_SUBDIR)/pokemon.c $(DATA_SRC_SUBDIR)/pokemon/teachable_learnsets.h
+$(C_BUILDDIR)/mining_minigame.o: $(C_BUILDDIR)/mining_minigame.d $(DATA_SRC_SUBDIR)/mining_minigame/enums.h $(DATA_SRC_SUBDIR)/mining_minigame/tile_data.h
+$(C_BUILDDIR)/mining_minigame.d: $(C_SUBDIR)/mining_minigame.c $(DATA_SRC_SUBDIR)/mining_minigame/objects.h
+
 
 # As a side effect, they're evaluated immediately instead of when the rule is invoked.
 # It doesn't look like $(shell) can be deferred so there might not be a better way (Icedude_907: there is soon).
@@ -473,10 +485,10 @@ $(C_BUILDDIR)/pokemon.o: $(C_SUBDIR)/pokemon.c $(DATA_SRC_SUBDIR)/pokemon/teacha
 $(C_BUILDDIR)/%.o: $(C_SUBDIR)/%.c
 ifneq ($(KEEP_TEMPS),1)
 	@echo "$(CC1) <flags> -o $@ $<"
-	@$(CPP) $(CPPFLAGS) $< | $(PREPROC) -i -g $(ASSETS_DIR_NAME) $< charmap.txt | $(CC1) $(CFLAGS) -o - - | cat - <(echo -e ".text\n\t.align\t2, 0") | $(AS) $(ASFLAGS) -o $@ -
+	@$(CPP) $(CPPFLAGS) $< | $(PREPROC) -i -g $(ASSETS_DIR_NAME) $(PREPROC1_FLAGS) $< charmap.txt | $(CC1) $(CFLAGS) -o - - | cat - <(echo -e ".text\n\t.align\t2, 0") | $(AS) $(ASFLAGS) -o $@ -
 else
 	@$(CPP) $(CPPFLAGS) $< -o $(C_BUILDDIR)/$*.i
-	@$(PREPROC) -g $(ASSETS_DIR_NAME) $(C_BUILDDIR)/$*.i charmap.txt | $(CC1) $(CFLAGS) -o $(C_BUILDDIR)/$*.s
+	@$(PREPROC) -g $(ASSETS_DIR_NAME) $(PREPROC1_FLAGS) $(C_BUILDDIR)/$*.i charmap.txt | $(CC1) $(CFLAGS) -o $(C_BUILDDIR)/$*.s
 	@echo -e ".text\n\t.align\t2, 0\n" >> $(C_BUILDDIR)/$*.s
 	$(AS) $(ASFLAGS) -o $@ $(C_BUILDDIR)/$*.s
 endif
@@ -492,7 +504,7 @@ endif
 ifeq ($(TEST),1)
 $(TEST_BUILDDIR)/%.o: $(TEST_SUBDIR)/%.c
 	@echo "$(CC1) <flags> -o $@ $<"
-	@$(CPP) $(CPPFLAGS) $< | $(PREPROC) -i -g $(ASSETS_DIR_NAME) $< charmap.txt | $(CC1) $(CFLAGS) -o - - | cat - <(echo -e ".text\n\t.align\t2, 0") | $(AS) $(ASFLAGS) -o $@ -
+	@$(CPP) $(CPPFLAGS) $< | $(PREPROC) -i -g $(ASSETS_DIR_NAME) $(PREPROC1_FLAGS) $< charmap.txt | $(CC1) $(CFLAGS) -o - - | cat - <(echo -e ".text\n\t.align\t2, 0") | $(AS) $(ASFLAGS) -o $@ -
 
 $(TEST_BUILDDIR)/%.d: $(TEST_SUBDIR)/%.c
 	$(SCANINC) -M $@ -g $(ASSETS_DIR_NAME) $(INCLUDE_SCANINC_ARGS) -I tools/agbcc/include $<
@@ -513,7 +525,7 @@ ifneq ($(NODEP),1)
 endif
 
 $(C_BUILDDIR)/%.o: $(C_SUBDIR)/%.s
-	$(PREPROC) $< charmap.txt | $(CPP) $(CPPFLAGS) $(INCLUDE_SCANINC_ARGS) - | $(PREPROC) -ie $< charmap.txt | $(AS) $(ASFLAGS) -o $@
+	$(PREPROC) $(PREPROC1_FLAGS) $< charmap.txt | $(CPP) $(CPPFLAGS) $(INCLUDE_SCANINC_ARGS) - | $(PREPROC) -ie $< charmap.txt | $(AS) $(ASFLAGS) -o $@
 
 $(C_BUILDDIR)/%.d: $(C_SUBDIR)/%.s
 	$(SCANINC) -M $@ -g $(ASSETS_DIR_NAME) $(INCLUDE_SCANINC_ARGS) -I "" $<
@@ -523,7 +535,7 @@ ifneq ($(NODEP),1)
 endif
 
 $(DATA_ASM_BUILDDIR)/%.o: $(DATA_ASM_SUBDIR)/%.s
-	$(PREPROC) -s $< charmap.txt | $(CPP) $(CPPFLAGS) $(INCLUDE_SCANINC_ARGS) - | $(PREPROC) -ie $< charmap.txt | $(AS) $(ASFLAGS) -o $@
+	$(PREPROC) -s $(PREPROC1_FLAGS) $< charmap.txt | $(CPP) $(CPPFLAGS) $(INCLUDE_SCANINC_ARGS) - | $(PREPROC) -ie $< charmap.txt | $(AS) $(ASFLAGS) -o $@
 
 $(DATA_ASM_BUILDDIR)/%.d: $(DATA_ASM_SUBDIR)/%.s
 	$(SCANINC) -M $@ -g $(ASSETS_DIR_NAME) $(INCLUDE_SCANINC_ARGS) -I "" $<
@@ -540,6 +552,13 @@ $(OBJ_DIR)/sym_common.ld: sym_common.txt $(C_OBJS) $(wildcard common_syms/*.txt)
 
 $(OBJ_DIR)/sym_ewram.ld: sym_ewram.txt
 	$(RAMSCRGEN) ewram_data $< ENGLISH > $@
+
+MINING_PNGS := $(shell find graphics/mining_minigame/items/ -type f -name '*.png') \
+               $(shell find graphics/mining_minigame/stones/ -type f -name '*.png')
+
+MINING_4BPPS := $(MINING_PNGS:%.png=%.4bpp)
+
+MINING_DEPS := $(MINING_4BPPS) $(DATA_SRC_SUBDIR)/mining_minigame/object_tables.json $(TOOLS_DIR)/mining_minigame/analyze_sprites.py
 
 TEACHABLE_DEPS := $(ALL_LEARNABLES_JSON) $(INCLUDE_DIRS)/constants/tms_hms.h $(INCLUDE_DIRS)/config/pokemon.h $(DATA_SRC_SUBDIR)/pokemon/special_movesets.json $(INCLUDE_DIRS)/config/pokedex_plus_hgss.h $(LEARNSET_HELPERS_DIR)/make_teachables.py
 
@@ -561,11 +580,21 @@ $(DATA_SRC_SUBDIR)/pokemon/teachable_learnsets.h: $(TEACHABLE_DEPS) | $(ALL_TUTO
 $(DATA_SRC_SUBDIR)/tutor_moves.h: $(DATA_SRC_SUBDIR)/pokemon/special_movesets.json | $(ALL_TUTORS_JSON)
 	python3 $(LEARNSET_HELPERS_DIR)/make_teachables.py  --tutors $(LEARNSET_HELPERS_BUILD_DIR)
 
+$(DATA_SRC_SUBDIR)/mining_minigame/tile_data.h: $(MINING_DEPS)
+	python3 $(TOOLS_DIR)/mining_minigame/analyze_sprites.py
+
+$(DATA_SRC_SUBDIR)/mining_minigame/enums.h: $(DATA_SRC_SUBDIR)/mining_minigame/object_tables.json tools/mining_minigame/mining_enums.json.txt
+	$(JSONPROC) $^ $@
+
+$(DATA_SRC_SUBDIR)/mining_minigame/objects.h: $(DATA_SRC_SUBDIR)/mining_minigame/object_tables.json tools/mining_minigame/mining_objects.json.txt
+	$(JSONPROC) $^ $@
+
+AUTO_GEN_TARGETS += $(DATA_SRC_SUBDIR)/mining_minigame/tile_data.h $(DATA_SRC_SUBDIR)/mining_minigame/enums.h $(DATA_SRC_SUBDIR)/mining_minigame/objects.h
+
 # Linker script
 LD_SCRIPT := ld_script_modern.ld
 
 # Final rules
-
 libagbsyscall:
 	@$(MAKE) -C libagbsyscall TOOLCHAIN=$(TOOLCHAIN) MODERN=1
 

@@ -3,10 +3,10 @@
 
 ASSUMPTIONS
 {
-    ASSUME(MoveHasAdditionalEffect(MOVE_PLASMA_FISTS, MOVE_EFFECT_ION_DELUGE) == TRUE);
+    ASSUME(MoveHasAdditionalEffectSelf(MOVE_PLASMA_FISTS, MOVE_EFFECT_ION_DELUGE) == TRUE);
 }
 
-SINGLE_BATTLE_TEST("Ion Duldge turns normal moves into electric for the remainder of the current turn")
+SINGLE_BATTLE_TEST("Ion Deluge turns normal moves into electric for the remainder of the current turn")
 {
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_ION_DELUGE) == EFFECT_ION_DELUGE);

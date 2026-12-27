@@ -14,4 +14,6 @@
 // Pokémon Debug
 #define DEBUG_POKEMON_SPRITE_VISUALIZER DISABLED_ON_RELEASE // Enables a debug menu for Pokémon sprites and icons, accessed by pressing Select in the summary screen.
 
+#define DEBUG_ASSERT_SCREEN DISABLED_ON_RELEASE // Enables the blue screen that warns of invalid inputs or missing resources
+
 #endif // GUARD_CONFIG_DEBUG_H

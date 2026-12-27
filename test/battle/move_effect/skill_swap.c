@@ -110,3 +110,37 @@ SINGLE_BATTLE_TEST("Skill Swap fails if user or target has an ability that can't
         MESSAGE("But it failed!");
     }
 }
+
+SINGLE_BATTLE_TEST("Skill Swap activates switch-in abilities")
+{
+    GIVEN {
+        PLAYER(SPECIES_INCINEROAR) { Ability(ABILITY_INTIMIDATE); Defense(1); SpDefense(2); Speed(2); };
+        OPPONENT(SPECIES_PORYGON_Z) { Ability(ABILITY_DOWNLOAD); Defense(1); SpDefense(2); Speed(1); }
+    } WHEN {
+        TURN {
+            MOVE(player, MOVE_SKILL_SWAP);
+            MOVE(opponent, MOVE_SKILL_SWAP);
+        }
+    } SCENE {
+        ABILITY_POPUP(player, ABILITY_INTIMIDATE);
+        ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponent);
+        ABILITY_POPUP(opponent, ABILITY_DOWNLOAD);
+        ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponent);
+        MESSAGE("The opposing Porygon-Z's Attack rose!");
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_SKILL_SWAP, player);
+        ABILITY_POPUP(player, ABILITY_DOWNLOAD);
+        ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, player);
+        MESSAGE("Incineroar's Attack rose!");
+        ABILITY_POPUP(opponent, ABILITY_INTIMIDATE);
+        ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, player);
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_SKILL_SWAP, opponent);
+        ABILITY_POPUP(opponent, ABILITY_DOWNLOAD);
+        ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponent);
+        MESSAGE("The opposing Porygon-Z's Attack rose!");
+        ABILITY_POPUP(player, ABILITY_INTIMIDATE);
+        ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponent);
+    } THEN {
+        EXPECT_EQ(player->statStages[STAT_ATK], DEFAULT_STAT_STAGE);
+        EXPECT_EQ(opponent->statStages[STAT_ATK], DEFAULT_STAT_STAGE);
+    }
+}

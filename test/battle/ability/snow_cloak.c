@@ -15,16 +15,16 @@ SINGLE_BATTLE_TEST("Snow Cloak prevents damage from hail")
 
 SINGLE_BATTLE_TEST("Snow Cloak increases evasion during hail")
 {
-    PASSES_RANDOMLY(4, 5, RNG_ACCURACY);
+    PASSES_RANDOMLY(1, 5, RNG_ACCURACY);
     GIVEN {
         ASSUME(GetMoveAccuracy(MOVE_POUND) == 100);
         PLAYER(SPECIES_GLACEON) { Ability(ABILITY_SNOW_CLOAK); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_ABOMASNOW) { Ability(ABILITY_SNOW_WARNING); }
     } WHEN {
-        TURN { MOVE(opponent, MOVE_HAIL); }
         TURN { MOVE(opponent, MOVE_POUND); }
     } SCENE {
-        HP_BAR(player);
+        ABILITY_POPUP(player, ABILITY_SNOW_CLOAK);
+        NONE_OF { HP_BAR(player); }
     }
 }
 

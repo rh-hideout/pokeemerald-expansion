@@ -217,4 +217,10 @@ Input must be of the form (upper << lower) where upper can be up to 7, lower up 
  * outside macros. */
 #define if_comptime(cond) if (__builtin_constant_p((cond) ? 0 : *(int *)0))
 
+/* Expands to _default if no arguments, otherwise expands to arguments.
+ * WARNING: The defaults are all-or-nothing. */
+#define IF_EMPTY1(_default1, ...) __VA_ARGS__ FIRST(__VA_OPT__(IGNORE,) UNPACK_META)(_default1)
+#define IF_EMPTY2(_default1, _default2, ...) __VA_ARGS__ FIRST(__VA_OPT__(IGNORE,) UNPACK_META)(_default1, _default2)
+#define IGNORE(...)
+
 #endif

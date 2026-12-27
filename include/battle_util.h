@@ -53,6 +53,17 @@ struct BattleCalcValues
     u32 isStatusMove:1;
 };
 
+// Helper struct to track accuracy ranges to allow pop-ups for abilities and items like Sand Veil and Bright Powder to show when a move misses
+struct AccuracyCalc
+{
+    u16 baseAccuracy;
+    u16 attackerAbility;
+    u16 defenderAbility;
+    u16 defenderHeldItem; // Bright Powder, Lax Incense
+    u16 totalAccuracy:15;
+    u16 ignorePopups:1; // No pop-ups occur if accuracy is modified by Compound Eyes or Gravity
+};
+
 void HandleAction_ThrowBall(void);
 enum BattleWeather GetBattleWeather(u32 weather);
 bool32 EndOrContinueWeather(void);
@@ -65,11 +76,6 @@ void HandleAction_Switch(void);
 void HandleAction_UseItem(void);
 bool32 TryRunFromBattle(enum BattlerId battler);
 void HandleAction_Run(void);
-void HandleAction_WatchesCarefully(void);
-void HandleAction_SafariZoneBallThrow(void);
-void HandleAction_ThrowPokeblock(void);
-void HandleAction_GoNear(void);
-void HandleAction_SafariZoneRun(void);
 void HandleAction_WallyBallThrow(void);
 void HandleAction_TryFinish(void);
 void HandleAction_NothingIsFainted(void);
@@ -97,7 +103,7 @@ u8 GetImprisonedMovesCount(enum BattlerId battler, enum Move move);
 s32 GetDrainedBigRootHp(enum BattlerId battler, s32 hp);
 bool32 IsAbilityAndRecord(enum BattlerId battler, enum Ability battlerAbility, enum Ability abilityToCheck);
 bool32 HandleFaintedMonActions(void);
-bool32 HasNoMonsToSwitch(enum BattlerId battler, enum PartyMon partyIdBattlerOn1, enum PartyMon partyIdBattlerOn2);
+bool32 HasNoMonsToSwitch(enum BattlerId battler, enum PartySlot partyIdBattlerOn1, enum PartySlot partyIdBattlerOn2);
 enum WeatherFailure TryChangeBattleWeather(enum BattlerId battler, u32 battleWeatherId, enum Ability ability);
 bool32 TryChangeBattleTerrain(enum BattlerId battler, enum BattleTerrain terrain);
 bool32 IsPowderMoveBlocked(struct DamageContext *ctx);
@@ -167,7 +173,7 @@ bool32 IsBattlerMegaEvolved(enum BattlerId battler);
 bool32 IsBattlerPrimalReverted(enum BattlerId battler);
 bool32 IsBattlerUltraBursted(enum BattlerId battler);
 enum Species GetBattleFormChangeTargetSpecies(enum BattlerId battler, enum FormChanges method, enum Ability ability);
-bool32 TryRevertPartyMonFormChange(enum PartyMon partyIndex);
+bool32 TryRevertPartyMonFormChange(enum PartySlot partyIndex);
 bool32 TryBattleFormChange(enum BattlerId battler, enum FormChanges method, enum Ability ability);
 bool32 DoBattlersShareType(enum BattlerId battler1, enum BattlerId battler2);
 bool32 CanBattlerGetOrLoseItem(enum BattlerId fromBattler, enum BattlerId battler, enum Item itemId);
@@ -176,7 +182,7 @@ bool32 TryClearIllusion(enum BattlerId battler, enum Ability ability);
 enum Species GetIllusionMonSpecies(enum BattlerId battler);
 struct Pokemon *GetIllusionMonPtr(enum BattlerId battler);
 void ClearIllusionMon(enum BattlerId battler);
-enum PartyMon GetIllusionMonPartyId(struct Pokemon *party, struct Pokemon *mon, struct Pokemon *partnerMon, enum BattlerId battler);
+enum PartySlot GetIllusionMonPartyId(struct Pokemon *party, struct Pokemon *mon, struct Pokemon *partnerMon, enum BattlerId battler);
 void SetIllusionMon(struct Pokemon *mon, enum BattlerId battler);
 enum ImmunityHealStatusOutcome TryImmunityAbilityHealStatus(enum BattlerId battler);
 bool32 ShouldGetStatBadgeBoost(u16 flagId, enum BattlerId battler);
@@ -212,7 +218,7 @@ bool32 IsBattlerWeatherAffected(enum HoldEffect holdEffect, u32 weather, u32 wea
 enum MoveTarget GetBattlerMoveSelectionTargetType(enum BattlerId battler, enum Move move);
 enum MoveTarget GetBattlerMoveTargetType(enum BattlerId battler, enum Move move);
 bool32 CanTargetBattler(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move move);
-void CopyMonLevelAndBaseStatsToBattleMon(enum BattlerId battler, struct Pokemon *mon, bool32 updateSpeedStat);
+void CopyMonLevelAndBaseStatsToBattleMon(enum BattlerId battler, struct Pokemon *mon);
 void CopyMonAbilityAndTypesToBattleMon(enum BattlerId battler, struct Pokemon *mon);
 void RecalcBattlerStats(enum BattlerId battler, struct Pokemon *mon, bool32 isDynamaxing);
 bool32 IsGen6ExpShareEnabled(void);
@@ -260,14 +266,16 @@ void GetBattlerTypes(enum BattlerId battler, bool32 ignoreTera, enum Type types[
 bool32 CanMonParticipateInSkyBattle(struct Pokemon *mon);
 void RemoveBattlerType(enum BattlerId battler, enum Type type);
 enum Type GetBattleMoveType(enum Move move);
-void TryActivateSleepClause(enum BattlerId battler, enum PartyMon indexInParty);
-void TryDeactivateSleepClause(enum BattlerId battler, enum PartyMon indexInParty);
+void TryActivateSleepClause(enum BattlerId battler, enum PartySlot indexInParty);
+void TryDeactivateSleepClause(enum BattlerId battler, enum PartySlot indexInParty);
 bool32 IsSleepClauseActiveForSide(enum BattleSide battlerSide);
 bool32 IsSleepClauseEnabled(void);
-bool32 AreMultiPartiesFullTeams(void);
+bool32 PlayerAndPartnerSharePartyMenu(void);
+bool32 AreMultiPartiesHalfTeams(void);
+bool32 IsPlayerMultiPartyFullTeam(void);
 void ClearDamageCalcResults(void);
 u32 DoesDestinyBondFail(enum BattlerId battler);
-bool32 IsMoveEffectBlockedByTarget(enum Ability ability);
+bool32 IsMoveEffectBlockedByTarget(enum BattlerId battler, enum Ability ability, enum HoldEffect holdEffect);
 bool32 SetTargetToNextPursuiter(enum BattlerId battlerDef);
 bool32 IsPursuitTargetSet(void);
 void ClearPursuitValuesIfSet(enum BattlerId battler);
@@ -291,9 +299,9 @@ bool32 IsHazardOnSideAndClear(enum BattleSide side, enum Hazards hazardType);
 void RemoveHazardFromField(enum BattleSide side, enum Hazards hazardType);
 enum TwoTurnMoveActivation GetTwoTurnMoveActivation(struct BattleCalcValues *cv, u32 weather);
 bool32 CanMoveSkipAccuracyCalc(struct BattleCalcValues *cv, u32 weather, enum ResultOption option);
-u32 GetTotalAccuracy(struct BattleCalcValues *cv, u32 weather);
+struct AccuracyCalc GetTotalAccuracy(struct BattleCalcValues *cv, u32 weather);
 bool32 DoesOHKOMoveMissTarget(struct BattleCalcValues *cv);
-bool32 DoesMoveMissTarget(struct BattleCalcValues *cv);
+enum AccuracyPopupType DoesMoveMissTarget(struct BattleCalcValues *cv);
 bool32 IsSemiInvulnerable(enum BattlerId battler, enum SemiInvulnerableExclusion excludeCommander);
 bool32 CanBreakThroughSemiInvulnerablity(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Ability abilityAtk, enum Ability abilityDef, enum Move move);
 bool32 BreaksThroughSemiInvulnerableState(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Ability abilityAtk, enum Ability abilityDef, enum Move move, enum SemiInvulnerableState state);
@@ -336,6 +344,7 @@ enum BattleTerrain GetBattleTerrainFromOverworldWeather(u32 owWeather);
 bool32 IsCommanderActive(enum BattlerId battler);
 bool32 IsWholeSideAlive(enum BattlerId sideBattler);
 bool32 IsBattlerJawLocked(enum BattlerId battler);
+bool32 HasAnyBattlerQueuedSwitch(void);
 
 // Damage calc modifiers
 uq4_12_t GetBurnOrFrostBiteModifier(struct DamageContext *ctx);

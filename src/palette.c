@@ -44,14 +44,14 @@ static const u8 sRoundedDownGrayscaleMap[] = {
     31, 31
 };
 
-void LoadPalette(const void *src, u32 offset, u32 size)
+void LoadPalette(const u16 *src, u32 offset, u32 size)
 {
     CpuCopy16(src, &gPlttBufferUnfaded[offset], size);
     CpuCopy16(src, &gPlttBufferFaded[offset], size);
 }
 
 // Drop in replacement for LoadPalette, uses CpuFastCopy, size must be 0 % 32
-void LoadPaletteFast(const void *src, u32 offset, u32 size)
+void LoadPaletteFast(const u16 *src, u32 offset, u32 size)
 {
     if ((u32)src & 3) // In case palette is not 4 byte aligned
         return LoadPalette(src, offset, size);

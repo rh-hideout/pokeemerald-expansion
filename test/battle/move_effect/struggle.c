@@ -1,6 +1,11 @@
 #include "global.h"
 #include "test/battle.h"
 
+ASSUMPTIONS
+{
+    ASSUME(GetMoveEffect(MOVE_STRUGGLE) == EFFECT_STRUGGLE);
+}
+
 #if B_UPDATED_MOVE_FLAGS >= GEN_2
 SINGLE_BATTLE_TEST("Struggle does not receive STAB from typeless users")
 {
@@ -61,8 +66,6 @@ SINGLE_BATTLE_TEST("Struggle deals recoil 1/4 of damage dealt (Gen 2-3)")
 
 SINGLE_BATTLE_TEST("Struggle deals recoil 1/4 of user's hp (Gen 4+)")
 {
-    ASSUME(GetMoveEffect(MOVE_STRUGGLE) == EFFECT_STRUGGLE);
-
     s16 recoil;
     u32 atkStat = 0;
     u32 hpStat = 0;
@@ -86,9 +89,8 @@ SINGLE_BATTLE_TEST("Struggle deals recoil 1/4 of user's hp (Gen 4+)")
 
 SINGLE_BATTLE_TEST("Struggle is Normal-type in Gen 1 and typeless in Gen 2+")
 {
-    ASSUME(GetSpeciesType(SPECIES_DRIFBLIM, 0) == TYPE_GHOST);
-
     GIVEN {
+        ASSUME(GetSpeciesType(SPECIES_DRIFBLIM, 0) == TYPE_GHOST);
         PLAYER(SPECIES_WOBBUFFET);
         OPPONENT(SPECIES_DRIFBLIM);
     } WHEN {
@@ -110,20 +112,19 @@ SINGLE_BATTLE_TEST("Struggle is Normal-type in Gen 1 and typeless in Gen 2+")
 
 SINGLE_BATTLE_TEST("Struggle does not receive STAB from Normal-type users")
 {
-    // Compare with Cut, which does receive normal-type STAB
-    ASSUME(GetSpeciesType(SPECIES_ZANGOOSE, 0) == TYPE_NORMAL);
-    ASSUME(GetMovePower(MOVE_CUT) == GetMovePower(MOVE_STRUGGLE));
-    ASSUME(GetMoveCategory(MOVE_CUT) == GetMoveCategory(MOVE_STRUGGLE));
-    ASSUME(GetMoveType(MOVE_CUT) == TYPE_NORMAL);
-    if (GetConfig(B_UPDATED_MOVE_FLAGS) >= GEN_2)
-        ASSUME(GetMoveType(MOVE_STRUGGLE) == TYPE_MYSTERY);
-    else
-        ASSUME(GetMoveType(MOVE_STRUGGLE) == TYPE_NORMAL);
-
     s16 cutDamage;
     s16 struggleDamage;
 
     GIVEN {
+        // Compare with Cut, which does receive normal-type STAB
+        ASSUME(GetSpeciesType(SPECIES_ZANGOOSE, 0) == TYPE_NORMAL);
+        ASSUME(GetMovePower(MOVE_CUT) == GetMovePower(MOVE_STRUGGLE));
+        ASSUME(GetMoveCategory(MOVE_CUT) == GetMoveCategory(MOVE_STRUGGLE));
+        ASSUME(GetMoveType(MOVE_CUT) == TYPE_NORMAL);
+        if (GetConfig(B_UPDATED_MOVE_FLAGS) >= GEN_2)
+            ASSUME(GetMoveType(MOVE_STRUGGLE) == TYPE_MYSTERY);
+        else
+            ASSUME(GetMoveType(MOVE_STRUGGLE) == TYPE_NORMAL);
         PLAYER(SPECIES_ZANGOOSE);
         OPPONENT(SPECIES_WOBBUFFET);
     } WHEN {
@@ -141,8 +142,6 @@ SINGLE_BATTLE_TEST("Struggle does not receive STAB from Normal-type users")
 
 SINGLE_BATTLE_TEST("Struggle recoil is subject to standard rounding (Gen 5+)")
 {
-    ASSUME(GetMoveEffect(MOVE_STRUGGLE) == EFFECT_STRUGGLE);
-
     s16 recoil;
     u32 hpStat = 0;
 
@@ -173,5 +172,21 @@ SINGLE_BATTLE_TEST("Struggle recoil is subject to standard rounding (Gen 5+)")
                 EXPECT_EQ(player->hp, 152);
                 break;
         }
+    }
+}
+
+SINGLE_BATTLE_TEST("Struggle recoil knocks out Shedinja from full HP")
+{
+    GIVEN {
+        PLAYER(SPECIES_SHEDINJA) { Ability(ABILITY_WONDER_GUARD); }
+        OPPONENT(SPECIES_WOBBUFFET);
+    } WHEN {
+        TURN { MOVE(player, MOVE_STRUGGLE); }
+    } SCENE {
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_STRUGGLE, player);
+        HP_BAR(opponent);
+        HP_BAR(player);
+    } THEN {
+        EXPECT_EQ(player->hp, 0);
     }
 }

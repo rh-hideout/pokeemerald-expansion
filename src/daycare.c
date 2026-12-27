@@ -915,13 +915,19 @@ static void AlterEggSpeciesWithIncenseItem(enum Species *species, struct DayCare
 
 STATIC_ASSERT(P_SCATTERBUG_LINE_FORM_BREED == SPECIES_SCATTERBUG_ICY_SNOW || (P_SCATTERBUG_LINE_FORM_BREED >= SPECIES_SCATTERBUG_POLAR && P_SCATTERBUG_LINE_FORM_BREED <= SPECIES_SCATTERBUG_POKEBALL), ScatterbugLineFormBreedMustBeAValidScatterbugForm);
 
+
+static const enum Species sGenderDivergentSpecies[][2] =
+{
+    {SPECIES_NIDORAN_F, SPECIES_NIDORAN_M},
+    {SPECIES_ILLUMISE, SPECIES_VOLBEAT},
+};
+
 static enum Species DetermineEggSpeciesAndParentSlots(struct DayCare *daycare, u8 *parentSlots)
 {
     u32 i;
     enum Species species[DAYCARE_MON_COUNT];
-    enum Species eggSpecies;
     bool32 hasMotherEverstone, hasFatherEverstone, motherIsForeign, fatherIsForeign;
-    bool32 motherEggSpecies, fatherEggSpecies;
+    enum Species motherEggSpecies, fatherEggSpecies, eggSpecies;
     enum Region currentRegion = GetCurrentRegion();
 
     for (i = 0; i < DAYCARE_MON_COUNT; i++)
@@ -948,22 +954,25 @@ static enum Species DetermineEggSpeciesAndParentSlots(struct DayCare *daycare, u
 
     if (hasMotherEverstone)
         eggSpecies = motherEggSpecies;
-    else if (fatherIsForeign && hasFatherEverstone)
+    else if (fatherIsForeign && hasFatherEverstone && GetBaseSpecies(motherEggSpecies) == GetBaseSpecies(fatherEggSpecies))
         eggSpecies = fatherEggSpecies;
     else if (motherIsForeign)
         eggSpecies = GetRegionalFormByRegion(motherEggSpecies, currentRegion);
     else
         eggSpecies = motherEggSpecies;
 
-    if (eggSpecies == SPECIES_NIDORAN_F && daycare->offspringPersonality & EGG_GENDER_MALE)
-        eggSpecies = SPECIES_NIDORAN_M;
-    else if (eggSpecies == SPECIES_ILLUMISE && daycare->offspringPersonality & EGG_GENDER_MALE)
-        eggSpecies = SPECIES_VOLBEAT;
-    else if (P_NIDORAN_M_DITTO_BREED >= GEN_5 && eggSpecies == SPECIES_NIDORAN_M && !(daycare->offspringPersonality & EGG_GENDER_MALE))
-        eggSpecies = SPECIES_NIDORAN_F;
-    else if (P_NIDORAN_M_DITTO_BREED >= GEN_5 && eggSpecies == SPECIES_VOLBEAT && !(daycare->offspringPersonality & EGG_GENDER_MALE))
-        eggSpecies = SPECIES_ILLUMISE;
-    else if (eggSpecies == SPECIES_MANAPHY)
+    for (u32 i = 0; i < ARRAY_COUNT(sGenderDivergentSpecies); i++)
+    {
+        if (eggSpecies == sGenderDivergentSpecies[i][0]
+         || (eggSpecies == sGenderDivergentSpecies[i][1] && GetConfig(NIDORAN_M_DITTO_BREED) >= GEN_5))
+        {
+            bool32 randomGender = RandomPercentage(RNG_DAYCARE_MALE_CHILD, 50);
+            eggSpecies = sGenderDivergentSpecies[i][randomGender];
+            break;
+        }
+    }
+
+    if (eggSpecies == SPECIES_MANAPHY)
         eggSpecies = SPECIES_PHIONE;
     else if (GetBaseSpecies(eggSpecies) == SPECIES_ROTOM)
         eggSpecies = SPECIES_ROTOM;
@@ -1328,23 +1337,21 @@ void SetDaycareCompatibilityString(void)
     StringCopy(gStringVar4, sCompatibilityMessages[whichString]);
 }
 
-bool8 NameHasGenderSymbol(const u8 *name, u8 genderRatio)
+bool32 NameHasMatchingGenderSymbol(const u8 *name, u8 genderRatio)
 {
-    u8 i;
-    u8 symbolsCount[GENDER_COUNT];
-    symbolsCount[MALE] = symbolsCount[FEMALE] = 0;
+    u8 symbolsCount[2] = {0};
 
-    for (i = 0; name[i] != EOS; i++)
+    for (u32 i = 0; name[i] != EOS; i++)
     {
         if (name[i] == CHAR_MALE)
-            symbolsCount[MALE]++;
+            symbolsCount[0]++;
         if (name[i] == CHAR_FEMALE)
-            symbolsCount[FEMALE]++;
+            symbolsCount[1]++;
     }
 
-    if (genderRatio == MON_MALE   && symbolsCount[MALE] != 0 && symbolsCount[FEMALE] == 0)
+    if (genderRatio == MON_MALE   && symbolsCount[0] != 0 && symbolsCount[1] == 0)
         return TRUE;
-    if (genderRatio == MON_FEMALE && symbolsCount[FEMALE] != 0 && symbolsCount[MALE] == 0)
+    if (genderRatio == MON_FEMALE && symbolsCount[1] != 0 && symbolsCount[0] == 0)
         return TRUE;
 
     return FALSE;
@@ -1352,18 +1359,12 @@ bool8 NameHasGenderSymbol(const u8 *name, u8 genderRatio)
 
 static u8 *AppendGenderSymbol(u8 *name, u8 gender)
 {
-    if (gender == MON_MALE)
-    {
-        if (!NameHasGenderSymbol(name, MON_MALE))
-            return StringAppend(name, gText_MaleSymbol4);
-    }
-    else if (gender == MON_FEMALE)
-    {
-        if (!NameHasGenderSymbol(name, MON_FEMALE))
-            return StringAppend(name, gText_FemaleSymbol4);
-    }
-
-    return StringAppend(name, gText_GenderlessSymbol);
+    if (gender == MON_GENDERLESS || NameHasMatchingGenderSymbol(name, gender))
+        return StringAppend(name, gText_GenderlessSymbol);
+    else if (gender == MON_MALE)
+        return StringAppend(name, gText_MaleSymbol4);
+    else // gender == MON_FEMALE
+        return StringAppend(name, gText_FemaleSymbol4);
 }
 
 static u8 *AppendMonGenderSymbol(u8 *name, struct BoxPokemon *boxMon)
