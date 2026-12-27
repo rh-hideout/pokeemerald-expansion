@@ -1194,7 +1194,7 @@ static inline bool32 IsLinkMultiBattle(void)
     return HasAllBattleFlags(BATTLE_TYPE_LINK | BATTLE_TYPE_MULTI);
 }
 
-// TO DO: link battle flag check and the mon data check are a temporary measure until
+// TO DO: master battle flag check and the mon data check are a temporary measure until
 // link battles transfer updated battlemon data to client players
 static inline bool32 IsBattlerAlive(enum BattlerId battler)
 {
