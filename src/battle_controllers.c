@@ -3097,7 +3097,6 @@ static void LaunchKOAnimation(enum BattlerId battlerId, u16 animId, bool32 isFro
         pan = -25;
     }
 
-    PlayCry_Normal(species, CRY_PRIORITY_NORMAL);
     if (ShouldPlayNormalMonCry(GetBattlerMon(battlerId)) == TRUE)
         PlayCry_ByMode(species, pan, CRY_MODE_NORMAL);
     else
