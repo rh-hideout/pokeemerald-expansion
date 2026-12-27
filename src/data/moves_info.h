@@ -7361,7 +7361,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .name = COMPOUND_STRING("Flatter"),
         .description = COMPOUND_STRING(
             "Confuses the foe, but\n"
-            "sharply raises its Sp. Atk."),
+            "raises its Sp. Atk."),
         .effect = EFFECT_SWAGGER,
         .power = 0,
         .type = TYPE_DARK,
