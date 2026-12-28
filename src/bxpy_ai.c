@@ -235,8 +235,6 @@ static void BXPY_CalcAiBattlerDamage(enum BattlerId battlerAtk, enum BattlerId b
     u32 moveLimitations = gAiLogicData->moveLimitations[battlerAtk];
 
     struct AiCalcValues aiCalc = {
-        .gimmickAtk = GetUsableGimmick(battlerAtk),
-        .gimmickDef = GIMMICK_NONE,
         .weather = BXPY_GetWeather(),
         .terrain = BXPY_GetTerrain(),
     };

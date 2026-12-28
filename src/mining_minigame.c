@@ -707,7 +707,7 @@ static u32 MiningUtil_GetTotalTileAmount(enum MiningEntity miningEntity)
 
     for (u32 i = 0; i < 16; i++)
     {
-        if (sSpriteTileTable[miningEntity][i] == TRUE)
+        if (sSpriteTileTable[miningEntity] & (1 << i))
             result++;
     }
     if (result == 0)
@@ -722,13 +722,9 @@ static u32 MiningUtil_GetLeftValue(enum MiningEntity miningEntity)
 
     for (u32 x = 0; x < 4; x++)
     {
-        for (u32 y = 0; y < 4; y++)
+        if (sSpriteTileTable[miningEntity] & (0x1111 << x))
         {
-            if (sSpriteTileTable[miningEntity][x + y * 4] == TRUE)
-            {
-                left++;
-                break;
-            }
+            left++;
         }
     }
 
@@ -741,13 +737,9 @@ static u32 MiningUtil_GetTopValue(enum MiningEntity miningEntity)
 
     for (u32 y = 0; y < 4; y++)
     {
-        for (u32 x = 0; x < 4; x++)
+        if (sSpriteTileTable[miningEntity] & (0x000F << (y * 4)))
         {
-            if (sSpriteTileTable[miningEntity][x + y * 4] == TRUE)
-            {
-                top++;
-                break;
-            }
+            top++;
         }
     }
 
@@ -1614,7 +1606,7 @@ static void OverwriteItemMapData(u32 posX, u32 posY, u32 itemStateId, enum Minin
     {
         for (u32 y = 0; y < 4; y++)
         {
-            if (sSpriteTileTable[miningEntity][x + y * 4] == 1)
+            if (sSpriteTileTable[miningEntity] & (1 << (x + y * 4)))
                 SetItemState(posX, posY, x, y, itemStateId);
         }
     }

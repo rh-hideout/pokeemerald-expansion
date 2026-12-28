@@ -4466,8 +4466,6 @@ static enum MoveResult MoveResolutionUpdateLastMoves(struct BattleCalcValues *cv
             if (cv->battlerAtk == battlerDef || IsBattlerMoveResultSet(battlerDef, MOVE_RESULT_NOT_TARGETED))
                 continue;
 
-            gLastHitBy[cv->battlerDef] = cv->battlerAtk; // Used by switch AI only
-
             if (!gBattleStruct->unableToUseMove && !IsBattlerUnaffectedByMove(battlerDef))
             {
                 if (gChosenMove == MOVE_UNAVAILABLE)
