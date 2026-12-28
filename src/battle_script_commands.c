@@ -8910,7 +8910,7 @@ void BS_TryAdrenalineOrb(void)
     gBattlescriptCurrInstr = cmd->nextInstr;
 
     if (gBattleStruct->intimidateActivated
-     && !gBattleStruct->adrenalineOrbActivated // removing this causes looping activation and moving removeitem causes early Symbiosis activation
+     && !gBattleStruct->adrenalineOrbActivated // removing this causes the activation to loop
      && holdEffect == HOLD_EFFECT_ADRENALINE_ORB)
     {
         gBattleStruct->adrenalineOrbActivated = TRUE;
