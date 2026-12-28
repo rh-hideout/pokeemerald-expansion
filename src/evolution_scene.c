@@ -46,7 +46,7 @@ struct EvoInfo
     u8 evoTaskId;
     u8 delayTimer;
     u8 isTradeEvo:1;
-    u8 padding:7
+    u8 padding:7;
     u16 savedPalette[48];
 };
 
