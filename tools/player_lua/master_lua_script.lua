@@ -126,7 +126,16 @@ local RHHRomHeader = {
 
 
 local terminator=0xFF
-local monNameLength = emu:read8(gfHeaderAdr + GFRomHeader.pokemonNameLength1) -- POKEMON_NAME_LENGTH
+local pokemonNameLength = emu:read8(gfHeaderAdr + GFRomHeader.pokemonNameLength1) -- POKEMON_NAME_LENGTH
+
+local character11 = (pokemonNameLength > 10) -- characters 11 and 12 are stored separately in SS0
+local character12 = (pokemonNameLength > 11) -- characters 11 and 12 are stored separately in SS0
+local monNameLength = 10
+
+if (pokemonNameLength < 10) then
+    monNameLength = pokemonNameLength -- Min of POKEMON_NAME_LENGTH and 10 is in the BoxPokemon struct
+end
+
 local playerNameLength = emu:read8(gfHeaderAdr + GFRomHeader.playerNameLength) -- PLAYER_NAME_LENGTH
 local boxMonSize = emu:read32(rhhHeaderAdr + RHHRomHeader.boxPokemonSize) -- sizeof(struct BoxPokemon)
 local partyMonSize = emu:read32(rhhHeaderAdr + RHHRomHeader.partyPokemonSize) -- sizeof(struct Pokemon)
@@ -171,11 +180,11 @@ local speciesNameOffset = emu:read32(rhhHeaderAdr + RHHRomHeader.speciesNameOffs
 function readPointer(addr)
     local ptr = emu:read32(addr)
 
-    if ptr >= 0x08000000 and ptr <= 0x09FFFFFF then 
-        return ptr 
+    if ptr >= 0x08000000 and ptr <= 0x09FFFFFF then
+        return ptr
     end
-    if ptr >= 0x02000000 and ptr <= 0x03007FFF then 
-        return ptr 
+    if ptr >= 0x02000000 and ptr <= 0x03007FFF then
+        return ptr
     end
 
     console:log(string.format("Warning: Invalid pointer read at 0x%08X → 0x%08X", addr, ptr))
@@ -3324,16 +3333,15 @@ function setBoxMon(address, newNature, IVs, moveSlot, moveName, level, species, 
                      (IVs[5] << 25)
     end
 
---TODO implement Alex's hidden nature fix
     if (newNature ~= nil) then
         local natureIx = indexOf(nature, newNature)
         if (natureIx == nil) then
             console:log('Invalid nature')
             return
         end
-        local diff = math.abs((mon.hiddenNature - (natureIx - 1)))
+        local diff = math.abs((mon.nature - (natureIx - 1)))
         local sign
-        if mon.hiddenNature > (natureIx - 1) then
+        if mon.nature > (natureIx - 1) then
             sign = 1
         else
             sign = -1
@@ -3345,6 +3353,7 @@ function setBoxMon(address, newNature, IVs, moveSlot, moveName, level, species, 
         local newPersonality = (mon.personality - (diff * sign)) & 0xFFFFFFFF
         emu:write32(address, newPersonality)
         mon.personality = newPersonality
+        mon.hiddenNatureModifier = 0
         key = mon.otId ~ mon.personality
         pSel = substructSelector[mon.personality % 24]
     end
@@ -3378,7 +3387,7 @@ function setBoxMon(address, newNature, IVs, moveSlot, moveName, level, species, 
     end
 
     if (level ~= nil) then
-        emu:write8(address + 84, level)
+        emu:write8(address + boxMonSize + 4, level)
         ss0[1] = expRequired(mon.species, level)
     end
 
@@ -3416,24 +3425,30 @@ function readBoxMon(address)
 	mon.personality = emu:read32(address + 0)
 	mon.otId = emu:read32(address + 4)
 	mon.nickname = toString(emu:readRange(address + 8, monNameLength))
-	mon.language = emu:read8(address + 15) & 0x07
-	mon.hiddenNatureModifier = (emu:read8(address + 15) >> 3) & 0x1F
-	mon.hiddenNature = (mon.personality % 25)
 
-	local flags = emu:read8(address + 16)
+    postNickAddress = (address + 8 + monNameLength)
+
+	mon.language = emu:read8(postNickAddress) & 0x07
+	mon.hiddenNatureModifier = (emu:read8(postNickAddress) >> 3) & 0x1F
+	mon.nature = (mon.personality % 25)
+
+	local flags = emu:read8(postNickAddress + 1)
 	mon.isBadEgg = flags & 0x01
-	mon.hasSpecies = (flags >> 1) & 0x01 
+	mon.hasSpecies = (flags >> 1) & 0x01
 	mon.isEgg = (flags >> 2) & 0x01
 	mon.blockBoxRS = (flags >> 3) & 0x01
-	mon.daysSinceFormChange = (flags >> 4) & 0x07 
-	mon.unused_13 = (flags >> 7) & 0x01 
-	mon.otName = toString(emu:readRange(address + 17, playerNameLength))
-	mon.markings = emu:read8(address + 27)
-	mon.compressedStatus = (emu:read8(address + 27) >> 4) & 0x0F
-	mon.checksum = emu:read16(address + 28)
-	mon.hpLost = emu:read16(address + 30) & 0x3FFF
-	mon.shinyModifier = (emu:read16(address + 31) >> 6) & 0x01
-	mon.unused_1E = (emu:read16(address + 31) >> 7) & 0x01
+	mon.daysSinceFormChange = (flags >> 4) & 0x07
+	mon.unused_13 = (flags >> 7) & 0x01
+	mon.otName = toString(emu:readRange(postNickAddress + 2, playerNameLength))
+
+    postOtNameAddress = (postNickAddress + 2 + playerNameLength)
+
+    mon.markings = emu:read8(postOtNameAddress) & 0x0F
+	mon.compressedStatus = (emu:read8(postOtNameAddress) >> 4) & 0x0F
+	mon.checksum = emu:read16(postOtNameAddress + 1)
+	mon.hpLost = emu:read16(postOtNameAddress + 3) & 0x3FFF
+	mon.shinyModifier = (emu:read16(postOtNameAddress + 4) >> 6) & 0x01
+	mon.unused_1E = (emu:read16(postOtNameAddress + 4) >> 7) & 0x01
 
 	local key = mon.otId ~ mon.personality
 	local substructSelector = {
@@ -3470,10 +3485,10 @@ function readBoxMon(address)
 	local ss3 = {}
 
 	for i = 0, 2 do
-		ss0[i] = emu:read32(address + 32 + pSel[1] * 12 + i * 4) ~ key
-		ss1[i] = emu:read32(address + 32 + pSel[2] * 12 + i * 4) ~ key
-		ss2[i] = emu:read32(address + 32 + pSel[3] * 12 + i * 4) ~ key
-		ss3[i] = emu:read32(address + 32 + pSel[4] * 12 + i * 4) ~ key
+		ss0[i] = emu:read32(postOtNameAddress + 5 + pSel[1] * 12 + i * 4) ~ key
+		ss1[i] = emu:read32(postOtNameAddress + 5 + pSel[2] * 12 + i * 4) ~ key
+		ss2[i] = emu:read32(postOtNameAddress + 5 + pSel[3] * 12 + i * 4) ~ key
+		ss3[i] = emu:read32(postOtNameAddress + 5 + pSel[4] * 12 + i * 4) ~ key
 	end
 
 	flags = ss0[0]
@@ -3489,8 +3504,8 @@ function readBoxMon(address)
 	mon.ppBonuses = flags & 0xFF
 	mon.friendship = (flags >> 8) & 0xFF
 	mon.pokeball = (flags >> 16) & 0x3F
-	mon.nickname12 = (flags >> 24) & 0xFF
-	mon.unused_0A = (flags >> 24) & 0x03
+	mon.nickname12 = (flags >> 22) & 0xFF
+	mon.unused_0A = (flags >> 30) & 0x03
 
 	mon.moves = {
 		ss1[0] & 0x7FF,
@@ -3580,16 +3595,16 @@ end
 
 function readPartyMon(address)
 	local mon = readBoxMon(address)
-	mon.status = emu:read32(address + 80)
-	mon.level = emu:read8(address + 84)
-	mon.mail = emu:read8(address + 85)
-	mon.hp = emu:read16(address + 86)
-	mon.maxHP = emu:read16(address + 88)
-	mon.attack = emu:read16(address + 90)
-	mon.defense = emu:read16(address + 92)
-	mon.speed = emu:read16(address + 94)
-	mon.spAttack = emu:read16(address + 96)
-	mon.spDefense = emu:read16(address + 98)
+	mon.status = emu:read32(address + boxMonSize)
+	mon.level = emu:read8(address + boxMonSize + 4)
+	mon.mail = emu:read8(address + boxMonSize + 5)
+	mon.hp = emu:read16(address + boxMonSize + 6)
+	mon.maxHP = emu:read16(address + boxMonSize + 8)
+	mon.attack = emu:read16(address + boxMonSize + 10)
+	mon.defense = emu:read16(address + boxMonSize + 12)
+	mon.speed = emu:read16(address + boxMonSize + 14)
+	mon.spAttack = emu:read16(address + boxMonSize + 16)
+	mon.spDefense = emu:read16(address + boxMonSize + 18)
 	return mon
 end
 
@@ -3603,18 +3618,46 @@ function getItem(mon)
 end
 
 function getNature(mon)
-	if (mon.hiddenNature == 26) then
-		return nature[(mon.personality % 25)+1]
-	end
-	return nature[mon.hiddenNature+1]
+    modifiedNature = mon.nature + mon.hiddenNatureModifier
+    if modifiedNature < 0 then
+        modifiedNature = modifiedNature + 25
+    end
+    if modifiedNature > 24 then
+        modifiedNature = modifiedNature - 25
+    end
+	return nature[modifiedNature +1]
+end
+
+function getNickname(mon)
+    local name = string.format("%s",mon.nickname)
+    if #mon.nickname >= monNameLength then
+        if character11 and (mon.nickname11 ~= 0) and (mon.nickname11 ~= 0xFF) then
+            local char11 = charmap[mon.nickname11]
+            name = string.format("%s%s",name, char11)
+        end
+        if character12 and (mon.nickname12 ~= 0) and (mon.nickname12 ~= 0xFF) then
+            local char12 = charmap[mon.nickname12]
+            name = string.format("%s%s",name, char12)
+        end
+    end
+    return name
+end
+
+function hasNickname(mon)
+    return (getNickname(mon) ~= mons[mon.species])
 end
 
 function getPartyPrint(mon, exportLevel)
 	str = ""
-	str = str .. mons[mon.species]
+
+    if hasNickname(mon) then
+        str = str .. getNickname(mon) .. " (" .. mons[mon.species] .. ")"
+    else
+	    str = str .. mons[mon.species]
+    end
 
     if ((item[mon.heldItem]) and (item[mon.heldItem] ~= nil) and (item[mon.heldItem] ~= "")) then
-        str = str .. string.format(" @ %s", item[mon.heldItem]) 
+        str = str .. string.format(" @ %s", item[mon.heldItem])
     end
 
     str = str .. string.format("\n")
@@ -3646,10 +3689,15 @@ end
 
 function getPCPrint(mon, exportLevel)
 	str = ""
-	str = str .. mons[mon.species]
+
+    if hasNickname(mon) then
+        str = str .. getNickname(mon) .. " (" .. mons[mon.species] .. ")"
+    else
+	    str = str .. mons[mon.species]
+    end
 
     if ((item[mon.heldItem]) and (item[mon.heldItem] ~= nil) and (item[mon.heldItem] ~= "")) then
-        str = str .. string.format(" @ %s", item[mon.heldItem]) 
+        str = str .. string.format(" @ %s", item[mon.heldItem])
     end
 
     str = str .. string.format("\n")
@@ -3775,7 +3823,7 @@ function startScript()
 	console:log('To set an ability: \'setAbility(slotNum, abilityNum)\'')
 	console:log('To set a held item: \'setItem(slotNum, \"Item\")\'')
 	console:log('\nFor the commands that update a mon\'s stats, you have to put the mon in and out of the box or level it up for the stat changes to properly take effect')
-    
+
     --End configPokemonEditing
 
     --Start configPreDamage
@@ -3822,7 +3870,7 @@ function startScript()
         helpBuffer:print('To set an ability: \'setAbility(slotNum, abilityNum)\'\n')
         helpBuffer:print('To set a held item: \'setItem(slotNum, \"Item\")\'\n')
         helpBuffer:print('\nFor the commands that update a mon\'s stats, you have to put the mon in and out of the box or level it up for the stat changes to properly take effect\n')
-    
+
     --End configPokemonEditing
 
     --Start configPreDamage
@@ -3834,7 +3882,7 @@ function startScript()
     --Start configPreStatus
 
         helpBuffer:print('To pre-poison: \'prepoison(slotNum)\' [also: presleep/preburn/prefreeze/prepara/pretoxic/prefrostbite]\n')
-    
+
     --End configPreStatus
 
 
@@ -3924,13 +3972,13 @@ end
 
 function predamage(slot, damage)
     local address = getSlotAddress(slot)
-    local maxHP = emu:read16(address + 88)
+    local maxHP = emu:read16(address + boxMonSize + 8)
     if (damage <= 0) then
         console:log("You probably don't want to do that")
         return
     end
     if (damage > maxHP) then damage = maxHP end
-    emu:write16(address + 86, damage & 0xFFFF)
+    emu:write16(address + boxMonSize + 6, damage & 0xFFFF)
 end
 
 --End configPreDamage
@@ -3939,37 +3987,37 @@ end
 
 function presleep(slot)
     local address = getSlotAddress(slot)
-    emu:write32(address + 80, 1 << 0 | 1 << 1 | 1 << 2)
+    emu:write32(address + boxMonSize, 1 << 0 | 1 << 1 | 1 << 2)
 end
 
 function prepoison(slot)
     local address = getSlotAddress(slot)
-    emu:write32(address + 80, 1 << 3)
+    emu:write32(address + boxMonSize, 1 << 3)
 end
 
 function preburn(slot)
     local address = getSlotAddress(slot)
-    emu:write32(address + 80, 1 << 4)
+    emu:write32(address + boxMonSize, 1 << 4)
 end
 
 function prefreeze(slot)
     local address = getSlotAddress(slot)
-    emu:write32(address + 80, 1 << 5)
+    emu:write32(address + boxMonSize, 1 << 5)
 end
 
 function prepara(slot)
     local address = getSlotAddress(slot)
-    emu:write32(address + 80, 1 << 6)
+    emu:write32(address + boxMonSize, 1 << 6)
 end
 
 function pretoxic(slot)
     local address = getSlotAddress(slot)
-    emu:write32(address + 80, 1 << 7)
+    emu:write32(address + boxMonSize, 1 << 7)
 end
 
 function prefrostbite(slot)
     local address = getSlotAddress(slot)
-    emu:write32(address + 80, 1 << 12)
+    emu:write32(address + boxMonSize, 1 << 12)
 end
 
 --End configPreStatus
@@ -3990,7 +4038,7 @@ function randomize(slot)
     local newSpecies = randomPokemon(randomNumber)
     local address = partyloc + partyMonSize * (slot - 1)
     setBoxMon(address, nil, nil, nil, nil, nil, newSpecies, nil)
-   
+
 end
 
 function numberGen()
