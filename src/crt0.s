@@ -137,15 +137,15 @@ IntrMain_RetAddr:
 InitializeWorkingMemory:
 	push {r0-r3,lr}
 	ldr r0, =__iwram_lma
-	ldr r1, =__iwram_start
-	ldr r2, =__iwram_end
+	ldr r1, =__iwram_init_start
+	ldr r2, =__iwram_init_end
 	cmp r1, r2
 	beq skip_iwram_copy
 	bl CopyMemory_DMA
 skip_iwram_copy:
 	ldr r0, =__ewram_lma
-	ldr r1, =__ewram_start
-	ldr r2, =__ewram_end
+	ldr r1, =__ewram_init_start
+	ldr r2, =__ewram_init_end
 	cmp r1, r2
 	beq skip_ewram_copy
 	bl CopyMemory_DMA
@@ -168,8 +168,8 @@ CopyMemory_DMA:
 @ Called from C code to reinitialize working memory after a link connection failure
 ReInitializeEWRAM::
 	ldr r0, =__ewram_lma
-	ldr r1, =__ewram_start
-	ldr r2, =__ewram_end
+	ldr r1, =__ewram_init_start
+	ldr r2, =__ewram_init_end
 	cmp r1, r2
 	beq EndReinitializeEWRAM
 	subs r2, r1
