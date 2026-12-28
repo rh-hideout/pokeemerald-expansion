@@ -19,6 +19,11 @@ bool32 DoSwitchInEvents(void)
     enum BattlerId battler;
 
     struct BattleCalcValues calcValues = {0};
+
+    // When we reach this, a new effect should activate, so remove the intimidate / adrenaline orb flag
+    gBattleStruct->intimidateActivated = FALSE;
+    gBattleStruct->adrenalineOrbActivated = FALSE;
+
     for (battler = 0; battler < gBattlersCount; battler++)
     {
         if (!IsBattlerAlive(battler))
@@ -169,8 +174,6 @@ bool32 DoSwitchInEvents(void)
             }
         }
 
-        gBattleStruct->intimidateActivated = FALSE;
-        gBattleStruct->adrenalineOrbActivated = FALSE;
         gBattleStruct->battlersSorted = FALSE;
         gBattleStruct->hazardsCounter = 0;
         gBattleStruct->eventState.switchIn++;

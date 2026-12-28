@@ -90,6 +90,48 @@ SINGLE_BATTLE_TEST("Rattled boosts speed by 1 when affected by Intimidate (Gen8+
     }
 }
 
+SINGLE_BATTLE_TEST("Rattled doesn't boost speed when affected by Supersweet Syrup")
+{
+    GIVEN {
+        PLAYER(SPECIES_HYDRAPPLE) { Ability(ABILITY_SUPERSWEET_SYRUP); }
+        OPPONENT(SPECIES_SUDOWOODO) { Ability(ABILITY_RATTLED); }
+    } WHEN {
+        TURN {}
+    } SCENE {
+        ABILITY_POPUP(player, ABILITY_SUPERSWEET_SYRUP);
+        ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponent);
+        NONE_OF {
+            ABILITY_POPUP(opponent, ABILITY_RATTLED);
+            ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponent);
+        }
+    } THEN {
+        EXPECT_EQ(opponent->statStages[STAT_SPEED], DEFAULT_STAT_STAGE);
+    }
+}
+
+DOUBLE_BATTLE_TEST("Rattled doesn't boost speed when affected by Supersweet Syrup after an Intimidate activation")
+{
+    GIVEN {
+        WITH_CONFIG(B_UPDATED_INTIMIDATE, GEN_8);
+        PLAYER(SPECIES_HYDRAPPLE) { Ability(ABILITY_SUPERSWEET_SYRUP); Speed(1); }
+        PLAYER(SPECIES_WOBBUFFET) { Speed(2); }
+        OPPONENT(SPECIES_SUDOWOODO) { Ability(ABILITY_RATTLED); Speed(3); }
+        OPPONENT(SPECIES_GYARADOS) { Ability(ABILITY_INTIMIDATE); Speed(5); }
+    } WHEN {
+        TURN {}
+    } SCENE {
+        ABILITY_POPUP(opponentRight, ABILITY_INTIMIDATE);
+        ABILITY_POPUP(playerLeft, ABILITY_SUPERSWEET_SYRUP);
+        ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponentLeft);
+        NONE_OF {
+            ABILITY_POPUP(opponentLeft, ABILITY_RATTLED);
+            ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponentLeft);
+        }
+    } THEN {
+        EXPECT_EQ(opponentLeft->statStages[STAT_SPEED], DEFAULT_STAT_STAGE);
+    }
+}
+
 SINGLE_BATTLE_TEST("Rattled triggers correctly when hit by U-Turn") // Specific test here, because of #3124
 {
     GIVEN {
