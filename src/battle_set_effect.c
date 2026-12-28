@@ -4386,6 +4386,9 @@ static void HandleSetEffectFellStinger(struct BattleCalcValues *cv, struct SetEf
 
 static void HandleSetEffectHitEscape(struct BattleCalcValues *cv, struct SetEffect *se)
 {
+    if (cv->onlyChecking)
+        return;
+
     if ((HasAnyBattlerQueuedSwitch() && GetConfig(B_QUEUED_SWITCH_TIMINGS) < GEN_CHAMPIONS)
      || gBattleStruct->battlerState[cv->battlerAtk].originalBattlerPartyId != PARTY_SIZE
      || !IsBattlerAlive(cv->battlerAtk)
@@ -4393,11 +4396,22 @@ static void HandleSetEffectHitEscape(struct BattleCalcValues *cv, struct SetEffe
      || NoAliveMonsForBattlerSide(cv->battlerDef))
         return;
 
+    gSpecialStatuses[cv->battlerAtk].queuedSwitch = QUEUED_SWITCH_OPEN_PARTY_SCREEN;
+    BattleScriptPushAndSet(se->script, BattleScript_EffectHitEscape);
+}
+
+static void HandleSetEffectRapidSpin(struct BattleCalcValues *cv, struct SetEffect *se)
+{
     if (cv->onlyChecking)
         return;
 
-    gSpecialStatuses[cv->battlerAtk].queuedSwitch = QUEUED_SWITCH_OPEN_PARTY_SCREEN;
-    BattleScriptPushAndSet(se->script, BattleScript_EffectHitEscape);
+    if (!IsBattlerTurnDamaged(cv->battlerDef, INCLUDING_SUBSTITUTES))
+        return;
+
+    if (!IsBattlerAlive(cv->battlerAtk) && GetConfig(B_FAINT_MOVE_EFFECT_TIMING) < GEN_CHAMPIONS)
+        return;
+
+    BattleScriptPushAndSet(se->script, BattleScript_RapidSpinAway);
 }
 
 static void (*const sSetEffectHandlers[])(struct BattleCalcValues *cv, struct SetEffect *se) =
@@ -4554,6 +4568,7 @@ static void (*const sSetEffectHandlers[])(struct BattleCalcValues *cv, struct Se
     [MOVE_EFFECT_STEAL_ITEM] = HandleSetEffectStealItem,
     [MOVE_EFFECT_FELL_STINGER] = HandleSetEffectFellStinger,
     [MOVE_EFFECT_HIT_ESCAPE] = HandleSetEffectHitEscape,
+    [MOVE_EFFECT_RAPID_SPIN] = HandleSetEffectRapidSpin,
     [MOVE_EFFECT_SUN] = HandleSetEffectWeather,
     [MOVE_EFFECT_RAIN] = HandleSetEffectWeather,
     [MOVE_EFFECT_SANDSTORM] = HandleSetEffectWeather,
@@ -4622,8 +4637,11 @@ static bool32 ShouldTryToApplyEffect(struct BattleCalcValues *cv, struct SetEffe
      && !(GetConfig(B_COMMANDER) == GEN_9 && se->moveEffect == MOVE_EFFECT_ORDER_UP && gBattleStruct->battlerState[cv->battlerAtk].commanderSpecies != SPECIES_NONE))
         return FALSE;
 
-    if (!IsBattlerAlive(se->effectBattler) && !IgnoreTargetingForMoveEffect(se->moveEffect))
-        return FALSE;
+    if (!se->additionalEffect->self)
+    {
+        if (!IsBattlerAlive(se->effectBattler) && !IgnoreTargetingForMoveEffect(se->moveEffect))
+            return FALSE;
+    }
 
     // Skip Substitute checks before damage is dealt
     if (se->additionalEffect->timing == TIMING_EFFECT_BEFORE_ATTACK)
@@ -4693,6 +4711,7 @@ static inline bool32 IgnoreTargetingForMoveEffect(enum MoveEffect moveEffect) //
     case MOVE_EFFECT_KNOCK_OFF:
     case MOVE_EFFECT_REMOVE_TERRAIN:
     case MOVE_EFFECT_STEAL_ITEM:
+    // case MOVE_EFFECT_RAPID_SPIN:
         return TRUE;
     default:
         return FALSE;
@@ -4703,6 +4722,7 @@ static bool32 DoesMoveEffectBypassSubstitute(enum MoveEffect moveEffect)
 {
     switch (moveEffect)
     {
+    // case MOVE_EFFECT_RAPID_SPIN:
     case MOVE_EFFECT_KNOCK_OFF:
     case MOVE_EFFECT_BUG_BITE:
     case MOVE_EFFECT_STEAL_ITEM:
