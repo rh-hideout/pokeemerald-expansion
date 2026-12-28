@@ -1,9 +1,13 @@
 -- you do not need this lua script, though it will allow you to with mgba 0.10 to export your pokemon to the calc
 -- to use, download this file on mgba select tools->scripting then file->open and open this file
 
+-- CONFIGURATION
+-- The below configs should be set to false if you want to disable features within both 
+-- master_lua_script.lua and public_lua_script.lua
+local useNicknames = false           -- set to true for the Showdown export to include nickname formatting 
+
 -- The below configs should be set to false if you want lua_update_script.py to not parse them to the
 -- public_lua_script.lua
-
 local configPokemonEditing = true
 local configPreDamage = true
 local configPreStatus = true
@@ -3650,7 +3654,7 @@ end
 function getPartyPrint(mon, exportLevel)
 	str = ""
 
-    if hasNickname(mon) then
+    if useNicknames and hasNickname(mon) then
         str = str .. getNickname(mon) .. " (" .. mons[mon.species] .. ")"
     else
 	    str = str .. mons[mon.species]
@@ -3690,7 +3694,7 @@ end
 function getPCPrint(mon, exportLevel)
 	str = ""
 
-    if hasNickname(mon) then
+    if useNicknames and hasNickname(mon) then
         str = str .. getNickname(mon) .. " (" .. mons[mon.species] .. ")"
     else
 	    str = str .. mons[mon.species]
