@@ -157,7 +157,9 @@ static const mapsec_u16_t sMovingRegionMapSections[3] =
 
 static const u16 sFeebasData[][3] =
 {
+#if !IS_FRLG
     {SPECIES_FEEBAS, MAP_GROUP(MAP_ROUTE119), MAP_NUM(MAP_ROUTE119)},
+#endif
     {NUM_SPECIES}
 };
 
