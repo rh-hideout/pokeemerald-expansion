@@ -2512,10 +2512,10 @@ static void HBlankCB_Mugshots(void)
         REG_BG0HOFS = sTransitionData->BG0HOFS_Upper;
 }
 
-static void Mugshots_InitTrainerPic(struct Sprite *sprite, enum TrainerPicID trainerPicId, bool32 opponent)
+static void Mugshots_InitTrainerPic(struct Sprite *sprite, enum TrainerPicID trainerPicId, bool32 isOpponent)
 {
-    const s16 xScale = opponent ? GetTrainerFrontPicMugshotRotation(trainerPicId) : -512;
-    const s16 yScale = opponent ? xScale : 512;
+    const s16 yScale = GetTrainerFrontPicMugshotRotation(trainerPicId);
+    const s16 xScale = (isOpponent ? 1 : -1) * yScale; // Mirror the sprite if it's an opponent
 
     sprite->callback = SpriteCB_MugshotTrainerPic;
     sprite->oam.affineMode = ST_OAM_AFFINE_DOUBLE;
