@@ -247,7 +247,7 @@ extern const struct FollowerMsgInfo gFollowerPoisonedMessages[];
 static inline bool8 IsPartnerTrainerId(u16 trainerId)
 {
 #if TESTING
-    if (trainerId >= PARTNER_TEST_START && trainerId < PARTNER_TEST_START + PARTNER_TEST_COUNT)
+    if (trainerId > PARTNER_TEST_START && trainerId - PARTNER_TEST_START < PARTNER_TEST_COUNT)
         return TRUE;
 #endif
 

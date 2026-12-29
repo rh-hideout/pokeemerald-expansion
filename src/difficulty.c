@@ -35,7 +35,7 @@ enum DifficultyLevel GetBattlePartnerDifficultyLevel(u16 trainerId)
         return DIFFICULTY_NORMAL;
 
 #if TESTING
-    if (trainerId >= PARTNER_TEST_START)
+    if (trainerId > PARTNER_TEST_START && trainerId - PARTNER_TEST_START < PARTNER_TEST_COUNT)
     {
         if (gTestBattlePartners[difficulty][trainerId - PARTNER_TEST_START].party == NULL)
             return DIFFICULTY_NORMAL;

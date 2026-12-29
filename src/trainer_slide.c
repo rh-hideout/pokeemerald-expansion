@@ -115,12 +115,12 @@ static const u8* const *GetTrainerSlideArray(enum DifficultyLevel difficulty, u3
 #if TESTING
     if (FlagGet(TESTING_FLAG_TRAINER_SLIDES))
     {
-        if (trainerId >= PARTNER_TEST_START && trainerId - PARTNER_TEST_START < PARTNER_TEST_COUNT)
+        if (trainerId > PARTNER_TEST_START && trainerId - PARTNER_TEST_START < PARTNER_TEST_COUNT)
             return sTestPartnerSlides[difficulty][trainerId - PARTNER_TEST_START];
-        if (trainerId >= TRAINER_TEST_START && trainerId - TRAINER_TEST_START < TRAINER_TEST_COUNT)
+        if (trainerId > TRAINER_TEST_START && trainerId - TRAINER_TEST_START < TRAINER_TEST_COUNT)
             return sTestTrainerSlides[difficulty][trainerId - TRAINER_TEST_START];
     }
-    else if (trainerId >= TRAINER_TEST_START)
+    else if (trainerId > TRAINER_TEST_START)
     {
         return NULL;
     }

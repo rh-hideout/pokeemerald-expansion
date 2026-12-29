@@ -199,7 +199,7 @@ static enum TrainerPicID RecordedPartnerGetTrainerBackPicId(enum DifficultyLevel
     enum TrainerPicID trainerPicId;
 
 #if TESTING
-    if (gPartnerTrainerId > PARTNER_TEST_START)
+    if (gPartnerTrainerId > PARTNER_TEST_START && gPartnerTrainerId - PARTNER_TEST_START < PARTNER_TEST_COUNT)
         trainerPicId = gTestBattlePartners[difficulty][gPartnerTrainerId - PARTNER_TEST_START].trainerPic;
     else
 #endif
@@ -223,7 +223,7 @@ static void RecordedPartnerHandleDrawTrainerPic(enum BattlerId battler)
     enum DifficultyLevel difficulty = GetBattlePartnerDifficultyLevel(gPartnerTrainerId);
 
 #if TESTING
-    if (gPartnerTrainerId > PARTNER_TEST_START)
+    if (gPartnerTrainerId > PARTNER_TEST_START && gPartnerTrainerId - PARTNER_TEST_START < PARTNER_TEST_COUNT)
     {
         trainerPicId = gTestBattlePartners[difficulty][gPartnerTrainerId - PARTNER_TEST_START].trainerPic;
         xPos = 90;
@@ -305,7 +305,7 @@ static void RecordedPartnerHandleIntroTrainerBallThrow(enum BattlerId battler)
     enum DifficultyLevel difficulty = GetBattlePartnerDifficultyLevel(gPartnerTrainerId);
 
 #if TESTING
-    if (gPartnerTrainerId > PARTNER_TEST_START)
+    if (gPartnerTrainerId > PARTNER_TEST_START && gPartnerTrainerId - PARTNER_TEST_START < PARTNER_TEST_COUNT)
         trainerPal = GetTrainerBackPicPalette(gTestBattlePartners[difficulty][gPartnerTrainerId - PARTNER_TEST_START].trainerPic);
     else
 #endif
