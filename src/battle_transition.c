@@ -2516,7 +2516,7 @@ static void HBlankCB_Mugshots(void)
 
 static void Mugshots_InitTrainerPic(struct Sprite *sprite, enum TrainerPicID trainerPicId, bool32 opponent)
 {
-    s16 xScale = -512, yScale = 512;
+    const s16 xScale = -512, yScale = 512;
 
     if (opponent)
     {
