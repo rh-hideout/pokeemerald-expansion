@@ -329,9 +329,11 @@ void DoMoveAnim(enum Move move)
     LaunchBattleAnimation(ANIM_TYPE_MOVE, move);
 }
 
+#if TESTING
 static void Nop(void)
 {
 }
+#endif
 
 void LaunchBattleAnimation(u32 animType, u32 animId)
 {
