@@ -3622,14 +3622,14 @@ function getItem(mon)
 end
 
 function getNature(mon)
-    modifiedNature = mon.nature + mon.hiddenNatureModifier
-    if modifiedNature < 0 then
+    modifiedNature = mon.nature + mon.hiddenNatureModifier + 1
+    if modifiedNature < 1 then
         modifiedNature = modifiedNature + 25
     end
-    if modifiedNature > 24 then
+    if modifiedNature > 25 then
         modifiedNature = modifiedNature - 25
     end
-	return nature[modifiedNature +1]
+	return nature[modifiedNature]
 end
 
 function getNickname(mon)
