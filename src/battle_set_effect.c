@@ -132,7 +132,7 @@ static void HandleSetEffectConfusion(struct BattleCalcValues *cv, struct SetEffe
     {
         SetEffectFailAndCheckReturn;
         gBattlerAbility = se->effectBattler;
-        BattleScriptPushAndSet(se->script, BattleScript_OwnTempoPreventsRet);
+        BattleScriptPushAndSet(se->script, BattleScript_OwnTempoPrevents);
     }
     else if (gBattleMons[se->effectBattler].volatiles.confusionTimer > 0)
     {
@@ -1898,7 +1898,8 @@ static void HandleSetEffectBeatUpMessage(struct BattleCalcValues *cv, struct Set
     if (!IsBattlerAlive(cv->battlerDef))
     {
         gMultiHitCounter = 0;
-        gBattlescriptCurrInstr = BattleScript_MoveEnd;
+        gBattleStruct->eventState.moveResolution = MOVE_RESOLUTION_SET_VALUES;
+        gBattlescriptCurrInstr = BattleScript_MoveResolution;
     }
     else if (gBattleStruct->beatUpSlot == 0 && gMultiHitCounter == 0)
     {
@@ -3294,7 +3295,7 @@ static void HandleSetEffectTrick(struct BattleCalcValues *cv, struct SetEffect *
         gBattlerAbility = se->effectBattler;
         gLastUsedAbility = gBattleMons[se->effectBattler].ability;
         RecordAbilityBattle(se->effectBattler, gLastUsedAbility);
-        BattleScriptPushAndSet(se->script, BattleScript_StickyHoldActivatesRet);
+        BattleScriptPushAndSet(se->script, BattleScript_StickyHoldActivates);
     }
     else if (!cv->onlyChecking)
     {
@@ -3887,7 +3888,7 @@ static void HandleSetEffectCorrosiveGas(struct BattleCalcValues *cv, struct SetE
         gLastUsedAbility = ABILITY_STICKY_HOLD;
         gBattlerAbility = se->effectBattler;
         RecordAbilityBattle(se->effectBattler, gLastUsedAbility);
-        BattleScriptPushAndSet(se->script, BattleScript_StickyHoldActivatesRet);
+        BattleScriptPushAndSet(se->script, BattleScript_StickyHoldActivates);
     }
     else if (!cv->onlyChecking)
     {
@@ -4274,7 +4275,7 @@ static void HandleSetEffectKnockOff(struct BattleCalcValues *cv, struct SetEffec
     if (cv->abilities[se->effectBattler] == ABILITY_STICKY_HOLD)
     {
         gBattlerAbility = se->effectBattler;
-        SetEffectFail(BattleScript_StickyHoldActivatesRet);
+        SetEffectFail(BattleScript_StickyHoldActivates);
         return;
     }
 
@@ -4315,7 +4316,7 @@ static void HandleSetEffectStealItem(struct BattleCalcValues *cv, struct SetEffe
 
     if (cv->abilities[se->effectBattler] == ABILITY_STICKY_HOLD)
     {
-        BattleScriptPushAndSet(se->script, BattleScript_StickyHoldActivatesRet);
+        BattleScriptPushAndSet(se->script, BattleScript_StickyHoldActivates);
         gBattlerAbility = se->effectBattler;
         gLastUsedAbility = gBattleMons[se->effectBattler].ability;
         RecordAbilityBattle(se->effectBattler, gLastUsedAbility);

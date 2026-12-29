@@ -1,6 +1,10 @@
 @ commands
-	.macro attackcanceler
-	.byte B_SCR_OP_ATTACKCANCELER
+	.macro moveresolution
+	.byte B_SCR_OP_MOVERESOLUTION
+	.endm
+
+	.macro setmoveresolutionstate
+	.byte B_SCR_OP_SETMOVERESOLUTIONSTATE
 	.endm
 
 	.macro printattackstring
@@ -354,44 +358,6 @@
 	.macro trainerslidein position:req
 	.byte B_SCR_OP_TRAINERSLIDEIN
 	.byte \position
-	.endm
-
-	.macro moveend endMode:req, endState:req
-	.byte B_SCR_OP_MOVEEND
-	.byte \endMode
-	.byte \endState
-	.endm
-
-	@ Help macros for 5 uses of moveend command
-
-	@ All cases
-	.macro moveendall
-	setbyte sMOVEEND_STATE, 0
-	moveend 0, 0
-	.endm
-
-	@ Chosen case
-	.macro moveendcase case:req
-	setbyte sMOVEEND_STATE, \case
-	moveend 1, 0
-	.endm
-
-	@ All cases from (inclusive)
-	.macro moveendfrom from:req
-	setbyte sMOVEEND_STATE, \from
-	moveend 0, 0
-	.endm
-
-	@ All cases from 0 to (not inclusive)
-	.macro moveendto to:req
-	setbyte sMOVEEND_STATE, 0
-	moveend 2, \to
-	.endm
-
-	@ Cases from (inclusive) to (not inclusive)
-	.macro moveendfromto from:req, to:req
-	setbyte sMOVEEND_STATE, \from
-	moveend 2, \to
 	.endm
 
 	.macro returnatktoball

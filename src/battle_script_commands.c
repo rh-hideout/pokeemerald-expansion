@@ -346,7 +346,8 @@ static void RemoveAllTerrains(void);
 static void ResetValuesForCalledMove(void);
 static void PlayAnimation(enum BattlerId battler, u8 animId, const u16 *argPtr, const u8 *nextInstr);
 
-static void Cmd_attackcanceler(void);
+static void Cmd_moveresolution(void);
+static void Cmd_setmoveresolutionstate(void);
 static void Cmd_printattackstring(void);
 static void Cmd_printselectionstringfromtable(void);
 static void Cmd_typecalc(void);
@@ -403,7 +404,6 @@ static void Cmd_playanimation(void);
 static void Cmd_playanimation_var(void);
 static void Cmd_jumpfifsemiinvulnerable(void);
 static void Cmd_trainerslidein(void);
-static void Cmd_moveend(void);
 static void Cmd_returnatktoball(void);
 static void Cmd_getswitchedmondata(void);
 static void Cmd_switchindataupdate(void);
@@ -497,7 +497,8 @@ static void Cmd_callnative(void);
 
 void (*const gBattleScriptingCommandsTable[])(void) =
 {
-    [B_SCR_OP_ATTACKCANCELER]                        = Cmd_attackcanceler,
+    [B_SCR_OP_MOVERESOLUTION]                        = Cmd_moveresolution,
+    [B_SCR_OP_SETMOVERESOLUTIONSTATE]                = Cmd_setmoveresolutionstate,
     [B_SCR_OP_PRINTATTACKSTRING]                     = Cmd_printattackstring,
     [B_SCR_OP_PRINTSELECTIONSTRINGFROMTABLE]         = Cmd_printselectionstringfromtable,
     [B_SCR_OP_TYPECALC]                              = Cmd_typecalc,
@@ -554,7 +555,6 @@ void (*const gBattleScriptingCommandsTable[])(void) =
     [B_SCR_OP_PLAYANIMATION_VAR]                     = Cmd_playanimation_var,
     [B_SCR_OP_JUMPFIFSEMIINVULNERABLE]               = Cmd_jumpfifsemiinvulnerable,
     [B_SCR_OP_TRAINERSLIDEIN]                        = Cmd_trainerslidein,
-    [B_SCR_OP_MOVEEND]                               = Cmd_moveend,
     [B_SCR_OP_RETURNATKTOBALL]                       = Cmd_returnatktoball,
     [B_SCR_OP_GETSWITCHEDMONDATA]                    = Cmd_getswitchedmondata,
     [B_SCR_OP_SWITCHINDATAUPDATE]                    = Cmd_switchindataupdate,
@@ -884,7 +884,7 @@ static inline bool32 IsBattlerUsingBeakBlast(enum BattlerId battler)
     return !HasBattlerActedThisTurn(battler);
 }
 
-static void Cmd_attackcanceler(void)
+static void Cmd_moveresolution(void)
 {
     CMD_ARGS();
     assertf(gBattlerAttacker < MAX_BATTLERS_COUNT, "invalid gBattlerAttacker: %d\nmove: %S", gBattlerAttacker, GetMoveName(gCurrentMove));
@@ -896,9 +896,16 @@ static void Cmd_attackcanceler(void)
         return;
     }
 
-    if (DoAttackCanceler() != CANCELER_RESULT_SUCCESS)
+    if (DoMoveResolution() != MOVE_RESULT_CONTINUE)
         return;
 
+    gBattlescriptCurrInstr = cmd->nextInstr;
+}
+
+static void Cmd_setmoveresolutionstate(void)
+{
+    CMD_ARGS();
+    gBattleStruct->eventState.moveResolution = MOVE_RESOLUTION_SET_VALUES;
     gBattlescriptCurrInstr = cmd->nextInstr;
 }
 
@@ -919,7 +926,7 @@ static void Cmd_printattackstring(void)
     {
         gBattleCommunication[MSG_DISPLAY] = MSG_DISPLAY_CONTINUE;
     }
-    
+
     gBattlescriptCurrInstr = cmd->nextInstr;
 }
 
@@ -2463,17 +2470,18 @@ static void Cmd_tryselfconfusiondmgformchange(void)
 
     if (TryBattleFormChange(gBattlerAttacker, FORM_CHANGE_BATTLE_HIT_BY_CONFUSION_SELF_DMG, ability))
     {
+        gBattleStruct->eventState.moveResolution = MOVE_RESOLUTION_SET_VALUES;
+        BattleScriptPush(BattleScript_MoveResolution);
+
         gBattleScripting.battler = gBattlerAbility = gBattlerAttacker;
         switch (ability)
         {
         case ABILITY_DISGUISE:
             if (GetConfig(B_DISGUISE_HP_LOSS) >= GEN_8 && wasDisguised)
                 SetPassiveDamageAmount(gBattlerAttacker, GetNonDynamaxMaxHP(gBattlerAttacker) / 8);
-            BattleScriptPush(BattleScript_MoveEnd);
             gBattlescriptCurrInstr = BattleScript_BattlerFormChangeDisguise;
             break;
         default:
-            BattleScriptPush(BattleScript_MoveEnd);
             gBattlescriptCurrInstr = BattleScript_TargetFormChange;
             break;
         }
@@ -2642,21 +2650,6 @@ static void Cmd_trainerslidein(void)
     MarkBattlerForControllerExec(battler);
 
     gBattlescriptCurrInstr = cmd->nextInstr;
-}
-
-static void Cmd_moveend(void)
-{
-    CMD_ARGS(u8 endMode, u8 endState);
-    assertf(gBattlerAttacker < MAX_BATTLERS_COUNT, "invalid gBattlerAttacker: %d\nmove: %S", gBattlerAttacker, GetMoveName(gCurrentMove));
-    assertf(gBattlerTarget < MAX_BATTLERS_COUNT, "invalid gBattlerTarget: %d\nmove: %S", gBattlerTarget, GetMoveName(gCurrentMove));
-
-    enum MoveEndResult result = DoMoveEnd(cmd->endMode, cmd->endState);
-
-    if (result == MOVEEND_RESULT_BREAK)
-        return;
-
-    if (gBattleScripting.moveendState == MOVEEND_COUNT && result == MOVEEND_RESULT_CONTINUE)
-        gBattlescriptCurrInstr = cmd->nextInstr;
 }
 
 static void Cmd_returnatktoball(void)
@@ -3711,10 +3704,13 @@ static void Cmd_hidepartystatussummary(void)
 static void ResetValuesForCalledMove(void)
 {
     if (gBattlerByTurnOrder[gCurrentTurnActionNumber] != gBattlerAttacker)
-        gBattleStruct->eventState.atkCanceler = 0;
+    {
+        gBattleStruct->eventState.moveResolution = 0;
+    }
     else
-        gBattleStruct->eventState.atkCanceler = CANCELER_VOLATILE_BLOCKED;
-    gBattleScripting.moveendState = 0;
+    {
+        gBattleStruct->eventState.moveResolution = MOVE_RESOLUTION_VOLATILE_BLOCKED;
+    }
     gBattleScripting.animTurn = 0;
     gBattleScripting.animTargetsHit = 0;
     SetTypeBeforeUsingMove(gCurrentMove, gBattlerAttacker, GetBattlerAbility(gBattlerAttacker), GetBattlerHoldEffect(gBattlerAttacker));
@@ -3758,7 +3754,7 @@ static void Cmd_futuresighttargetfailure(void)
 {
     CMD_ARGS();
 
-    if (DoAttackCanceler() != CANCELER_RESULT_SUCCESS)
+    if (DoMoveResolution() != MOVE_RESULT_CONTINUE)
         return;
 
     gBattlescriptCurrInstr = cmd->nextInstr;
@@ -9014,7 +9010,8 @@ void BS_HandleFailedVictoryCatch(void)
         SetMonData(GetBattlerMon(gBattlerTarget), MON_DATA_HP, &hp);
         gBattleStruct->victoryCatchState = VICTORY_CATCH_FAINTED;
         gBattleOutcome |= B_OUTCOME_WON; // need research into what happens when the mon isn't captured after fainting it
-        gBattlescriptCurrInstr = BattleScript_MoveEnd;
+        gBattleStruct->eventState.moveResolution = MOVE_RESOLUTION_SET_VALUES;
+        gBattlescriptCurrInstr = BattleScript_MoveResolution;
     }
 }
 
