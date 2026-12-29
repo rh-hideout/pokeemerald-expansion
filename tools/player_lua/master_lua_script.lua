@@ -3357,6 +3357,7 @@ function setBoxMon(address, newNature, IVs, moveSlot, moveName, level, species, 
         local newPersonality = (mon.personality - (diff * sign)) & 0xFFFFFFFF
         emu:write32(address, newPersonality)
         mon.personality = newPersonality
+        mon.nature = natureIx - 1
         mon.hiddenNatureModifier = 0
         key = mon.otId ~ mon.personality
         pSel = substructSelector[mon.personality % 24]
@@ -3622,12 +3623,9 @@ function getItem(mon)
 end
 
 function getNature(mon)
-    modifiedNature = mon.nature + mon.hiddenNatureModifier + 1
-    if modifiedNature < 1 then
-        modifiedNature = modifiedNature + 25
-    end
-    if modifiedNature > 25 then
-        modifiedNature = modifiedNature - 25
+    local modifiedNature = ((mon.nature ~ mon.hiddenNatureModifier) + 1) % 25
+    if modifiedNature == 0 then
+        modifiedNature = 25
     end
 	return nature[modifiedNature]
 end
