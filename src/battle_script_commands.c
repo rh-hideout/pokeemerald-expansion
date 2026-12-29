@@ -405,7 +405,6 @@ static void Cmd_playanimation_var(void);
 static void Cmd_jumpfifsemiinvulnerable(void);
 static void Cmd_trainerslidein(void);
 static void Cmd_moveend(void);
-static void Cmd_returnatktoball(void);
 static void Cmd_getswitchedmondata(void);
 static void Cmd_switchindataupdate(void);
 static void Cmd_switchinanim(void);
@@ -557,7 +556,6 @@ void (*const gBattleScriptingCommandsTable[])(void) =
     [B_SCR_OP_JUMPFIFSEMIINVULNERABLE]               = Cmd_jumpfifsemiinvulnerable,
     [B_SCR_OP_TRAINERSLIDEIN]                        = Cmd_trainerslidein,
     [B_SCR_OP_MOVEEND]                               = Cmd_moveend,
-    [B_SCR_OP_RETURNATKTOBALL]                       = Cmd_returnatktoball,
     [B_SCR_OP_GETSWITCHEDMONDATA]                    = Cmd_getswitchedmondata,
     [B_SCR_OP_SWITCHINDATAUPDATE]                    = Cmd_switchindataupdate,
     [B_SCR_OP_SWITCHINANIM]                          = Cmd_switchinanim,
@@ -742,6 +740,7 @@ void (*const gBattleScriptingCommandsTable[])(void) =
     [B_SCR_OP_UNUSED_95]                             = Cmd_dummy,
     [B_SCR_OP_UNUSED_96]                             = Cmd_dummy,
     [B_SCR_OP_UNUSED_97]                             = Cmd_dummy,
+    [B_SCR_OP_UNUSED_98]                             = Cmd_dummy,
 
     [B_SCR_OP_CALLNATIVE]                            = Cmd_callnative,
 };
@@ -2681,18 +2680,6 @@ static void Cmd_moveend(void)
         gBattlescriptCurrInstr = cmd->nextInstr;
 }
 
-static void Cmd_returnatktoball(void)
-{
-    CMD_ARGS();
-
-    if (!(gHitMarker & HITMARKER_FAINTED(gBattlerAttacker)))
-    {
-        BtlController_EmitReturnMonToBall(gBattlerAttacker, B_COMM_TO_CONTROLLER, FALSE);
-        MarkBattlerForControllerExec(gBattlerAttacker);
-    }
-    gBattlescriptCurrInstr = cmd->nextInstr;
-}
-
 static bool32 IsValidSwitchIn(enum BattleTrainer trainer, enum PartySlot index)
 {
     if (index >= PARTY_SLOT_NONE)
@@ -3299,15 +3286,22 @@ static void Cmd_endlinkbattle(void)
 
 static void Cmd_returntoball(void)
 {
-    CMD_ARGS(u8 battler, bool8 changingForm);
+    CMD_ARGS(u8 battler, u8 changingForm, u8 skipAnim);
 
     enum BattlerId battler = GetBattlerForBattleScript(cmd->battler);
-    BtlController_EmitReturnMonToBall(battler, B_COMM_TO_CONTROLLER, TRUE);
-    MarkBattlerForControllerExec(battler);
 
-    // Don't always execute a form change here otherwise we can stomp gigantamax
-    if (!cmd->changingForm)
-        TryBattleFormChange(battler, FORM_CHANGE_BATTLE_SWITCH_OUT, GetBattlerAbility(battler));
+    bool32 isBattlerFainted = gHitMarker & HITMARKER_FAINTED(battler);
+    bool32 shouldReturnToBall = cmd->skipAnim ? TRUE : !isBattlerFainted;
+
+    if (shouldReturnToBall)
+    {
+        BtlController_EmitReturnMonToBall(battler, B_COMM_TO_CONTROLLER, cmd->skipAnim);
+        MarkBattlerForControllerExec(battler);
+
+        // Don't always execute a form change here otherwise we can stomp gigantamax
+        if (!cmd->changingForm)
+            TryBattleFormChange(battler, FORM_CHANGE_BATTLE_SWITCH_OUT, GetBattlerAbility(battler));
+    }
 
     gBattlescriptCurrInstr = cmd->nextInstr;
 }
