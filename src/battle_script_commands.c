@@ -7861,7 +7861,8 @@ void BS_UpdateChoiceMoveOnLvlUp(void)
     {
         if (CanBattlerReceiveExp(battler, gBattleStruct->expGetterMonId))
         {
-            for (enum MoveSlot slot = 0; slot < MAX_MON_MOVES; slot++)
+            enum MoveSlot slot;
+            for (slot = 0; slot < MAX_MON_MOVES; slot++)
             {
                 if (gBattleMons[battler].moves[slot] == gBattleStruct->choicedMove[battler])
                     break;
