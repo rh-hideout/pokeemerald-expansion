@@ -17,6 +17,17 @@
 #define TRAINER_LINK_OPPONENT               0xFF01
 #define TRAINER_UNION_ROOM                  0xFF02
 
+#if TESTING
+#define TRAINER_TEST_START                  0xFF10
+#define TRAINER_TEST_RED                    (TRAINER_TEST_START + 0x01)
+#define TRAINER_TEST_LEAF                   (TRAINER_TEST_START + 0x02)
+#define TRAINER_TEST_COUNT                  16
+
+#define PARTNER_TEST_START                  0xFFF0
+#define PARTNER_TEST_STEVEN                 (PARTNER_TEST_START + 0x1)
+#define PARTNER_TEST_COUNT                  2
+#endif
+
 enum __attribute__((packed)) TrainerPicID
 {
     TRAINER_PIC_NONE,

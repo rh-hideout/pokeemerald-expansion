@@ -3057,19 +3057,13 @@ static enum CancelerResult CancelerEffectivenessSound(struct BattleCalcValues *c
     {
     case MOVE_RESULT_SUPER_EFFECTIVE:
     case MOVE_RESULT_EXTREMELY_EFFECTIVE:
-        #if TESTING
-        if (gTestRunnerEnabled)
-            TestRunner_Battle_RecordEffectivenessSound(gBattlerTarget, SE_SUPER_EFFECTIVE);
-        #endif
+        TestRunner_Battle_RecordEffectivenessSound(gBattlerTarget, SE_SUPER_EFFECTIVE);
         BtlController_EmitPlaySE(gBattlerTarget, B_COMM_TO_CONTROLLER, SE_SUPER_EFFECTIVE);
         MarkBattlerForControllerExec(gBattlerTarget);
         break;
     case MOVE_RESULT_NOT_VERY_EFFECTIVE:
     case MOVE_RESULT_MOSTLY_INEFFECTIVE:
-        #if TESTING
-        if (gTestRunnerEnabled)
-            TestRunner_Battle_RecordEffectivenessSound(gBattlerTarget, SE_NOT_EFFECTIVE);
-        #endif
+        TestRunner_Battle_RecordEffectivenessSound(gBattlerTarget, SE_NOT_EFFECTIVE);
         BtlController_EmitPlaySE(gBattlerTarget, B_COMM_TO_CONTROLLER, SE_NOT_EFFECTIVE);
         MarkBattlerForControllerExec(gBattlerTarget);
         break;
@@ -3083,28 +3077,19 @@ static enum CancelerResult CancelerEffectivenessSound(struct BattleCalcValues *c
     default:
         if (moveResultFlags & MOVE_RESULT_HIGH_EFFECTIVENESS)
         {
-            #if TESTING
-            if (gTestRunnerEnabled)
-                TestRunner_Battle_RecordEffectivenessSound(gBattlerTarget, SE_SUPER_EFFECTIVE);
-            #endif
+            TestRunner_Battle_RecordEffectivenessSound(gBattlerTarget, SE_SUPER_EFFECTIVE);
             BtlController_EmitPlaySE(gBattlerTarget, B_COMM_TO_CONTROLLER, SE_SUPER_EFFECTIVE);
             MarkBattlerForControllerExec(gBattlerTarget);
         }
         else if (moveResultFlags & MOVE_RESULT_LOW_EFFECTIVENESS)
         {
-            #if TESTING
-            if (gTestRunnerEnabled)
-                TestRunner_Battle_RecordEffectivenessSound(gBattlerTarget, SE_NOT_EFFECTIVE);
-            #endif
+            TestRunner_Battle_RecordEffectivenessSound(gBattlerTarget, SE_NOT_EFFECTIVE);
             BtlController_EmitPlaySE(gBattlerTarget, B_COMM_TO_CONTROLLER, SE_NOT_EFFECTIVE);
             MarkBattlerForControllerExec(gBattlerTarget);
         }
         else if (!(moveResultFlags & (MOVE_RESULT_DOESNT_AFFECT_FOE | MOVE_RESULT_FAILED)))
         {
-            #if TESTING
-            if (gTestRunnerEnabled)
-                TestRunner_Battle_RecordEffectivenessSound(gBattlerTarget, SE_EFFECTIVE);
-            #endif
+            TestRunner_Battle_RecordEffectivenessSound(gBattlerTarget, SE_EFFECTIVE);
             BtlController_EmitPlaySE(gBattlerTarget, B_COMM_TO_CONTROLLER, SE_EFFECTIVE);
             MarkBattlerForControllerExec(gBattlerTarget);
         }

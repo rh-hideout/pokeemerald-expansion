@@ -329,50 +329,49 @@ void DoMoveAnim(enum Move move)
     LaunchBattleAnimation(ANIM_TYPE_MOVE, move);
 }
 
+#if TESTING
 static void Nop(void)
 {
 }
+#endif
 
 void LaunchBattleAnimation(u32 animType, u32 animId)
 {
     s32 i;
 
-    if (gTestRunnerEnabled)
-    {
-        TestRunner_Battle_RecordAnimation(animType, animId);
+#if TESTING
+    TestRunner_Battle_RecordAnimation(animType, animId);
 
-        bool32 forceMoveAnim = FALSE;
-        #if TESTING // Because gBattleTestRunnerState is not seen outside of test env.
-        forceMoveAnim = gBattleTestRunnerState->forceMoveAnim;
-        #endif
-        if (!forceMoveAnim)
+    bool32 forceMoveAnim = FALSE;
+    forceMoveAnim = gBattleTestRunnerState->forceMoveAnim;
+    if (!forceMoveAnim)
+    {
+        enum { DEFAULT, PLAY, SKIP } mode = DEFAULT;
+        if (animType == ANIM_TYPE_MOVE)
         {
-            enum { DEFAULT, PLAY, SKIP } mode = DEFAULT;
-            if (animType == ANIM_TYPE_MOVE)
+            switch (animId)
             {
-                switch (animId)
-                {
-                // Play Transform and Ally Switch even in headless
-                // because the animations also change mon data.
-                case MOVE_TRANSFORM:
-                case MOVE_ALLY_SWITCH:
-                    mode = PLAY;
-                    break;
-                // Skip Celebrate even in non-headless because it's
-                // very noisy.
-                case MOVE_CELEBRATE:
-                    mode = SKIP;
-                    break;
-                }
-            }
-            if ((mode == DEFAULT && gTestRunnerHeadless) || mode == SKIP)
-            {
-                gAnimScriptCallback = Nop;
-                gAnimScriptActive = FALSE;
-                return;
+            // Play Transform and Ally Switch even in headless
+            // because the animations also change mon data.
+            case MOVE_TRANSFORM:
+            case MOVE_ALLY_SWITCH:
+                mode = PLAY;
+                break;
+            // Skip Celebrate even in non-headless because it's
+            // very noisy.
+            case MOVE_CELEBRATE:
+                mode = SKIP;
+                break;
             }
         }
+        if ((mode == DEFAULT && gTestRunnerHeadless) || mode == SKIP)
+        {
+            gAnimScriptCallback = Nop;
+            gAnimScriptActive = FALSE;
+            return;
+        }
     }
+#endif
 
     sAnimHideHpBoxes = !(animType == ANIM_TYPE_MOVE && animId == MOVE_TRANSFORM);
     if (animType != ANIM_TYPE_MOVE)

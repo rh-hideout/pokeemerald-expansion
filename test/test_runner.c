@@ -133,62 +133,83 @@ static u32 AssignCostToRunner(void)
     return minCostProcess;
 }
 
-void TestRunner_CheckMemory(void)
+enum TestResult TestRunner_CheckMemoryLeak(void)
+{
+    TestFreeConfigData();
+
+    const struct MemBlock *head = HeapHead();
+    const struct MemBlock *block = head;
+    do
+    {
+        if (block->magic != MALLOC_SYSTEM_ID
+         || !(EWRAM_START <= (uintptr_t)block->next && (uintptr_t)block->next < EWRAM_END)
+         || (block->next <= block && block->next != head))
+        {
+            Test_MgbaPrintf("gHeap corrupted block at %p", block);
+            return TEST_RESULT_ERROR;
+        }
+
+        if (block->allocated)
+        {
+            const char *location = MemBlockLocation(block);
+            if (location)
+            {
+                Test_MgbaPrintf("%s: %d bytes not freed", location, block->size);
+
+                if (gTestRunnerState.expectedFailState == EXPECT_FAIL_OPEN)
+                    gTestRunnerState.expectedFailState = EXPECT_FAIL_SUCCESS;
+
+                return TEST_RESULT_FAIL;
+            }
+            else
+            {
+                Test_MgbaPrintf("<unknown>: %d bytes not freed", block->size);
+
+                if (gTestRunnerState.expectedFailState == EXPECT_FAIL_OPEN)
+                    gTestRunnerState.expectedFailState = EXPECT_FAIL_SUCCESS;
+
+                return TEST_RESULT_FAIL;
+            }
+        }
+        block = block->next;
+    }
+    while (block != head);
+
+    return TEST_RESULT_PASS;
+}
+
+enum TestResult TestRunner_CheckTaskLeak(void)
+{
+    for (u32 i = 0; i < NUM_TASKS; i++)
+    {
+        if (gTasks[i].isActive)
+        {
+            Test_MgbaPrintf("%s:%d: %p: task not freed", gTestRunnerState.test->filename, SourceLine(0), gTasks[i].func);
+
+            if (gTestRunnerState.expectedFailState == EXPECT_FAIL_OPEN)
+                gTestRunnerState.expectedFailState = EXPECT_FAIL_SUCCESS;
+
+            return TEST_RESULT_FAIL;
+        }
+    }
+
+    return TEST_RESULT_PASS;
+}
+
+void TestRunner_CheckLeaks(void)
 {
     if (gTestRunnerState.result == TEST_RESULT_PASS
      && !gTestRunnerState.expectLeaks)
     {
-        TestFreeConfigData();
+        enum TestResult result;
 
-        int i;
-        const struct MemBlock *head = HeapHead();
-        const struct MemBlock *block = head;
-        do
-        {
-            if (block->magic != MALLOC_SYSTEM_ID
-             || !(EWRAM_START <= (uintptr_t)block->next && (uintptr_t)block->next < EWRAM_END)
-             || (block->next <= block && block->next != head))
-            {
-                Test_MgbaPrintf("gHeap corrupted block at %p", block);
-                gTestRunnerState.result = TEST_RESULT_ERROR;
-                break;
-            }
+        result = TestRunner_CheckMemoryLeak();
+        if (result != TEST_RESULT_PASS)
+            gTestRunnerState.result = result;
 
-            if (block->allocated)
-            {
-                const char *location = MemBlockLocation(block);
-                if (location)
-                {
-                    Test_MgbaPrintf("%s: %d bytes not freed", location, block->size);
-                    gTestRunnerState.result = TEST_RESULT_FAIL;
-
-                    if (gTestRunnerState.expectedFailState == EXPECT_FAIL_OPEN)
-                        gTestRunnerState.expectedFailState = EXPECT_FAIL_SUCCESS;
-                }
-                else
-                {
-                    Test_MgbaPrintf("<unknown>: %d bytes not freed", block->size);
-                    gTestRunnerState.result = TEST_RESULT_FAIL;
-
-                    if (gTestRunnerState.expectedFailState == EXPECT_FAIL_OPEN)
-                        gTestRunnerState.expectedFailState = EXPECT_FAIL_SUCCESS;
-                }
-            }
-            block = block->next;
-        }
-        while (block != head);
-
-        for (i = 0; i < NUM_TASKS; i++)
-        {
-            if (gTasks[i].isActive)
-            {
-                Test_MgbaPrintf("%s:%d: %p: task not freed", gTestRunnerState.test->filename, SourceLine(0), gTasks[i].func);
-                gTestRunnerState.result = TEST_RESULT_FAIL;
-
-                if (gTestRunnerState.expectedFailState == EXPECT_FAIL_OPEN)
-                    gTestRunnerState.expectedFailState = EXPECT_FAIL_SUCCESS;
-            }
-        }
+        result = TestRunner_CheckTaskLeak();
+        if (result != TEST_RESULT_PASS)
+            gTestRunnerState.result = result;
     }
 }
 
@@ -363,7 +384,7 @@ top:
             gTestRunnerState.test->runner->tearDown(gTestRunnerState.test->data);
         gTestRunnerState.tearDown = FALSE;
 
-        TestRunner_CheckMemory();
+        TestRunner_CheckLeaks();
 
         if (gTestRunnerState.test->runner == &gAssumptionsRunner)
         {
@@ -1195,4 +1216,64 @@ void SetupRiggedRng(u32 sourceLine, enum RandomTag randomTag, u32 value)
     }
     if (i == RIGGED_RNG_COUNT)
         Test_ExitWithResult(TEST_RESULT_FAIL, __LINE__, "%s:%d: Too many rigged RNGs to set up", gTestRunnerState.test->filename, sourceLine);
+}
+
+void TestRunner_Battle_RecordAbilityPopUp(enum BattlerId battlerId, enum Ability ability)
+{
+    if (gTestRunnerState.test->runner->battleAbilityPopUp)
+        gTestRunnerState.test->runner->battleAbilityPopUp(battlerId, ability);
+}
+
+void TestRunner_Battle_RecordItemPopUp(enum BattlerId battlerId, enum Item item)
+{
+    if (gTestRunnerState.test->runner->battleItemPopUp)
+        gTestRunnerState.test->runner->battleItemPopUp(battlerId, item);
+}
+
+void TestRunner_Battle_RecordAnimation(u32 animType, u32 animId)
+{
+    if (gTestRunnerState.test->runner->battleAnimation)
+        gTestRunnerState.test->runner->battleAnimation(animType, animId);
+}
+
+void TestRunner_Battle_RecordHP(enum BattlerId battlerId, u32 oldHP, u32 newHP)
+{
+    if (gTestRunnerState.test->runner->battleHP)
+        gTestRunnerState.test->runner->battleHP(battlerId, oldHP, newHP);
+}
+
+void TestRunner_Battle_RecordSubHit(enum BattlerId battlerId, u32 damage, bool32 broke)
+{
+    if (gTestRunnerState.test->runner->battleSubHit)
+        gTestRunnerState.test->runner->battleSubHit(battlerId, damage, broke);
+}
+
+void TestRunner_Battle_RecordExp(enum BattlerId battlerId, u32 oldExp, u32 newExp)
+{
+    if (gTestRunnerState.test->runner->battleExp)
+        gTestRunnerState.test->runner->battleExp(battlerId, oldExp, newExp);
+}
+
+void TestRunner_Battle_RecordMessage(const u8 *message)
+{
+    if (gTestRunnerState.test->runner->battleMessage)
+        gTestRunnerState.test->runner->battleMessage(message);
+}
+
+void TestRunner_Battle_RecordStatus1(enum BattlerId battlerId, u32 status1)
+{
+    if (gTestRunnerState.test->runner->battleStatus1)
+        gTestRunnerState.test->runner->battleStatus1(battlerId, status1);
+}
+
+void TestRunner_Battle_RecordCatchChance(u32 catchChance)
+{
+    if (gTestRunnerState.test->runner->battleCatchChance)
+        gTestRunnerState.test->runner->battleCatchChance(catchChance);
+}
+
+void TestRunner_Battle_RecordEffectivenessSound(enum BattlerId battlerId, u32 soundId)
+{
+    if (gTestRunnerState.test->runner->battleEffectivenessSound)
+        gTestRunnerState.test->runner->battleEffectivenessSound(battlerId, soundId);
 }

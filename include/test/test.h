@@ -4,6 +4,7 @@
 #include "test_result.h"
 #include "test_runner.h"
 #include "random.h"
+#include "string_util.h"
 
 #define MAX_PROCESSES 32 // See also tools/mgba-rom-test-hydra/main.c
 #define RIGGED_RNG_COUNT 8
@@ -16,9 +17,21 @@ struct TestRunner
     void (*tearDown)(void *);
     bool32 (*checkProgress)(void *);
     bool32 (*handleExitWithResult)(void *, enum TestResult);
+
     u32 (*randomUniform)(enum RandomTag tag, u32 lo, u32 hi, bool32 (*reject)(u32), void *caller);
     u32 (*randomWeightedArray)(enum RandomTag tag, u32 sum, u32 n, const u16 *weights, void *caller);
     const void* (*randomElementArray)(enum RandomTag tag, const void *array, size_t size, size_t count, void *caller);
+
+    void (*battleAbilityPopUp)(enum BattlerId battlerId, enum Ability ability);
+    void (*battleItemPopUp)(enum BattlerId battlerId, enum Item item);
+    void (*battleAnimation)(u32 animType, u32 animId);
+    void (*battleHP)(enum BattlerId battlerId, u32 oldHP, u32 newHP);
+    void (*battleSubHit)(enum BattlerId, u32 damage, bool32 broke);
+    void (*battleExp)(enum BattlerId, u32 oldExp, u32 newExp);
+    void (*battleMessage)(const u8 *message);
+    void (*battleStatus1)(enum BattlerId battlerId, u32 status1);
+    void (*battleCatchChance)(u32 catchChance);
+    void (*battleEffectivenessSound)(enum BattlerId battlerId, u32 soundId);
 };
 
 struct Test
@@ -102,6 +115,10 @@ extern struct TestRunnerState gTestRunnerState;
 extern struct PersistentTestRunnerState gPersistentTestRunnerState;
 
 void CB2_TestRunner(void);
+
+enum TestResult TestRunner_CheckMemoryLeak(void);
+enum TestResult TestRunner_CheckTaskLeak(void);
+void TestRunner_CheckLeaks(void);
 
 void Test_ExpectedResult(enum TestResult);
 void Test_ExpectLeaks(bool32);

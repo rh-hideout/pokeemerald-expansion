@@ -1116,10 +1116,7 @@ static void Cmd_effectivenesssound(void)
     if (gBattleControllerExecFlags)
         return;
 
-    #if TESTING
-    if (gTestRunnerEnabled)
-        TestRunner_Battle_RecordEffectivenessSound(gBattlerTarget, SE_EFFECTIVE);
-    #endif
+    TestRunner_Battle_RecordEffectivenessSound(gBattlerTarget, SE_EFFECTIVE);
 
     // This was technically incorrect for everything that wasn't damage. It might not create any visible bugs though?
     BtlController_EmitPlaySE(gBattlerTarget, B_COMM_TO_CONTROLLER, SE_EFFECTIVE);
@@ -2758,7 +2755,6 @@ static void Cmd_switchindataupdate(void)
     gBattleMons[battler].types[2] = TYPE_MYSTERY;
     gBattleMons[battler].ability = GetAbilityBySpecies(gBattleMons[battler].species, gBattleMons[battler].abilityNum);
     #if TESTING
-    if (gTestRunnerEnabled)
     {
         enum BattleTrainer trainer = GetBattlerTrainer(battler);
         enum PartySlot partyIndex = gBattlerPartyIndexes[battler];
@@ -5015,12 +5011,9 @@ static void Cmd_healpartystatus(void)
             {
                 ability = GetAbilityBySpecies(species, abilityNum);
                 #if TESTING
-                if (gTestRunnerEnabled)
-                {
-                    enum BattleTrainer trainer = GetBattlerTrainer(gBattlerAttacker);
-                    if (TestRunner_Battle_GetForcedAbility(trainer, i))
-                        ability = TestRunner_Battle_GetForcedAbility(trainer, i);
-                }
+                enum BattleTrainer trainer = GetBattlerTrainer(gBattlerAttacker);
+                if (TestRunner_Battle_GetForcedAbility(trainer, i))
+                    ability = TestRunner_Battle_GetForcedAbility(trainer, i);
                 #endif
             }
 
@@ -5816,7 +5809,7 @@ static void SetBallThrowShakes(void)
     gBallToDisplay = gLastThrownBall = gLastUsedItem;
 
     u32 odds = ComputeCaptureOdds(gBattlerTarget, gBattlerAttacker);
-    if (gTestRunnerEnabled)
+    if (TESTING)
         TestRunner_Battle_RecordCatchChance(odds);
 
     enum PokeBall ballId = ItemIdToBallId(gLastUsedItem);

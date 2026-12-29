@@ -9731,13 +9731,10 @@ void CopyMonAbilityAndTypesToBattleMon(enum BattlerId battler, struct Pokemon *m
 {
     gBattleMons[battler].ability = GetMonAbility(mon);
     #if TESTING
-    if (gTestRunnerEnabled)
-    {
-        enum BattleTrainer trainer = GetBattlerTrainer(battler);
-        enum PartySlot partyIndex = gBattlerPartyIndexes[battler];
-        if (TestRunner_Battle_GetForcedAbility(trainer, partyIndex))
-            gBattleMons[battler].ability = TestRunner_Battle_GetForcedAbility(trainer, partyIndex);
-    }
+    enum BattleTrainer trainer = GetBattlerTrainer(battler);
+    enum PartySlot partyIndex = gBattlerPartyIndexes[battler];
+    if (TestRunner_Battle_GetForcedAbility(trainer, partyIndex))
+        gBattleMons[battler].ability = TestRunner_Battle_GetForcedAbility(trainer, partyIndex);
     #endif
     gBattleMons[battler].types[0] = GetSpeciesType(gBattleMons[battler].species, 0);
     gBattleMons[battler].types[1] = GetSpeciesType(gBattleMons[battler].species, 1);

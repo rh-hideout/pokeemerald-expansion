@@ -171,7 +171,7 @@ void RecordedBattle_ClearBattlerAction(enum BattlerId battler, u8 bytesToClear)
 
 u8 RecordedBattle_GetBattlerAction(u32 actionType, enum BattlerId battler)
 {
-    if (gTestRunnerEnabled)
+    if (TESTING)
         TestRunner_Battle_CheckBattleRecordActionType(battler, sBattlerRecordSizes[battler], actionType);
 
     // Trying to read past array or invalid action byte, battle is over.
