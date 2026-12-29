@@ -6498,7 +6498,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         {
             .moveEffect = MOVE_EFFECT_RAPID_SPIN,
             .self = TRUE,
-    #if B_SPEED_BUFFING_RAPID_SPIN == GEN_8
+    #if B_SHEER_FORCE_RAPID_SPIN <= GEN_8
             .timing = TIMING_EFFECT_FIRST_BLOCK,
     #else
             .timing = TIMING_EFFECT_SECOND_BLOCK,

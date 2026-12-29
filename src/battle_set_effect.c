@@ -4637,11 +4637,8 @@ static bool32 ShouldTryToApplyEffect(struct BattleCalcValues *cv, struct SetEffe
      && !(GetConfig(B_COMMANDER) == GEN_9 && se->moveEffect == MOVE_EFFECT_ORDER_UP && gBattleStruct->battlerState[cv->battlerAtk].commanderSpecies != SPECIES_NONE))
         return FALSE;
 
-    if (!se->additionalEffect->self)
-    {
-        if (!IsBattlerAlive(se->effectBattler) && !IgnoreTargetingForMoveEffect(se->moveEffect))
-            return FALSE;
-    }
+    if (!IsBattlerAlive(se->effectBattler) && !IgnoreTargetingForMoveEffect(se->moveEffect))
+        return FALSE;
 
     // Skip Substitute checks before damage is dealt
     if (se->additionalEffect->timing == TIMING_EFFECT_BEFORE_ATTACK)
@@ -4711,7 +4708,7 @@ static inline bool32 IgnoreTargetingForMoveEffect(enum MoveEffect moveEffect) //
     case MOVE_EFFECT_KNOCK_OFF:
     case MOVE_EFFECT_REMOVE_TERRAIN:
     case MOVE_EFFECT_STEAL_ITEM:
-    // case MOVE_EFFECT_RAPID_SPIN:
+    case MOVE_EFFECT_RAPID_SPIN:
         return TRUE;
     default:
         return FALSE;
@@ -4722,7 +4719,6 @@ static bool32 DoesMoveEffectBypassSubstitute(enum MoveEffect moveEffect)
 {
     switch (moveEffect)
     {
-    // case MOVE_EFFECT_RAPID_SPIN:
     case MOVE_EFFECT_KNOCK_OFF:
     case MOVE_EFFECT_BUG_BITE:
     case MOVE_EFFECT_STEAL_ITEM:
