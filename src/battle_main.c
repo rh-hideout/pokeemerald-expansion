@@ -18,6 +18,7 @@
 #include "battle_tower.h"
 #include "battle_z_move.h"
 #include "battle_gimmick.h"
+#include "battle_starting_statuses.h"
 #include "berry.h"
 #include "bg.h"
 #include "data.h"
@@ -3415,23 +3416,6 @@ static void DoBattleIntro(void)
     }
 }
 
-#define UNPACK_STARTING_STATUS_TO_BATTLE(_enum, _fieldName, ...) gStartingStatuses._fieldName = (statusesOpponentA._fieldName || statusesOpponentB._fieldName || gStartingStatuses._fieldName);
-
-void InitializeStartingStatus()
-{
-    struct StartingStatuses statusesOpponentA = {0};
-    struct StartingStatuses statusesOpponentB = {0};
-
-    // Try to set a status to start the battle with
-    if (IsTrainerBattle() && !IsSpecialTrainer(TRAINER_BATTLE_PARAM.opponentA))
-    {
-        statusesOpponentA = GetTrainerStartingStatusFromId(TRAINER_BATTLE_PARAM.opponentA);
-        if (TRAINER_BATTLE_PARAM.opponentB != TRAINER_NONE && TRAINER_BATTLE_PARAM.opponentB != 0xFFFF)
-            statusesOpponentB = GetTrainerStartingStatusFromId(TRAINER_BATTLE_PARAM.opponentB);
-    }
-    STARTING_STATUS_DEFINITIONS(UNPACK_STARTING_STATUS_TO_BATTLE);
-}
-
 static void TryDoEventsBeforeFirstTurn(void)
 {
     s32 i;
@@ -5866,4 +5850,10 @@ void BattleDebug_LostBattle(void)
 {
     gBattleOutcome |= B_OUTCOME_LOST;
     gBattleMainFunc = sEndTurnFuncsTable[gBattleOutcome & 0x7F];
+}
+
+bool32 IsOpponentBPresent(void)
+{
+    return TRAINER_BATTLE_PARAM.opponentB != TRAINER_NONE
+        && TRAINER_BATTLE_PARAM.opponentB != 0xFFFF;
 }

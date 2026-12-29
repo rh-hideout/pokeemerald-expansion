@@ -2,12 +2,14 @@
 #include "main.h"
 #include "malloc.h"
 #include "battle.h"
+#include "battle_main.h"
 #include "battle_util.h"
 #include "battle_ai_util.h"
 #include "battle_ai_main.h"
 #include "battle_ai_switch.h"
 #include "battle_setup.h"
 #include "battle_controllers.h"
+#include "battle_starting_statuses.h"
 #include "bxpy_ai.h"
 #include "field_weather.h"
 #include "random.h"
@@ -81,7 +83,7 @@ void BXPY_SetupAIFlags(void)
     gBattleStruct = AllocZeroed(sizeof(*gBattleStruct));
     memset(gAiThinkingStruct, 0, sizeof(struct AiThinkingStruct));
     gAiThinkingStruct->aiFlags[B_BATTLER_1] = GetAiFlags(TRAINER_BATTLE_PARAM.opponentA, B_BATTLER_1);
-    if (TRAINER_BATTLE_PARAM.opponentB != TRAINER_NONE && TRAINER_BATTLE_PARAM.opponentB != 0xFFFF)
+    if (IsOpponentBPresent())
         gAiThinkingStruct->aiFlags[B_BATTLER_3] = GetAiFlags(TRAINER_BATTLE_PARAM.opponentB, B_BATTLER_3);
     else
         gAiThinkingStruct->aiFlags[B_BATTLER_3] = gAiThinkingStruct->aiFlags[B_BATTLER_1];
