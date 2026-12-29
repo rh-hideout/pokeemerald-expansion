@@ -878,9 +878,9 @@ static bool32 SB_AppendCharInternal(struct StringBuilder *sb, u32 c)
     return TRUE;
 }
 
-bool32 SB_AppendInternal(struct StringBuilder *sb, const u8 *s)
+bool32 SB_AppendInternal(struct StringBuilder *sb, const u8 *s, s32 n)
 {
-    while (*s != EOS)
+    while (n-- && *s != EOS)
     {
         if (!SB_AppendCharInternal(sb, *s++))
         {
@@ -907,9 +907,9 @@ bool32 SB_AppendSepInternal(struct StringBuilder *sb, u32 index, u32 count, cons
     u32 remaining = count - index - 1;
 
     if (remaining >= 2)
-        return SB_AppendInternal(sb, rest);
+        return SB_AppendInternal(sb, rest, -1);
     else if (remaining >= 1)
-        return SB_AppendInternal(sb, last);
+        return SB_AppendInternal(sb, last, -1);
     else
         return TRUE;
 }
@@ -1196,18 +1196,18 @@ static bool32 SB_AppendfConversionSpecification(struct StringBuilder *sb, const 
         return SB_AppendChar(sb, va_arg(*va, int));
 
     case CHAR_S:
-        return SB_AppendInternal(sb, va_arg(*va, const u8 *));
+        return SB_AppendInternal(sb, va_arg(*va, const u8 *), -1);
 
     case CHAR_COLON:
         c = *((*fmt)++);
         switch (c)
         {
-        case CHAR_a: return SB_AppendInternal(sb, gAbilitiesInfo[va_arg(*va, int)].name);
-        case CHAR_i: return SB_AppendInternal(sb, GetItemName(va_arg(*va, int)));
-        case CHAR_m: return SB_AppendInternal(sb, GetMoveName(va_arg(*va, int)));
-        case CHAR_n: return SB_AppendInternal(sb, gNaturesInfo[va_arg(*va, int)].name);
-        case CHAR_s: return SB_AppendInternal(sb, GetSpeciesName(va_arg(*va, int)));
-        case CHAR_t: return SB_AppendInternal(sb, gTypesInfo[va_arg(*va, int)].name);
+        case CHAR_a: return SB_AppendArray(sb, gAbilitiesInfo[va_arg(*va, int)].name);
+        case CHAR_i: return SB_AppendInternal(sb, GetItemName(va_arg(*va, int)), -1);
+        case CHAR_m: return SB_AppendInternal(sb, GetMoveName(va_arg(*va, int)), -1);
+        case CHAR_n: return SB_AppendInternal(sb, gNaturesInfo[va_arg(*va, int)].name, -1);
+        case CHAR_s: return SB_AppendInternal(sb, GetSpeciesName(va_arg(*va, int)), POKEMON_NAME_LENGTH + 1);
+        case CHAR_t: return SB_AppendArray(sb, gTypesInfo[va_arg(*va, int)].name);
 
         // Potential extensions: balls, stats, status1s.
         default:
@@ -1274,5 +1274,17 @@ bool32 SB_Appendvf(struct StringBuilder *sb, const u8 *fmt, va_list va)
 overflow:
     if (SB_TryRaiseOverflowError(sb))
         errorf("buffer out of space to write '%S'", fmt);
+    return FALSE;
+}
+
+bool32 SB_SetEos(struct StringBuilder *sb, u8 *neweos) {
+    if (neweos >= sb->eos && neweos <= sb->maxeos)
+    {
+        sb->eos = neweos;
+        *sb->eos = EOS;
+        return TRUE;
+    }
+    if (SB_TryRaiseOverflowError(sb))
+        errorf("neweos outside of buffer");
     return FALSE;
 }
