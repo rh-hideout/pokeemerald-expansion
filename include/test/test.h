@@ -4,6 +4,7 @@
 #include "test_result.h"
 #include "test_runner.h"
 #include "random.h"
+#include "string_util.h"
 
 #define MAX_PROCESSES 32 // See also tools/mgba-rom-test-hydra/main.c
 #define RIGGED_RNG_COUNT 8
