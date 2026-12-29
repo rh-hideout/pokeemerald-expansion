@@ -27,9 +27,8 @@
 #include "constants/trainers.h"
 #include "constants/rgb.h"
 
-#define B_MUGSHOT_DECELERATION_TRIGGER  107     // Distance across screen for mugshot trainer sprite slides to begin decelerating
-#define B_MUGSHOT_OFFSET_LEFT           16      // Additional distance mugshot first trainer sprites slide when two trainers are on one side
-#define B_MUGSHOT_OFFSET_RIGHT          32      // Reduced distance mugshot second trainer sprites slide when two trainers are on one side
+#define B_MUGSHOT_DECEL_MIDPOINT    107 // Distance across screen for mugshot trainer sprite slides to begin decelerating
+#define B_MUGSHOT_OFFSET            24  // Offset distance from midpoint for mugshot trainer sprites slide when two trainers are on one side
 
 #define B_TRANS_DMA_FLAGS (1 | ((DMA_SRC_INC | DMA_DEST_FIXED | DMA_REPEAT | DMA_16BIT | DMA_START_HBLANK | DMA_ENABLE) << 16))
 
@@ -547,16 +546,15 @@ static const TransitionSpriteCallback sMugshotTrainerPicFuncs[] =
 
 enum MugshotSlideType
 {
-    MUGSHOT_SLIDE_SOLO,
-    MUGSHOT_SLIDE_DUO_LEFT,
-    MUGSHOT_SLIDE_DUO_RIGHT
+    MUGSHOT_SLIDE_DUO_RIGHT = -1,
+    MUGSHOT_SLIDE_SOLO = 0,
+    MUGSHOT_SLIDE_DUO_LEFT = 1,
 };
 
 // One element per slide direction.
 // Sign of acceleration is opposite speed, so slide decelerates.
 static const s16 sTrainerPicSlideSpeeds[2] = {12, -12};
 static const s16 sTrainerPicSlideAccels[2] = {-1,   1};
-static const s16 sTrainerPicSlideOffsets[3] = {0, B_MUGSHOT_OFFSET_LEFT, -B_MUGSHOT_OFFSET_RIGHT};
 
 static const TransitionStateFunc sSlice_Funcs[] =
 {
@@ -2614,11 +2612,19 @@ static bool8 MugshotTrainerPic_Slide(struct Sprite *sprite)
 {
     sprite->x += sprite->sSlideSpeed;
 
+    s16 decelTrigger = B_MUGSHOT_DECEL_MIDPOINT + (sprite->sSlideType * B_MUGSHOT_OFFSET);
+
     // Advance state when pic passes deceleration trigger, adjusted for two-trainer offsets
-    if (sprite->sSlideDir && sprite->x < (DISPLAY_WIDTH - (B_MUGSHOT_DECELERATION_TRIGGER + sTrainerPicSlideOffsets[sprite->sSlideType])))
-        sprite->sState++;
-    else if (!sprite->sSlideDir && sprite->x > (B_MUGSHOT_DECELERATION_TRIGGER + sTrainerPicSlideOffsets[sprite->sSlideType]))
-        sprite->sState++;
+    if (sprite->sSlideDir)
+    {
+        if (sprite->x < (DISPLAY_WIDTH - decelTrigger))
+            sprite->sState++;
+    }
+    else 
+    {
+        if (sprite->x > decelTrigger)
+            sprite->sState++;
+    }
     return FALSE;
 }
 
