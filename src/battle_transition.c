@@ -2514,8 +2514,8 @@ static void HBlankCB_Mugshots(void)
 
 static void Mugshots_InitTrainerPic(struct Sprite *sprite, enum TrainerPicID trainerPicId, bool32 isOpponent)
 {
-    const s16 yScale = GetTrainerFrontPicMugshotRotation(trainerPicId);
-    const s16 xScale = (isOpponent ? 1 : -1) * yScale; // Mirror the sprite if it's an opponent
+    const s16 xScale = isOpponent ? GetTrainerFrontPicMugshotRotation(trainerPicId) : -512;
+    const s16 yScale = isOpponent ? xScale : 512; // Mirror the sprite if it's an opponent
 
     sprite->callback = SpriteCB_MugshotTrainerPic;
     sprite->oam.affineMode = ST_OAM_AFFINE_DOUBLE;
@@ -2579,7 +2579,7 @@ static void Mugshots_CreateTrainerPics(struct Task *task)
         struct Coords16 mugshotCoordsPartner = GetTrainerFrontPicMugshotCoords(partnerPicId);
         task->tPartnerSpriteId = CreateTrainerSprite(partnerPicId,
                                                 DISPLAY_WIDTH - mugshotCoordsPartner.x + 128,
-                                                mugshotCoordsPartner.y + 106,
+                                                106, // for now not using mugshotCoordsPartner.y as not scaling partner sprites in Mugshots_InitTrainerPic
                                                 1, NULL);
         partnerSprite = &gSprites[task->tPartnerSpriteId];
         Mugshots_InitTrainerPic(partnerSprite, partnerPicId, FALSE);
