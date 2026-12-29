@@ -556,7 +556,7 @@ enum MugshotSlideType
 // Sign of acceleration is opposite speed, so slide decelerates.
 static const s16 sTrainerPicSlideSpeeds[2] = {12, -12};
 static const s16 sTrainerPicSlideAccels[2] = {-1,   1};
-static const s16 sTrainerPicSlideOffsets[3] = {0, B_MUGSHOT_OFFSET_LEFT, -B_MUGSHOT_OFFSET_RIGHT}; // 107 123 76 -- 76 107 123
+static const s16 sTrainerPicSlideOffsets[3] = {0, B_MUGSHOT_OFFSET_LEFT, -B_MUGSHOT_OFFSET_RIGHT};
 
 static const TransitionStateFunc sSlice_Funcs[] =
 {
@@ -2516,12 +2516,8 @@ static void HBlankCB_Mugshots(void)
 
 static void Mugshots_InitTrainerPic(struct Sprite *sprite, enum TrainerPicID trainerPicId, bool32 opponent)
 {
-    const s16 xScale = -512, yScale = 512;
-
-    if (opponent)
-    {
-        xScale = yScale = GetTrainerFrontPicMugshotRotation(trainerPicId);
-    }
+    const s16 xScale = opponent ? GetTrainerFrontPicMugshotRotation(trainerPicId) : -512;
+    const s16 yScale = opponent ? xScale : 512;
 
     sprite->callback = SpriteCB_MugshotTrainerPic;
     sprite->oam.affineMode = ST_OAM_AFFINE_DOUBLE;
