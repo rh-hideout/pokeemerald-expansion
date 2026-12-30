@@ -1650,8 +1650,8 @@ bool32 DoEndTurnEffects(void)
 {
     enum BattlerId battler = MAX_BATTLERS_COUNT;
 
-    if (gBattleOutcome != 0 && gBattleStruct->eventState.endTurn < ENDTURN_TRAINER_A_SLIDES) // Skip most stuff if battle's outcome is determined
-        gBattleStruct->eventState.endTurn = ENDTURN_TRAINER_A_SLIDES;
+    if (gBattleOutcome != 0 && gBattleStruct->eventState.endTurn < ENDTURN_ARENA_TURN_END) // Skip most stuff if battle's outcome is determined
+        gBattleStruct->eventState.endTurn = ENDTURN_ARENA_TURN_END;
 
     struct BattleCalcValues cv = {0};
     for (battler = 0; battler < gBattlersCount; battler++)
