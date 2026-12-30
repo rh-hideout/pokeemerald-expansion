@@ -1744,13 +1744,15 @@ void SetPlayerAvatarTurnOnVSSeeker(void)
     EndORASDowsing();
 
     u32 graphicsId = GetPlayerAvatarGraphicsIdByStateId(PLAYER_AVATAR_STATE_VSSEEKER);
-    ObjectEventSetGraphicsId(&gObjectEvents[gPlayerAvatar.objectEventId], graphicsId);
-
-    // FRLG player avatar would have unique graphicsId for VS Seeker
     u32 animNum = ANIM_FIELD_MOVE;
-    if (graphicsId != GetPlayerAvatarGraphicsIdByStateId(PLAYER_AVATAR_STATE_FIELD_MOVE))
+
+    // FRLG player avatar should use unique graphicsId for VS Seeker
+    if (graphicsId == OBJ_EVENT_GFX_DUMMY)
+        graphicsId = GetPlayerAvatarGraphicsIdByStateId(PLAYER_AVATAR_STATE_FIELD_MOVE);
+    else
         animNum = TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_BIKE) ? ANIM_VS_SEEKER_BIKE : ANIM_VS_SEEKER;
 
+    ObjectEventSetGraphicsId(&gObjectEvents[gPlayerAvatar.objectEventId], graphicsId);
     StartSpriteAnim(&gSprites[gPlayerAvatar.spriteId], animNum);
 }
 
