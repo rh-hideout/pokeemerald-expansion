@@ -4,8 +4,10 @@
 SINGLE_BATTLE_TEST("Synchronize will mirror back non volatile status back at opposing mon")
 {
     u32 config;
+
     PARAMETRIZE { config = GEN_4; }
     PARAMETRIZE { config = GEN_5; }
+
     GIVEN {
         ASSUME(GetMoveEffect(MOVE_TOXIC) == EFFECT_NON_VOLATILE_STATUS);
         ASSUME(GetMoveNonVolatileStatus(MOVE_TOXIC) == MOVE_EFFECT_TOXIC);
@@ -240,7 +242,7 @@ DOUBLE_BATTLE_TEST("Synchronize activation won't spill over to next status on th
     GIVEN {
         ASSUME(MoveMakesContact(MOVE_MORTAL_SPIN));
         ASSUME(MoveHasAdditionalEffect(MOVE_MORTAL_SPIN, MOVE_EFFECT_POISON));
-        ASSUME(GetSpeciesType(SPECIES_METAGROSS, 0) == TYPE_STEEL || GetSpeciesType(SPECIES_METAGROSS, 1) == TYPE_STEEL);
+        ASSUME(IsSpeciesOfType(SPECIES_METAGROSS, TYPE_STEEL));
         ASSUME(GetMoveEffect(MOVE_SKILL_SWAP) == EFFECT_SKILL_SWAP);
         ASSUME(GetMoveEffect(MOVE_SOAK) == EFFECT_OVERWRITE_TYPE);
         PLAYER(SPECIES_METAGROSS) { Item(ITEM_LUM_BERRY); }
@@ -267,5 +269,46 @@ DOUBLE_BATTLE_TEST("Synchronize activation won't spill over to next status on th
         EXPECT_EQ(playerLeft->status1, STATUS1_NONE);
         EXPECT_EQ(playerLeft->ability, ABILITY_SYNCHRONIZE);
         EXPECT_EQ(opponentRight->status1, STATUS1_PARALYSIS);
+    }
+}
+
+DOUBLE_BATTLE_TEST("Synchronize reflects status back to the user of Baneful Bunker or Burning Bulwark after a spread move")
+{
+    enum Move move;
+    u32 status1, statusAnim;
+
+    PARAMETRIZE { move = MOVE_BANEFUL_BUNKER;  status1 = STATUS1_POISON; statusAnim = B_ANIM_STATUS_PSN; }
+    PARAMETRIZE { move = MOVE_BURNING_BULWARK; status1 = STATUS1_BURN;   statusAnim = B_ANIM_STATUS_BRN; }
+
+    GIVEN {
+        ASSUME(MoveMakesContact(MOVE_BREAKING_SWIPE));
+        ASSUME(GetMoveTarget(MOVE_BREAKING_SWIPE) == TARGET_BOTH);
+        ASSUME(GetMoveEffect(move) == EFFECT_PROTECT);
+        PLAYER(SPECIES_ABRA) { Ability(ABILITY_SYNCHRONIZE); }
+        PLAYER(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_WOBBUFFET);
+    } WHEN {
+        TURN {
+            MOVE(opponentRight, move);
+            MOVE(playerLeft, MOVE_BREAKING_SWIPE);
+        }
+    } SCENE {
+        ANIMATION(ANIM_TYPE_MOVE, move, opponentRight);
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_BREAKING_SWIPE, playerLeft);
+        HP_BAR(opponentLeft);
+        ANIMATION(ANIM_TYPE_STATUS, statusAnim, playerLeft);
+        STATUS_ICON(playerLeft, status1);
+        ABILITY_POPUP(playerLeft, ABILITY_SYNCHRONIZE);
+        NONE_OF {
+            ANIMATION(ANIM_TYPE_STATUS, statusAnim, opponentLeft);
+            STATUS_ICON(opponentLeft, status1);
+        }
+        ANIMATION(ANIM_TYPE_STATUS, statusAnim, opponentRight);
+        STATUS_ICON(opponentRight, status1);
+    } THEN {
+        EXPECT_EQ(playerLeft->status1, status1);
+        EXPECT_EQ(opponentLeft->status1, STATUS1_NONE);
+        EXPECT_EQ(opponentRight->status1, status1);
     }
 }
