@@ -361,7 +361,19 @@ Debug_EventScript_Mining_Minigame::
 	end
 
 Debug_EventScript_Steven_Multi::
-	call MossdeepCity_SpaceCenter_2F_EventScript_ChoosePartyForMultiBattle
+	special SavePlayerParty
+	fadescreen FADE_TO_BLACK
+	choosepartyforbattle 3
+	goto_if_ne VAR_RESULT, 0, Debug_EventScript_Steven_Multi_DoStevenMultiBattle
+	special LoadPlayerParty
+	goto Debug_EventScript_Steven_Multi_End
+Debug_EventScript_Steven_Multi_DoStevenMultiBattle::
+	multi_2_vs_2 TRAINER_MAXIE_MOSSDEEP, MossdeepCity_SpaceCenter_2F_Text_JustWantToExpandLand, TRAINER_TABITHA_MOSSDEEP, MossdeepCity_SpaceCenter_Text_TabithaDefeat, PARTNER_STEVEN
+	switch VAR_RESULT
+	case 1, Debug_EventScript_Steven_Multi_End
+	fadescreen FADE_TO_BLACK
+	special SetCB2WhiteOut
+Debug_EventScript_Steven_Multi_End::
 	release
 	end
 
