@@ -299,7 +299,7 @@ BattleScript_MoveSwitchOpenPartyScreenRet:
 	return
 
 BattleScript_MoveSwitchOpenPartyScreenReturnWithNoAnim:
-	returntoball BS_ATTACKER, FALSE
+	returntoball BS_ATTACKER, NO_FORM_CHANGE, PLAY_ANIM
 	switchoutabilities BS_ATTACKER
 	openpartyscreen BS_ATTACKER, BattleScript_MoveSwitchEnd
 	waitstate
@@ -752,7 +752,7 @@ BattleScript_EffectHealingWishGen4:
 	openpartyscreen BS_ATTACKER, BattleScript_MoveEnd
 	waitstate
 	switchhandleorder BS_ATTACKER, 2
-	returnatktoball
+	returntoball BS_ATTACKER, NO_FORM_CHANGE, PLAY_ANIM
 	getswitchedmondata BS_ATTACKER
 	switchindataupdate BS_ATTACKER
 	hpthresholds BS_ATTACKER
@@ -1235,7 +1235,7 @@ BattleScript_MoveEffectAttract::
 	return
 
 BattleScript_BatonPass::
-	returntoball BS_ATTACKER, FALSE
+	returntoball BS_ATTACKER, NO_FORM_CHANGE, SKIP_ANIM
 	switchoutabilities BS_ATTACKER
 	openpartyscreen BS_ATTACKER, BattleScript_ButItFailed
 	waitstate
@@ -1484,7 +1484,7 @@ BattleScript_FaintedMonTryChoose:
 	printstring STRINGID_RETURNMON
 	switchoutabilities BS_ATTACKER
 	waitstate
-	returnatktoball
+	returntoball BS_ATTACKER, NO_FORM_CHANGE, PLAY_ANIM
 	waitstate
 	drawpartystatussummary BS_ATTACKER
 	getswitchedmondata BS_ATTACKER
@@ -1591,7 +1591,7 @@ BattleScript_RivalBattleLost::
 	jumpifhasnohp BS_ATTACKER, BattleScript_RivalBattleLostSkipMonRecall
 	printstring STRINGID_TRAINER1MON1COMEBACK
 	waitmessage B_WAIT_TIME_LONG
-	returnatktoball
+	returntoball BS_ATTACKER, NO_FORM_CHANGE, PLAY_ANIM
 	waitstate
 BattleScript_RivalBattleLostSkipMonRecall::
 	trainerslidein BS_ATTACKER
@@ -1637,9 +1637,9 @@ BattleScript_CheckDomeDrew::
 	jumpifbyte CMP_EQUAL, gBattleOutcome, B_OUTCOME_DREW, BattleScript_LocalBattleLostEnd_
 BattleScript_LocalBattleLostPrintTrainersWinText::
 	jumpifnotbattletype BATTLE_TYPE_TRAINER, BattleScript_LocalBattleLostPrintWhiteOut
-	returnopponentmon1toball
+	returntoball BS_OPPONENT1, NO_FORM_CHANGE, PLAY_ANIM
 	waitstate
-	returnopponentmon2toball
+	returntoball BS_OPPONENT2, NO_FORM_CHANGE, PLAY_ANIM
 	waitstate
 	trainerslidein BS_OPPONENT1
 	waitstate
@@ -1656,9 +1656,9 @@ BattleScript_LocalBattleLostEnd_::
 	end
 
 BattleScript_FrontierLinkBattleLost::
-	returnopponentmon1toball
+	returntoball BS_OPPONENT1, NO_FORM_CHANGE, PLAY_ANIM
 	waitstate
-	returnopponentmon2toball
+	returntoball BS_OPPONENT2, NO_FORM_CHANGE, PLAY_ANIM
 	waitstate
 	trainerslidein BS_OPPONENT1
 	waitstate
@@ -1773,7 +1773,7 @@ BattleScript_ActionSwitch::
 BattleScript_DoSwitchOut::
 	undodynamax BS_ATTACKER
 	waitstate
-	returnatktoball
+	returntoball BS_ATTACKER, NO_FORM_CHANGE, PLAY_ANIM
 	waitstate
 	switchoutabilities BS_ATTACKER
 	drawpartystatussummary BS_ATTACKER
@@ -2110,7 +2110,7 @@ BattleScript_RoarSuccessRet:
 	attackanimation
 	waitanimation
 BattleScript_RoarSuccessRet_Ret:
-	returntoball BS_TARGET, FALSE
+	returntoball BS_TARGET, NO_FORM_CHANGE, SKIP_ANIM
 	waitstate
 	switchoutabilities BS_TARGET
 	return
@@ -3247,7 +3247,7 @@ BattleScript_EmergencyExit::
 	return
 
 BattleScript_SwitchOutEffects::
-	returntoball BS_SCRIPTING, FALSE
+	returntoball BS_SCRIPTING, NO_FORM_CHANGE, SKIP_ANIM
 	switchoutabilities BS_SCRIPTING
 	return
 
@@ -4636,7 +4636,7 @@ BattleScript_EjectItemActivates::
 	removeitem BS_SCRIPTING
 	undodynamax BS_SCRIPTING
 	makeinvisible BS_SCRIPTING
-	returntoball BS_SCRIPTING, FALSE
+	returntoball BS_SCRIPTING, NO_FORM_CHANGE, PLAY_ANIM
 	switchoutabilities BS_SCRIPTING
 	return
 
@@ -4764,9 +4764,9 @@ BattleScript_DynamaxBegins_GigantamaxString_01:
 	printstring STRINGID_TIMETOGIGANTAMAX
 	waitmessage B_WAIT_TIME_MED
 BattleScript_DynamaxBegins_SwitchIn:
-	returnatktoball
+	returntoball BS_SCRIPTING, CHANGING_FORM, PLAY_ANIM
 	pause B_WAIT_TIME_SHORT
-	returntoball BS_SCRIPTING, TRUE
+	returntoball BS_SCRIPTING, CHANGING_FORM, SKIP_ANIM
 	switchinanim BS_SCRIPTING, TRUE, TRUE
 	updatedynamax
 	playanimation BS_SCRIPTING, B_ANIM_DYNAMAX_GROWTH

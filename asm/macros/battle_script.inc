@@ -398,10 +398,6 @@
 	moveend 2, \to
 	.endm
 
-	.macro returnatktoball
-	.byte B_SCR_OP_RETURNATKTOBALL
-	.endm
-
 	.macro getswitchedmondata battler:req
 	.byte B_SCR_OP_GETSWITCHEDMONDATA
 	.byte \battler
@@ -465,10 +461,19 @@
 	.byte B_SCR_OP_ENDLINKBATTLE
 	.endm
 
-	.macro returntoball battler:req, changingForm:req
+	@ \changingForm parameters
+	CHANGING_FORM = TRUE
+	NO_FORM_CHANGE = FALSE
+
+	@ \skipAnim parameters
+	SKIP_ANIM = TRUE
+	PLAY_ANIM = FALSE
+
+	.macro returntoball battler:req, changingForm:req skipAnim:req
 	.byte B_SCR_OP_RETURNTOBALL
 	.byte \battler
 	.byte \changingForm
+	.byte \skipAnim
 	.endm
 
 	.macro handlelearnnewmove learnedMoveInstr:req, nothingToLearnInstr:req, isFirstMove:req
@@ -1327,14 +1332,6 @@
 
 	.macro waitcry
 	callnative BS_WaitCry
-	.endm
-
-	.macro returnopponentmon1toball
-	callnative BS_ReturnOpponentMon1ToBall
-	.endm
-
-	.macro returnopponentmon2toball
-	callnative BS_ReturnOpponentMon2ToBall
 	.endm
 
 	.macro volumedown
