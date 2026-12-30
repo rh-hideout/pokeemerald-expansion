@@ -3293,7 +3293,7 @@ static void Cmd_returntoball(void)
     bool32 isBattlerFainted = gHitMarker & HITMARKER_FAINTED(battler);
     bool32 shouldReturnToBall = cmd->skipAnim ? TRUE : !isBattlerFainted;
 
-    if (shouldReturnToBall)
+    if (shouldReturnToBall && battler < gBattlersCount) // Can be called with battler = 3 in single battle
     {
         BtlController_EmitReturnMonToBall(battler, B_COMM_TO_CONTROLLER, cmd->skipAnim);
         MarkBattlerForControllerExec(battler);
