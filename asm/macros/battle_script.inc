@@ -461,6 +461,14 @@
 	.byte B_SCR_OP_ENDLINKBATTLE
 	.endm
 
+	@ \changingForm parameters
+	CHANGING_FORM = TRUE
+	NO_FORM_CHANGE = FALSE
+
+	@ \skipAnim parameters
+	SKIP_ANIM = TRUE
+	PLAY_ANIM = FALSE
+
 	.macro returntoball battler:req, changingForm:req skipAnim:req
 	.byte B_SCR_OP_RETURNTOBALL
 	.byte \battler

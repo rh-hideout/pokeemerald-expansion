@@ -265,7 +265,7 @@ BattleScript_ActionThrowPokeblock:
 BattleScript_ActionWallyThrow:
 	printstring STRINGID_RETURNMON
 	waitmessage B_WAIT_TIME_LONG
-	returntoball BS_ATTACKER, TRUE, FALSE
+	returntoball BS_ATTACKER, NO_FORM_CHANGE, PLAY_ANIM
 	waitstate
 	trainerslidein BS_PLAYER1
 	waitstate
