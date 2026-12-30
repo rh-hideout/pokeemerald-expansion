@@ -1334,11 +1334,6 @@
 	callnative BS_WaitCry
 	.endm
 
-	.macro returnopponentmontoball opponentBattler:req
-	callnative BS_ReturnOpponentMonToBall
-    .byte \opponentBattler
-	.endm
-
 	.macro volumedown
 	callnative BS_VolumeDown
 	.endm

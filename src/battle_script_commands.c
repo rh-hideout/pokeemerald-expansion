@@ -7999,20 +7999,6 @@ void BS_WaitCry(void)
     gBattlescriptCurrInstr = cmd->nextInstr;
 }
 
-void BS_ReturnOpponentMonToBall(void)
-{
-    NATIVE_ARGS(u8 opponentBattler);
-
-    enum BattlerId battler = GetBattlerForBattleScript(cmd->opponentBattler);
-
-    if (IsBattlerAlive(battler))
-    {
-        BtlController_EmitReturnMonToBall(battler, B_COMM_TO_CONTROLLER, FALSE);
-        MarkBattlerForControllerExec(battler);
-    }
-    gBattlescriptCurrInstr = cmd->nextInstr;
-}
-
 void BS_VolumeDown(void)
 {
     NATIVE_ARGS();
