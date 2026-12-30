@@ -31,6 +31,8 @@ bool32 IsOnFlingActivation(enum HoldEffect holdEffect)             { return gHol
 bool32 IsBoosterEnergyActivation(enum HoldEffect holdEffect)       { return gHoldEffectsInfo[holdEffect].boosterEnergy; }
 bool32 IsOrbsWhiteHerbActivation(enum HoldEffect holdEffect)       { return gHoldEffectsInfo[holdEffect].orbsWhiteHerbActivation; }
 bool32 IsJabocaRowapActivation(enum HoldEffect holdEffect)         { return gHoldEffectsInfo[holdEffect].jabocaRowap; }
+bool32 IsOnTrickRoomActivation(enum HoldEffect holdEffect)         { return gHoldEffectsInfo[holdEffect].onTrickRoom; }
+bool32 IsOnTerrainActivation(enum HoldEffect holdEffect)           { return gHoldEffectsInfo[holdEffect].onTerrain; }
 
 bool32 IsForceTriggerItemActivation(enum HoldEffect holdEffect)
 {

@@ -809,13 +809,7 @@ BattleScript_MoveEffectGastroAcid::
 BattleScript_TryRoomServiceLoop::
 	setbyte gBattlerOrderIndex, 0
 	sortbattlers
-BattleScript_RoomServiceLoop:
-	tryroomservice BattleScript_RoomServiceLoop_NextBattler
-	copyarraywithindex sBATTLER, gBattlersBySpeed, gBattlerOrderIndex, 1
-	removeitem BS_SCRIPTING
-BattleScript_RoomServiceLoop_NextBattler:
-	addbyte gBattlerOrderIndex, 1
-	jumpifbytenotequal gBattlerOrderIndex, gBattlersCount, BattleScript_RoomServiceLoop
+	tryroomservice
 	return
 
 BattleScript_TailwindMessageWait::

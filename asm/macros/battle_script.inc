@@ -1460,9 +1460,8 @@
 	callnative BS_ActivateItemEffects
 	.endm
 
-	.macro tryroomservice failInstr:req
+	.macro tryroomservice
 	callnative BS_TryRoomService
-	.4byte \failInstr
 	.endm
 
 	.macro tryterrainseed battler:req, failInstr:req
