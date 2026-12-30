@@ -646,7 +646,6 @@ BattleScript_MoveEffectBugBite::
 	consumeberry BS_ATTACKER, FALSE
 	setbyte sBERRY_OVERRIDE, 0
 	restoretarget
-	trysymbiosis BS_TARGET
 	return
 
 BattleScript_PartingShotEscape::

@@ -29,7 +29,7 @@ DOUBLE_BATTLE_TEST("Symbiosis transfers its item to an ally after it consumes an
     }
 }
 
-DOUBLE_BATTLE_TEST("Symbiosis triggers after partners berry eaten from bug bite")
+DOUBLE_BATTLE_TEST("Symbiosis doesn't trigger after partner's berry eaten from Bug Bite")
 {
     GIVEN {
         ASSUME(MoveHasAdditionalEffect(MOVE_BUG_BITE, MOVE_EFFECT_BUG_BITE));
@@ -46,14 +46,13 @@ DOUBLE_BATTLE_TEST("Symbiosis triggers after partners berry eaten from bug bite"
         HP_BAR(playerLeft);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponentLeft);
         // symbiosis triggers
-        ABILITY_POPUP(playerRight, ABILITY_SYMBIOSIS);
-        MESSAGE("Oranguru shared its Toxic Orb with Wobbuffet!");
-        // end of turn, wobb gets poisoned
-        MESSAGE("Wobbuffet was badly poisoned!");
-        STATUS_ICON(playerLeft, STATUS1_TOXIC_POISON);
+        NONE_OF {
+            ABILITY_POPUP(playerRight, ABILITY_SYMBIOSIS);
+            MESSAGE("Oranguru shared its Toxic Orb with Wobbuffet!");
+        }
     } THEN {
-        EXPECT_EQ(playerLeft->item, ITEM_TOXIC_ORB);
-        EXPECT_EQ(playerRight->item, ITEM_NONE);
+        EXPECT_EQ(playerLeft->item, ITEM_NONE);
+        EXPECT_EQ(playerRight->item, ITEM_TOXIC_ORB);
     }
 }
 
@@ -102,12 +101,12 @@ DOUBLE_BATTLE_TEST("Symbiosis triggers after partner flings its item")
         TURN { MOVE(playerLeft, MOVE_FLING, target: opponentLeft); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_FLING, playerLeft);
-        // symbiosis triggers
-        ABILITY_POPUP(playerRight, ABILITY_SYMBIOSIS);
-        MESSAGE("Oranguru shared its Toxic Orb with Wobbuffet!");
         // Probably not the right order for Gen7+ Symbiosis
         MESSAGE("The opposing Staravia was burned!");
         STATUS_ICON(opponentLeft, STATUS1_BURN);
+        // symbiosis triggers
+        ABILITY_POPUP(playerRight, ABILITY_SYMBIOSIS);
+        MESSAGE("Oranguru shared its Toxic Orb with Wobbuffet!");
         // end of turn, wobb gets poisoned
         MESSAGE("Wobbuffet was badly poisoned!");
         STATUS_ICON(playerLeft, STATUS1_TOXIC_POISON);

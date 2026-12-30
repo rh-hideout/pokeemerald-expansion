@@ -6976,21 +6976,14 @@ void BS_GetBattlerSide(void)
     gBattlescriptCurrInstr = cmd->nextInstr;
 }
 
-void BS_TrySymbiosis(void)
+void BS_TrySymbiosis(void) // Queues Symbiosis activation, doesn't actually activate it
 {
     NATIVE_ARGS(u8 battler);
     enum BattlerId battler = GetBattlerForBattleScript(cmd->battler);
-    //called by Bestow, Fling, and Bug Bite, which don't work with Cmd_removeitem.
-    enum BattlerId partner = GetPartnerBattler(battler);
-    if (TryTriggerSymbiosis(battler, partner))
-    {
-        BestowItem(partner, battler);
-        gLastUsedAbility = gBattleMons[partner].ability;
-        gBattleScripting.battler = gBattlerAbility = partner;
-        gEffectBattler = battler;
-        BattleScriptCall(BattleScript_SymbiosisActivates);
-        return;
-    }
+    //called by Bestow, which doesn't work with Cmd_removeitem.
+
+    if (TryTriggerSymbiosis(battler, GetPartnerBattler(battler)))
+        gBattleStruct->battlerState[battler].activateSymbiosis = TRUE;
 
     gBattlescriptCurrInstr = cmd->nextInstr;
 }

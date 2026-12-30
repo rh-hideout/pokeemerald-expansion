@@ -534,9 +534,10 @@ struct BattlerState
     u16 notOnField:1;
     u16 originalBattlerPartyId:4;
     u16 isFirstTurn:2; // Starts at 2 on switch in and counts down during end turn
-    u32 substituteBlocked:1;
+    u16 substituteBlocked:1;
     u16 toxicChainActivates:1;
-    u16 padding:6;
+    u16 activateSymbiosis:1;
+    u16 padding:5;
     // End of Word
 };
 
@@ -742,7 +743,8 @@ struct BattleStruct
     u32 overworldWeatherPresent:1;
     u32 setEffectOnAlly:1;
     u32 setChargeTurnAdditionalEffects:1;
-    u32 padding5:2;
+    u32 symbiosisActivationBlocked:1;
+    u32 padding5:1;
     enum BattlerId statusedBattler:4; // For Synchronize/Poison Puppeteer
     enum BattlerId statusInflicterBattler:4; // For Synchronize/Poison Puppeteer
     enum MoveEffect synchronizeStatus;

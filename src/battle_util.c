@@ -10389,27 +10389,33 @@ bool32 EmergencyExitCanBeTriggered(enum BattlerId battler, enum Ability ability)
 bool32 TryTriggerSymbiosis(enum BattlerId battler, u32 ally)
 {
     return GetBattlerAbility(ally) == ABILITY_SYMBIOSIS
+        && gBattleStruct->battlerState[battler].originalBattlerPartyId == PARTY_SIZE
+        && gSpecialStatuses[battler].queuedSwitch == NO_QUEUED_SWITCH
         && gBattleMons[battler].item == ITEM_NONE
         && gBattleMons[ally].item != ITEM_NONE
         && CanBattlerGetOrLoseItem(battler, ally, gBattleMons[ally].item)
         && CanBattlerGetOrLoseItem(ally, battler, gBattleMons[ally].item)
-        && IsBattlerAlive(battler)
-        && IsBattlerAlive(ally);
+        && IsBattlerPresent(battler)
+        && IsBattlerPresent(ally);
 }
 
 // itemId represents the item that was removed, not the item being given.
 bool32 TrySymbiosis(enum BattlerId battler, enum Item itemId, const u8 *nextInstr)
 {
-    if (GetItemHoldEffect(itemId) != HOLD_EFFECT_EJECT_BUTTON
-     && GetItemHoldEffect(itemId) != HOLD_EFFECT_EJECT_PACK
-     && (GetConfig(B_SYMBIOSIS_GEMS) < GEN_7 || !(gSpecialStatuses[battler].gemBoost))
-     && !gSpecialStatuses[battler].berryReduced //Fling and damage-reducing berries are handled separately.
-     && TryTriggerSymbiosis(battler, GetPartnerBattler(battler)))
+    enum BattlerId partner = GetPartnerBattler(battler);
+
+    if (TryTriggerSymbiosis(battler, partner))
     {
-        BestowItem(GetPartnerBattler(battler), battler);
-        gLastUsedAbility = gBattleMons[GetPartnerBattler(battler)].ability;
+        if (gBattleStruct->symbiosisActivationBlocked)
+        {
+            gBattleStruct->battlerState[battler].activateSymbiosis = TRUE;
+            return FALSE;
+        }
+
+        BestowItem(partner, battler);
+        gLastUsedAbility = gBattleMons[partner].ability;
         gEffectBattler = battler;
-        gBattleScripting.battler = gBattlerAbility = GetPartnerBattler(battler);
+        gBattleScripting.battler = gBattlerAbility = partner;
         if (nextInstr == NULL)
             BattleScriptPushCursor();
         else
