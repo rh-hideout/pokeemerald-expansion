@@ -10,7 +10,9 @@
 #include "battle_controllers.h"
 #include "bxpy_ai.h"
 #include "field_weather.h"
+#include "link.h"
 #include "random.h"
+#include "recorded_battle.h"
 #include "constants/battle_ai.h"
 
 static void BXPY_CalcAiBattlerDamage(enum BattlerId battlerAtk, enum BattlerId battlerDef);
@@ -38,42 +40,39 @@ void BXPY_SetupAIData()
 
 void BXPY_SetupBattlers()
 {
-    bool32 isLink = (HasAnyBattleFlags(BATTLE_TYPE_LINK));
+    bool32 isLink = HasAnyBattleFlags(BATTLE_TYPE_LINK);
     bool32 isDouble = IsDoubleBattle();
-    bool32 isMaster =  HasAnyBattleFlags(BATTLE_TYPE_IS_MASTER);
-    bool32 isRecorded = HasAnyBattleFlags(BATTLE_TYPE_RECORDED);
-    bool32 isRecordedMaster = HasAnyBattleFlags(BATTLE_TYPE_RECORDED_IS_MASTER);
+    bool32 isMaster = HasAnyBattleFlags(BATTLE_TYPE_IS_MASTER);
+    bool32 UNUSED isRecorded = HasAnyBattleFlags(BATTLE_TYPE_RECORDED);
+    bool32 UNUSED isRecordedMaster = HasAnyBattleFlags(BATTLE_TYPE_RECORDED_IS_MASTER);
     bool32 isRecordedLink = HasAnyBattleFlags(BATTLE_TYPE_RECORDED_LINK);
-    bool32 isMulti = HasAnyBattleFlags(BATTLE_TYPE_MULTI);
-    bool32 isInGamePartner = HasAnyBattleFlags(BATTLE_TYPE_INGAME_PARTNER);
+    bool32 UNUSED isMulti = HasAnyBattleFlags(BATTLE_TYPE_MULTI);
+    bool32 UNUSED isInGamePartner = HasAnyBattleFlags(BATTLE_TYPE_INGAME_PARTNER);
+    bool32 isTower = HasAnyBattleFlags(BATTLE_TYPE_BATTLE_TOWER);
+
+    u8 multiplayerId = isLink ? GetMultiplayerId() : gRecordedBattleMultiplayerId;
+    bool32 cableClubBattler2 = (!isTower && (isLink || isRecordedLink) && (multiplayerId == 2));
 
     if (!isDouble)
         gBattlersCount = 2;
     else
         gBattlersCount = MAX_BATTLERS_COUNT;
 
-    if (HasAnyBattleFlags(BATTLE_TYPE_BATTLE_TOWER)
-        || !isMulti
-        || (!isLink && !isRecorded)
-        || (isLink && !isDouble))
-    {
-        bool32 isPlayerPrimary;
-        if (isLink)
-            isPlayerPrimary = (isMaster || (isDouble && isMulti));
-        else if (!isRecorded)
-            isPlayerPrimary = TRUE;
-        else if (isDouble)
-            isPlayerPrimary = (isInGamePartner || isMulti || isMaster);
-        else
-            isPlayerPrimary = (!isRecordedLink || isRecordedMaster);
+    // Does the player view with battler 0/2 on player side
+    bool32 isPlayerPrimary = (isMaster || isTower || cableClubBattler2);
 
-        gBattlerPositions[B_BATTLER_0] = isPlayerPrimary ? B_POSITION_PLAYER_LEFT : B_POSITION_OPPONENT_LEFT;
-        gBattlerPositions[B_BATTLER_1] = isPlayerPrimary ? B_POSITION_OPPONENT_LEFT : B_POSITION_PLAYER_LEFT;
-        if (isDouble)
-        {
-            gBattlerPositions[B_BATTLER_2] = isPlayerPrimary ? B_POSITION_PLAYER_RIGHT : B_POSITION_OPPONENT_RIGHT;
-            gBattlerPositions[B_BATTLER_3] = isPlayerPrimary ? B_POSITION_OPPONENT_RIGHT : B_POSITION_PLAYER_RIGHT;
-        }
+    // Battler positions are consistent unless non-primary in a link battle
+    gBattlerPositions[B_BATTLER_0] = isPlayerPrimary ? B_POSITION_PLAYER_LEFT : B_POSITION_OPPONENT_LEFT;
+    gBattlerPositions[B_BATTLER_1] = isPlayerPrimary ? B_POSITION_OPPONENT_LEFT : B_POSITION_PLAYER_LEFT;
+    if (isDouble)
+    {
+        gBattlerPositions[B_BATTLER_2] = isPlayerPrimary ? B_POSITION_PLAYER_RIGHT : B_POSITION_OPPONENT_RIGHT;
+        gBattlerPositions[B_BATTLER_3] = isPlayerPrimary ? B_POSITION_OPPONENT_RIGHT : B_POSITION_PLAYER_RIGHT;
+    }
+    else
+    {
+        gBattlerPositions[B_BATTLER_2] = B_POSITION_ABSENT;
+        gBattlerPositions[B_BATTLER_3] = B_POSITION_ABSENT;
     }
 }
 
