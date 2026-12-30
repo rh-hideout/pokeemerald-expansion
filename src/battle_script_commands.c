@@ -7999,34 +7999,19 @@ void BS_WaitCry(void)
     gBattlescriptCurrInstr = cmd->nextInstr;
 }
 
-#define opponentFirstBattler 1
-#define opponentSecondBattler 3
-void BS_ReturnOpponentMon1ToBall(void)
+void BS_ReturnOpponentMonToBall(void)
 {
-    NATIVE_ARGS();
-    if (IsBattlerAlive(opponentFirstBattler))
-    {
-        BtlController_EmitReturnMonToBall(opponentFirstBattler, B_COMM_TO_CONTROLLER, FALSE);
-        MarkBattlerForControllerExec(opponentFirstBattler);
-    }
-    gBattlescriptCurrInstr = cmd->nextInstr;
-}
+    NATIVE_ARGS(u8 opponentBattler);
 
-void BS_ReturnOpponentMon2ToBall(void)
-{
-    NATIVE_ARGS();
-    if (gBattlersCount > opponentSecondBattler)
+    enum BattlerId battler = GetBattlerForBattleScript(cmd->opponentBattler);
+
+    if (IsBattlerAlive(battler))
     {
-        if (IsBattlerAlive(opponentSecondBattler))
-        {
-            BtlController_EmitReturnMonToBall(opponentSecondBattler, B_COMM_TO_CONTROLLER, FALSE);
-            MarkBattlerForControllerExec(opponentSecondBattler);
-        }
+        BtlController_EmitReturnMonToBall(battler, B_COMM_TO_CONTROLLER, FALSE);
+        MarkBattlerForControllerExec(battler);
     }
     gBattlescriptCurrInstr = cmd->nextInstr;
 }
-#undef opponentFirstBattler
-#undef opponentSecondBattler
 
 void BS_VolumeDown(void)
 {

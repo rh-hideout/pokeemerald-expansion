@@ -1637,9 +1637,9 @@ BattleScript_CheckDomeDrew::
 	jumpifbyte CMP_EQUAL, gBattleOutcome, B_OUTCOME_DREW, BattleScript_LocalBattleLostEnd_
 BattleScript_LocalBattleLostPrintTrainersWinText::
 	jumpifnotbattletype BATTLE_TYPE_TRAINER, BattleScript_LocalBattleLostPrintWhiteOut
-	returnopponentmon1toball
+	returnopponentmontoball BS_OPPONENT1
 	waitstate
-	returnopponentmon2toball
+	returnopponentmontoball BS_OPPONENT2
 	waitstate
 	trainerslidein BS_OPPONENT1
 	waitstate
@@ -1656,9 +1656,9 @@ BattleScript_LocalBattleLostEnd_::
 	end
 
 BattleScript_FrontierLinkBattleLost::
-	returnopponentmon1toball
+	returnopponentmontoball BS_OPPONENT1
 	waitstate
-	returnopponentmon2toball
+	returnopponentmontoball BS_OPPONENT2
 	waitstate
 	trainerslidein BS_OPPONENT1
 	waitstate
