@@ -4390,12 +4390,12 @@ BattleScript_MirrorHerbCopyStatChange::
 	waitmessage B_WAIT_TIME_LONG
 	destroyitempopup
 	removeitem BS_SCRIPTING
-	trybattlerstatchange BS_SCRIPTING, STAT_CHANGE_ITEM | STAT_CHANGE_MIRROR_HERB
+	trybattlerstatchange BS_SCRIPTING, STAT_CHANGE_ITEM | STAT_CHANGE_COPYING_STATS
 	return
 
 BattleScript_OpportunistCopyStatChange::
 	call BattleScript_AbilityPopUp
-	trybattlerstatchange BS_SCRIPTING, STAT_CHANGE_OPPORTUNIST
+	trybattlerstatchange BS_SCRIPTING, STAT_CHANGE_COPYING_STATS
 	return
 
 BattleScript_TotemBoost::

@@ -419,10 +419,10 @@ static enum StatChangeResult IncreaseStat(struct BattleCalcValues *cv, struct St
                 if (CompareStat(battler, st->stat, MAX_STAT_STAGE, CMP_EQUAL, cv->abilities[battler]))
                     continue;
 
-                if (cv->abilities[battler] == ABILITY_OPPORTUNIST && !st->opportunistActivation)
+                if (cv->abilities[battler] == ABILITY_OPPORTUNIST && !st->copyingStats)
                     gProtectStructs[battler].activateOpportunist = TRUE;
 
-                if (cv->holdEffects[battler] == HOLD_EFFECT_MIRROR_HERB && !st->mirrorHerbActivation)
+                if (cv->holdEffects[battler] == HOLD_EFFECT_MIRROR_HERB && !st->copyingStats)
                     gProtectStructs[battler].eatMirrorHerb = TRUE;
 
                 if (gProtectStructs[battler].activateOpportunist || gProtectStructs[battler].eatMirrorHerb)
