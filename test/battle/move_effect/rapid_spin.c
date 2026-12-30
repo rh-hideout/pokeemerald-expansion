@@ -120,7 +120,6 @@ SINGLE_BATTLE_TEST("Rapid Spin blows away Wrap and hazards but doesn't raise Spe
 }
 #endif
 
-#if B_SHEER_FORCE_RAPID_SPIN <= GEN_8
 SINGLE_BATTLE_TEST("Sheer Force boosted Rapid Spin doesn't trigger Eject Button or Emergency Exit (Gen9-)")
 {
     GIVEN {
@@ -146,7 +145,6 @@ SINGLE_BATTLE_TEST("Sheer Force boosted Rapid Spin doesn't trigger Eject Button 
         EXPECT_EQ(opponent->item, ITEM_EJECT_BUTTON);
     }
 }
-#endif
 
 SINGLE_BATTLE_TEST("Rapid Spin doesn't blow away Wrap, hazards or raise Speed when Sheer Force boosted (Gen 9+)")
 {
