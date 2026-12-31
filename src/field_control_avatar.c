@@ -122,6 +122,11 @@ void FieldGetPlayerInput(struct FieldInput *input, u16 newKeys, u16 heldKeys)
                 input->pressedBButton = TRUE;
             if (newKeys & R_BUTTON)
                 input->pressedRButton = TRUE;
+            if ((newKeys & L_BUTTON) && FlagGet(FLAG_SYS_B_DASH))
+            {
+                PlaySE(SE_SELECT);
+                FlagToggle(FLAG_UNUSED_0x4A8);
+            }
         }
 
         if (heldKeys & (DPAD_UP | DPAD_DOWN | DPAD_LEFT | DPAD_RIGHT))

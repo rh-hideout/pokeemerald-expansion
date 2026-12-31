@@ -15500,11 +15500,12 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Linking Cord"),
         .price = 8000,
+        .importance = 1,
         .description = COMPOUND_STRING(
             "A string exuding\n"
             "energy loved by\n"
             "certain Pokémon."),
-        .pocket = POCKET_ITEMS,
+        .pocket = POCKET_KEY_ITEMS,
         .sortType = ITEM_TYPE_EVOLUTION_ITEM,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_EvolutionStone,
