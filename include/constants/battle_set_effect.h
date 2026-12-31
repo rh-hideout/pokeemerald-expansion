@@ -159,6 +159,7 @@ enum __attribute__((packed)) MoveEffect
     MOVE_EFFECT_STEAL_ITEM,
     MOVE_EFFECT_FELL_STINGER,
     MOVE_EFFECT_HIT_ESCAPE,
+    MOVE_EFFECT_RAPID_SPIN,
 
     // Max move effects happen earlier in the execution chain.
     // For example stealth rock from G-Max Stonesurge is set up before abilities but from Stone Axe after.

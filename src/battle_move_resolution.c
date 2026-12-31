@@ -4993,15 +4993,6 @@ static enum MoveEndResult MoveEndFirstMoveBlock(struct BattleCalcValues *cv)
             result = MOVEEND_RESULT_RUN_SCRIPT;
         }
         break;
-    case EFFECT_RAPID_SPIN:
-        if (GetConfig(B_SPEED_BUFFING_RAPID_SPIN) == GEN_8
-         && IsAnyTargetTurnDamaged(cv->battlerAtk, INCLUDING_SUBSTITUTES)
-         && IsBattlerAlive(cv->battlerAtk))
-        {
-            BattleScriptCall(BattleScript_RapidSpinAway);
-            result = MOVEEND_RESULT_RUN_SCRIPT;
-        }
-        break;
     case EFFECT_SPIT_UP:
     case EFFECT_SWALLOW:
         if (!gBattleStruct->unableToUseMove)
@@ -5103,17 +5094,6 @@ static enum MoveEndResult MoveEndSecondMoveBlock(struct BattleCalcValues *cv)
                     if (gBattlescriptCurrInstr != moveEndScript)
                         return MOVEEND_RESULT_RUN_SCRIPT;
                 }
-            }
-            break;
-        case EFFECT_RAPID_SPIN:
-            if (GetConfig(B_SPEED_BUFFING_RAPID_SPIN) != GEN_8
-             && IsBattlerTurnDamaged(battlerDef, INCLUDING_SUBSTITUTES))
-            {
-                if (!IsBattlerAlive(cv->battlerAtk) && GetConfig(B_FAINT_MOVE_EFFECT_TIMING) < GEN_CHAMPIONS)
-                    break;
-
-                BattleScriptCall(BattleScript_RapidSpinAway);
-                return MOVEEND_RESULT_RUN_SCRIPT;
             }
             break;
         case EFFECT_DEFOG:

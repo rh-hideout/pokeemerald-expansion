@@ -6471,12 +6471,6 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .description = COMPOUND_STRING(
             "Spins to remove traps\n"
             "and raise [Speed]."),
-        .additionalEffects = ADDITIONAL_EFFECTS({
-            .moveEffect = MOVE_EFFECT_STAT_PLUS,
-            .speed = 1,
-            .self = TRUE,
-            .chance = 100,
-        }),
     #else
         .description = COMPOUND_STRING(
             "Spins the body at high\n"
@@ -6491,6 +6485,26 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .priority = 0,
         .category = DAMAGE_CATEGORY_PHYSICAL,
         .makesContact = TRUE,
+
+        .additionalEffects = ADDITIONAL_EFFECTS(
+    #if B_SPEED_BUFFING_RAPID_SPIN >= GEN_8
+        {
+            .moveEffect = MOVE_EFFECT_STAT_PLUS,
+            .speed = 1,
+            .self = TRUE,
+            .chance = 100,
+        },
+    #endif
+        {
+            .moveEffect = MOVE_EFFECT_RAPID_SPIN,
+            .self = TRUE,
+    #if B_SHEER_FORCE_RAPID_SPIN <= GEN_8
+            .timing = TIMING_EFFECT_FIRST_BLOCK,
+    #else
+            .timing = TIMING_EFFECT_SECOND_BLOCK,
+    #endif
+        }
+        ),
         .contestEffect = C_UPDATED_MOVE_EFFECTS >= GEN_6 ? CONTEST_EFFECT_BETTER_WHEN_AUDIENCE_EXCITED : CONTEST_EFFECT_AVOID_STARTLE_ONCE,
         .contestCategory = CONTEST_CATEGORY_COOL,
         .contestComboStarterId = 0,
@@ -21577,6 +21591,11 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .additionalEffects = ADDITIONAL_EFFECTS({
             .moveEffect = MOVE_EFFECT_POISON,
             .chance = 100,
+        },
+        {
+            .moveEffect = MOVE_EFFECT_RAPID_SPIN,
+            .self = TRUE,
+            .timing = TIMING_EFFECT_SECOND_BLOCK,
         }),
         .battleAnimScript = gBattleAnimMove_MortalSpin,
     },

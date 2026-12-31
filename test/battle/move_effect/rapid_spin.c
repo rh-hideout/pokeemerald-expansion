@@ -93,10 +93,10 @@ SINGLE_BATTLE_TEST("Rapid Spin blows away all hazards")
     }
 }
 
+#if B_SHEER_FORCE_RAPID_SPIN <= GEN_8
 SINGLE_BATTLE_TEST("Rapid Spin blows away Wrap and hazards but doesn't raise Speed when Sheer Force boosted (Gen 8)")
 {
     GIVEN {
-        WITH_CONFIG(B_SPEED_BUFFING_RAPID_SPIN, GEN_8);
         ASSUME(GetMoveEffect(MOVE_RAPID_SPIN) == EFFECT_RAPID_SPIN);
         ASSUME_MOVE_EFFECT_STAT_CHANGE(MOVE_RAPID_SPIN, self: TRUE, speed: 1);
         PLAYER(SPECIES_TAUROS) { Ability(ABILITY_SHEER_FORCE); }
@@ -118,12 +118,13 @@ SINGLE_BATTLE_TEST("Rapid Spin blows away Wrap and hazards but doesn't raise Spe
         }
     }
 }
+#endif
 
 SINGLE_BATTLE_TEST("Sheer Force boosted Rapid Spin doesn't trigger Eject Button or Emergency Exit (Gen9-)")
 {
     GIVEN {
-        WITH_CONFIG(B_SPEED_BUFFING_RAPID_SPIN, GEN_9);
         WITH_CONFIG(B_SHEER_FORCE_TIMING, GEN_9);
+        ASSUME(MoveIsAffectedBySheerForce(MOVE_RAPID_SPIN));
         ASSUME(GetMoveEffect(MOVE_RAPID_SPIN) == EFFECT_RAPID_SPIN);
         ASSUME_MOVE_EFFECT_STAT_CHANGE(MOVE_RAPID_SPIN, self: TRUE, speed: 1);
         ASSUME(GetItemHoldEffect(ITEM_EJECT_BUTTON) == HOLD_EFFECT_EJECT_BUTTON);
