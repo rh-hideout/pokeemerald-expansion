@@ -2978,11 +2978,11 @@ static void SetPartyMonFieldSelectionActions(struct Pokemon *mons, u8 slotId)
             if (!FieldMove_IsVisible(j))
                 continue;
 
-            if (CustomQoL_CanMonUseFieldMove(&mons[slotId], j))
+            if (CustomQoL_CanMonUseFieldMoveInSlot(&mons[slotId], j, i))
             {
                 AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions, j + MENU_FIELD_MOVES);
-                break;
             }
+
         }
     }
 

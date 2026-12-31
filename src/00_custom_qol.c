@@ -4,11 +4,14 @@
 #include "field_message_box.h"
 #include "field_move.h"
 #include "item.h"
+#include "menu.h"
 #include "party_menu.h"
 #include "pokemon.h"
 #include "script.h"
 #include "sound.h"
 #include "task.h"
+#include "text_window.h"
+#include "window.h"
 #include "constants/items.h"
 #include "constants/songs.h"
 #include "constants/field_move.h"
@@ -53,31 +56,66 @@ static const u8 sText_AutoRunOff[]  = _("Auto-Run: OFF");
 static const u8 sText_LevelCapOn[]  = _("Level Cap: ON");
 static const u8 sText_LevelCapOff[] = _("Level Cap: OFF");
 
+#define QOL_POPUP_DURATION_FRAMES 90 // 90 frames = 1.5 seconds at 60 FPS
+
+static const struct WindowTemplate sQoLPopupWindowTemplate =
+{
+    .bg = 0,
+    .tilemapLeft = 1,
+    .tilemapTop = 1,
+    .width = 13,
+    .height = 2,
+    .paletteNum = 15,
+    .baseBlock = 0x150,
+};
+
 static void Task_CloseCustomQoLMessage(u8 taskId)
 {
-    if (IsFieldMessageBoxHidden())
+    u8 windowId = gTasks[taskId].data[0];
+
+    if (--gTasks[taskId].data[1] <= 0)
     {
-        UnlockPlayerFieldControls();
+        ClearStdWindowAndFrameToTransparent(windowId, TRUE);
+        RemoveWindow(windowId);
         DestroyTask(taskId);
-    }
-    else if (JOY_NEW(A_BUTTON | B_BUTTON))
-    {
-        HideFieldMessageBox();
     }
 }
 
 static void ShowCustomQoLPopup(const u8 *text, u16 songId)
 {
-    LockPlayerFieldControls();
+    u8 taskId = FindTaskIdByFunc(Task_CloseCustomQoLMessage);
+    u8 windowId;
+
+    // If a pop-up is already open, close it cleanly before opening the new one
+    if (taskId != TASK_NONE)
+    {
+        windowId = gTasks[taskId].data[0];
+        ClearStdWindowAndFrameToTransparent(windowId, TRUE);
+        RemoveWindow(windowId);
+        DestroyTask(taskId);
+    }
+
     PlaySE(songId);
-    ShowFieldMessage(text);
-    CreateTask(Task_CloseCustomQoLMessage, 80);
+    windowId = AddWindow(&sQoLPopupWindowTemplate);
+    DrawStdWindowFrame(windowId, FALSE);
+    AddTextPrinterParameterized(windowId, FONT_NORMAL, text, 4, 1, TEXT_SKIP_DRAW, NULL);
+    CopyWindowToVram(windowId, COPYWIN_FULL);
+
+    taskId = CreateTask(Task_CloseCustomQoLMessage, 80);
+    gTasks[taskId].data[0] = windowId;
+    gTasks[taskId].data[1] = QOL_POPUP_DURATION_FRAMES;
 }
+
+static bool8 sLButtonHeld = FALSE;
+static bool8 sLRComboTriggered = FALSE;
 
 void CustomQoL_HandleOverworldInput(u16 newKeys, u16 heldKeys)
 {
-    if ((heldKeys & L_BUTTON) && (newKeys & SELECT_BUTTON))
+    // Trigger Level Cap when BOTH L and R are held and either was just pressed
+    if (((heldKeys & (L_BUTTON | R_BUTTON)) == (L_BUTTON | R_BUTTON))
+        && (newKeys & (L_BUTTON | R_BUTTON)))
     {
+        sLRComboTriggered = TRUE;
         FlagToggle(FLAG_CUSTOM_LEVEL_CAP);
         if (FlagGet(FLAG_CUSTOM_LEVEL_CAP))
             ShowCustomQoLPopup(sText_LevelCapOn, SE_PC_ON);
@@ -86,16 +124,27 @@ void CustomQoL_HandleOverworldInput(u16 newKeys, u16 heldKeys)
         return;
     }
 
-    if ((newKeys & L_BUTTON) && !(heldKeys & SELECT_BUTTON) && FlagGet(FLAG_SYS_B_DASH))
+    if (newKeys & L_BUTTON)
     {
-        FlagToggle(FLAG_CUSTOM_AUTO_RUN);
-        if (FlagGet(FLAG_CUSTOM_AUTO_RUN))
-            ShowCustomQoLPopup(sText_AutoRunOn, SE_SELECT);
-        else
-            ShowCustomQoLPopup(sText_AutoRunOff, SE_SELECT);
+        sLButtonHeld = TRUE;
+        sLRComboTriggered = FALSE;
+    }
+
+    // Trigger Auto-Run when L is released without having triggered L+R
+    if (sLButtonHeld && !(heldKeys & L_BUTTON))
+    {
+        sLButtonHeld = FALSE;
+        if (!sLRComboTriggered && FlagGet(FLAG_SYS_B_DASH))
+        {
+            FlagToggle(FLAG_CUSTOM_AUTO_RUN);
+            if (FlagGet(FLAG_CUSTOM_AUTO_RUN))
+                ShowCustomQoLPopup(sText_AutoRunOn, SE_SELECT);
+            else
+                ShowCustomQoLPopup(sText_AutoRunOff, SE_SELECT);
+        }
+        sLRComboTriggered = FALSE;
     }
 }
-
 
 bool32 CustomQoL_IsAutoRunning(u16 heldKeys)
 {
@@ -116,6 +165,18 @@ bool32 CustomQoL_CanMonUseFieldMove(struct Pokemon *mon, enum FieldMove fieldMov
     return fieldMove < ARRAY_COUNT(sFieldMoveHMItems)
     && CheckBagHasItem(sFieldMoveHMItems[fieldMove], 1)
     && CanLearnTeachableMove(species, move);
+}
+
+bool32 CustomQoL_CanMonUseFieldMoveInSlot(struct Pokemon *mon, enum FieldMove fieldMove, u8 moveSlot)
+{
+    if (moveSlot != 0)
+        return FALSE;
+
+    // Only show Fly and Flash in the Party Menu (all other HMs trigger automatically in the overworld)
+    if (fieldMove != FIELD_MOVE_FLY && fieldMove != FIELD_MOVE_FLASH)
+        return FALSE;
+
+    return CustomQoL_CanMonUseFieldMove(mon, fieldMove);
 }
 
 bool32 CustomQoL_IsLevelCapEnabled(void)
