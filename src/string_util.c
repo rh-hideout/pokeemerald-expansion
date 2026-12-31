@@ -1137,7 +1137,7 @@ static bool32 SB_AppendfConversionSpecification(struct StringBuilder *sb, const 
         }
     }
 
-    enum StringConvertMode mode = 0;
+    enum StringConvertMode mode;
     switch (justify)
     {
     case JUST_RIGHT: mode = STR_CONV_MODE_RIGHT_ALIGN; break;
@@ -1145,7 +1145,7 @@ static bool32 SB_AppendfConversionSpecification(struct StringBuilder *sb, const 
     case JUST_LEFT: mode = STR_CONV_MODE_LEFT_ALIGN; break;
     }
 
-    enum IntPrefix nonNegPrefix = 0;
+    enum IntPrefix nonNegPrefix;
     switch (sign)
     {
     case SIGN_MINUS: nonNegPrefix = INT_PREFIX_NONE; break;
