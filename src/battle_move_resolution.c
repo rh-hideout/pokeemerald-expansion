@@ -5845,7 +5845,6 @@ static enum MoveEndResult MoveEndStatusImmunityAbilities(struct BattleCalcValues
     while (gBattleStruct->eventState.moveEndBattler < gBattlersCount)
     {
         enum BattlerId battler = gBattlersByRawSpeed[gBattleStruct->eventState.moveEndBattler++];
-        gBattleStruct->eventState.moveEndBattler++;
 
         if (AbilityBattleEffects(ABILITYEFFECT_IMMUNITY, battler, 0, 0, TRUE))
             return MOVEEND_RESULT_RUN_SCRIPT;

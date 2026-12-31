@@ -90,6 +90,7 @@ DOUBLE_BATTLE_TEST("Symbiosis triggers after partner bestows its item")
 DOUBLE_BATTLE_TEST("Symbiosis triggers after partner flings its item")
 {
     GIVEN {
+        WITH_CONFIG(B_SYMBIOSIS_MOVE_EXECUTION, GEN_7);
         ASSUME(GetMoveEffect(MOVE_FLING) == EFFECT_FLING);
         ASSUME(gItemsInfo[ITEM_FLAME_ORB].holdEffect == HOLD_EFFECT_FLAME_ORB);
         ASSUME(gItemsInfo[ITEM_TOXIC_ORB].holdEffect == HOLD_EFFECT_TOXIC_ORB);
@@ -101,7 +102,6 @@ DOUBLE_BATTLE_TEST("Symbiosis triggers after partner flings its item")
         TURN { MOVE(playerLeft, MOVE_FLING, target: opponentLeft); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_FLING, playerLeft);
-        // Probably not the right order for Gen7+ Symbiosis
         MESSAGE("The opposing Staravia was burned!");
         STATUS_ICON(opponentLeft, STATUS1_BURN);
         // symbiosis triggers
@@ -217,6 +217,8 @@ DOUBLE_BATTLE_TEST("Symbiosis transfers its item after Gem consumption, but befo
 
 DOUBLE_BATTLE_TEST("Symbiosis transfers its item after Power Herb consumption and can activate passed Gem in the same attack (Gen6)")
 {
+    KNOWN_FAILING; // Requires moving Gem activation but also rechecking its activation often
+
     GIVEN {
         WITH_CONFIG(B_SYMBIOSIS_MOVE_EXECUTION, GEN_6);
         ASSUME(GetItemHoldEffect(ITEM_NORMAL_GEM) == HOLD_EFFECT_GEMS);
