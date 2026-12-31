@@ -170,7 +170,7 @@ DOUBLE_BATTLE_TEST("A spread move does not consume items received through Symbio
 DOUBLE_BATTLE_TEST("Symbiosis transfers its item after Gem consumption and move execution (Gen7+)")
 {
     GIVEN {
-        WITH_CONFIG(B_SYMBIOSIS_GEMS, GEN_7);
+        WITH_CONFIG(B_SYMBIOSIS_MOVE_EXECUTION, GEN_7);
         ASSUME(GetItemHoldEffect(ITEM_NORMAL_GEM) == HOLD_EFFECT_GEMS);
         ASSUME(gItemsInfo[ITEM_TOXIC_ORB].holdEffect == HOLD_EFFECT_TOXIC_ORB);
         PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_NORMAL_GEM); }
@@ -194,7 +194,7 @@ DOUBLE_BATTLE_TEST("Symbiosis transfers its item after Gem consumption and move 
 DOUBLE_BATTLE_TEST("Symbiosis transfers its item after Gem consumption, but before move execution (Gen6)")
 {
     GIVEN {
-        WITH_CONFIG(B_SYMBIOSIS_GEMS, GEN_6);
+        WITH_CONFIG(B_SYMBIOSIS_MOVE_EXECUTION, GEN_6);
         ASSUME(GetItemHoldEffect(ITEM_NORMAL_GEM) == HOLD_EFFECT_GEMS);
         ASSUME(gItemsInfo[ITEM_TOXIC_ORB].holdEffect == HOLD_EFFECT_TOXIC_ORB);
         PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_NORMAL_GEM); }
@@ -212,6 +212,30 @@ DOUBLE_BATTLE_TEST("Symbiosis transfers its item after Gem consumption, but befo
     } THEN {
         EXPECT_EQ(playerLeft->item, ITEM_TOXIC_ORB);
         EXPECT_EQ(playerRight->item, ITEM_NONE);
+    }
+}
+
+DOUBLE_BATTLE_TEST("Symbiosis transfers its item after Power Herb consumption and can activate passed Gem in the same attack (Gen6)")
+{
+    GIVEN {
+        WITH_CONFIG(B_SYMBIOSIS_MOVE_EXECUTION, GEN_6);
+        ASSUME(GetItemHoldEffect(ITEM_NORMAL_GEM) == HOLD_EFFECT_GEMS);
+        ASSUME(GetMoveEffect(MOVE_SKULL_BASH) == EFFECT_TWO_TURNS_ATTACK);
+        ASSUME(GetItemHoldEffect(ITEM_POWER_HERB) == HOLD_EFFECT_POWER_HERB);
+        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_POWER_HERB); }
+        PLAYER(SPECIES_ORANGURU) { Ability(ABILITY_SYMBIOSIS); Item(ITEM_NORMAL_GEM); }
+        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_WOBBUFFET);
+    } WHEN {
+        TURN { MOVE(playerLeft, MOVE_SKULL_BASH, target: opponentLeft); }
+    } SCENE {
+        ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, playerLeft);
+        MESSAGE("Wobbuffet became fully charged due to its Power Herb!");
+        ABILITY_POPUP(playerRight, ABILITY_SYMBIOSIS);
+        ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, playerLeft);
+        MESSAGE("The Normal Gem strengthened Wobbuffet's power!");
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_SKULL_BASH, playerLeft);
+        HP_BAR(opponentLeft);
     }
 }
 
