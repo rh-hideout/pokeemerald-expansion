@@ -919,7 +919,7 @@ static void Cmd_printattackstring(void)
     {
         gBattleCommunication[MSG_DISPLAY] = MSG_DISPLAY_CONTINUE;
     }
-    
+
     gBattlescriptCurrInstr = cmd->nextInstr;
 }
 
@@ -7449,29 +7449,31 @@ void BS_JumpIfBlockedBySoundproof(void)
 
 void BS_TryWindRiderPower(void)
 {
-    NATIVE_ARGS(u8 battler, const u8 *failInstr);
+    NATIVE_ARGS(const u8 *failInstr);
 
     gBattlescriptCurrInstr = cmd->nextInstr;
-    enum BattlerId battler = GetBattlerForBattleScript(cmd->battler);
+
+    enum BattlerId battler = gBattlersBySpeed[gBattlerOrderIndex];
+
+    if (!IsBattlerAlly(battler, gBattlerAttacker))
+        return;
+
     enum Ability ability = GetBattlerAbility(battler);
-    if (IsBattlerAlive(battler) && IsBattlerAlly(battler, gBattlerAttacker))
+    switch (ability)
     {
-        switch (ability)
+    case ABILITY_WIND_RIDER:
+        // Starting Status Tailwind causes the Wind Rider boost to go off twice
+        if (gBattleStruct->eventState.beforeFirstTurn != FIRST_TURN_EVENTS_STARTING_STATUS)
         {
-        case ABILITY_WIND_RIDER:
-            // Starting Status Tailwind causes the Wind Rider boost to go off twice
-            if (gBattleStruct->eventState.beforeFirstTurn != FIRST_TURN_EVENTS_STARTING_STATUS)
-            {
-                AbilityBattleEffects(ABILITYEFFECT_ON_SWITCHIN, battler, ABILITY_WIND_RIDER, MOVE_NONE, TRUE);
-            }
-            break;
-        case ABILITY_WIND_POWER:
-            gBattlerAbility = battler;
-            BattleScriptCall(BattleScript_WindPowerActivates);
-            break;
-        default:
-            break;
+            AbilityBattleEffects(ABILITYEFFECT_ON_SWITCHIN, battler, ABILITY_WIND_RIDER, MOVE_NONE, TRUE);
         }
+        break;
+    case ABILITY_WIND_POWER:
+        gBattlerAbility = battler;
+        BattleScriptCall(BattleScript_WindPowerActivates);
+        break;
+    default:
+        break;
     }
 }
 
@@ -8516,20 +8518,21 @@ void BS_ActivateItemEffects(void)
 
 void BS_TryRoomService(void)
 {
-    NATIVE_ARGS(u8 battler, const u8 *failInstr);
-    enum BattlerId battler = GetBattlerForBattleScript(cmd->battler);
-    enum HoldEffect holdEffect = GetBattlerHoldEffect(battler);
-    if (holdEffect == HOLD_EFFECT_ROOM_SERVICE && ItemBattleEffects(battler, 0, holdEffect, IsOnEffectActivation))
-        return;
-    gBattlescriptCurrInstr = cmd->failInstr;
+    NATIVE_ARGS();
+    while (gBattlerOrderIndex < gBattlersCount)
+    {
+        enum BattlerId battler = gBattlersByRawSpeed[gBattlerOrderIndex++];
+        if (ItemBattleEffects(battler, 0, GetBattlerHoldEffect(battler), IsOnTrickRoomActivation))
+            return;
+    }
+    gBattlescriptCurrInstr = cmd->nextInstr;
 }
 
 void BS_TryTerrainSeed(void)
 {
     NATIVE_ARGS(u8 battler, const u8 *failInstr);
     enum BattlerId battler = GetBattlerForBattleScript(cmd->battler);
-    enum HoldEffect holdEffect = GetBattlerHoldEffect(battler);
-    if (holdEffect == HOLD_EFFECT_TERRAIN_SEED && ItemBattleEffects(battler, 0, holdEffect, IsOnEffectActivation))
+    if (ItemBattleEffects(battler, 0, GetBattlerHoldEffect(battler), IsOnTerrainActivation))
         return;
     gBattlescriptCurrInstr = cmd->failInstr;
 }
