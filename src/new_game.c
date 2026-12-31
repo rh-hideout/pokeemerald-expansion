@@ -52,6 +52,7 @@
 #include "constants/items.h"
 #include "difficulty.h"
 #include "follower_npc.h"
+#include "00_custom_qol.h"
 
 extern const u8 EventScript_ResetAllMapFlags[];
 extern const u8 EventScript_ResetAllMapFlagsFrlg[];
@@ -219,38 +220,7 @@ void NewGameInitData(void)
 #if IS_FRLG
         StringCopy(gSaveBlock1Ptr->rivalName, rivalName);
 #endif
-
-    static const u16 sStartingMints[] =
-    {
-        ITEM_LONELY_MINT,
-        ITEM_ADAMANT_MINT,
-        ITEM_NAUGHTY_MINT,
-        ITEM_BRAVE_MINT,
-        ITEM_BOLD_MINT,
-        ITEM_IMPISH_MINT,
-        ITEM_LAX_MINT,
-        ITEM_RELAXED_MINT,
-        ITEM_MODEST_MINT,
-        ITEM_MILD_MINT,
-        ITEM_RASH_MINT,
-        ITEM_QUIET_MINT,
-        ITEM_CALM_MINT,
-        ITEM_GENTLE_MINT,
-        ITEM_CAREFUL_MINT,
-        ITEM_SASSY_MINT,
-        ITEM_TIMID_MINT,
-        ITEM_HASTY_MINT,
-        ITEM_JOLLY_MINT,
-        ITEM_NAIVE_MINT,
-        ITEM_SERIOUS_MINT,
-    };
-    AddPCItem(ITEM_RARE_CANDY, 999);
-    for (u32 i = 0; i < ARRAY_COUNT(sStartingMints); i++)
-        AddPCItem(sStartingMints[i], 99);
-    AddBagItem(ITEM_EXP_SHARE, 1);
-    FlagSet(FLAG_UNUSED_0x4A7);
-    FlagSet(FLAG_SYS_B_DASH);
-    AddBagItem(ITEM_LINKING_CORD, 1);
+    CustomQoL_InitNewGame();
     ResetMiniGamesRecords();
     InitUnionRoomChatRegisteredTexts();
     InitLilycoveLady();

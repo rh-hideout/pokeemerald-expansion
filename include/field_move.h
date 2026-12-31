@@ -2,11 +2,7 @@
 #define GUARD_FIELD_MOVE_H
 
 #include "global.h"
-#include "item.h"
-#include "party_menu.h"
-#include "pokemon.h"
 #include "constants/field_move.h"
-#include "constants/items.h"
 
 struct FieldMoveUnlock
 {
@@ -65,33 +61,5 @@ static inline bool32 FieldMove_IsVisible(enum FieldMove fieldMove)
 {
     return !gFieldMoveInfo[fieldMove].hideIfLocked || IsFieldMoveUnlocked(fieldMove);
 }
-
-static inline bool32 CanMonUseFieldMove(struct Pokemon *mon, enum FieldMove fieldMove)
-{
-    static const enum Item sFieldMoveHMItems[] =
-    {
-        [FIELD_MOVE_CUT]        = ITEM_HM01,
-        [FIELD_MOVE_FLASH]      = ITEM_HM05,
-        [FIELD_MOVE_ROCK_SMASH] = ITEM_HM06,
-        [FIELD_MOVE_STRENGTH]   = ITEM_HM04,
-        [FIELD_MOVE_SURF]       = ITEM_HM03,
-        [FIELD_MOVE_FLY]        = ITEM_HM02,
-        [FIELD_MOVE_DIVE]       = ITEM_HM08,
-        [FIELD_MOVE_WATERFALL]  = ITEM_HM07,
-    };
-    enum Species species = GetMonData(mon, MON_DATA_SPECIES);
-    enum Move move = FieldMove_GetMoveId(fieldMove);
-
-    if (species == SPECIES_NONE || GetMonData(mon, MON_DATA_IS_EGG))
-        return FALSE;
-
-    if (MonKnowsMove(mon, move))
-        return TRUE;
-
-    return fieldMove < ARRAY_COUNT(sFieldMoveHMItems)
-    && CheckBagHasItem(sFieldMoveHMItems[fieldMove], 1)
-    && CanLearnTeachableMove(species, move);
-}
-
 
 #endif //GUARD_FIELD_MOVE_H

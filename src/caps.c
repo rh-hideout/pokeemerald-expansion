@@ -3,10 +3,13 @@
 #include "event_data.h"
 #include "caps.h"
 #include "pokemon.h"
+#include "00_custom_qol.h"
 
 
 u32 GetCurrentLevelCap(void)
 {
+    if (!CustomQoL_IsLevelCapEnabled())
+        return MAX_LEVEL;
     static const u32 sLevelCapFlagMap[][2] =
     {
         {FLAG_BADGE01_GET, 15},

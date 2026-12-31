@@ -81,6 +81,8 @@
 #include "constants/party_menu.h"
 #include "constants/rgb.h"
 #include "constants/songs.h"
+#include "00_custom_qol.h"
+
 
 enum {
     MENU_SUMMARY,
@@ -2963,16 +2965,25 @@ static void SetPartyMonSelectionActions(struct Pokemon *mons, u8 slotId, u8 acti
 
 static void SetPartyMonFieldSelectionActions(struct Pokemon *mons, u8 slotId)
 {
-    u8 j;
+    u8 i, j;
 
     sPartyMenuInternal->numActions = 0;
     AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions, MENU_SUMMARY);
 
     // Add field moves to action list
-    for (j = 0; j != FIELD_MOVES_COUNT; j++)
+    for (i = 0; i < MAX_MON_MOVES; i++)
     {
-        if (FieldMove_IsVisible(j) && CanMonUseFieldMove(&mons[slotId], j))
-            AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions, j + MENU_FIELD_MOVES);
+        for (j = 0; j != FIELD_MOVES_COUNT; j++)
+        {
+            if (!FieldMove_IsVisible(j))
+                continue;
+
+            if (CustomQoL_CanMonUseFieldMove(&mons[slotId], j))
+            {
+                AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions, j + MENU_FIELD_MOVES);
+                break;
+            }
+        }
     }
 
     if (!InBattlePike())
