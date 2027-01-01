@@ -415,3 +415,19 @@ SINGLE_BATTLE_TEST("Opportunist copies stat changes from the opponent's Max Mush
         }
     }
 }
+
+SINGLE_BATTLE_TEST("Opportunist can't trigger from Mirror Herb")
+{
+    GIVEN {
+        ASSUME_STAT_CHANGE(MOVE_SWORDS_DANCE, attack: +2);
+        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_MIRROR_HERB); }
+        OPPONENT(SPECIES_ESPATHRA) { Ability(ABILITY_OPPORTUNIST); }
+    } WHEN {
+        TURN { MOVE(opponent, MOVE_SWORDS_DANCE); }
+    } SCENE {
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_SWORDS_DANCE, opponent);
+        ITEM_POPUP(player, ITEM_MIRROR_HERB);
+        ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, player);
+        NOT ABILITY_POPUP(opponent, ABILITY_OPPORTUNIST);
+    }
+}
