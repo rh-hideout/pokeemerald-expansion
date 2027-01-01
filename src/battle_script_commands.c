@@ -3306,6 +3306,13 @@ static void Cmd_returntoball(void)
     gBattlescriptCurrInstr = cmd->nextInstr;
 }
 
+static bool32 CanBattlerReceiveExp(enum BattlerId battler, enum PartySlot monSlot)
+{
+    if (!BattlerIsPlayer(battler))
+        return FALSE;
+    return gBattlerPartyIndexes[battler] == monSlot;
+}
+
 static void Cmd_handlelearnnewmove(void)
 {
     CMD_ARGS(const u8 *learnedMovePtr, const u8 *nothingToLearnPtr, bool8 isFirstMove);
@@ -3348,21 +3355,11 @@ static void Cmd_handlelearnnewmove(void)
     }
     else
     {
-        enum BattlerId battler = GetBattlerAtPosition(B_POSITION_PLAYER_LEFT);
-
-        if (gBattlerPartyIndexes[battler] == monId
-            && !(gBattleMons[battler].volatiles.transformed))
+        for (enum BattlerId battler = 0; battler < gBattlersCount; battler++)
         {
+            if (!CanBattlerReceiveExp(battler, monId) || gBattleMons[battler].volatiles.transformed)
+                continue;
             GiveMoveToBattleMon(&gBattleMons[battler], learnMove);
-        }
-        if (IsDoubleBattle())
-        {
-            battler = GetBattlerAtPosition(B_POSITION_PLAYER_RIGHT);
-            if (gBattlerPartyIndexes[battler] == monId
-                && !(gBattleMons[battler].volatiles.transformed))
-            {
-                GiveMoveToBattleMon(&gBattleMons[battler], learnMove);
-            }
         }
 
         gBattlescriptCurrInstr = cmd->learnedMovePtr;
@@ -3438,35 +3435,35 @@ static void Cmd_yesnoboxlearnmove(void)
             if (movePosition == MAX_MON_MOVES)
             {
                 gBattleScripting.learnMoveState = 5;
+                break;
+            }
+
+            enum Move move = GetMonData(&gParties[B_TRAINER_PLAYER][gBattleStruct->expGetterMonId], MON_DATA_MOVE1 + movePosition);
+            if (CannotForgetMove(move))
+            {
+                PrepareStringBattle(STRINGID_HMMOVESCANTBEFORGOTTEN, GetBattlerAtPosition(B_POSITION_PLAYER_LEFT));
+                gBattleScripting.learnMoveState = 6;
             }
             else
             {
-                enum Move move = GetMonData(&gParties[B_TRAINER_PLAYER][gBattleStruct->expGetterMonId], MON_DATA_MOVE1 + movePosition);
-                if (CannotForgetMove(move))
+                gBattlescriptCurrInstr = cmd->forgotMovePtr;
+
+                PREPARE_MOVE_BUFFER(gBattleTextBuff2, move)
+
+                RemoveMonPPBonus(&gParties[B_TRAINER_PLAYER][gBattleStruct->expGetterMonId], movePosition);
+                SetMonMoveSlot(&gParties[B_TRAINER_PLAYER][gBattleStruct->expGetterMonId], gMoveToLearn, movePosition);
+
+                for (u32 battler = 0; battler < gBattlersCount; battler++)
                 {
-                    PrepareStringBattle(STRINGID_HMMOVESCANTBEFORGOTTEN, GetBattlerAtPosition(B_POSITION_PLAYER_LEFT));
-                    gBattleScripting.learnMoveState = 6;
-                }
-                else
-                {
-                    gBattlescriptCurrInstr = cmd->forgotMovePtr;
+                    if (!IsOnPlayerSide(battler))
+                        continue;
 
-                    PREPARE_MOVE_BUFFER(gBattleTextBuff2, move)
-
-                    RemoveMonPPBonus(&gParties[B_TRAINER_PLAYER][gBattleStruct->expGetterMonId], movePosition);
-                    SetMonMoveSlot(&gParties[B_TRAINER_PLAYER][gBattleStruct->expGetterMonId], gMoveToLearn, movePosition);
-
-                    if (gBattlerPartyIndexes[0] == gBattleStruct->expGetterMonId && MOVE_IS_PERMANENT(0, movePosition))
+                    if (CanBattlerReceiveExp(battler, gBattleStruct->expGetterMonId)
+                     && MOVE_IS_PERMANENT(battler, movePosition))
                     {
-                        RemoveBattleMonPPBonus(&gBattleMons[0], movePosition);
-                        SetBattleMonMoveSlot(&gBattleMons[0], gMoveToLearn, movePosition);
-                    }
-                    if (IsDoubleBattle()
-                        && gBattlerPartyIndexes[2] == gBattleStruct->expGetterMonId
-                        && MOVE_IS_PERMANENT(2, movePosition))
-                    {
-                        RemoveBattleMonPPBonus(&gBattleMons[2], movePosition);
-                        SetBattleMonMoveSlot(&gBattleMons[2], gMoveToLearn, movePosition);
+                        RemoveBattleMonPPBonus(&gBattleMons[battler], movePosition);
+                        SetBattleMonMoveSlot(&gBattleMons[battler], gMoveToLearn, movePosition);
+                        break;
                     }
                 }
             }
@@ -4191,10 +4188,13 @@ static void SpriteCB_MonIconOnLvlUpBanner(struct Sprite *sprite)
 
 static bool32 IsMonGettingExpSentOut(void)
 {
-    if (gBattlerPartyIndexes[0] == gBattleStruct->expGetterMonId)
-        return TRUE;
-    if (IsDoubleBattle() && gBattlerPartyIndexes[2] == gBattleStruct->expGetterMonId)
-        return TRUE;
+    for (enum BattlerId battler = 0; battler < gBattlersCount; battler++)
+    {
+        if (!IsOnPlayerSide(battler))
+            continue;
+        if (CanBattlerReceiveExp(battler, gBattleStruct->expGetterMonId))
+            return TRUE;
+    }
 
     return FALSE;
 }
@@ -7852,23 +7852,24 @@ void BS_ResetSwitchInAbilityBits(void)
 void BS_UpdateChoiceMoveOnLvlUp(void)
 {
     NATIVE_ARGS();
-    if (gBattlerPartyIndexes[0] == gBattleStruct->expGetterMonId || gBattlerPartyIndexes[2] == gBattleStruct->expGetterMonId)
-    {
-        enum BattlerId battler;
-        if (gBattlerPartyIndexes[0] == gBattleStruct->expGetterMonId)
-            battler = 0;
-        else
-            battler = 2;
 
-        u32 moveIndex;
-        for (moveIndex = 0; moveIndex < MAX_MON_MOVES; moveIndex++)
+    for (enum BattlerId battler = 0; battler < gBattlersCount; battler++)
+    {
+        if (CanBattlerReceiveExp(battler, gBattleStruct->expGetterMonId))
         {
-            if (gBattleMons[battler].moves[moveIndex] == gBattleStruct->choicedMove[battler])
-                break;
+            enum MoveSlot slot;
+            for (slot = 0; slot < MAX_MON_MOVES; slot++)
+            {
+                if (gBattleMons[battler].moves[slot] == gBattleStruct->choicedMove[battler])
+                    break;
+            }
+            if (slot == MAX_MON_MOVES)
+            {
+                gBattleStruct->choicedMove[battler] = MOVE_NONE;
+            }
         }
-        if (moveIndex == MAX_MON_MOVES)
-            gBattleStruct->choicedMove[battler] = MOVE_NONE;
     }
+
     gBattlescriptCurrInstr = cmd->nextInstr;
 }
 
