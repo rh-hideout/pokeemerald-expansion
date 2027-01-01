@@ -3078,6 +3078,7 @@ static void LaunchKOAnimation(enum BattlerId battlerId, u16 animId, bool32 isFro
 {
     enum Species species = GetBattlerVisualSpecies(battlerId);
     u32 spriteId = gBattlerSpriteIds[battlerId];
+    s8 pan;
 
     gBattleStruct->battlerKOAnimsRunning++;
 
@@ -3087,13 +3088,19 @@ static void LaunchKOAnimation(enum BattlerId battlerId, u16 animId, bool32 isFro
 
         if (HasTwoFramesAnimation(species))
             StartSpriteAnim(&gSprites[spriteId], 1);
+
+        pan = 25;
     }
     else
     {
         LaunchAnimationTaskForBackSprite(&gSprites[spriteId], animId);
+        pan = -25;
     }
 
-    PlayCry_Normal(species, CRY_PRIORITY_NORMAL);
+    if (ShouldPlayNormalMonCry(GetBattlerMon(battlerId)) == TRUE)
+        PlayCry_ByMode(species, pan, CRY_MODE_NORMAL);
+    else
+        PlayCry_ByMode(species, pan, CRY_MODE_WEAK);
 }
 
 static u32 ReturnAnimIdForBattler(bool32 wasPlayerSideKnockedOut, u32 specificBattler)
