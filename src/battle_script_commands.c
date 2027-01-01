@@ -6246,12 +6246,14 @@ static void Cmd_trygivecaughtmonnick(void)
             }
             else
             {
+                GetMonData(GetBattlerMon(gBattlerTarget), MON_DATA_NICKNAME, gBattleResults.caughtMonNick);
                 gBattleCommunication[MULTIUSE_STATE] = 4;
             }
         }
         else if (JOY_NEW(B_BUTTON))
         {
             PlaySE(SE_SELECT);
+            GetMonData(GetBattlerMon(gBattlerTarget), MON_DATA_NICKNAME, gBattleResults.caughtMonNick);
             gBattleCommunication[MULTIUSE_STATE] = 4;
         }
         break;
