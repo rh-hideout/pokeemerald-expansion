@@ -5851,9 +5851,3 @@ void BattleDebug_LostBattle(void)
     gBattleOutcome |= B_OUTCOME_LOST;
     gBattleMainFunc = sEndTurnFuncsTable[gBattleOutcome & 0x7F];
 }
-
-bool32 IsOpponentBPresent(void)
-{
-    return TRAINER_BATTLE_PARAM.opponentB != TRAINER_NONE
-        && TRAINER_BATTLE_PARAM.opponentB != 0xFFFF;
-}
