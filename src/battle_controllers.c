@@ -204,16 +204,21 @@ static void SetBattlerControllerFunc(enum BattlerPosition position, BattleContro
 
 static void InitBtlControllersInternal(void)
 {
-    s32 i;
     bool32 isLink = HasAnyBattleFlags(BATTLE_TYPE_LINK);
     bool32 isDouble = IsDoubleBattle();
     bool32 isMaster = HasAnyBattleFlags(BATTLE_TYPE_IS_MASTER);
     bool32 isRecorded = HasAnyBattleFlags(BATTLE_TYPE_RECORDED);
-    bool32 isRecordedMaster = HasAnyBattleFlags(BATTLE_TYPE_RECORDED_IS_MASTER);
+    bool32 UNUSED isRecordedMaster = HasAnyBattleFlags(BATTLE_TYPE_RECORDED_IS_MASTER);
     bool32 isRecordedLink = HasAnyBattleFlags(BATTLE_TYPE_RECORDED_LINK);
     bool32 isMulti = HasAnyBattleFlags(BATTLE_TYPE_MULTI);
     bool32 isInGamePartner = HasAnyBattleFlags(BATTLE_TYPE_INGAME_PARTNER);
     bool32 isAIvsAI = IsAiVsAiBattle();
+    bool32 isTower = HasAnyBattleFlags(BATTLE_TYPE_BATTLE_TOWER);
+
+    u8 multiplayerId = isLink ? GetMultiplayerId() : gRecordedBattleMultiplayerId;
+    bool32 cableClubBattler2 = (!isTower && (isLink || isRecordedLink) && (multiplayerId == 2));
+    bool32 cableClubRightBattler = (!isTower && (isLink || isRecordedLink) && (multiplayerId & BIT_FLANK));
+    bool32 towerBattler2 = (isTower && !isMaster);
 
     if (!isLink || isMaster)
         gBattleMainFunc = BeginBattleIntro;
@@ -223,193 +228,148 @@ static void InitBtlControllersInternal(void)
     else
         gBattlersCount = MAX_BATTLERS_COUNT;
 
-    if (HasAnyBattleFlags(BATTLE_TYPE_BATTLE_TOWER)
-        || !isMulti
-        || (TESTING && isMulti)
-        || (!isLink && !isRecorded)
-        || (isLink && !isDouble))
+    // Does the player view with battler 0/2 on player side
+    bool32 isPlayerPrimary = (isMaster || isTower || cableClubBattler2);
+
+    // Battler positions are consistent unless non-primary in a link battle
+    gBattlerPositions[B_BATTLER_0] = isPlayerPrimary ? B_POSITION_PLAYER_LEFT : B_POSITION_OPPONENT_LEFT;
+    gBattlerPositions[B_BATTLER_1] = isPlayerPrimary ? B_POSITION_OPPONENT_LEFT : B_POSITION_PLAYER_LEFT;
+    if (isDouble)
     {
-        bool32 isPlayerPrimary;
-        if (isLink)
-            isPlayerPrimary = (isMaster || (isDouble && isMulti));
-        else if (!isRecorded)
-            isPlayerPrimary = TRUE;
-        else if (isDouble)
-            isPlayerPrimary = (isInGamePartner || isMulti || isMaster);
-        else
-            isPlayerPrimary = (!isRecordedLink || isRecordedMaster);
-
-        gBattlerPositions[B_BATTLER_0] = isPlayerPrimary ? B_POSITION_PLAYER_LEFT : B_POSITION_OPPONENT_LEFT;
-        gBattlerPositions[B_BATTLER_1] = isPlayerPrimary ? B_POSITION_OPPONENT_LEFT : B_POSITION_PLAYER_LEFT;
-        if (isDouble)
-        {
-            gBattlerPositions[B_BATTLER_2] = isPlayerPrimary ? B_POSITION_PLAYER_RIGHT : B_POSITION_OPPONENT_RIGHT;
-            gBattlerPositions[B_BATTLER_3] = isPlayerPrimary ? B_POSITION_OPPONENT_RIGHT : B_POSITION_PLAYER_RIGHT;
-        }
-
-        if (isLink)
-        {
-            if (isDouble && isMulti && !isMaster)
-                SetBattlerControllerFunc(GetBattlerPosition(B_BATTLER_0), SetControllerToLinkPartner);
-            else
-                SetBattlerControllerFunc(GetBattlerPosition(B_BATTLER_0), SetControllerToPlayer);
-
-            if (!isDouble || !isMulti || !isMaster)
-            {
-                SetBattlerControllerFunc(GetBattlerPosition(B_BATTLER_1), SetControllerToLinkOpponent);
-                if (isDouble)
-                {
-                    SetBattlerControllerFunc(GetBattlerPosition(B_BATTLER_2), SetControllerToPlayer);
-                    SetBattlerControllerFunc(GetBattlerPosition(B_BATTLER_3), SetControllerToLinkOpponent);
-                }
-            }
-            else
-            {
-                SetBattlerControllerFunc(GetBattlerPosition(B_BATTLER_1), SetControllerToOpponent);
-                SetBattlerControllerFunc(GetBattlerPosition(B_BATTLER_2), SetControllerToLinkPartner);
-                SetBattlerControllerFunc(GetBattlerPosition(B_BATTLER_3), SetControllerToOpponent);
-            }
-
-            // Set gBattlerBattleController early for link multis so GetBattlerTrainer can use it
-            if (isDouble && isMulti)
-            {
-                for (enum BattlerId i = 0; i < MAX_BATTLERS_COUNT; i++)
-                {
-                    if (gBattlerControllerFuncs[i] == SetControllerToPlayer)
-                        gBattlerBattleController[i] = BATTLE_CONTROLLER_PLAYER;
-                    else if (gBattlerControllerFuncs[i] == SetControllerToLinkPartner)
-                        gBattlerBattleController[i] = BATTLE_CONTROLLER_LINK_PARTNER;
-                    else if (gBattlerControllerFuncs[i] == SetControllerToLinkOpponent)
-                        gBattlerBattleController[i] = BATTLE_CONTROLLER_LINK_OPPONENT;
-                    else if (gBattlerControllerFuncs[i] == SetControllerToOpponent)
-                        gBattlerBattleController[i] = BATTLE_CONTROLLER_OPPONENT;
-                }
-            }
-        }
-        else
-        {
-            // Player 1
-            if (isRecorded)
-                SetBattlerControllerFunc(GetBattlerPosition(B_BATTLER_0), SetControllerToRecordedPlayer);
-            else if (HasAnyBattleFlags(BATTLE_TYPE_SAFARI))
-                SetBattlerControllerFunc(GetBattlerPosition(B_BATTLER_0), SetControllerToSafari);
-            else if (HasAnyBattleFlags(BATTLE_TYPE_CATCH_TUTORIAL))
-                SetBattlerControllerFunc(GetBattlerPosition(B_BATTLER_0), IS_FRLG ? SetControllerToOakOrOldMan : SetControllerToWally);
-            else if (IS_FRLG && HasAnyBattleFlags(BATTLE_TYPE_FIRST_BATTLE))
-                SetBattlerControllerFunc(GetBattlerPosition(B_BATTLER_0), SetControllerToOakOrOldMan);
-            else if (isAIvsAI)
-                SetBattlerControllerFunc(GetBattlerPosition(B_BATTLER_0), SetControllerToPlayerPartner);
-            else
-                SetBattlerControllerFunc(GetBattlerPosition(B_BATTLER_0), SetControllerToPlayer);
-
-            // Opponent 1
-            bool32 isOpponent1Recorded;
-            if (isDouble)
-                isOpponent1Recorded = ((!isInGamePartner && isRecorded && !isMulti && isRecordedLink) || (TESTING && isMulti && isRecordedLink));
-            else
-                isOpponent1Recorded = isRecorded && isRecordedLink;
-
-            if (isOpponent1Recorded)
-                SetBattlerControllerFunc(GetBattlerPosition(B_BATTLER_1), SetControllerToRecordedOpponent);
-            else
-                SetBattlerControllerFunc(GetBattlerPosition(B_BATTLER_1), SetControllerToOpponent);
-
-            // Singles leave the second pair of positions at B_POSITION_ABSENT.
-            if (isDouble)
-            {
-                // Player 2
-                if (TESTING && isMulti && isRecordedLink)
-                {
-                    SetBattlerControllerFunc(GetBattlerPosition(B_BATTLER_2), SetControllerToRecordedPartner);
-                }
-                else if (TESTING && isMulti && isRecorded && !isRecordedLink)
-                { // Sets to PlayerPartner if EXPECT_XXXX used in test for partner trainer, else sets to RecordedPartner.
-#if TESTING
-                    if (gBattleTestRunnerState->data.expectedAiActions[B_BATTLER_2][0].actionSet == TRUE)
-                        SetBattlerControllerFunc(GetBattlerPosition(B_BATTLER_2), SetControllerToPlayerPartner);
-                    else
-#endif
-                        SetBattlerControllerFunc(GetBattlerPosition(B_BATTLER_2), SetControllerToRecordedPartner);
-                }
-                else if ((isInGamePartner && !isRecorded)
-                        || isAIvsAI)
-                {
-                    SetBattlerControllerFunc(GetBattlerPosition(B_BATTLER_2), SetControllerToPlayerPartner);
-                }
-                else if (isRecorded)
-                {
-                    SetBattlerControllerFunc(GetBattlerPosition(B_BATTLER_2), SetControllerToRecordedPlayer);
-                }
-                else
-                {
-                    SetBattlerControllerFunc(GetBattlerPosition(B_BATTLER_2), SetControllerToPlayer);
-                }
-
-                // Opponent 2
-                if (TESTING && isMulti && isRecordedLink)
-                    SetBattlerControllerFunc(GetBattlerPosition(B_BATTLER_3), SetControllerToRecordedOpponent);
-                else if (isInGamePartner || !isRecorded || isMulti || !isRecordedLink)
-                    SetBattlerControllerFunc(GetBattlerPosition(B_BATTLER_3), SetControllerToOpponent);
-                else
-                    SetBattlerControllerFunc(GetBattlerPosition(B_BATTLER_3), SetControllerToRecordedOpponent);
-            }
-        }
-
-        bool32 bufferPartyOrders;
-
-        if (!isLink)
-            bufferPartyOrders = (isInGamePartner || (isRecorded && isMulti));
-        else
-            bufferPartyOrders = (isDouble && isMulti);
-
-        if (bufferPartyOrders)
-        {
-            BufferBattlePartyCurrentOrderBySide(0, 0);
-            BufferBattlePartyCurrentOrderBySide(1, 0);
-            BufferBattlePartyCurrentOrderBySide(2, 1);
-            BufferBattlePartyCurrentOrderBySide(3, 1);
-
-            gBattlerPartyIndexes[0] = PARTY_SLOT_0;
-            gBattlerPartyIndexes[1] = PARTY_SLOT_0;
-            gBattlerPartyIndexes[2] = BattleSideHasTwoTrainers(B_SIDE_PLAYER) ? PARTY_SLOT_0 : PARTY_SLOT_1;
-            gBattlerPartyIndexes[3] = BattleSideHasTwoTrainers(B_SIDE_OPPONENT) ? PARTY_SLOT_0 : PARTY_SLOT_1;
-        }
+        gBattlerPositions[B_BATTLER_2] = isPlayerPrimary ? B_POSITION_PLAYER_RIGHT : B_POSITION_OPPONENT_RIGHT;
+        gBattlerPositions[B_BATTLER_3] = isPlayerPrimary ? B_POSITION_OPPONENT_RIGHT : B_POSITION_PLAYER_RIGHT;
     }
     else
     {
-        u8 multiplayerId = isLink ? GetMultiplayerId() : gRecordedBattleMultiplayerId;
+        gBattlerPositions[B_BATTLER_2] = B_POSITION_ABSENT;
+        gBattlerPositions[B_BATTLER_3] = B_POSITION_ABSENT;
+    }
 
-        for (i = 0; i < MAX_LINK_PLAYERS; i++)
-        {
-            enum BattlerPosition linkPositionLeft, linkPositionRight;
-            BattleControllerFunc linkBtlControllerFunc;
+    // B_POSITION_PLAYER_LEFT
+    if (isLink)
+    {
+        if (towerBattler2 || cableClubRightBattler)
+            SetBattlerControllerFunc(B_POSITION_PLAYER_LEFT, SetControllerToLinkPartner);
+        else
+            SetBattlerControllerFunc(B_POSITION_PLAYER_LEFT, SetControllerToPlayer);
+    }
+    else if (isRecorded || isRecordedLink)
+    {
+        if (towerBattler2 || cableClubRightBattler)
+            SetBattlerControllerFunc(B_POSITION_PLAYER_LEFT, SetControllerToRecordedPartner);
+        else
+            SetBattlerControllerFunc(B_POSITION_PLAYER_LEFT, SetControllerToRecordedPlayer);
+    }
+    else
+    {
+        if (HasAnyBattleFlags(BATTLE_TYPE_SAFARI))
+            SetBattlerControllerFunc(B_POSITION_PLAYER_LEFT, SetControllerToSafari);
+        else if (HasAnyBattleFlags(BATTLE_TYPE_CATCH_TUTORIAL))
+            SetBattlerControllerFunc(B_POSITION_PLAYER_LEFT, IS_FRLG ? SetControllerToOakOrOldMan : SetControllerToWally);
+        else if (IS_FRLG && HasAnyBattleFlags(BATTLE_TYPE_FIRST_BATTLE))
+            SetBattlerControllerFunc(B_POSITION_PLAYER_LEFT, SetControllerToOakOrOldMan);
+        else if (isAIvsAI)
+            SetBattlerControllerFunc(B_POSITION_PLAYER_LEFT, SetControllerToPlayerPartner);
+        else
+            SetBattlerControllerFunc(B_POSITION_PLAYER_LEFT, SetControllerToPlayer);
+    }
 
-            if (i == multiplayerId)
-            {
-                linkPositionLeft = B_POSITION_PLAYER_LEFT;
-                linkPositionRight = B_POSITION_PLAYER_RIGHT;
-                linkBtlControllerFunc = isLink ? SetControllerToPlayer : SetControllerToRecordedPlayer;
-            }
-            else if ((!(gLinkPlayers[i].id & 1) && !(gLinkPlayers[multiplayerId].id & 1))
-                || ((gLinkPlayers[i].id & 1) && (gLinkPlayers[multiplayerId].id & 1)))
-            {
-                linkPositionLeft = B_POSITION_PLAYER_LEFT;
-                linkPositionRight = B_POSITION_PLAYER_RIGHT;
-                linkBtlControllerFunc = isLink ? SetControllerToLinkPartner : SetControllerToRecordedPlayer;
-            }
+    // B_POSITION_OPPONENT_LEFT
+    if (isLink)
+    {
+        if (isTower)
+            SetBattlerControllerFunc(B_POSITION_OPPONENT_LEFT, SetControllerToOpponent);
+        else
+            SetBattlerControllerFunc(B_POSITION_OPPONENT_LEFT, SetControllerToLinkOpponent);
+    }
+    else if (isRecorded && isRecordedLink)
+    {
+        if (isTower)
+            SetBattlerControllerFunc(B_POSITION_OPPONENT_LEFT, SetControllerToOpponent);
+        else
+            SetBattlerControllerFunc(B_POSITION_OPPONENT_LEFT, SetControllerToRecordedOpponent);
+    }
+    else
+    {
+        SetBattlerControllerFunc(B_POSITION_OPPONENT_LEFT, SetControllerToOpponent);
+    }
+
+    if (isDouble)
+    {
+        // B_POSITION_PLAYER_RIGHT
+        if (TESTING && isMulti)
+        { // Sets to PlayerPartner if EXPECT_XXXX used in test for partner trainer, else sets to RecordedPartner.
+            if (isRecordedLink)
+                SetBattlerControllerFunc(B_POSITION_PLAYER_RIGHT, SetControllerToRecordedPartner);
+#if TESTING
+            else if (gBattleTestRunnerState->data.expectedAiActions[B_BATTLER_2][0].actionSet == TRUE)
+                SetBattlerControllerFunc(B_POSITION_PLAYER_RIGHT, SetControllerToPlayerPartner);
             else
-            {
-                linkPositionLeft = B_POSITION_OPPONENT_LEFT;
-                linkPositionRight = B_POSITION_OPPONENT_RIGHT;
-                linkBtlControllerFunc = isLink ? SetControllerToLinkOpponent : SetControllerToRecordedOpponent;
-            }
-            // Set early to set gBattlerBattleController for GetBattlerTrainer
-            linkBtlControllerFunc(gLinkPlayers[i].id);
-
-            gBattlerPositions[gLinkPlayers[i].id] = gLinkPlayers[i].id & BIT_FLANK ? linkPositionRight : linkPositionLeft;
-            BufferBattlePartyCurrentOrderBySide(gLinkPlayers[i].id, gLinkPlayers[i].id & BIT_FLANK);
-            gBattlerPartyIndexes[gLinkPlayers[i].id] = PARTY_SLOT_0;
+#endif
+                SetBattlerControllerFunc(B_POSITION_PLAYER_RIGHT, SetControllerToRecordedPartner);
         }
+        else if (isLink)
+        {
+            if (towerBattler2 || cableClubRightBattler)
+                SetBattlerControllerFunc(B_POSITION_PLAYER_RIGHT, SetControllerToPlayer);
+            else
+                SetBattlerControllerFunc(B_POSITION_PLAYER_RIGHT, SetControllerToLinkPartner);
+        }
+        else if (isRecorded)
+        {
+            if (isRecordedLink && isMulti && !towerBattler2 && !cableClubRightBattler)
+                SetBattlerControllerFunc(B_POSITION_PLAYER_RIGHT, SetControllerToRecordedPartner);
+            else
+                SetBattlerControllerFunc(B_POSITION_PLAYER_RIGHT, SetControllerToRecordedPlayer);
+        }
+        else if (isInGamePartner)
+        {
+            SetBattlerControllerFunc(B_POSITION_PLAYER_RIGHT, SetControllerToPlayerPartner);
+        }
+        else
+        {
+            SetBattlerControllerFunc(B_POSITION_PLAYER_RIGHT, SetControllerToPlayer);
+        }
+
+        // B_POSITION_OPPONENT_RIGHT
+        if (isLink)
+        {
+            if (isTower)
+                SetBattlerControllerFunc(B_POSITION_OPPONENT_RIGHT, SetControllerToOpponent);
+            else
+                SetBattlerControllerFunc(B_POSITION_OPPONENT_RIGHT, SetControllerToLinkOpponent);
+        }
+        else if (isRecorded && isRecordedLink)
+        {
+            if (isTower)
+                SetBattlerControllerFunc(B_POSITION_OPPONENT_RIGHT, SetControllerToOpponent);
+            else
+                SetBattlerControllerFunc(B_POSITION_OPPONENT_RIGHT, SetControllerToRecordedOpponent);
+        }
+        else
+        {
+            SetBattlerControllerFunc(B_POSITION_OPPONENT_RIGHT, SetControllerToOpponent);
+        }
+    }
+
+    bool32 bufferPartyOrders;
+
+    if (!isLink)
+        bufferPartyOrders = (isInGamePartner || (isRecorded && isMulti));
+    else
+        bufferPartyOrders = (isDouble && isMulti);
+
+    if (bufferPartyOrders)
+    {
+        BufferBattlePartyCurrentOrderBySide(0, 0);
+        BufferBattlePartyCurrentOrderBySide(1, 0);
+        BufferBattlePartyCurrentOrderBySide(2, 1);
+        BufferBattlePartyCurrentOrderBySide(3, 1);
+
+        gBattlerPartyIndexes[0] = PARTY_SLOT_0;
+        gBattlerPartyIndexes[1] = PARTY_SLOT_0;
+        gBattlerPartyIndexes[2] = BattleSideHasTwoTrainers(B_SIDE_PLAYER) ? PARTY_SLOT_0 : PARTY_SLOT_1;
+        gBattlerPartyIndexes[3] = BattleSideHasTwoTrainers(B_SIDE_OPPONENT) ? PARTY_SLOT_0 : PARTY_SLOT_1;
     }
 }
 
@@ -3307,7 +3267,7 @@ void FreeShinyStars(void)
 
 enum BattleTrainer GetBattlerTrainer(enum BattlerId battler)
 {
-    if (HasAnyBattleFlags(BATTLE_TYPE_LINK))
+    if (HasAnyBattleFlags(BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED_LINK))
     {
         switch (gBattlerBattleController[battler])
         {
@@ -3320,7 +3280,7 @@ enum BattleTrainer GetBattlerTrainer(enum BattlerId battler)
         case BATTLE_CONTROLLER_LINK_OPPONENT:
         case BATTLE_CONTROLLER_RECORDED_OPPONENT:
         case BATTLE_CONTROLLER_OPPONENT:
-            if (HasAnyBattleFlags(BATTLE_TYPE_MULTI))
+            if (HasAnyBattleFlags(BATTLE_TYPE_TWO_OPPONENTS))
                 return (battler & BIT_FLANK) ? B_TRAINER_OPPONENT_B : B_TRAINER_OPPONENT_A;
             return B_TRAINER_OPPONENT_A;
         default:
@@ -3341,7 +3301,7 @@ bool32 BattleSideHasTwoTrainers(enum BattleSide side)
     if (side == B_SIDE_PLAYER)
         return HasAnyBattleFlags(BATTLE_TYPE_MULTI);
     else
-        return ((HasAnyBattleFlags(BATTLE_TYPE_TWO_OPPONENTS) && TRAINER_BATTLE_PARAM.opponentB != 0xFFFF) || HasAllBattleFlags(BATTLE_TYPE_LINK | BATTLE_TYPE_MULTI));
+        return (HasAnyBattleFlags(BATTLE_TYPE_TWO_OPPONENTS));
 }
 
 bool32 BattlersShareParty(enum BattlerId battler1, enum BattlerId battler2)
