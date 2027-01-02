@@ -29,7 +29,7 @@ DOUBLE_BATTLE_TEST("Symbiosis transfers its item to an ally after it consumes an
     }
 }
 
-DOUBLE_BATTLE_TEST("Symbiosis triggers after partners berry eaten from bug bite")
+DOUBLE_BATTLE_TEST("Symbiosis doesn't trigger after partner's berry eaten from Bug Bite")
 {
     GIVEN {
         ASSUME(MoveHasAdditionalEffect(MOVE_BUG_BITE, MOVE_EFFECT_BUG_BITE));
@@ -46,14 +46,13 @@ DOUBLE_BATTLE_TEST("Symbiosis triggers after partners berry eaten from bug bite"
         HP_BAR(playerLeft);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponentLeft);
         // symbiosis triggers
-        ABILITY_POPUP(playerRight, ABILITY_SYMBIOSIS);
-        MESSAGE("Oranguru shared its Toxic Orb with Wobbuffet!");
-        // end of turn, wobb gets poisoned
-        MESSAGE("Wobbuffet was badly poisoned!");
-        STATUS_ICON(playerLeft, STATUS1_TOXIC_POISON);
+        NONE_OF {
+            ABILITY_POPUP(playerRight, ABILITY_SYMBIOSIS);
+            MESSAGE("Oranguru shared its Toxic Orb with Wobbuffet!");
+        }
     } THEN {
-        EXPECT_EQ(playerLeft->item, ITEM_TOXIC_ORB);
-        EXPECT_EQ(playerRight->item, ITEM_NONE);
+        EXPECT_EQ(playerLeft->item, ITEM_NONE);
+        EXPECT_EQ(playerRight->item, ITEM_TOXIC_ORB);
     }
 }
 
@@ -91,6 +90,7 @@ DOUBLE_BATTLE_TEST("Symbiosis triggers after partner bestows its item")
 DOUBLE_BATTLE_TEST("Symbiosis triggers after partner flings its item")
 {
     GIVEN {
+        WITH_CONFIG(B_SYMBIOSIS_MOVE_EXECUTION, GEN_7);
         ASSUME(GetMoveEffect(MOVE_FLING) == EFFECT_FLING);
         ASSUME(gItemsInfo[ITEM_FLAME_ORB].holdEffect == HOLD_EFFECT_FLAME_ORB);
         ASSUME(gItemsInfo[ITEM_TOXIC_ORB].holdEffect == HOLD_EFFECT_TOXIC_ORB);
@@ -102,12 +102,11 @@ DOUBLE_BATTLE_TEST("Symbiosis triggers after partner flings its item")
         TURN { MOVE(playerLeft, MOVE_FLING, target: opponentLeft); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_FLING, playerLeft);
+        MESSAGE("The opposing Staravia was burned!");
+        STATUS_ICON(opponentLeft, STATUS1_BURN);
         // symbiosis triggers
         ABILITY_POPUP(playerRight, ABILITY_SYMBIOSIS);
         MESSAGE("Oranguru shared its Toxic Orb with Wobbuffet!");
-        // Probably not the right order for Gen7+ Symbiosis
-        MESSAGE("The opposing Staravia was burned!");
-        STATUS_ICON(opponentLeft, STATUS1_BURN);
         // end of turn, wobb gets poisoned
         MESSAGE("Wobbuffet was badly poisoned!");
         STATUS_ICON(playerLeft, STATUS1_TOXIC_POISON);
@@ -171,7 +170,7 @@ DOUBLE_BATTLE_TEST("A spread move does not consume items received through Symbio
 DOUBLE_BATTLE_TEST("Symbiosis transfers its item after Gem consumption and move execution (Gen7+)")
 {
     GIVEN {
-        WITH_CONFIG(B_SYMBIOSIS_GEMS, GEN_7);
+        WITH_CONFIG(B_SYMBIOSIS_MOVE_EXECUTION, GEN_7);
         ASSUME(GetItemHoldEffect(ITEM_NORMAL_GEM) == HOLD_EFFECT_GEMS);
         ASSUME(gItemsInfo[ITEM_TOXIC_ORB].holdEffect == HOLD_EFFECT_TOXIC_ORB);
         PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_NORMAL_GEM); }
@@ -195,7 +194,7 @@ DOUBLE_BATTLE_TEST("Symbiosis transfers its item after Gem consumption and move 
 DOUBLE_BATTLE_TEST("Symbiosis transfers its item after Gem consumption, but before move execution (Gen6)")
 {
     GIVEN {
-        WITH_CONFIG(B_SYMBIOSIS_GEMS, GEN_6);
+        WITH_CONFIG(B_SYMBIOSIS_MOVE_EXECUTION, GEN_6);
         ASSUME(GetItemHoldEffect(ITEM_NORMAL_GEM) == HOLD_EFFECT_GEMS);
         ASSUME(gItemsInfo[ITEM_TOXIC_ORB].holdEffect == HOLD_EFFECT_TOXIC_ORB);
         PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_NORMAL_GEM); }
@@ -213,6 +212,32 @@ DOUBLE_BATTLE_TEST("Symbiosis transfers its item after Gem consumption, but befo
     } THEN {
         EXPECT_EQ(playerLeft->item, ITEM_TOXIC_ORB);
         EXPECT_EQ(playerRight->item, ITEM_NONE);
+    }
+}
+
+DOUBLE_BATTLE_TEST("Symbiosis transfers its item after Power Herb consumption and can activate passed Gem in the same attack (Gen6)")
+{
+    KNOWN_FAILING; // Requires moving Gem activation but also rechecking its activation often
+
+    GIVEN {
+        WITH_CONFIG(B_SYMBIOSIS_MOVE_EXECUTION, GEN_6);
+        ASSUME(GetItemHoldEffect(ITEM_NORMAL_GEM) == HOLD_EFFECT_GEMS);
+        ASSUME(GetMoveEffect(MOVE_SKULL_BASH) == EFFECT_TWO_TURNS_ATTACK);
+        ASSUME(GetItemHoldEffect(ITEM_POWER_HERB) == HOLD_EFFECT_POWER_HERB);
+        PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_POWER_HERB); }
+        PLAYER(SPECIES_ORANGURU) { Ability(ABILITY_SYMBIOSIS); Item(ITEM_NORMAL_GEM); }
+        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_WOBBUFFET);
+    } WHEN {
+        TURN { MOVE(playerLeft, MOVE_SKULL_BASH, target: opponentLeft); }
+    } SCENE {
+        ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, playerLeft);
+        MESSAGE("Wobbuffet became fully charged due to its Power Herb!");
+        ABILITY_POPUP(playerRight, ABILITY_SYMBIOSIS);
+        ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, playerLeft);
+        MESSAGE("The Normal Gem strengthened Wobbuffet's power!");
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_SKULL_BASH, playerLeft);
+        HP_BAR(opponentLeft);
     }
 }
 

@@ -3878,7 +3878,7 @@ static void Cmd_removeitem(void)
     MarkBattlerForControllerExec(battler);
 
     ClearBattlerItemEffectHistory(battler);
-    scriptQueued = TrySymbiosis(battler, itemId, cmd->nextInstr);
+    scriptQueued = TrySymbiosis(battler, cmd->nextInstr);
     if (gBattleStruct->flungItem == FLUNG_ITEM_REMOVE)
     {
         // Don't activate Cheek Pouch in this case since it doesn't make sense
@@ -6980,19 +6980,10 @@ void BS_TrySymbiosis(void)
 {
     NATIVE_ARGS(u8 battler);
     enum BattlerId battler = GetBattlerForBattleScript(cmd->battler);
-    //called by Bestow, Fling, and Bug Bite, which don't work with Cmd_removeitem.
-    enum BattlerId partner = GetPartnerBattler(battler);
-    if (TryTriggerSymbiosis(battler, partner))
-    {
-        BestowItem(partner, battler);
-        gLastUsedAbility = gBattleMons[partner].ability;
-        gBattleScripting.battler = gBattlerAbility = partner;
-        gEffectBattler = battler;
-        BattleScriptCall(BattleScript_SymbiosisActivates);
-        return;
-    }
+    //called by Bestow, which doesn't work with Cmd_removeitem.
 
-    gBattlescriptCurrInstr = cmd->nextInstr;
+    if (!TrySymbiosis(battler, cmd->nextInstr))
+        gBattlescriptCurrInstr = cmd->nextInstr;
 }
 
 void BS_SetZEffect(void)
