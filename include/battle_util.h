@@ -53,13 +53,14 @@ struct BattleCalcValues
     u32 isStatusMove:1;
 };
 
-// Helper struct to track accuracy ranges to allow pop-ups for abilities and items like Sand Veil and Bright Powder to show when a move misses
+// Helper struct to track miss chances to allow pop-ups for abilities and items like Sand Veil and Bright Powder to show when a move misses
 struct AccuracyCalc
 {
-    u16 baseAccuracy;
-    u16 attackerAbility;
-    u16 defenderAbility;
-    u16 defenderHeldItem; // Bright Powder, Lax Incense
+    u16 baseMissChance;
+    u16 modifierMissChance; // Stat changes like accuracy drops and evasion boosts
+    u16 abilityAtkMissChance;
+    u16 abilityDefMissChance;
+    u16 itemDefMissChance; // Bright Powder, Lax Incense
     u16 totalAccuracy:15;
     u16 ignorePopups:1; // No pop-ups occur if accuracy is modified by Compound Eyes or Gravity
 };
