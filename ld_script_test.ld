@@ -18,9 +18,10 @@ SECTIONS {
     ALIGN(4)
     {
         __ewram_start = .;
+        __ewram_init_start = .;
         *(.ewram*)
         . = ALIGN(4);
-        __ewram_end = .;
+        __ewram_init_end = .;
     } > EWRAM
 
     .ewram.sbss (NOLOAD) :
@@ -29,15 +30,17 @@ SECTIONS {
         src/*.o(.sbss);
         test/*.o(.sbss);
         . = ALIGN(4);
+        __ewram_end = .;
     } > EWRAM
 
     .iwram ORIGIN(IWRAM) : AT (__iwram_lma)
     ALIGN(4)
     {
         __iwram_start = .;
+        __iwram_init_start = .;
         *(.iwram*);
         . = ALIGN(4);
-        __iwram_end = .;
+        __iwram_init_end = .;
     } > IWRAM
 
     .iwram.bss (NOLOAD) :
@@ -57,6 +60,9 @@ SECTIONS {
         data/*.o(COMMON);
         test/*.o(COMMON);
         *libc.a:sbrkr.o(COMMON);
+
+        . = ALIGN(4);
+        __iwram_end = .;
     } > IWRAM
 
     /* .persistent starts at 0x3007F00 */

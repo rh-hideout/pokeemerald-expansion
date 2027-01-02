@@ -1,6 +1,6 @@
 [DIFFICULTY_NORMAL] =
 {
-    [TRAINER_LEAF_TEST] =
+    [TRAINER_TEST_LEAF - TRAINER_TEST_START] =
     {
         [TRAINER_SLIDE_BEFORE_FIRST_TURN] = COMPOUND_STRING("Trainer A: This message plays before the first turn.{PAUSE_UNTIL_PRESS}"),
         [TRAINER_SLIDE_DEFENDER_TAKES_FIRST_CRITICAL_HIT] = COMPOUND_STRING("Trainer A: This message plays after the defender takes their first critical hit.{PAUSE_UNTIL_PRESS}"),
@@ -28,7 +28,7 @@
         [TRAINER_SLIDE_OPPONENT_LAST_HALF_HP] = COMPOUND_STRING("Trainer A: Opponent last Mon has < 51% HP.{PAUSE_UNTIL_PRESS}"),
         [TRAINER_SLIDE_OPPONENT_LAST_LOW_HP] = COMPOUND_STRING("Trainer A: Opponent last Mon has < 26% HP.{PAUSE_UNTIL_PRESS}"),
     },
-    [TRAINER_RED_TEST] =
+    [TRAINER_TEST_RED - TRAINER_TEST_START] =
     {
         [TRAINER_SLIDE_BEFORE_FIRST_TURN] = COMPOUND_STRING("Trainer B: This message plays before the first turn.{PAUSE_UNTIL_PRESS}"),
         [TRAINER_SLIDE_DEFENDER_TAKES_FIRST_CRITICAL_HIT] = COMPOUND_STRING("Trainer B: This message plays after the defender takes their first critical hit.{PAUSE_UNTIL_PRESS}"),
@@ -55,33 +55,5 @@
         [TRAINER_SLIDE_OPPONENT_LAST_SWITCHIN] = COMPOUND_STRING("Trainer B: This message plays after the opponent switches in their last Pokemon.{PAUSE_UNTIL_PRESS}"),
         [TRAINER_SLIDE_OPPONENT_LAST_HALF_HP] = COMPOUND_STRING("Trainer B: Opponent last Mon has < 51% HP.{PAUSE_UNTIL_PRESS}"),
         [TRAINER_SLIDE_OPPONENT_LAST_LOW_HP] = COMPOUND_STRING("Trainer B: Opponent last Mon has < 26% HP.{PAUSE_UNTIL_PRESS}"),
-    },
-    [TRAINER_PARTNER(PARTNER_STEVEN_TEST)] =
-    {
-        [TRAINER_SLIDE_BEFORE_FIRST_TURN] = COMPOUND_STRING("Trainer Partner: This message plays before the first turn.{PAUSE_UNTIL_PRESS}"),
-        [TRAINER_SLIDE_DEFENDER_TAKES_FIRST_CRITICAL_HIT] = COMPOUND_STRING("Trainer Partner: This message plays after the defender takes their first critical hit.{PAUSE_UNTIL_PRESS}"),
-        [TRAINER_SLIDE_ATTACKER_LANDS_FIRST_CRITICAL_HIT] = COMPOUND_STRING("Trainer Partner: This message plays after the attacker lands their first critical hit.{PAUSE_UNTIL_PRESS}"),
-        [TRAINER_SLIDE_DEFENDER_TAKES_FIRST_SUPER_EFFECTIVE_HIT] = COMPOUND_STRING("Trainer Partner: This message plays after the defender takes their first super effective hit.{PAUSE_UNTIL_PRESS}"),
-        [TRAINER_SLIDE_DEFENDER_LOSES_FIRST_MON] = COMPOUND_STRING("Trainer Partner: This message plays after the defender loses one mon.{PAUSE_UNTIL_PRESS}"),
-        [TRAINER_SLIDE_DEFENDER_TAKES_FIRST_INEFFECTIVE] = COMPOUND_STRING("Trainer Partner: Opponent attacked defender with ineffective move.{PAUSE_UNTIL_PRESS}"),
-        [TRAINER_SLIDE_DEFENDER_TAKES_FIRST_STAB_MOVE] = COMPOUND_STRING("Trainer Partner: Defender takes their first STAB move.{PAUSE_UNTIL_PRESS}"),
-        [TRAINER_SLIDE_SELF_LAST_SWITCHIN] = COMPOUND_STRING("Trainer Partner: This message plays after the battler switches in their last Pokemon.{PAUSE_UNTIL_PRESS}"),
-        [TRAINER_SLIDE_SELF_LAST_HALF_HP] = COMPOUND_STRING("Trainer Partner: Self last Mon has < 51% HP.{PAUSE_UNTIL_PRESS}"),
-        [TRAINER_SLIDE_SELF_LAST_LOW_HP] = COMPOUND_STRING("Trainer Partner: Self last Mon has < 26% HP.{PAUSE_UNTIL_PRESS}"),
-        [TRAINER_SLIDE_SELF_MEGA_EVOLUTION] = COMPOUND_STRING("Trainer Partner: This message plays before the battler activates the Mega Evolution gimmick.{PAUSE_UNTIL_PRESS}"),
-        [TRAINER_SLIDE_SELF_Z_MOVE] = COMPOUND_STRING("Trainer Partner: This message plays before the battler activates the Z-Move gimmick.{PAUSE_UNTIL_PRESS}"),
-        [TRAINER_SLIDE_SELF_DYNAMAX] = COMPOUND_STRING("Trainer Partner: This message plays before the battler activates the Dynamax gimmick.{PAUSE_UNTIL_PRESS}"),
-        [TRAINER_SLIDE_SELF_TERA] = COMPOUND_STRING("Trainer Partner: This message plays before the battler activates the Tera gimmick.{PAUSE_UNTIL_PRESS}"),
-        [TRAINER_SLIDE_OPPONENT_MEGA_EVOLUTION] = COMPOUND_STRING("Trainer Partner: This message plays before the opponent activates the Mega Evolution gimmick.{PAUSE_UNTIL_PRESS}"),
-        [TRAINER_SLIDE_OPPONENT_Z_MOVE] = COMPOUND_STRING("Trainer Partner: This message plays before the opponent activates the Z-Move gimmick.{PAUSE_UNTIL_PRESS}"),
-        [TRAINER_SLIDE_OPPONENT_DYNAMAX] = COMPOUND_STRING("Trainer Partner: This message plays before the opponent activates the Dynamax gimmick.{PAUSE_UNTIL_PRESS}"),
-        [TRAINER_SLIDE_OPPONENT_TERA] = COMPOUND_STRING("Trainer Partner: This message plays before the opponent activates the Tera gimmick.{PAUSE_UNTIL_PRESS}"),
-        [TRAINER_SLIDE_ATTACKER_LANDS_FIRST_SUPER_EFFECTIVE_HIT] = COMPOUND_STRING("Trainer Partner: This message plays after the attacker lands their first super effective hit.{PAUSE_UNTIL_PRESS}"),
-        [TRAINER_SLIDE_ATTACKER_LANDS_FIRST_STAB_MOVE] = COMPOUND_STRING("Trainer Partner: Attacker lands their first STAB move.{PAUSE_UNTIL_PRESS}"),
-        [TRAINER_SLIDE_ATTACKER_FAINTS_FIRST_MON] = COMPOUND_STRING("Trainer Partner: This message plays after the attacker KOs one opponent mon.{PAUSE_UNTIL_PRESS}"),
-        [TRAINER_SLIDE_ATTACKER_LANDS_FIRST_INEFFECTIVE] = COMPOUND_STRING("Trainer Partner: Attacker attacked opponent with ineffective move.{PAUSE_UNTIL_PRESS}"),
-        [TRAINER_SLIDE_OPPONENT_LAST_SWITCHIN] = COMPOUND_STRING("Trainer Partner: This message plays after the opponent switches in their last Pokemon.{PAUSE_UNTIL_PRESS}"),
-        [TRAINER_SLIDE_OPPONENT_LAST_HALF_HP] = COMPOUND_STRING("Trainer Partner: Opponent last Mon has < 51% HP.{PAUSE_UNTIL_PRESS}"),
-        [TRAINER_SLIDE_OPPONENT_LAST_LOW_HP] = COMPOUND_STRING("Trainer Partner: Opponent last Mon has < 26% HP.{PAUSE_UNTIL_PRESS}"),
     },
 },

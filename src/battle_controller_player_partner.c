@@ -201,6 +201,11 @@ static enum TrainerPicID PlayerPartnerGetTrainerBackPicId(enum DifficultyLevel d
 {
     enum TrainerPicID trainerPicId;
 
+#if TESTING
+    if (gPartnerTrainerId > PARTNER_TEST_START && gPartnerTrainerId - PARTNER_TEST_START < PARTNER_TEST_COUNT)
+        trainerPicId = gTestBattlePartners[difficulty][gPartnerTrainerId - PARTNER_TEST_START].trainerPic;
+    else
+#endif
     if (HasAnyBattleFlags(BATTLE_TYPE_INGAME_PARTNER))
         trainerPicId = gBattlePartners[difficulty][gPartnerTrainerId - TRAINER_PARTNER(PARTNER_NONE)].trainerPic;
     else
@@ -220,13 +225,16 @@ static void PlayerPartnerHandleDrawTrainerPic(enum BattlerId battler)
 
     enum DifficultyLevel difficulty = GetBattlePartnerDifficultyLevel(gPartnerTrainerId);
 
-    if (TESTING)
+#if TESTING
+    if (gPartnerTrainerId > PARTNER_TEST_START && gPartnerTrainerId - PARTNER_TEST_START < PARTNER_TEST_COUNT)
     {
-        trainerPicId = TRAINER_PIC_STEVEN;
+        trainerPicId = gTestBattlePartners[difficulty][gPartnerTrainerId - PARTNER_TEST_START].trainerPic;
         xPos = 90;
         yPos = (8 - GetTrainerBackPicCoords(trainerPicId)->size) * 4 + 80;
     }
-    else if (gPartnerTrainerId > TRAINER_PARTNER(PARTNER_NONE))
+    else
+#endif
+    if (gPartnerTrainerId > TRAINER_PARTNER(PARTNER_NONE))
     {
         trainerPicId = PlayerPartnerGetTrainerBackPicId(difficulty);
         xPos = 90;
@@ -287,10 +295,10 @@ static void PlayerPartnerHandleChoosePokemon(enum BattlerId battler)
         chosenMonId = gSelectedMonPartyId = GetFirstFaintedPartyIndex(battler);
     }
     // Switching out
-    else if (gBattleStruct->monToSwitchIntoId[battler] >= PARTY_SLOT_NONE || !IsValidForBattle(&gParties[B_TRAINER_PARTNER][gBattleStruct->monToSwitchIntoId[battler]]))
+    else if (gBattleStruct->monToSwitchIntoId[battler] >= PARTY_SLOT_NONE || !IsMonValidAndAliveForBattle(&gParties[B_TRAINER_PARTNER][gBattleStruct->monToSwitchIntoId[battler]]))
     {
         chosenMonId = GetMostSuitableMonToSwitchInto(battler, SWITCH_AFTER_KO);
-        if (chosenMonId == PARTY_SLOT_NONE || !IsValidForBattle(&gParties[B_TRAINER_PARTNER][chosenMonId])) // just switch to the next mon
+        if (chosenMonId == PARTY_SLOT_NONE || !IsMonValidAndAliveForBattle(&gParties[B_TRAINER_PARTNER][chosenMonId])) // just switch to the next mon
         {
             enum BattlerId battler1 = GetBattlerAtPosition(B_POSITION_PLAYER_LEFT);
             enum BattlerId battler2 = IsDoubleBattle() ? GetBattlerAtPosition(B_POSITION_PLAYER_RIGHT) : battler1;
@@ -325,6 +333,11 @@ static void PlayerPartnerHandleIntroTrainerBallThrow(enum BattlerId battler)
     const u16 *trainerPal;
     enum DifficultyLevel difficulty = GetBattlePartnerDifficultyLevel(gPartnerTrainerId);
 
+#if TESTING
+    if (gPartnerTrainerId > PARTNER_TEST_START && gPartnerTrainerId - PARTNER_TEST_START < PARTNER_TEST_COUNT)
+        trainerPal = GetTrainerBackPicPalette(gTestBattlePartners[difficulty][gPartnerTrainerId - PARTNER_TEST_START].trainerPic);
+    else
+#endif
     if (gPartnerTrainerId > TRAINER_PARTNER(PARTNER_NONE))
         trainerPal = GetTrainerBackPicPalette(gBattlePartners[difficulty][gPartnerTrainerId - TRAINER_PARTNER(PARTNER_NONE)].trainerPic);
     else if (IsAiVsAiBattle())

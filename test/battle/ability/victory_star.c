@@ -3,7 +3,7 @@
 
 ASSUMPTIONS
 {
-    ASSUME(GetMoveAccuracy(MOVE_ZEN_HEADBUTT) == 90);
+    ASSUME(GetMoveAccuracy(MOVE_CRUSH_CLAW) == 95);
 }
 
 SINGLE_BATTLE_TEST("Victory Star raises the accuracy of the user")
@@ -13,9 +13,9 @@ SINGLE_BATTLE_TEST("Victory Star raises the accuracy of the user")
         PLAYER(SPECIES_VICTINI) { Ability(ABILITY_VICTORY_STAR); }
         OPPONENT(SPECIES_WOBBUFFET);
     } WHEN {
-        TURN { MOVE(player, MOVE_ZEN_HEADBUTT); }
+        TURN { MOVE(player, MOVE_CRUSH_CLAW); }
     } SCENE {
-        ANIMATION(ANIM_TYPE_MOVE, MOVE_ZEN_HEADBUTT, player);
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_CRUSH_CLAW, player);
         HP_BAR(opponent);
     }
 }
@@ -29,14 +29,14 @@ DOUBLE_BATTLE_TEST("Victory Star raises the accuracy of an ally")
         OPPONENT(SPECIES_WOBBUFFET);
         OPPONENT(SPECIES_WOBBUFFET);
     } WHEN {
-        TURN { MOVE(playerLeft, MOVE_ZEN_HEADBUTT, target: opponentLeft); }
+        TURN { MOVE(playerLeft, MOVE_CRUSH_CLAW, target: opponentLeft); }
     } SCENE {
-        ANIMATION(ANIM_TYPE_MOVE, MOVE_ZEN_HEADBUTT, playerLeft);
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_CRUSH_CLAW, playerLeft);
         HP_BAR(opponentLeft);
     }
 }
 
-DOUBLE_BATTLE_TEST("Victory Start is not Mold Breaker ignored by ally")
+DOUBLE_BATTLE_TEST("Victory Star is not Mold Breaker ignored by ally")
 {
     PASSES_RANDOMLY(100, 100, RNG_ACCURACY);
     GIVEN {
@@ -45,9 +45,9 @@ DOUBLE_BATTLE_TEST("Victory Start is not Mold Breaker ignored by ally")
         OPPONENT(SPECIES_WOBBUFFET);
         OPPONENT(SPECIES_WOBBUFFET);
     } WHEN {
-        TURN { MOVE(playerLeft, MOVE_ZEN_HEADBUTT, target: opponentLeft); }
+        TURN { MOVE(playerLeft, MOVE_CRUSH_CLAW, target: opponentLeft); }
     } SCENE {
-        ANIMATION(ANIM_TYPE_MOVE, MOVE_ZEN_HEADBUTT, playerLeft);
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_CRUSH_CLAW, playerLeft);
         HP_BAR(opponentLeft);
     }
 }

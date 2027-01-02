@@ -67,6 +67,12 @@ inline bool IsIdentifierStartingChar(unsigned char c)
     return IsAsciiAlpha(c) || c == '_';
 }
 
+// Returns whether the character can start an assembly identifier.
+inline bool IsAsmIdentifierStartingChar(unsigned char c)
+{
+    return IsAsciiAlpha(c) || c == '_' || c == '.';
+}
+
 // Returns whether the character can be used in a C identifier or the identifier of a "{FOO}" constant in strings.
 inline bool IsIdentifierChar(unsigned char c)
 {

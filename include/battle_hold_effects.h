@@ -21,7 +21,9 @@ struct HoldEffectInfo
     u32 boosterEnergy:1;
     u32 orbsWhiteHerbActivation:1;
     u32 jabocaRowap:1;
-    u32 padding:14;
+    u32 onTrickRoom:1;
+    u32 onTerrain:1;
+    u32 padding:12;
 };
 
 extern const struct HoldEffectInfo gHoldEffectsInfo[];
@@ -49,5 +51,7 @@ bool32 IsOnFlingActivation(enum HoldEffect holdEffect);
 bool32 IsBoosterEnergyActivation(enum HoldEffect holdEffect);
 bool32 IsOrbsWhiteHerbActivation(enum HoldEffect holdEffect);
 bool32 IsJabocaRowapActivation(enum HoldEffect holdEffect);
+bool32 IsOnTrickRoomActivation(enum HoldEffect holdEffect);
+bool32 IsOnTerrainActivation(enum HoldEffect holdEffect);
 
 #endif // GUARD_BATTLE_HOLD_EFFECTS

@@ -27,7 +27,7 @@ struct GimmickInfo
     enum TrainerSlideType opponentSlideType;
 };
 
-void AssignUsableGimmicks(void);
+enum Gimmick GetUsableGimmick(enum BattlerId battler);
 bool32 CanActivateGimmick(enum BattlerId battler, enum Gimmick gimmick);
 bool32 IsGimmickSelected(enum BattlerId battler, enum Gimmick gimmick);
 void SetActiveGimmick(enum BattlerId battler, enum Gimmick gimmick);

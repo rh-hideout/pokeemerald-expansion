@@ -233,18 +233,6 @@ static bool32 HandleEndTurnAffection(struct BattleCalcValues *cv, enum BattlerId
     return effect;
 }
 
-static bool32 IsFutureSightAttackerInParty(enum BattlerId battlerAtk, enum BattlerId battlerDef)
-{
-    struct Pokemon *party = GetBattlerParty(battlerAtk);
-    if (IsDoubleBattle())
-    {
-        return &party[gBattleStruct->futureSight[battlerDef].partyIndex] != &party[gBattlerPartyIndexes[battlerAtk]]
-            && &party[gBattleStruct->futureSight[battlerDef].partyIndex] != &party[gBattlerPartyIndexes[GetPartnerBattler(battlerAtk)]];
-    }
-
-    return &party[gBattleStruct->futureSight[battlerDef].partyIndex] != &party[gBattlerPartyIndexes[battlerAtk]];
-}
-
 // Note: Technically Future Sight, Doom Desire and Wish need a queue but
 // I think we should accept this slight inconsistency so custom moves don't have to touch this code
 static bool32 HandleEndTurnFutureSight(struct BattleCalcValues *cv, enum BattlerId battler)
@@ -253,18 +241,35 @@ static bool32 HandleEndTurnFutureSight(struct BattleCalcValues *cv, enum Battler
 
     gBattleStruct->eventState.endTurnBattler++;
 
-    if (gBattleStruct->futureSight[battler].counter > 0 && --gBattleStruct->futureSight[battler].counter == 0)
+    struct FutureSight *futureSightTarget = &gBattleStruct->futureSight[battler];
+
+    if (futureSightTarget->counter > 0 && --futureSightTarget->counter == 0)
     {
-        if (gBattleStruct->futureSight[battler].move == MOVE_FUTURE_SIGHT)
+        if (futureSightTarget->move == MOVE_FUTURE_SIGHT)
             gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_FUTURE_SIGHT;
         else
             gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_DOOM_DESIRE;
 
-        PREPARE_MOVE_BUFFER(gBattleTextBuff1, gBattleStruct->futureSight[battler].move);
+        PREPARE_MOVE_BUFFER(gBattleTextBuff1, futureSightTarget->move);
 
+        bool32 isOnField = FALSE;
+        enum BattlerId originalAttacker = futureSightTarget->battlerIndex;
+        gBattlerAttacker = originalAttacker; // initialize with original attacker
         gBattlerTarget = battler;
-        gBattlerAttacker = gBattleStruct->futureSight[battler].battlerIndex;
-        gCurrentMove = gBattleStruct->futureSight[battler].move;
+        gCurrentMove = futureSightTarget->move;
+        u32 monPartySlot = futureSightTarget->partyIndex;
+
+        for (enum BattlerId fieldAttacker = 0; fieldAttacker < gBattlersCount; fieldAttacker++)
+        {
+            if (!BattlersShareParty(originalAttacker, fieldAttacker)) continue;
+
+            if (gBattlerPartyIndexes[fieldAttacker] == monPartySlot)
+            {
+                isOnField = TRUE;
+                gBattlerAttacker = fieldAttacker;
+                break;
+            }
+        }
 
         if (!IsBattlerPresent(gBattlerTarget))
         {
@@ -276,10 +281,10 @@ static bool32 HandleEndTurnFutureSight(struct BattleCalcValues *cv, enum Battler
         gBattleStruct->eventState.atkCanceler = CANCELER_NO_TARGET;
         SetTargetMoveFailureFlags(gBattlerAttacker, GetMoveTarget(gCurrentMove));
 
-        if (IsFutureSightAttackerInParty(gBattlerAttacker, gBattlerTarget))
-            gSpecialStatuses[gBattlerAttacker].attackerInParty = TRUE;
+        if (isOnField)
+            SetTypeBeforeUsingMove(gCurrentMove, gBattlerAttacker, GetBattlerAbility(gBattlerAttacker), GetBattlerHoldEffect(gBattlerAttacker));
         else
-            SetTypeBeforeUsingMove(gCurrentMove, gBattlerAttacker, cv->abilities[gBattlerAttacker], cv->holdEffects[gBattlerAttacker]);
+            gSpecialStatuses[gBattlerAttacker].attackerInParty = TRUE;
 
         gBattleScripting.animTurn = 1; // to play correct anim
         BattleScriptCall(BattleScript_MonTookFutureAttack);
@@ -1550,13 +1555,13 @@ static bool32 HandleEndTurnDynamax(struct BattleCalcValues *cv, enum BattlerId b
     gBattleStruct->eventState.endTurnBattler++;
 
     if (GetActiveGimmick(battler) == GIMMICK_DYNAMAX
-     && gBattleStruct->dynamax.dynamaxTurns[battler] > 0)
+     && gBattleStruct->dynamaxTurns[battler] > 0)
     {
-        if (--gBattleStruct->dynamax.dynamaxTurns[battler] == 0
+        if (--gBattleStruct->dynamaxTurns[battler] == 0
          || (gBattleOutcome == B_OUTCOME_WON && IsOnPlayerSide(battler) && !HasAnyBattleFlags(BATTLE_TYPE_LINK)))
         {
             gBattleScripting.battler = battler;
-            gBattleStruct->dynamax.dynamaxTurns[battler] = 0;
+            gBattleStruct->dynamaxTurns[battler] = 0;
             UndoDynamax(battler);
             BattleScriptCall(BattleScript_DynamaxEnds);
             effect = TRUE;

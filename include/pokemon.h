@@ -932,7 +932,7 @@ void StopPokemonAnimationDelayTask(void);
 void BattleAnimateBackSprite(struct Sprite *sprite, enum Species species);
 u8 GetOpposingLinkMultiBattlerId(bool8 rightSide, u8 multiplayerId);
 enum TrainerPicID FacilityClassToPicIndex(u16 facilityClass);
-enum TrainerPicID PlayerGenderToFrontTrainerPicId(enum Gender playerGender);
+enum TrainerPicID PlayerGenderToFrontTrainerPicId(enum TrainerGender playerGender);
 void HandleSetPokedexFlag(enum NationalDexOrder nationalNum, u8 caseId, u32 personality);
 void HandleSetPokedexFlagFromMon(struct Pokemon *mon, u32 caseId);
 bool8 HasTwoFramesAnimation(enum Species species);
@@ -981,6 +981,8 @@ void ChangePokemonNicknameWithCallback(void (*callback)(void));
 bool32 HasShedinjaHPHandling(enum Species species);
 void ResolveEVs(const u16 *evsTemplate, u8 *evs, bool32 ignoreTotalEvCheck);
 void CreateMonFromTemplate(struct Pokemon *mon, const struct PokemonTemplate *monTemplate);
+bool32 IsMonValidAndAliveForBattle(struct Pokemon *mon);
+bool32 IsMonValidForBattle(struct Pokemon *mon);
 
 static inline u32 OWE_GetMovementTypeFromSpecies(enum Species speciesId)
 {

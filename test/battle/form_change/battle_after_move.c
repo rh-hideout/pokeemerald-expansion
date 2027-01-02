@@ -147,3 +147,22 @@ SINGLE_BATTLE_TEST("Relic Song transforms Meloetta before taking Life Orb damage
         EXPECT_EQ(player->species, SPECIES_MELOETTA_PIROUETTE);
     }
 }
+
+SINGLE_BATTLE_TEST("Relic Song transforms Meloetta but doesn't overwrite its ability")
+{
+    GIVEN {
+        ASSUME(GetMoveEffect(MOVE_SKILL_SWAP) == EFFECT_SKILL_SWAP);
+        PLAYER(SPECIES_MELOETTA_ARIA) { Ability(ABILITY_SERENE_GRACE); }
+        OPPONENT(SPECIES_WOBBUFFET) { Ability(ABILITY_SHADOW_TAG); }
+    } WHEN {
+        TURN { MOVE(opponent, MOVE_SKILL_SWAP); MOVE(player, MOVE_RELIC_SONG); }
+    } SCENE {
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_SKILL_SWAP, opponent);
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_RELIC_SONG, player);
+        HP_BAR(opponent);
+        MESSAGE("Meloetta transformed!");
+    } THEN {
+        EXPECT_EQ(player->species, SPECIES_MELOETTA_PIROUETTE);
+        EXPECT_EQ(player->ability, ABILITY_SHADOW_TAG);
+    }
+}

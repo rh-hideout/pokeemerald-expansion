@@ -232,7 +232,6 @@ struct ChooseMoveStruct
     u8 maxPP[MAX_MON_MOVES];
     enum Species species;
     enum Type monTypes[3];
-    struct ZMoveData zmove;
 };
 
 enum
@@ -304,7 +303,6 @@ extern u8 gBattlerBattleController[MAX_BATTLERS_COUNT];
 void HandleLinkBattleSetup(void);
 void SetUpBattleVarsAndBirchZigzagoon(void);
 void InitBattleControllers(void);
-bool32 IsValidForBattle(struct Pokemon *mon);
 void TryReceiveLinkBattleData(void);
 void PrepareBufferDataTransferLink(enum BattlerId battler, u32 bufferId, u16 size, u8 *data);
 void UpdateFriendshipFromXItem(enum BattlerId battler);
@@ -328,7 +326,7 @@ void BtlController_EmitTrainerSlide(enum BattlerId battler, u32 bufferId);
 void BtlController_EmitTrainerSlideBack(enum BattlerId battler, u32 bufferId);
 void BtlController_EmitFaintAnimation(enum BattlerId battler, u32 bufferId);
 void BtlController_EmitBallThrowAnim(enum BattlerId battler, u32 bufferId, u8 caseId);
-void BtlController_EmitMoveAnimation(enum BattlerId battler, u32 bufferId, enum Move move, u8 turnOfMove, u16 movePower, s32 dmg, u8 friendship, u8 multihit);
+void BtlController_EmitMoveAnimation(enum BattlerId battler, enum BattlerId animTarget, u32 bufferId, enum Move move, u8 turnOfMove, u16 movePower, s32 dmg, u8 friendship, u8 multihit);
 void BtlController_EmitPrintString(enum BattlerId battler, u32 bufferId, enum StringID stringId);
 void BtlController_EmitPrintSelectionString(enum BattlerId battler, u32 bufferId, enum StringID stringId);
 void BtlController_EmitChooseAction(enum BattlerId battler, u32 bufferId, u8 action, enum Item itemId);

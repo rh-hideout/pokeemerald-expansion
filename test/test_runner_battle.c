@@ -21,16 +21,9 @@
 #include "constants/abilities.h"
 
 #if defined(__INTELLISENSE__)
-#undef TestRunner_Battle_RecordAbilityPopUp
-#undef TestRunner_Battle_RecordAnimation
-#undef TestRunner_Battle_RecordHP
-#undef TestRunner_Battle_RecordSubHit
-#undef TestRunner_Battle_RecordMessage
-#undef TestRunner_Battle_RecordStatus1
 #undef TestRunner_Battle_AfterLastTurn
 #undef TestRunner_Battle_CheckBattleRecordActionType
 #undef TestRunner_Battle_GetForcedAbility
-#undef TestRunner_Battle_RecordEffectivenessSound
 #endif
 
 #define INVALID(fmt, ...) Test_ExitWithResult(TEST_RESULT_INVALID, sourceLine, "%s:%d: " fmt, gTestRunnerState.test->filename, sourceLine, ##__VA_ARGS__)
@@ -50,18 +43,14 @@ static inline bool32 RngSeedNotDefault(const rng_value_t *seed)
 #undef Q_4_12
 #define Q_4_12(n) (s32)((n) * 4096)
 
-#define TRAINER_RED_TEST    1
-#define TRAINER_LEAF_TEST   2
-#define PARTNER_STEVEN_TEST 1
-
-const struct Trainer gTrainers[DIFFICULTY_COUNT][TRAINERS_COUNT] =
+const struct Trainer gTestTrainers[DIFFICULTY_COUNT][TRAINER_TEST_COUNT] =
 {
-    #include "battle/trainer_control.h"
+#include "battle/trainer_control.h"
 };
 
-const struct Trainer gBattlePartners[DIFFICULTY_COUNT][PARTNER_COUNT] =
+const struct Trainer gTestBattlePartners[DIFFICULTY_COUNT][PARTNER_TEST_COUNT] =
 {
-    #include "battle/partner_control.h"
+#include "battle/partner_control.h"
 };
 
 // Alias sBackupMapData to avoid using heap.
@@ -71,7 +60,7 @@ STATIC_ASSERT(sizeof(struct BattleTestRunnerState) <= sizeof(sBackupMapData), sB
 static void CB2_BattleTest_NextParameter(void);
 static void CB2_BattleTest_NextTrial(void);
 static void PushBattlerAction(u32 sourceLine, enum BattlerId battlerId, u32 actionType, u32 byte);
-static void PrintAiMoveLog(enum BattlerId battlerId, enum MoveSlot moveSlot, enum Move moveId, s32 totalScore);
+static void PrintAiMoveLog(enum BattlerId battlerId, enum MoveSlot moveSlot, enum BattlerId targetId, enum Move moveId, s32 totalScore);
 static void ClearAiLog(enum BattlerId battlerId);
 static const char *BattlerIdentifier(enum BattlerId battlerId);
 
@@ -443,14 +432,14 @@ static void BattleTest_Run(void *data)
         break;
     case BATTLE_TEST_AI_SINGLES:
         DATA.recordedBattle.battleFlags = BATTLE_TYPE_IS_MASTER | BATTLE_TYPE_TRAINER;
-        DATA.recordedBattle.opponentA = TRAINER_LEAF_TEST;
+        DATA.recordedBattle.opponentA = TRAINER_TEST_LEAF;
         DATA.hasAI = TRUE;
         for (i = 0; i < STATE->battlersCount; i++)
             DATA.currentMonIndexes[i] = i / 2;
         break;
     case BATTLE_TEST_AI_DOUBLES:
         DATA.recordedBattle.battleFlags = BATTLE_TYPE_IS_MASTER | BATTLE_TYPE_TRAINER | BATTLE_TYPE_DOUBLE;
-        DATA.recordedBattle.opponentA = TRAINER_LEAF_TEST;
+        DATA.recordedBattle.opponentA = TRAINER_TEST_LEAF;
         DATA.recordedBattle.opponentB = TRAINER_NONE;
         DATA.hasAI = TRUE;
         for (i = 0; i < STATE->battlersCount; i++)
@@ -458,9 +447,9 @@ static void BattleTest_Run(void *data)
         break;
     case BATTLE_TEST_AI_MULTI:
         DATA.recordedBattle.battleFlags = BATTLE_TYPE_IS_MASTER | BATTLE_TYPE_TRAINER | BATTLE_TYPE_DOUBLE | BATTLE_TYPE_INGAME_PARTNER | BATTLE_TYPE_MULTI | BATTLE_TYPE_TWO_OPPONENTS;
-        DATA.recordedBattle.partnerId = TRAINER_PARTNER(PARTNER_STEVEN_TEST);
-        DATA.recordedBattle.opponentA = TRAINER_LEAF_TEST;
-        DATA.recordedBattle.opponentB = TRAINER_RED_TEST;
+        DATA.recordedBattle.partnerId = PARTNER_TEST_STEVEN;
+        DATA.recordedBattle.opponentA = TRAINER_TEST_LEAF;
+        DATA.recordedBattle.opponentB = TRAINER_TEST_RED;
         DATA.hasAI = TRUE;
         DATA.currentMonIndexes[0] = 0; // Player first mon
         DATA.currentMonIndexes[1] = 0; // Opponent A first mon
@@ -469,8 +458,8 @@ static void BattleTest_Run(void *data)
         break;
     case BATTLE_TEST_AI_TWO_VS_ONE:
         DATA.recordedBattle.battleFlags = BATTLE_TYPE_IS_MASTER | BATTLE_TYPE_TRAINER | BATTLE_TYPE_DOUBLE | BATTLE_TYPE_INGAME_PARTNER | BATTLE_TYPE_MULTI;
-        DATA.recordedBattle.partnerId = TRAINER_PARTNER(PARTNER_STEVEN_TEST);
-        DATA.recordedBattle.opponentA = TRAINER_LEAF_TEST;
+        DATA.recordedBattle.partnerId = PARTNER_TEST_STEVEN;
+        DATA.recordedBattle.opponentA = TRAINER_TEST_LEAF;
         DATA.recordedBattle.opponentB = 0xFFFF;
         DATA.currentMonIndexes[0] = 0; // Player first mon
         DATA.currentMonIndexes[1] = 0; // Opponent first mon
@@ -480,8 +469,8 @@ static void BattleTest_Run(void *data)
         break;
     case BATTLE_TEST_AI_ONE_VS_TWO:
         DATA.recordedBattle.battleFlags = BATTLE_TYPE_IS_MASTER | BATTLE_TYPE_TRAINER | BATTLE_TYPE_DOUBLE | BATTLE_TYPE_TWO_OPPONENTS;
-        DATA.recordedBattle.opponentA = TRAINER_LEAF_TEST;
-        DATA.recordedBattle.opponentB = TRAINER_RED_TEST;
+        DATA.recordedBattle.opponentA = TRAINER_TEST_LEAF;
+        DATA.recordedBattle.opponentB = TRAINER_TEST_RED;
         DATA.currentMonIndexes[0] = 0; // Player first mon
         DATA.currentMonIndexes[1] = 0; // Opponent A first mon
         DATA.currentMonIndexes[2] = 1; // Player second mon
@@ -503,7 +492,7 @@ static void BattleTest_Run(void *data)
         break;
     case BATTLE_TEST_MULTI:
         DATA.recordedBattle.battleFlags = BATTLE_TYPE_IS_MASTER | BATTLE_TYPE_RECORDED_IS_MASTER | BATTLE_TYPE_RECORDED_LINK | BATTLE_TYPE_TRAINER | BATTLE_TYPE_DOUBLE | BATTLE_TYPE_INGAME_PARTNER | BATTLE_TYPE_MULTI | BATTLE_TYPE_TWO_OPPONENTS;
-        DATA.recordedBattle.partnerId = TRAINER_PARTNER(PARTNER_STEVEN_TEST);
+        DATA.recordedBattle.partnerId = PARTNER_TEST_STEVEN;
         DATA.recordedBattle.opponentA = TRAINER_LINK_OPPONENT;
         DATA.recordedBattle.opponentB = TRAINER_LINK_OPPONENT;
         DATA.currentMonIndexes[0] = 0; // Player first mon
@@ -513,7 +502,7 @@ static void BattleTest_Run(void *data)
         break;
     case BATTLE_TEST_TWO_VS_ONE:
         DATA.recordedBattle.battleFlags = BATTLE_TYPE_IS_MASTER | BATTLE_TYPE_RECORDED_IS_MASTER | BATTLE_TYPE_RECORDED_LINK | BATTLE_TYPE_TRAINER | BATTLE_TYPE_DOUBLE | BATTLE_TYPE_INGAME_PARTNER | BATTLE_TYPE_MULTI;
-        DATA.recordedBattle.partnerId = TRAINER_PARTNER(PARTNER_STEVEN_TEST);
+        DATA.recordedBattle.partnerId = PARTNER_TEST_STEVEN;
         DATA.recordedBattle.opponentA = TRAINER_LINK_OPPONENT;
         DATA.recordedBattle.opponentB = 0xFFFF;
         DATA.currentMonIndexes[0] = 0; // Player first mon
@@ -737,6 +726,19 @@ static u32 BattleTest_RandomUniform(enum RandomTag tag, u32 lo, u32 hi, bool32 (
     if (IsTieBreakTag(tag))
         SanitizeTieCounts();
 
+    if (tag == RNG_ACCURACY && turn)
+    {
+        switch (turn->hit)
+        {
+            case 2:
+                return 100;
+            case 1:
+                return 0;
+            default:
+                break;
+        }
+    }
+
     //trials
     switch (tag)
     {
@@ -873,7 +875,7 @@ static s32 TryAbilityPopUp(s32 i, s32 n, enum BattlerId battlerId, enum Ability 
     return -1;
 }
 
-void TestRunner_Battle_RecordAbilityPopUp(enum BattlerId battlerId, enum Ability ability)
+static void BattleTest_AbilityPopUp(enum BattlerId battlerId, enum Ability ability)
 {
     s32 queuedEvent;
     s32 match;
@@ -948,7 +950,7 @@ static s32 TryItemPopUp(s32 i, s32 n, enum BattlerId battlerId, enum Item item)
     return -1;
 }
 
-void TestRunner_Battle_RecordItemPopUp(enum BattlerId battlerId, enum Item item)
+static void BattleTest_ItemPopUp(enum BattlerId battlerId, enum Item item)
 {
     s32 queuedEvent;
     s32 match;
@@ -1033,7 +1035,7 @@ static const char *const sAnimTypeNames[] =
     [ANIM_TYPE_SPECIAL] = "ANIM_TYPE_SPECIAL",
 };
 
-void TestRunner_Battle_RecordAnimation(u32 animType, u32 animId)
+static void BattleTest_Animation(u32 animType, u32 animId)
 {
     s32 queuedEvent;
     s32 match;
@@ -1165,7 +1167,7 @@ static s32 TryHP(s32 i, s32 n, enum BattlerId battlerId, u32 oldHP, u32 newHP)
     return -1;
 }
 
-void TestRunner_Battle_RecordHP(enum BattlerId battlerId, u32 oldHP, u32 newHP)
+static void BattleTest_HP(enum BattlerId battlerId, u32 oldHP, u32 newHP)
 {
     s32 queuedEvent;
     s32 match;
@@ -1268,7 +1270,7 @@ static s32 TrySubHit(s32 i, s32 n, enum BattlerId battlerId, u32 damage, bool32 
 
 static const char *const sBoolNames[] = { [FALSE] = "FALSE", [TRUE] = "TRUE" };
 
-void TestRunner_Battle_RecordSubHit(enum BattlerId battlerId, u32 damage, bool32 broke)
+static void BattleTest_SubHit(enum BattlerId battlerId, u32 damage, bool32 broke)
 {
     s32 queuedEvent;
     s32 match;
@@ -1356,7 +1358,7 @@ static u32 CountAiExpectMoves(struct ExpectedAIAction *expectedAction, enum Batt
         if ((1u << i) & expectedAction->moveSlots)
         {
             if (printLog)
-                PrintAiMoveLog(battlerId, i, gBattleMons[battlerId].moves[i], gAiBattleData->finalScore[battlerId][expectedAction->target][i]);
+                PrintAiMoveLog(battlerId, i, expectedAction->target, gBattleMons[battlerId].moves[i], gAiBattleData->finalScore[battlerId][expectedAction->target][i]);
             countExpected++;
         }
     }
@@ -1365,6 +1367,8 @@ static u32 CountAiExpectMoves(struct ExpectedAIAction *expectedAction, enum Batt
 
 void TestRunner_Battle_CheckChosenMove(enum BattlerId battlerId, enum Move moveId, u32 target, enum Gimmick gimmick)
 {
+    if (gTestRunnerState.test->runner != &gBattleTestRunner) return;
+
     const char *filename = gTestRunnerState.test->filename;
     u32 id = DATA.trial.aiActionsPlayed[battlerId];
     struct ExpectedAIAction *expectedAction = &DATA.expectedAiActions[battlerId][id];
@@ -1421,7 +1425,7 @@ void TestRunner_Battle_CheckChosenMove(enum BattlerId battlerId, enum Move moveI
         if (!expectedAction->notMove && !movePasses)
         {
             enum MoveSlot moveSlot = GetMoveSlot(gBattleMons[battlerId].moves, moveId);
-            PrintAiMoveLog(battlerId, moveSlot, moveId, gAiBattleData->finalScore[battlerId][expectedAction->target][moveSlot]);
+            PrintAiMoveLog(battlerId, moveSlot, expectedAction->target, moveId, gAiBattleData->finalScore[battlerId][expectedAction->target][moveSlot]);
             if (countExpected > 1)
                 Test_ExitWithResult(TEST_RESULT_FAIL, SourceLine(0), "%s:%d: Unmatched EXPECT_MOVES %S, got %S", filename, expectedAction->sourceLine, GetMoveName(expectedMoveId), GetMoveName(moveId));
             else
@@ -1442,6 +1446,8 @@ void TestRunner_Battle_CheckChosenMove(enum BattlerId battlerId, enum Move moveI
 
 void TestRunner_Battle_CheckSwitch(enum BattlerId battlerId, enum PartySlot partyIndex)
 {
+    if (gTestRunnerState.test->runner != &gBattleTestRunner) return;
+
     const char *filename = gTestRunnerState.test->filename;
     u32 id = DATA.trial.aiActionsPlayed[battlerId];
     struct ExpectedAIAction *expectedAction = &DATA.expectedAiActions[battlerId][id];
@@ -1525,18 +1531,19 @@ static void CheckIfMaxScoreEqualExpectMove(enum BattlerId battlerId, s32 target,
     }
 }
 
-static void PrintAiMoveLog(enum BattlerId battlerId, enum MoveSlot moveSlot, enum Move moveId, s32 totalScore)
+static void PrintAiMoveLog(enum BattlerId battlerId, enum MoveSlot moveSlot, enum BattlerId targetId, enum Move moveId, s32 totalScore)
 {
-    s32 i, scoreFromLogs = 0;
+    s32 i;
+    s32 scoreFromLogs = AI_SCORE_DEFAULT;
 
     if (!DATA.logAI) return;
-    if (DATA.aiLogPrintedForMove[battlerId] & (1u << moveSlot)) return;
 
-    DATA.aiLogPrintedForMove[battlerId] |= 1u << moveSlot;
     Test_MgbaPrintf("Score Log for move %S:\n", GetMoveName(moveId));
     for (i = 0; i < MAX_AI_LOG_LINES; i++)
     {
         struct AILogLine *log = &DATA.aiLogLines[battlerId][moveSlot][i];
+        if (targetId != log->target)
+            continue;
         if (log->file)
         {
             if (log->set)
@@ -1581,6 +1588,8 @@ static void ClearAiLog(enum BattlerId battlerId)
 
 void TestRunner_Battle_CheckAiMoveScores(enum BattlerId battlerId)
 {
+    if (gTestRunnerState.test->runner != &gBattleTestRunner) return;
+
     s32 i;
     struct ExpectedAIAction *aiAction;
     const char *filename = gTestRunnerState.test->filename;
@@ -1597,7 +1606,7 @@ void TestRunner_Battle_CheckAiMoveScores(enum BattlerId battlerId)
 
             if (scoreCtx->toValue)
             {
-                PrintAiMoveLog(battlerId, scoreCtx->moveSlot1, moveId1, scores[scoreCtx->moveSlot1]);
+                PrintAiMoveLog(battlerId, scoreCtx->moveSlot1, target, moveId1, scores[scoreCtx->moveSlot1]);
                 if (!CheckComparision(scores[scoreCtx->moveSlot1], scoreCtx->value, scoreCtx->cmp))
                 {
                     Test_ExitWithResult(TEST_RESULT_FAIL, SourceLine(0), "%s:%d: Unmatched SCORE_%s_VAL %S %d, got %d",
@@ -1607,8 +1616,8 @@ void TestRunner_Battle_CheckAiMoveScores(enum BattlerId battlerId)
             else
             {
                 enum Move moveId2 = gBattleMons[battlerId].moves[scoreCtx->moveSlot2];
-                PrintAiMoveLog(battlerId, scoreCtx->moveSlot1, moveId1, scores[scoreCtx->moveSlot1]);
-                PrintAiMoveLog(battlerId, scoreCtx->moveSlot2, moveId2, scores[scoreCtx->moveSlot2]);
+                PrintAiMoveLog(battlerId, scoreCtx->moveSlot1, target, moveId1, scores[scoreCtx->moveSlot1]);
+                PrintAiMoveLog(battlerId, scoreCtx->moveSlot2, target, moveId2, scores[scoreCtx->moveSlot2]);
                 if (!CheckComparision(scores[scoreCtx->moveSlot1], scores[scoreCtx->moveSlot2], scoreCtx->cmp))
                 {
                     Test_ExitWithResult(TEST_RESULT_FAIL, SourceLine(0), "%s:%d: Unmatched SCORE_%s, got %S: %d, %S: %d",
@@ -1686,7 +1695,7 @@ static s32 TryExp(s32 i, s32 n, enum BattlerId battlerId, u32 oldExp, u32 newExp
     return -1;
 }
 
-void TestRunner_Battle_RecordExp(enum BattlerId battlerId, u32 oldExp, u32 newExp)
+static void BattleTest_Exp(enum BattlerId battlerId, u32 oldExp, u32 newExp)
 {
     s32 queuedEvent;
     s32 match;
@@ -1798,7 +1807,7 @@ static s32 TryMessage(s32 i, s32 n, const u8 *string)
     return -1;
 }
 
-void TestRunner_Battle_RecordMessage(const u8 *string)
+static void BattleTest_Message(const u8 *string)
 {
     s32 queuedEvent;
     s32 match;
@@ -1918,7 +1927,7 @@ static s32 TryStatus(s32 i, s32 n, enum BattlerId battlerId, u32 status1)
     return -1;
 }
 
-void TestRunner_Battle_RecordStatus1(enum BattlerId battlerId, u32 status1)
+static void BattleTest_Status1(enum BattlerId battlerId, u32 status1)
 {
     s32 queuedEvent;
     s32 match;
@@ -2005,7 +2014,7 @@ static s32 TryCatchChance(s32 i, s32 n, u32 catchChance)
     return -1;
 }
 
-void TestRunner_Battle_RecordCatchChance(u32 catchChance)
+static void BattleTest_CatchChance(u32 catchChance)
 {
     s32 queuedEvent;
     s32 match;
@@ -2042,6 +2051,67 @@ void TestRunner_Battle_RecordCatchChance(u32 catchChance)
                 continue;
 
             if (TryCatchChance(DATA.trial.queuedEvent, event->groupSize, catchChance) != -1)
+                DATA.trial.queuedEvent = queuedEvent + event->groupSize;
+        } while (FALSE);
+        break;
+    }
+}
+
+static s32 TryEffectivenessSound(s32 i, s32 n, u32 battlerId, u32 soundId)
+{
+    struct QueuedEffectiveness *event;
+    s32 iMax = i + n;
+    for (; i < iMax; i++)
+    {
+        if (DATA.queuedEvents[i].type != QUEUED_EFFECTIVENESS_EVENT) {
+            continue;
+        }
+
+        event = &DATA.queuedEvents[i].as.eff_se;
+        // Test_MgbaPrintf("Looking for: battler %d sound %d. Found battler %d sound %d", event->battlerId, event->soundId, battlerId, soundId);
+        if (event->battlerId == battlerId && event->soundId == soundId)
+            return i;
+    }
+    return -1;
+}
+
+static void BattleTest_EffectivenessSound(enum BattlerId battlerId, u32 soundId)
+{
+    s32 queuedEvent;
+    s32 match;
+    struct QueuedEvent *event;
+
+    if (DATA.trial.queuedEvent == DATA.queuedEventsCount)
+        return;
+
+    event = &DATA.queuedEvents[DATA.trial.queuedEvent];
+    switch (event->groupType)
+    {
+    case QUEUE_GROUP_NONE:
+    case QUEUE_GROUP_ONE_OF:
+        if (TryEffectivenessSound(DATA.trial.queuedEvent, event->groupSize, battlerId, soundId) != -1)
+            DATA.trial.queuedEvent += event->groupSize;
+        break;
+    case QUEUE_GROUP_NONE_OF:
+        queuedEvent = DATA.trial.queuedEvent;
+        do
+        {
+            if ((match = TryEffectivenessSound(queuedEvent, event->groupSize, battlerId, soundId)) != -1)
+            {
+                const char *filename = gTestRunnerState.test->filename;
+                u32 line = SourceLine(DATA.queuedEvents[match].sourceLineOffset);
+                Test_ExitWithResult(TEST_RESULT_FAIL, line, "%s:%d: Matched EFFECTIVENESS_SE", filename, line);
+            }
+
+            queuedEvent += event->groupSize;
+            if (queuedEvent == DATA.queuedEventsCount)
+                break;
+
+            event = &DATA.queuedEvents[queuedEvent];
+            if (event->groupType == QUEUE_GROUP_NONE_OF)
+                continue;
+
+            if (TryEffectivenessSound(queuedEvent, event->groupSize, battlerId, soundId) != -1)
                 DATA.trial.queuedEvent = queuedEvent + event->groupSize;
         } while (FALSE);
         break;
@@ -2093,6 +2163,8 @@ static void TearDownBattle(void)
 
 void TestRunner_Battle_AfterLastTurn(void)
 {
+    if (gTestRunnerState.test->runner != &gBattleTestRunner) return;
+
     const struct BattleTest *test = GetBattleTest();
 
     if (DATA.turns - 1 != DATA.trial.lastActionTurn)
@@ -2159,7 +2231,7 @@ void TestRunner_Battle_AfterLastTurn(void)
 
 static void CB2_BattleTest_NextParameter(void)
 {
-    TestRunner_CheckMemory();
+    TestRunner_CheckLeaks();
     if (++STATE->runParameter >= STATE->parameters)
     {
         SetMainCallback2(CB2_TestRunner);
@@ -2347,6 +2419,16 @@ const struct TestRunner gBattleTestRunner =
     .randomUniform = BattleTest_RandomUniform,
     .randomWeightedArray = BattleTest_RandomWeightedArray,
     .randomElementArray = BattleTest_RandomElementArray,
+    .battleAbilityPopUp = BattleTest_AbilityPopUp,
+    .battleItemPopUp = BattleTest_ItemPopUp,
+    .battleAnimation = BattleTest_Animation,
+    .battleHP = BattleTest_HP,
+    .battleSubHit = BattleTest_SubHit,
+    .battleExp = BattleTest_Exp,
+    .battleMessage = BattleTest_Message,
+    .battleStatus1 = BattleTest_Status1,
+    .battleCatchChance = BattleTest_CatchChance,
+    .battleEffectivenessSound = BattleTest_EffectivenessSound,
 };
 
 void SetFlagForTest(u32 sourceLine, u16 flagId)
@@ -2817,6 +2899,8 @@ static void PushBattlerAction(u32 sourceLine, enum BattlerId battlerId, u32 acti
 
 void TestRunner_Battle_CheckBattleRecordActionType(enum BattlerId battlerId, u32 recordIndex, u32 actionType)
 {
+    if (gTestRunnerState.test->runner != &gBattleTestRunner) return;
+
     // An illegal move choice will cause the battle to request a new
     // move slot and target. This detects the move slot.
     if (actionType == RECORDED_MOVE_SLOT
@@ -3847,6 +3931,24 @@ void QueueCatchingChance(u32 sourceLine, u32 *captureAddress)
     };
 }
 
+void QueueEffectivenessSound(u32 sourceLine, struct BattlePokemon *battler, struct EffectivenessEventContext ctx)
+{
+    s32 battlerId = battler - gBattleMons;
+    INVALID_IF(!STATE->runScene, "EFFECTIVENESS_SE outside of SCENE");
+    if (DATA.queuedEventsCount == MAX_QUEUED_EVENTS)
+        Test_ExitWithResult(TEST_RESULT_ERROR, sourceLine, "%s:%d: EFFECTIVENESS_SE exceeds MAX_QUEUED_EVENTS", gTestRunnerState.test->filename, sourceLine);
+    DATA.queuedEvents[DATA.queuedEventsCount++] = (struct QueuedEvent) {
+        .type = QUEUED_EFFECTIVENESS_EVENT,
+        .sourceLineOffset = SourceLineOffset(sourceLine),
+        .groupType = QUEUE_GROUP_NONE,
+        .groupSize = 1,
+        .as = { .eff_se = {
+            .battlerId = battlerId,
+            .soundId = ctx.soundId,
+        }},
+    };
+}
+
 void ValidateFinally(u32 sourceLine)
 {
     // Defer this error until after estimating the cost.
@@ -3855,16 +3957,22 @@ void ValidateFinally(u32 sourceLine)
 
 u32 TestRunner_Battle_GetForcedAbility(enum BattleTrainer trainer, enum PartySlot partyIndex)
 {
+    if (gTestRunnerState.test->runner != &gBattleTestRunner) return 0;
+
     return DATA.forcedAbilities[trainer][partyIndex];
 }
 
 u32 TestRunner_Battle_GetForcedEnvironment(void)
 {
+    if (gTestRunnerState.test->runner != &gBattleTestRunner) return 0;
+
     return DATA.forcedEnvironment;
 }
 
 u32 TestRunner_Battle_GetChosenGimmick(enum BattleTrainer trainer, enum PartySlot partyIndex)
 {
+    if (gTestRunnerState.test->runner != &gBattleTestRunner) return 0;
+
     return DATA.chosenGimmick[trainer][partyIndex];
 }
 
@@ -3887,8 +3995,10 @@ struct AILogLine *GetLogLine(enum BattlerId battlerId, enum MoveSlot moveIndex)
     return NULL;
 }
 
-void TestRunner_Battle_AILogScore(const char *file, u32 line, enum BattlerId battlerId, enum MoveSlot moveIndex, s32 score, bool32 setScore)
+void TestRunner_Battle_AILogScore(const char *file, u32 line, enum BattlerId battlerId, enum MoveSlot moveIndex, enum BattlerId targetId, s32 score, bool32 setScore)
 {
+    if (gTestRunnerState.test->runner != &gBattleTestRunner) return;
+
     struct AILogLine *log;
 
     if (!DATA.logAI) return;
@@ -3898,95 +4008,21 @@ void TestRunner_Battle_AILogScore(const char *file, u32 line, enum BattlerId bat
     log->line = line;
     log->score = score;
     log->set = setScore;
+    log->target = targetId;
 }
 
 void TestRunner_Battle_AISetScore(const char *file, u32 line, enum BattlerId battlerId, enum MoveSlot moveIndex, s32 score)
 {
-    TestRunner_Battle_AILogScore(file, line, battlerId, moveIndex, score, TRUE);
+    if (gTestRunnerState.test->runner != &gBattleTestRunner) return;
+
+    TestRunner_Battle_AILogScore(file, line, battlerId, moveIndex, 0xFF, score, TRUE);
 }
 
-void TestRunner_Battle_AIAdjustScore(const char *file, u32 line, enum BattlerId battlerId, enum MoveSlot moveIndex, s32 score)
+void TestRunner_Battle_AIAdjustScore(const char *file, u32 line, enum BattlerId battlerId, enum MoveSlot moveIndex, enum BattlerId targetId, s32 score)
 {
-    TestRunner_Battle_AILogScore(file, line, battlerId, moveIndex, score, FALSE);
-}
+    if (gTestRunnerState.test->runner != &gBattleTestRunner) return;
 
-void QueueEffectivenessSound(u32 sourceLine, struct BattlePokemon *battler, struct EffectivenessEventContext ctx)
-{
-    s32 battlerId = battler - gBattleMons;
-    INVALID_IF(!STATE->runScene, "EFFECTIVENESS_SE outside of SCENE");
-    if (DATA.queuedEventsCount == MAX_QUEUED_EVENTS)
-        Test_ExitWithResult(TEST_RESULT_ERROR, sourceLine, "%s:%d: EFFECTIVENESS_SE exceeds MAX_QUEUED_EVENTS", gTestRunnerState.test->filename, sourceLine);
-    DATA.queuedEvents[DATA.queuedEventsCount++] = (struct QueuedEvent) {
-        .type = QUEUED_EFFECTIVENESS_EVENT,
-        .sourceLineOffset = SourceLineOffset(sourceLine),
-        .groupType = QUEUE_GROUP_NONE,
-        .groupSize = 1,
-        .as = { .eff_se = {
-            .battlerId = battlerId,
-            .soundId = ctx.soundId,
-        }},
-    };
-}
-
-static s32 TryEffectivenessSound(s32 i, s32 n, u32 battlerId, u32 soundId)
-{
-    struct QueuedEffectiveness *event;
-    s32 iMax = i + n;
-    for (; i < iMax; i++)
-    {
-        if (DATA.queuedEvents[i].type != QUEUED_EFFECTIVENESS_EVENT) {
-            continue;
-        }
-
-        event = &DATA.queuedEvents[i].as.eff_se;
-        // Test_MgbaPrintf("Looking for: battler %d sound %d. Found battler %d sound %d", event->battlerId, event->soundId, battlerId, soundId);
-        if (event->battlerId == battlerId && event->soundId == soundId)
-            return i;
-    }
-    return -1;
-}
-
-void TestRunner_Battle_RecordEffectivenessSound(u32 battlerId, u32 soundId)
-{
-    s32 queuedEvent;
-    s32 match;
-    struct QueuedEvent *event;
-
-    if (DATA.trial.queuedEvent == DATA.queuedEventsCount)
-        return;
-
-    event = &DATA.queuedEvents[DATA.trial.queuedEvent];
-    switch (event->groupType)
-    {
-    case QUEUE_GROUP_NONE:
-    case QUEUE_GROUP_ONE_OF:
-        if (TryEffectivenessSound(DATA.trial.queuedEvent, event->groupSize, battlerId, soundId) != -1)
-            DATA.trial.queuedEvent += event->groupSize;
-        break;
-    case QUEUE_GROUP_NONE_OF:
-        queuedEvent = DATA.trial.queuedEvent;
-        do
-        {
-            if ((match = TryEffectivenessSound(queuedEvent, event->groupSize, battlerId, soundId)) != -1)
-            {
-                const char *filename = gTestRunnerState.test->filename;
-                u32 line = SourceLine(DATA.queuedEvents[match].sourceLineOffset);
-                Test_ExitWithResult(TEST_RESULT_FAIL, line, "%s:%d: Matched EFFECTIVENESS_SE", filename, line);
-            }
-
-            queuedEvent += event->groupSize;
-            if (queuedEvent == DATA.queuedEventsCount)
-                break;
-
-            event = &DATA.queuedEvents[queuedEvent];
-            if (event->groupType == QUEUE_GROUP_NONE_OF)
-                continue;
-
-            if (TryEffectivenessSound(queuedEvent, event->groupSize, battlerId, soundId) != -1)
-                DATA.trial.queuedEvent = queuedEvent + event->groupSize;
-        } while (FALSE);
-        break;
-    }
+    TestRunner_Battle_AILogScore(file, line, battlerId, moveIndex, targetId, score, FALSE);
 }
 
 void AssumeStatChange_(u32 sourceLine, u32 moveId, struct StatChangeAssumption asc)

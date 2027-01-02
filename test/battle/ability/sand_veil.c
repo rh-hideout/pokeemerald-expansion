@@ -16,16 +16,16 @@ SINGLE_BATTLE_TEST("Sand Veil prevents damage from sandstorm")
 
 SINGLE_BATTLE_TEST("Sand Veil increases evasion during sandstorm")
 {
-    PASSES_RANDOMLY(4, 5, RNG_ACCURACY);
+    PASSES_RANDOMLY(1, 5, RNG_ACCURACY);
     GIVEN {
         ASSUME(GetMoveAccuracy(MOVE_POUND) == 100);
         PLAYER(SPECIES_SANDSHREW) { Ability(ABILITY_SAND_VEIL); }
-        OPPONENT(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_TYRANITAR) { Ability(ABILITY_SAND_STREAM); }
     } WHEN {
-        TURN { MOVE(opponent, MOVE_SANDSTORM); }
         TURN { MOVE(opponent, MOVE_POUND); }
     } SCENE {
-        HP_BAR(player);
+        ABILITY_POPUP(player, ABILITY_SAND_VEIL);
+        NONE_OF { HP_BAR(player); }
     }
 }
 

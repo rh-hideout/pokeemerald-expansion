@@ -50,7 +50,7 @@ struct Label
 class AsmFile
 {
 public:
-    AsmFile(std::string filename, bool isStdin, bool doEnum);
+    AsmFile(std::string filename, bool isStdin, bool doEnum, bool capitalizeCappable);
     AsmFile(AsmFile&& other);
     AsmFile(const AsmFile&) = delete;
     ~AsmFile();
@@ -68,11 +68,13 @@ public:
 private:
     char* m_buffer;
     bool m_doEnum;
+    bool m_capitalizeCappable;
     long m_pos;
     long m_size;
     long m_lineNum;
     long m_lineStart;
     std::string m_filename;
+    std::string m_prevSection;
 
     bool ConsumeComma();
     int ReadPadLength();
@@ -88,6 +90,7 @@ private:
     int FindLastLineNumber(std::string& filename);
     int ParseLineSkipInEnum(void);
     std::string ReadIdentifier();
+    std::string ReadAsmIdentifier();
     long ReadInteger(std::string filename, long line);
 };
 

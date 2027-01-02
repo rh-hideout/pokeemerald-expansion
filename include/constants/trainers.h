@@ -17,10 +17,21 @@
 #define TRAINER_LINK_OPPONENT               0xFF01
 #define TRAINER_UNION_ROOM                  0xFF02
 
+#if TESTING
+#define TRAINER_TEST_START                  0xFF10
+#define TRAINER_TEST_RED                    (TRAINER_TEST_START + 0x01)
+#define TRAINER_TEST_LEAF                   (TRAINER_TEST_START + 0x02)
+#define TRAINER_TEST_COUNT                  16
+
+#define PARTNER_TEST_START                  0xFFF0
+#define PARTNER_TEST_STEVEN                 (PARTNER_TEST_START + 0x1)
+#define PARTNER_TEST_COUNT                  2
+#endif
+
 enum __attribute__((packed)) TrainerPicID
 {
     TRAINER_PIC_NONE,
-    TRAINER_PIC_BRENDAN, // The player back pics are assumed to alternate according to the gender values (MALE/FEMALE)
+    TRAINER_PIC_BRENDAN, // The player back pics are assumed to alternate according to the gender values (TRAINER_GENDER_MALE/TRAINER_GENDER_FEMALE)
     TRAINER_PIC_MAY,
     TRAINER_PIC_RED,
     TRAINER_PIC_LEAF,
@@ -547,9 +558,6 @@ enum TrainerApproachMusic
 
     TRAINER_ENCOUNTER_MUSIC_COUNT
 };
-
-#define TRAINER_GENDER_MALE   0
-#define TRAINER_GENDER_FEMALE 1
 
 // Trainer party defines
 #define TRAINER_MON_MALE          1

@@ -315,8 +315,7 @@ enum CriticalHitBoost
     F(VOLATILE_PARADOX_BOOSTED_STAT,        paradoxBoostedStat,            (enum Stat, NUM_STATS - 1)) \
     F(VOLATILE_UNABLE_TO_USE_MOVE,          unableToUseMove,               (u32, 1)) \
     F(VOLATILE_ACTIVATE_DANCER,             activateDancer,                (u32, 1)) \
-    F(VOLATILE_TRACE_ACTIVATED,             traceActivated,                (u32, 1)) \
-    F(VOLATILE_SPEED_SWAP,                  speedSwapped,                  (u32, 1))
+    F(VOLATILE_TRACE_ACTIVATED,             traceActivated,                (u32, 1))
 
 
 /* Use within a macro to get the maximum allowed value for a volatile. Requires _typeMaxValue as input. */
@@ -768,6 +767,15 @@ enum VictoryCatch
     VICTORY_CATCH_START,
     VICTORY_CATCH_OPEN_BAG,
     VICTORY_CATCH_FAINTED,
+};
+
+enum AccuracyPopupType
+{
+    ACCURACY_POPUP_MOVE_LANDS, // No pop-up
+    ACCURACY_POPUP_NO_POPUP,
+    ACCURACY_POPUP_ATTACKER_ABILITY,
+    ACCURACY_POPUP_DEFENDER_ABILITY,
+    ACCURACY_POPUP_DEFENDER_ITEM,
 };
 
 #endif // GUARD_CONSTANTS_BATTLE_H

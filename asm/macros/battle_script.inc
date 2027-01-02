@@ -295,10 +295,6 @@
 	.2byte \frames
 	.endm
 
-	.macro setchargingturn
-	.byte B_SCR_OP_SETCHARGINGTURN
-	.endm
-
 	.macro waitstate
 	.byte B_SCR_OP_WAITSTATE
 	.endm
@@ -671,8 +667,9 @@
 	.byte \battler
 	.endm
 
-	.macro setmist
+	.macro setmist failInstr:req
 	.byte B_SCR_OP_SETMIST
+	.4byte \failInstr
 	.endm
 
 	.macro setfocusenergy battler:req
@@ -922,12 +919,18 @@
 	.4byte \restoreBattlerInstr
 	.endm
 
-	.macro itemincreasestat
+	.macro itemincreasestat failInstr:req
 	callnative BS_ItemIncreaseStat
+	.4byte \failInstr
 	.endm
 
-	.macro itemrestorepp
+	.macro itemrestorepp failInstr:req
 	callnative BS_ItemRestorePP
+	.4byte \failInstr
+	.endm
+
+	.macro cancelitemusage
+	callnative BS_CancelItemUsage
 	.endm
 
 	.macro tryrevertweatherform
@@ -1028,9 +1031,8 @@
 	callnative BS_ApplyTerastallization
 	.endm
 
-	.macro trywindriderpower battler:req, failInstr:req
+	.macro trywindriderpower failInstr:req
 	callnative BS_TryWindRiderPower
-	.byte \battler
 	.4byte \failInstr
 	.endm
 
@@ -1257,8 +1259,8 @@
 	callnative BS_CancelMultiTurnMoves
 	.endm
 
-	.macro getmovetarget
-	callnative BS_GetMoveTarget
+	.macro isrunningimpossible
+	callnative BS_IsRunningImpossible
 	.endm
 
 	@ Will jump to script pointer if the specified battler has or has not fainted.
@@ -1394,9 +1396,11 @@
 	.byte \battler
 	.endm
 
-	.macro playmoveanimation move:req
+	.macro playmoveanimation move:req, attacker=BS_ATTACKER, target=BS_TARGET
 	callnative BS_PlayMoveAnimation
 	.2byte \move
+	.byte \attacker
+	.byte \target
 	.endm
 
 	.macro setluckychant failInstr:req
@@ -1432,12 +1436,6 @@
 	.4byte \jumpInstr
 	.endm
 
-	.macro trypsychoshift failInstr:req sleepClauseFailInstr:req
-	callnative BS_TryPsychoShift
-	.4byte \failInstr
-	.4byte \sleepClauseFailInstr
-	.endm
-
 	.macro curestatus battler:req
 	callnative BS_CureStatus
 	.byte \battler
@@ -1462,10 +1460,8 @@
 	callnative BS_ActivateItemEffects
 	.endm
 
-	.macro tryroomservice battler:req, failInstr:req
+	.macro tryroomservice
 	callnative BS_TryRoomService
-	.byte \battler
-	.4byte \failInstr
 	.endm
 
 	.macro tryterrainseed battler:req, failInstr:req

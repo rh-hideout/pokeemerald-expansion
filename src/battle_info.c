@@ -4,6 +4,7 @@
 #include "battle_controllers.h"
 #include "battle_interface.h"
 #include "battle_gimmick.h"
+#include "battle_partner.h"
 #include "battle_setup.h"
 #include "battle_util.h"
 #include "event_data.h"
@@ -132,11 +133,11 @@ static void Overview_SetBgTile(s32 x, u32 y, u32 tileNum, u32 attrs);
 static void BackdropLoadBaseTilemap(void);
 static void LoadBackdropAssets(void);
 static void Overview_ComputeTrainerNameBoxLayout(u32 labelWidth, u32 centerRow, u32 *outTextLenTiles, u32 *outHeaderX, u32 *outHeaderWidth);
-static void Overview_DrawStatusCard(u32 x, u32 y, bool32 isActive, bool32 isBottomRow);
-static void Overview_DrawHeaderBoxRow(u32 cornerTile, u32 fillTile, u32 baseAttrs, s32 x, u32 y, u32 width);
+static void Overview_DrawStatusCard(u32 x, u32 y, enum BattlerId battler, bool32 isActive);
+static void DrawHeaderBoxRow(u32 cornerLeftTile, u32 fillTile, u32 cornerRightTile, u32 baseAttrs, s32 x, u32 y, u32 width);
 static void Overview_DrawBackground(void);
 static void Overview_DrawTrainerNameBox(enum BattleSide side);
-static void Overview_DrawTrainerNameBoxHelper(u32 labelWidth, u32 top, u32 centerRow);
+static void Overview_DrawTrainerNameBoxHelper(u32 labelWidth, u32 top, u32 centerRow, enum BattleSide side);
 static void Overview_FillBgRect(u32 x, u32 y, u32 width, u32 height, u32 tileNum, u32 attrs);
 static void Overview_DrawCardBackground(const struct BattleInfoCard *card, bool32 isActive);
 static void Overview_UpdateCardSelectionHighlight(u32 oldSelectedIndex);
@@ -151,7 +152,7 @@ static void Overview_FlushLabelWindow(u32 windowId);
 static void Overview_DrawMultiTrainerNameBoxes(enum BattleSide side);
 static void Overview_ComputeHeaderBoxAtCard(const struct BattleInfoCard *card, const u8 *label, u32 *outHeaderX, u32 *outWidth);
 static void Overview_DrawHeaderBoxAtCard(const struct BattleInfoCard *card, u32 top, const u8 *label);
-static void Overview_DrawHeaderBoxWidth(s32 x, u32 y, u32 width);
+static void Overview_DrawHeaderBoxWidth(s32 x, u32 y, u32 width, enum BattleSide side);
 static const u8 *GetTrainerNameForBattler(enum BattlerId battler);
 static void Overview_CreateWindows(void);
 static void Overview_ClearWindows(void);
@@ -192,6 +193,7 @@ static void Detail_DisplayGimmickIndicator(struct PrintText text);
 static void Detail_RefreshIcon(void);
 static void Detail_RefreshTypeIcons(void);
 static void Detail_DestroyTypeIcons(void);
+static void Detail_DrawBoxRow(void);
 static void Detail_CreateStatPips(void);
 static void Detail_DestroyStatPips(void);
 static void Detail_RefreshStatPips(void);
@@ -273,13 +275,6 @@ static const u8 sTextColor_BattleInfo_Default[] =
     B_INFO_TEXT_COLOR_DARK_GRAY
 };
 
-static const u8 sTextColor_BattleInfo_OverviewDefault[] =
-{
-    B_INFO_TEXT_COLOR_TRANSPARENT,
-    B_INFO_TEXT_COLOR_BLACK,
-    B_INFO_TEXT_COLOR_WHITE
-};
-
 static const u8 sTextColor_BattleInfo_Male[] =
 {
     B_INFO_TEXT_COLOR_TRANSPARENT,
@@ -299,11 +294,11 @@ static const u8 sText_BattleInfo_DetailRButtonGlyph[] = _("{R_BUTTON}");
 
 static const u8 *const sBattleInfoDetailStatLabels[B_INFO_DETAIL_STAT_ROW_COUNT] =
 {
-    COMPOUND_STRING("Attack"),
-    COMPOUND_STRING("Defense"),
-    COMPOUND_STRING("Sp. Atk"),
-    COMPOUND_STRING("Sp. Def"),
-    COMPOUND_STRING("Speed"),
+    COMPOUND_STRING("[Attack]"),
+    COMPOUND_STRING("[Defense]"),
+    COMPOUND_STRING("[Sp. Atk]"),
+    COMPOUND_STRING("[Sp. Def]"),
+    COMPOUND_STRING("[Speed]"),
     COMPOUND_STRING("Accuracy"),
     COMPOUND_STRING("Evasion"),
 };
@@ -329,429 +324,429 @@ static const struct BattleInfoEffectData sBattleInfoEffects[INFO_COUNT] =
 {
     [INFO_HARSH_SUNLIGHT] =
     {
-        COMPOUND_STRING("Harsh Sunlight"),
-        COMPOUND_STRING("Boosts the damage dealt by Fire-type moves by 50% and halves the damage dealt by Water-type moves.")
+        COMPOUND_STRING("[Harsh Sunlight]"),
+        COMPOUND_STRING("Boosts the damage dealt by [Fire]-type moves by 50% and halves the damage dealt by [Water]-type moves.")
     },
     [INFO_RAIN] =
     {
-        COMPOUND_STRING("Rain"),
-        COMPOUND_STRING("Boosts the damage dealt by Water-type moves by 50% and halves the damage dealt by Fire-type moves.")
+        COMPOUND_STRING("[Rain]"),
+        COMPOUND_STRING("Boosts the damage dealt by [Water]-type moves by 50% and halves the damage dealt by [Fire]-type moves.")
     },
     [INFO_SANDSTORM] =
     {
-        COMPOUND_STRING("Sandstorm"),
-        COMPOUND_STRING("Pokémon that are not Rock, Ground, or Steel types take damage equal to 1/16 of their max HP at the end of every turn. Boosts the Sp. Def stats of Rock-type Pokémon by 50%.")
+        COMPOUND_STRING("[Sandstorm]"),
+        COMPOUND_STRING("[Pokémon] that are not [Rock], [Ground], or [Steel] types take damage equal to 1/16 of their max HP at the end of every turn. Boosts the [Sp. Def] stats of [Rock]-type [Pokémon] by 50%.")
     },
     [INFO_SNOW] =
     {
-        COMPOUND_STRING("Snow"),
-        COMPOUND_STRING("Boosts the Defense stats of Ice-type Pokémon by 50%.")
+        COMPOUND_STRING("[Snow]"),
+        COMPOUND_STRING("Boosts the [Defense] stats of [Ice]-type [Pokémon] by 50%.")
     },
     [INFO_ELECTRIC_TERRAIN] =
     {
-        COMPOUND_STRING("Electric Terrain"),
-        COMPOUND_STRING("Pokémon on the ground have the power of their Electric-type moves boosted by 30% and they cannot fall asleep.")
+        COMPOUND_STRING("[Electric Terrain]"),
+        COMPOUND_STRING("[Pokémon] on the ground have the power of their [Electric]-type moves boosted by 30% and they cannot fall asleep.")
     },
     [INFO_GRASSY_TERRAIN] =
     {
-        COMPOUND_STRING("Grassy Terrain"),
-        COMPOUND_STRING("Pokémon on the ground have the power of their Grass-type moves boosted by 30% and they have 1/16 of their max HP restored at the end of every turn.")
+        COMPOUND_STRING("[Grassy Terrain]"),
+        COMPOUND_STRING("[Pokémon] on the ground have the power of their [Grass]-type moves boosted by 30% and they have 1/16 of their max HP restored at the end of every turn.")
     },
     [INFO_MISTY_TERRAIN] =
     {
-        COMPOUND_STRING("Misty Terrain"),
-        COMPOUND_STRING("Halves the damage dealt by Dragon-type moves used against Pokémon on the ground. Pokémon on the ground are also immune to status conditions and cannot become confused.")
+        COMPOUND_STRING("[Misty Terrain]"),
+        COMPOUND_STRING("Halves the damage dealt by [Dragon]-type moves used against [Pokémon] on the ground. [Pokémon] on the ground are also immune to status conditions and cannot become confused.")
     },
     [INFO_TRICK_ROOM] =
     {
-        COMPOUND_STRING("Trick Room"),
-        COMPOUND_STRING("Pokémon with lower Speed stats move first.")
+        COMPOUND_STRING("[Trick Room]"),
+        COMPOUND_STRING("[Pokémon] with lower [Speed] stats move first.")
     },
     [INFO_MAGIC_ROOM] =
     {
-        COMPOUND_STRING("Magic Room"),
+        COMPOUND_STRING("[Magic Room]"),
         COMPOUND_STRING("Most held items do not work.")
     },
     [INFO_WONDER_ROOM] =
     {
-        COMPOUND_STRING("Wonder Room"),
-        COMPOUND_STRING("Pokémon's Defense and Sp. Def stats are swapped.")
+        COMPOUND_STRING("[Wonder Room]"),
+        COMPOUND_STRING("[Pokémon]'s [Defense] and [Sp. Def] stats are swapped.")
     },
     [INFO_CRITICAL_HIT_BOOST] =
     {
-        COMPOUND_STRING("Critical Hit Boost"),
-        COMPOUND_STRING("The Pokémon's attacks are more likely to be critical hits.")
+        COMPOUND_STRING("[Critical Hit Boost]"),
+        COMPOUND_STRING("The [Pokémon]'s attacks are more likely to be critical hits.")
     },
     [INFO_CONFUSION] =
     {
-        COMPOUND_STRING("Confused"),
-        COMPOUND_STRING("For 1-4 turns, the Pokémon has a 1-in-3 chance of hurting itself.")
+        COMPOUND_STRING("[Confused]"),
+        COMPOUND_STRING("For 1-4 turns, the [Pokémon] has a 1-in-3 chance of hurting itself.")
     },
     [INFO_INFATUATION] =
     {
-        COMPOUND_STRING("Infatuation"),
-        COMPOUND_STRING("The Pokémon has a 50% chance of being unable to use its moves while the Pokémon that gave it the Infatuated status is on the field.")
+        COMPOUND_STRING("[Infatuation]"),
+        COMPOUND_STRING("The [Pokémon] has a 50% chance of being unable to use its moves while the [Pokémon] that gave it the [Infatuated] status is on the field.")
     },
     [INFO_NIGHTMARE] =
     {
-        COMPOUND_STRING("Nightmare"),
-        COMPOUND_STRING("The Pokémon will lose HP each turn as long as it is sleeping.")
+        COMPOUND_STRING("[Nightmare]"),
+        COMPOUND_STRING("The [Pokémon] will lose HP each turn as long as it is sleeping.")
     },
     [INFO_DROWSY] =
     {
-        COMPOUND_STRING("Drowsy"),
-        COMPOUND_STRING("The Pokémon will fall asleep at the end of the next turn after becoming drowsy.")
+        COMPOUND_STRING("[Drowsy]"),
+        COMPOUND_STRING("The [Pokémon] will fall asleep at the end of the next turn after becoming drowsy.")
     },
     [INFO_ENCORE] =
     {
-        COMPOUND_STRING("Encore"),
-        COMPOUND_STRING("The Pokémon can only use {STR_VAR_1}.")
+        COMPOUND_STRING("[Encore]"),
+        COMPOUND_STRING("The [Pokémon] can only use {STR_VAR_1}.")
     },
     [INFO_NO_ABILITY] =
     {
-        COMPOUND_STRING("No Ability"),
-        COMPOUND_STRING("The Pokémon's Ability loses its effect.")
+        COMPOUND_STRING("[No Ability]"),
+        COMPOUND_STRING("The [Pokémon]'s [Ability] loses its effect.")
     },
     [INFO_TORMENT] =
     {
-        COMPOUND_STRING("Unable to Repeat"),
-        COMPOUND_STRING("The Pokémon cannot use the same move twice in a row.")
+        COMPOUND_STRING("[Unable to Repeat]"),
+        COMPOUND_STRING("The [Pokémon] cannot use the same move twice in a row.")
     },
     [INFO_TAILWIND] =
     {
-        COMPOUND_STRING("Tailwind"),
-        COMPOUND_STRING("Doubles the Pokémon's Speed stat.")
+        COMPOUND_STRING("[Tailwind]"),
+        COMPOUND_STRING("Doubles the [Pokémon]'s [Speed] stat.")
     },
     [INFO_LUCKY_CHANT] =
     {
-        COMPOUND_STRING("Lucky Chant"),
+        COMPOUND_STRING("[Lucky Chant]"),
         COMPOUND_STRING("The opponent's moves won't result in a critical hit.")
     },
     [INFO_GRUDGE] =
     {
-        COMPOUND_STRING("Grudge"),
-        COMPOUND_STRING("If the Pokémon faints as a result of a move, the PP of that move will be reduced to 0.")
+        COMPOUND_STRING("[Grudge]"),
+        COMPOUND_STRING("If the [Pokémon] faints as a result of a move, the PP of that move will be reduced to 0.")
     },
     [INFO_HEALING_PREVENTED] =
     {
-        COMPOUND_STRING("Healing Prevented"),
-        COMPOUND_STRING("The Pokémon is unable to restore HP through moves, Abilities, or held items.")
+        COMPOUND_STRING("[Healing Prevented]"),
+        COMPOUND_STRING("The [Pokémon] is unable to restore HP through moves, [Abilities], or held items.")
     },
     [INFO_IDENTIFIED] =
     {
         COMPOUND_STRING("-"),
-        COMPOUND_STRING("The Pokémon will be hit by certain moves that usually wouldn't affect it. If the Pokémon's evasiveness has been boosted, the benefits will be ignored when it is attacked.")
+        COMPOUND_STRING("The [Pokémon] will be hit by certain moves that usually wouldn't affect it. If the [Pokémon]'s evasiveness has been boosted, the benefits will be ignored when it is attacked.")
     },
     [INFO_MOVE_DISABLED] =
     {
-        COMPOUND_STRING("Move Disabled"),
+        COMPOUND_STRING("[Move Disabled]"),
         COMPOUND_STRING("{STR_VAR_1} cannot be used.")
     },
     [INFO_CANT_ESCAPE] =
     {
-        COMPOUND_STRING("Can't Escape"),
-        COMPOUND_STRING("The Pokémon cannot be switched out of battle.")
+        COMPOUND_STRING("[Can't Escape]"),
+        COMPOUND_STRING("The [Pokémon] cannot be switched out of battle.")
     },
     [INFO_LOCK_ON] =
     {
-        COMPOUND_STRING("Lock-On"),
-        COMPOUND_STRING("On the next turn after gaining the Locked On status, the Pokémon's move will not miss if targeting the Pokémon that was locked onto.")
+        COMPOUND_STRING("[Lock-On]"),
+        COMPOUND_STRING("On the next turn after gaining the [Locked On] status, the [Pokémon]'s move will not miss if targeting the [Pokémon] that was locked onto.")
     },
     [INFO_EMBARGO] =
     {
-        COMPOUND_STRING("Embargo"),
-        COMPOUND_STRING("The Pokémon cannot use its held item and no items can be used on it.")
+        COMPOUND_STRING("[Embargo]"),
+        COMPOUND_STRING("The [Pokémon] cannot use its held item and no items can be used on it.")
     },
     [INFO_CHARGE] =
     {
-        COMPOUND_STRING("Electric Boost"),
-        COMPOUND_STRING("The power of the next Electric-type move used by the Pokémon will be doubled.")
+        COMPOUND_STRING("[Electric Boost]"),
+        COMPOUND_STRING("The power of the next [Electric]-type move used by the [Pokémon] will be doubled.")
     },
     [INFO_GRAVITY] =
     {
-        COMPOUND_STRING("Gravity"),
-        COMPOUND_STRING("Boosts the accuracy of moves by 67%. Pokémon such as Flying types or ones with the Levitate Ability become grounded. Moves that involve flying or leaping cannot be used.")
+        COMPOUND_STRING("[Gravity]"),
+        COMPOUND_STRING("Boosts the accuracy of moves by 67%. [Pokémon] such as [Flying] types or ones with the [Levitate Ability] become grounded. Moves that involve flying or leaping cannot be used.")
     },
     [INFO_MIST] =
     {
-        COMPOUND_STRING("Mist"),
-        COMPOUND_STRING("The Pokémon's stats won't be lowered.")
+        COMPOUND_STRING("[Mist]"),
+        COMPOUND_STRING("The [Pokémon]'s stats won't be lowered.")
     },
     [INFO_SAFEGUARD] =
     {
-        COMPOUND_STRING("Safeguard"),
-        COMPOUND_STRING("The Pokémon is immune to status conditions and cannot become confused.")
+        COMPOUND_STRING("[Safeguard]"),
+        COMPOUND_STRING("The [Pokémon] is immune to status conditions and cannot become confused.")
     },
     [INFO_STEALTH_ROCK] =
     {
-        COMPOUND_STRING("Stealth Rock"),
-        COMPOUND_STRING("Pokémon that switch into battle will take damage equal to 1/8 of their max HP. This damage differs depending on the Pokémon's type matchup with the Rock type.")
+        COMPOUND_STRING("[Stealth Rock]"),
+        COMPOUND_STRING("[Pokémon] that switch into battle will take damage equal to 1/8 of their max HP. This damage differs depending on the [Pokémon]'s type matchup with the [Rock] type.")
     },
     [INFO_STOCKPILING] =
     {
-        COMPOUND_STRING("Stockpiling"),
-        COMPOUND_STRING("The Pokémon's Defense and Sp. Def stats are boosted by 1 stage for each time it has used Stockpile.")
+        COMPOUND_STRING("[Stockpiling]"),
+        COMPOUND_STRING("The [Pokémon]'s [Defense] and [Sp. Def] stats are boosted by 1 stage for each time it has used [Stockpile].")
     },
     [INFO_TAUNT] =
     {
-        COMPOUND_STRING("Taunted"),
-        COMPOUND_STRING("The Pokémon can use only attacks.")
+        COMPOUND_STRING("[Taunted]"),
+        COMPOUND_STRING("The [Pokémon] can use only attacks.")
     },
     [INFO_TELEKINESIS] =
     {
-        COMPOUND_STRING("Telekinesis"),
-        COMPOUND_STRING("Moves used against the Pokémon will hit without fail, except for one-hit KO moves. Also, Ground-type moves won't hit the Pokémon.")
+        COMPOUND_STRING("[Telekinesis]"),
+        COMPOUND_STRING("Moves used against the [Pokémon] will hit without fail, except for one-hit KO moves. Also, [Ground]-type moves won't hit the [Pokémon].")
     },
     [INFO_MAGNET_RISE] =
     {
-        COMPOUND_STRING("Magnet Rise"),
-        COMPOUND_STRING("The Pokémon floats off the ground, making it immune to Ground-type moves, as well as the Spikes, Toxic Spikes, and Sticky Web statuses.")
+        COMPOUND_STRING("[Magnet Rise]"),
+        COMPOUND_STRING("The [Pokémon] floats off the ground, making it immune to [Ground]-type moves, as well as the [Spikes], [Toxic Spikes], and [Sticky Web] statuses.")
     },
     [INFO_TOXIC_SPIKES] =
     {
-        COMPOUND_STRING("Toxic Spikes"),
-        COMPOUND_STRING("Pokémon that switch into battle will be poisoned or, if 2 layers of Toxic Spikes are set, badly poisoned. Pokémon such as Flying types or ones with the Levitate Ability are unaffected.")
+        COMPOUND_STRING("[Toxic Spikes]"),
+        COMPOUND_STRING("Pokémon that switch into battle will be poisoned or, if 2 layers of [Toxic Spikes] are set, badly poisoned. [Pokémon] such as [Flying] types or ones with the [Levitate Ability] are unaffected.")
     },
     [INFO_MUD_SPORT] =
     {
-        COMPOUND_STRING("Mud Sport"),
-        COMPOUND_STRING("The power of Electric-type moves will be halved.")
+        COMPOUND_STRING("[Mud Sport]"),
+        COMPOUND_STRING("The power of [Electric]-type moves will be halved.")
     },
     [INFO_WISH] =
     {
-        COMPOUND_STRING("Wish"),
-        COMPOUND_STRING("At the end of the next turn after the Wish status is activated, the HP of the Pokémon in the affected spot will be restored by 1/2 of the max HP of the Pokémon that caused the status.")
+        COMPOUND_STRING("[Wish]"),
+        COMPOUND_STRING("At the end of the next turn after the [Wish] status is activated, the HP of the [Pokémon] in the affected spot will be restored by 1/2 of the max HP of the [Pokémon] that caused the status.")
     },
     [INFO_STICKY_WEB] =
     {
-        COMPOUND_STRING("Sticky Web"),
-        COMPOUND_STRING("Pokémon that switch into battle will have their Speed stats lowered by 1 stage. Pokémon such as Flying types or ones with the Levitate Ability are unaffected.")
+        COMPOUND_STRING("[Sticky Web]"),
+        COMPOUND_STRING("[Pokémon] that switch into battle will have their [Speed] stats lowered by 1 stage. [Pokémon] such as [Flying] types or ones with the [Levitate Ability] are unaffected.")
     },
     [INFO_INGRAIN] =
     {
-        COMPOUND_STRING("Ingrained"),
-        COMPOUND_STRING("The Pokémon loses 1/4 of its max HP at the end of every turn.")
+        COMPOUND_STRING("[Ingrained]"),
+        COMPOUND_STRING("The [Pokémon] loses 1/4 of its max HP at the end of every turn.")
     },
     [INFO_CURSE] =
     {
-        COMPOUND_STRING("Cursed"),
-        COMPOUND_STRING("The Pokémon loses 1/4 of its max HP at the end of every turn.")
+        COMPOUND_STRING("[Cursed]"),
+        COMPOUND_STRING("The [Pokémon] loses 1/4 of its max HP at the end of every turn.")
     },
     [INFO_TRICK_OR_TREAT] =
     {
-        COMPOUND_STRING("Trick-or-Treating"),
-        COMPOUND_STRING("The Pokémon gains the Ghost type.")
+        COMPOUND_STRING("[Trick-or-Treating]"),
+        COMPOUND_STRING("The [Pokémon] gains the [Ghost] type.")
     },
     [INFO_LIGHT_SCREEN] =
     {
-        COMPOUND_STRING("Light Screen"),
-        COMPOUND_STRING("Halves the damage taken from special moves. In Double Battles, this damage is reduced by 1/3 instead.")
+        COMPOUND_STRING("[Light Screen]"),
+        COMPOUND_STRING("Halves the damage taken from special moves. In [Double Battles], this damage is reduced by 1/3 instead.")
     },
     [INFO_REFLECT] =
     {
-        COMPOUND_STRING("Reflect"),
-        COMPOUND_STRING("Halves the damage taken from physical moves. In Double Battles, this damage is reduced by 1/3 instead.")
+        COMPOUND_STRING("[Reflect]"),
+        COMPOUND_STRING("Halves the damage taken from physical moves. In [Double Battles], this damage is reduced by 1/3 instead.")
     },
     [INFO_IMPRISON] =
     {
-        COMPOUND_STRING("Sealing Off"),
-        COMPOUND_STRING("Any moves known by the Pokémon that caused this status cannot be used by its opponents.")
+        COMPOUND_STRING("[Sealing Off]"),
+        COMPOUND_STRING("Any moves known by the [Pokémon] that caused this status cannot be used by its opponents.")
     },
     [INFO_PERISHING] =
     {
-        COMPOUND_STRING("Perishing"),
-        COMPOUND_STRING("The Pokémon will faint 3 turns after gaining the Perishing status.")
+        COMPOUND_STRING("[Perishing]"),
+        COMPOUND_STRING("The [Pokémon] will faint 3 turns after gaining the [Perishing] status.")
     },
     [INFO_SPIKES] =
     {
-        COMPOUND_STRING("Spikes"),
-        COMPOUND_STRING("Pokémon that switch into battle will take damage equal to 1/8 of their max HP. This damage will increase if 2 layers of Spikes are set, and again if 3 layers are set. Pokémon such as Flying types or ones with the Levitate Ability are unaffected.")
+        COMPOUND_STRING("[Spikes]"),
+        COMPOUND_STRING("[Pokémon] that switch into battle will take damage equal to 1/8 of their max HP. This damage will increase if 2 layers of [Spikes] are set, and again if 3 layers are set. [Pokémon] such as [Flying] types or ones with the [Levitate Ability] are unaffected.")
     },
     [INFO_WATER_SPORT] =
     {
-        COMPOUND_STRING("Water Sport"),
-        COMPOUND_STRING("The power of Fire-type moves will be halved.")
+        COMPOUND_STRING("[Water Sport]"),
+        COMPOUND_STRING("The power of [Fire]-type moves will be halved.")
     },
     [INFO_DESTINY_BOND] =
     {
-        COMPOUND_STRING("Destiny Bound"),
-        COMPOUND_STRING("If the Pokémon is knocked out by an opponent, that opponent will also be knocked out.")
+        COMPOUND_STRING("[Destiny Bound]"),
+        COMPOUND_STRING("If the [Pokémon] is knocked out by an opponent, that opponent will also be knocked out.")
     },
     [INFO_FORESTS_CURSE] =
     {
-        COMPOUND_STRING("Forest's Curse"),
-        COMPOUND_STRING("The Pokémon gains the Grass type.")
+        COMPOUND_STRING("[Forest's Curse]"),
+        COMPOUND_STRING("The [Pokémon] gains the [Grass] type.")
     },
     [INFO_LEECH_SEED] =
     {
-        COMPOUND_STRING("Leech Seeded"),
-        COMPOUND_STRING("The Pokémon takes damage equal to 1/8 of its max HP at the end of every turn. Whichever Pokémon is in the spot of the Pokémon that caused the Leech Seeded status has its HP restored by the same amount.")
+        COMPOUND_STRING("[Leech Seeded]"),
+        COMPOUND_STRING("The [Pokémon] takes damage equal to 1/8 of its max HP at the end of every turn. Whichever [Pokémon] is in the spot of the [Pokémon] that caused the [Leech Seeded] status has its HP restored by the same amount.")
     },
     [INFO_BOUND] =
     {
-        COMPOUND_STRING("Bound"),
-        COMPOUND_STRING("For 4-5 turns, the Pokémon takes damage equal to 1/8 of its max HP at the end of every turn. It cannot be switched out of battle.")
+        COMPOUND_STRING("[Bound]"),
+        COMPOUND_STRING("For 4-5 turns, the [Pokémon] takes damage equal to 1/8 of its max HP at the end of every turn. It cannot be switched out of battle.")
     },
     [INFO_BIDE] =
     {
-        COMPOUND_STRING("Bide"),
-        COMPOUND_STRING("The Pokémon endures attacks for two turns, then strikes back to inflict double the damage it has taken.")
+        COMPOUND_STRING("[Bide]"),
+        COMPOUND_STRING("The [Pokémon] endures attacks for two turns, then strikes back to inflict double the damage it has taken.")
     },
     [INFO_RAMPAGING] =
     {
-        COMPOUND_STRING("Rampaging"),
-        COMPOUND_STRING("For 2-3 turns, the Pokémon continues its attack and is unable to take any other actions. After that, it becomes confused.")
+        COMPOUND_STRING("[Rampaging]"),
+        COMPOUND_STRING("For 2-3 turns, the [Pokémon] continues its attack and is unable to take any other actions. After that, it becomes confused.")
     },
     [INFO_BADLY_POISONED] =
     {
-        COMPOUND_STRING("Badly Poisoned"),
-        COMPOUND_STRING("The Pokémon takes increasing poison damage at the end of every turn, starting at 1/16 of the Pokémon's max HP, then 2/16, then 3/16, and so on. If the Pokémon switches out and reenters battle, the damage restarts at 1/16 of its max HP.")
+        COMPOUND_STRING("[Badly Poisoned]"),
+        COMPOUND_STRING("The [Pokémon] takes increasing poison damage at the end of every turn, starting at 1/16 of the [Pokémon]'s max HP, then 2/16, then 3/16, and so on. If the [Pokémon] switches out and reenters battle, the damage restarts at 1/16 of its max HP.")
     },
     [INFO_FUTURE_ATTACK] =
     {
-        COMPOUND_STRING("Future Attack"),
-        COMPOUND_STRING("The Pokémon in the targeted spot will take damage 2 turns after the Future Attack status is activated.")
+        COMPOUND_STRING("[Future Attack]"),
+        COMPOUND_STRING("The [Pokémon] in the targeted spot will take damage 2 turns after the [Future Attack] status is activated.")
     },
     [INFO_UPROAR] =
     {
-        COMPOUND_STRING("Uproar"),
-        COMPOUND_STRING("For 3 turns, the Pokémon continues its attack and is unable to take any other actions. During this time, no Pokémon on the field can fall asleep.")
+        COMPOUND_STRING("[Uproar]"),
+        COMPOUND_STRING("For 3 turns, the [Pokémon] continues its attack and is unable to take any other actions. During this time, no [Pokémon] on the field can fall asleep.")
     },
     [INFO_AQUA_RING] =
     {
-        COMPOUND_STRING("Aqua Ring"),
-        COMPOUND_STRING("The Pokémon has 1/16 of its max HP restored at the end of every turn.")
+        COMPOUND_STRING("[Aqua Ring]"),
+        COMPOUND_STRING("The [Pokémon] has 1/16 of its max HP restored at the end of every turn.")
     },
     [INFO_AUTOTOMIZE] =
     {
-        COMPOUND_STRING("Autotomize"),
-        COMPOUND_STRING("The Pokémon's weight is reduced, and its Speed is sharply increased.")
+        COMPOUND_STRING("[Autotomize]"),
+        COMPOUND_STRING("The [Pokémon]'s weight is reduced, and its [Speed] is sharply increased.")
     },
     [INFO_SMACK_DOWN] =
     {
-        COMPOUND_STRING("Landed"),
-        COMPOUND_STRING("The Pokémon is now grounded and can be affected by Ground-type moves.")
+        COMPOUND_STRING("[Landed]"),
+        COMPOUND_STRING("The [Pokémon] is now grounded and can be affected by [Ground]-type moves.")
     },
     [INFO_FAIRY_LOCK] =
     {
-        COMPOUND_STRING("Fairy Locked"),
-        COMPOUND_STRING("No Pokémon on the field can be switched out of battle until the end of the next turn after the Fairy Locked status is activated.")
+        COMPOUND_STRING("[Fairy Locked]"),
+        COMPOUND_STRING("No [Pokémon] on the field can be switched out of battle until the end of the next turn after the [Fairy Locked] status is activated.")
     },
     [INFO_RAINBOW] =
     {
-        COMPOUND_STRING("Rainbow"),
+        COMPOUND_STRING("[Rainbow]"),
         COMPOUND_STRING("The additional effects of moves are more likely to occur.")
     },
     [INFO_SWAMP] =
     {
-        COMPOUND_STRING("Swamp"),
-        COMPOUND_STRING("Speed is reduced by 75% in swampy conditions.")
+        COMPOUND_STRING("[Swamp]"),
+        COMPOUND_STRING("[Speed] is reduced by 75% in swampy conditions.")
     },
     [INFO_SEA_OF_FIRE] =
     {
-        COMPOUND_STRING("Sea of Fire"),
-        COMPOUND_STRING("Pokémon that are not Fire types will take damage every turn.")
+        COMPOUND_STRING("[Sea of Fire]"),
+        COMPOUND_STRING("[Pokémon] that are not [Fire] types will take damage every turn.")
     },
     [INFO_EXTREMELY_HARSH_SUNLIGHT] =
     {
-        COMPOUND_STRING("Extremely Harsh Sunlight"),
-        COMPOUND_STRING("Boosts the power of Fire-type moves and protects Pokémon from Water-type moves.")
+        COMPOUND_STRING("[Extremely Harsh Sunlight]"),
+        COMPOUND_STRING("Boosts the power of [Fire]-type moves and protects [Pokémon] from [Water]-type moves.")
     },
     [INFO_HEAVY_RAIN] =
     {
-        COMPOUND_STRING("Heavy Rain"),
-        COMPOUND_STRING("Boosts the power of Water-type moves and protects Pokémon from Fire-type moves.")
+        COMPOUND_STRING("[Heavy Rain]"),
+        COMPOUND_STRING("Boosts the power of [Water]-type moves and protects [Pokémon] from [Fire]-type moves.")
     },
     [INFO_STRONG_WINDS] =
     {
-        COMPOUND_STRING("Strong Winds"),
-        COMPOUND_STRING("The power of moves that are super effective against Flying-type Pokémon is decreased.")
+        COMPOUND_STRING("[Strong Winds]"),
+        COMPOUND_STRING("The power of moves that are super effective against [Flying]-type [Pokémon] is decreased.")
     },
     [INFO_PSYCHIC_TERRAIN] =
     {
-        COMPOUND_STRING("Psychic Terrain"),
-        COMPOUND_STRING("Pokémon on the ground have the power of their Psychic-type moves boosted by 30% and they are immune to priority moves.")
+        COMPOUND_STRING("[Psychic Terrain]"),
+        COMPOUND_STRING("[Pokémon] on the ground have the power of their [Psychic]-type moves boosted by 30% and they are immune to priority moves.")
     },
     [INFO_THROAT_CHOP] =
     {
-        COMPOUND_STRING("Throat Chopped"),
-        COMPOUND_STRING("The Pokémon cannot use any sound-based moves for 2 turns.")
+        COMPOUND_STRING("[Throat Chopped]"),
+        COMPOUND_STRING("The [Pokémon] cannot use any sound-based moves for 2 turns.")
     },
     [INFO_AURORA_VEIL] =
     {
-        COMPOUND_STRING("Aurora Veil"),
-        COMPOUND_STRING("Halves the damage taken from physical and special moves. In Double Battles, this damage is reduced by 1/3 instead.")
+        COMPOUND_STRING("[Aurora Veil]"),
+        COMPOUND_STRING("Halves the damage taken from physical and special moves. In [Double Battles], this damage is reduced by 1/3 instead.")
     },
     [INFO_LASER_FOCUS] =
     {
-        COMPOUND_STRING("Laser Focus"),
+        COMPOUND_STRING("[Laser Focus]"),
         COMPOUND_STRING("The next move used will always result in a critical hit.")
     },
     [INFO_TAR_SHOT] =
     {
-        COMPOUND_STRING("Tar Shot"),
-        COMPOUND_STRING("The Pokémon has been made weaker to Fire-type moves.")
+        COMPOUND_STRING("[Tar Shot]"),
+        COMPOUND_STRING("The [Pokémon] has been made weaker to [Fire]-type moves.")
     },
     [INFO_OCTOLOCK] =
     {
-        COMPOUND_STRING("Octolock"),
-        COMPOUND_STRING("The Pokémon's Defense and Sp. Def are both lowered with each passing turn.")
+        COMPOUND_STRING("[Octolock]"),
+        COMPOUND_STRING("The [Pokémon]'s [Defense] and [Sp. Def] are both lowered with each passing turn.")
     },
     [INFO_WIDE_OPEN] =
     {
-        COMPOUND_STRING("Wide Open"),
-        COMPOUND_STRING("Opponents’ moves will not miss the Pokémon and will deal double damage.")
+        COMPOUND_STRING("[Wide Open]"),
+        COMPOUND_STRING("Opponents' moves will not miss the [Pokémon] and will deal double damage.")
     },
     // G-Max effects
     [INFO_G_MAX_WILDFIRE] =
     {
-        COMPOUND_STRING("G-Max Wildfire"),
-        COMPOUND_STRING("Pokémon that are not Fire types will take damage every turn for four turns.")
+        COMPOUND_STRING("[G-Max Wildfire]"),
+        COMPOUND_STRING("[Pokémon] that are not [Fire] types will take damage every turn for four turns.")
     },
     [INFO_G_MAX_VOLCALITH] =
     {
-        COMPOUND_STRING("G-Max Volcalith"),
-        COMPOUND_STRING("Pokémon that are not Rock types will take damage every turn for four turns.")
+        COMPOUND_STRING("[G-Max Volcalith]"),
+        COMPOUND_STRING("[Pokémon] that are not [Rock] types will take damage every turn for four turns.")
     },
     [INFO_G_MAX_STEELSURGE] =
     {
-        COMPOUND_STRING("G-Max Steelsurge"),
-        COMPOUND_STRING("Pokémon that switch into battle will take damage.")
+        COMPOUND_STRING("[G-Max Steelsurge]"),
+        COMPOUND_STRING("[Pokémon] that switch into battle will take damage.")
     },
     [INFO_G_MAX_VINE_LASH] =
     {
-        COMPOUND_STRING("G-Max Vine Lash"),
-        COMPOUND_STRING("Pokémon that are not Grass types will take damage every turn for four turns.")
+        COMPOUND_STRING("[G-Max Vine Lash]"),
+        COMPOUND_STRING("[Pokémon] that are not [Grass] types will take damage every turn for four turns.")
     },
     [INFO_G_MAX_CANNONADE] =
     {
-        COMPOUND_STRING("G-Max Cannonade"),
-        COMPOUND_STRING("Pokémon that are not Water types will take damage every turn for four turns.")
+        COMPOUND_STRING("[G-Max Cannonade]"),
+        COMPOUND_STRING("[Pokémon] that are not [Water] types will take damage every turn for four turns.")
     },
     [INFO_FOG] =
     {
-        COMPOUND_STRING("Fog"),
+        COMPOUND_STRING("[Fog]"),
         COMPOUND_STRING("All moves are less accurate, apart from moves that are always sure to hit.")
     },
     [INFO_SALT_CURE] =
     {
-        COMPOUND_STRING("Salt Cured"),
-        COMPOUND_STRING("The Pokémon takes damage equal to 1/16 of its max HP at the end of every turn. If the Pokémon is a Steel type or Water type, it takes damage equal to 1/8 of its max HP instead.")
+        COMPOUND_STRING("[Salt Cured]"),
+        COMPOUND_STRING("The [Pokémon] takes damage equal to 1/16 of its max HP at the end of every turn. If the [Pokémon] is a [Steel] type or [Water] type, it takes damage equal to 1/8 of its max HP instead.")
     },
     [INFO_SYRUPY] =
     {
-        COMPOUND_STRING("Syrupy"),
-        COMPOUND_STRING("The Pokémon's Speed stat is lowered by 1 stage at the end of every turn.")
+        COMPOUND_STRING("[Syrupy]"),
+        COMPOUND_STRING("The [Pokémon]'s [Speed] stat is lowered by 1 stage at the end of every turn.")
     },
     [INFO_GOING_ALL_OUT] =
     {
-        COMPOUND_STRING("Going All Out"),
-        COMPOUND_STRING("The Pokémon's Attack and Sp. Atk are both boosted thanks to a Trainer's cheer.")
+        COMPOUND_STRING("[Going All Out]"),
+        COMPOUND_STRING("The [Pokémon]'s [Attack] and [Sp. Atk] are both boosted thanks to a [Trainer]'s cheer.")
     },
     [INFO_HANGING_TOUGH] =
     {
-        COMPOUND_STRING("Hanging Tough"),
-        COMPOUND_STRING("The Pokémon's Defense and Sp. Def are both boosted thanks to a Trainer's cheer.")
+        COMPOUND_STRING("[Hanging Tough]"),
+        COMPOUND_STRING("The [Pokémon]'s [Defense] and [Sp. Def] are both boosted thanks to a [Trainer]'s cheer.")
     },
     [INFO_BATTLE_STATE_112] =
     {
@@ -760,53 +755,68 @@ static const struct BattleInfoEffectData sBattleInfoEffects[INFO_COUNT] =
     },
     [INFO_RECHARGING] =
     {
-        COMPOUND_STRING("Recharging"),
-        COMPOUND_STRING("The Pokémon cannot take any actions for 1 turn.")
+        COMPOUND_STRING("[Recharging]"),
+        COMPOUND_STRING("The [Pokémon] cannot take any actions for 1 turn.")
     },
     [INFO_CHARGING] =
     {
-        COMPOUND_STRING("Charging"),
-        COMPOUND_STRING("The Pokémon spends 1 turn charging before using a move.")
+        COMPOUND_STRING("[Charging]"),
+        COMPOUND_STRING("The [Pokémon] spends 1 turn charging before using a move.")
     },
     [INFO_SKY_HIGH] =
     {
-        COMPOUND_STRING("Sky-High"), // Fly, Bounce, Sky Drop
-        COMPOUND_STRING("The Pokémon cannot be hit by most moves, excluding moves such as Thunder, Hurricane, and Smack Down. The Pokémon is also unaffected by the terrain.")
+        COMPOUND_STRING("[Sky-High]"), // Fly, Bounce, Sky Drop
+        COMPOUND_STRING("The [Pokémon] cannot be hit by most moves, excluding moves such as [Thunder], [Hurricane], and [Smack Down]. The [Pokémon] is also unaffected by the terrain.")
     },
     [INFO_SUBMERGED] =
     {
-        COMPOUND_STRING("Submerged"), // Dive
-        COMPOUND_STRING("The Pokémon cannot be hit by most moves, but Surf and Whirlpool will hit and will deal double damage. The Pokémon is also unaffected by the terrain.")
+        COMPOUND_STRING("[Submerged]"), // Dive
+        COMPOUND_STRING("The [Pokémon] cannot be hit by most moves, but [Surf] and [Whirlpool] will hit and will deal double damage. The [Pokémon] is also unaffected by the terrain.")
     },
     [INFO_UNDERGROUND] =
     {
-        COMPOUND_STRING("Underground"), // Dig
-        COMPOUND_STRING("The Pokémon cannot be hit by most moves, but Earthquake will hit and will deal double damage. The Pokémon is also unaffected by the terrain.")
+        COMPOUND_STRING("[Underground]"), // Dig
+        COMPOUND_STRING("The [Pokémon] cannot be hit by most moves, but [Earthquake] will hit and will deal double damage. The [Pokémon] is also unaffected by the terrain.")
     },
     [INFO_CONCEALED] =
     {
-        COMPOUND_STRING("Concealed"), // Shadow Force, Phantom Force
-        COMPOUND_STRING("The Pokémon cannot be hit by moves and is unaffected by the terrain.")
+        COMPOUND_STRING("[Concealed]"), // Shadow Force, Phantom Force
+        COMPOUND_STRING("The [Pokémon] cannot be hit by moves and is unaffected by the terrain.")
     },
     [INFO_MINIMIZED] =
     {
-        COMPOUND_STRING("Minimized"),
-        COMPOUND_STRING("Moves such as Supercell Slam, Body Slam, Dragon Rush, Flying Press, Heat Crash, and Heavy Slam will not miss the Pokémon and will deal double damage.")
+        COMPOUND_STRING("[Minimized]"),
+        COMPOUND_STRING("Moves such as [Supercell Slam], [Body Slam], [Dragon Rush], [Flying Press], [Heat Crash], and [Heavy Slam] will not miss the [Pokémon] and will deal double damage.")
     },
     [INFO_ATK_DEF_SWAPPED] =
     {
-        COMPOUND_STRING("Atk/Def Swapped"), // Power Trick
-        COMPOUND_STRING("The Pokémon's Attack and Defense stats are swapped.")
+        COMPOUND_STRING("[Atk/Def Swapped]"), // Power Trick
+        COMPOUND_STRING("The [Pokémon]'s [Attack] and [Defense] stats are swapped.")
     },
     [INFO_FLASH_FIRE] =
     {
-        COMPOUND_STRING("Flash Fire"),
-        COMPOUND_STRING("Boosts the power of the Pokémon's Fire-type moves by 50%.")
+        COMPOUND_STRING("Fire Boost"),
+        COMPOUND_STRING("Boosts the power of the Pokémon's [Fire]-type moves by 50%.")
+    },
+    [INFO_COMMANDER_TATSUGIRI] =
+    {
+        COMPOUND_STRING("Commander"),
+        COMPOUND_STRING("The Pokémon is inside a Dondozo’s mouth and cannot be hit by moves or take any actions.")
+    },
+    [INFO_COMMANDER_DONDOZO] =
+    {
+        COMPOUND_STRING("Commander"),
+        COMPOUND_STRING("The Pokémon has a Tatsugiri inside its mouth and cannot be switched out of battle.")
+    },
+    [INFO_JAW_LOCKED] =
+    {
+        COMPOUND_STRING("Jaw Locked"),
+        COMPOUND_STRING("Neither the Pokémon that caused the Jaw Locked status nor the Pokémon on the receiving end can be switched out of battle.")
     },
     [INFO_MICLE_BERRY] =
     {
-        COMPOUND_STRING("Micle Berry"),
-        COMPOUND_STRING("Boosts the accuracy of the Pokémon's next move by 20%.")
+        COMPOUND_STRING("[Micle Berry]"),
+        COMPOUND_STRING("Boosts the accuracy of the [Pokémon]'s next move by 20%.")
     },
 };
 
@@ -1185,7 +1195,7 @@ static const struct WindowTemplate sBattleInfoDetailWindowTemplates[WIN_DETAIL_C
     },
     [WIN_DETAIL_EFFECTS] = {
         .bg = 0,
-        .tilemapLeft = 17,
+        .tilemapLeft = 16,
         .tilemapTop = 0,
         .width = B_INFO_DETAIL_EFFECTS_WIN_W,
         .height = B_INFO_DETAIL_EFFECTS_WIN_H,
@@ -1194,7 +1204,7 @@ static const struct WindowTemplate sBattleInfoDetailWindowTemplates[WIN_DETAIL_C
     },
     [WIN_DETAIL_DESCRIPTION] = {
         .bg = 0,
-        .tilemapLeft = 17,
+        .tilemapLeft = 16,
         .tilemapTop = 12,
         .width = B_INFO_DETAIL_DESC_WIN_W,
         .height = B_INFO_DETAIL_DESC_WIN_H,
@@ -1455,6 +1465,7 @@ static void Detail_Enter(void)
     FillBgTilemapBufferRect(B_INFO_TEXT_BG, 0, 0, 0, B_INFO_TILEMAP_WIDTH, B_INFO_TILEMAP_HEIGHT, 0);
     CopyBgTilemapBufferToVram(B_INFO_TEXT_BG);
     Detail_CreateWindows();
+    Detail_DrawBoxRow();
     Detail_DrawStatLabels();
     Detail_DrawItemAbilityWindow();
     Detail_InitEffectsList();
@@ -1542,7 +1553,7 @@ static void Detail_DrawStatLabels(void)
     for (u32 i = 0; i < B_INFO_DETAIL_STAT_ROW_COUNT; i++)
     {
         AddTextPrinterParameterized4(
-            windowId, FONT_SMALL_NARROW, 2,
+            windowId, FONT_SMALL_NARROW, 4,
             Detail_GetStatRowTextY(i), 0, 0,
             sTextColor_BattleInfo_Default, TEXT_SKIP_DRAW,
             sBattleInfoDetailStatLabels[i]
@@ -1645,10 +1656,12 @@ static void Detail_DrawLRButtonGlyphs(void)
         .font = FONT_SHORT_NARROW,
         .color = sTextColor_BattleInfo_Default,
         .speed = TEXT_SKIP_DRAW,
-        .string = sText_BattleInfo_DetailLButtonGlyph,
+        .string = sText_BattleInfo_DetailRButtonGlyph,
     };
 
     s32 alignedAbsY = Detail_DrawLRButtonGlyphsItemAbility(text, rGlyphWidth);
+    text.string = sText_BattleInfo_DetailLButtonGlyph;
+    text.color = sTextColor_BattleInfo_Default,
     Detail_DrawLRButtonGlyphsStats(text, alignedAbsY);
 }
 
@@ -1783,7 +1796,15 @@ static void Detail_RefreshItemAbilityWindow(void)
     u32 windowId = sData->windowIds[WIN_DETAIL_HEADER];
     u32 statsWindowId = sData->windowIds[WIN_DETAIL_STATS];
 
-    if (IsOnPlayerSide(battler) || B_INFO_OPPOSING_INFORMATION)
+    bool32 isInfoShownForPlayer = IsOnPlayerSide(battler);
+    bool32 isInfoAlwaysShown = B_INFO_OPPOSING_INFORMATION == B_INFO_OPPOSING_INFORMATION_SHOW_ALWAYS;
+    bool32 isInfoShownForOpposingTrainer = IsTrainerBattle() && (B_INFO_OPPOSING_INFORMATION == B_INFO_OPPOSING_INFORMATION_SHOW_TRAINER);
+    bool32 isInfoShownForWildPokemon = !IsTrainerBattle() && (B_INFO_OPPOSING_INFORMATION == B_INFO_OPPOSING_INFORMATION_SHOW_WILD);
+
+    if (isInfoShownForPlayer
+     || isInfoAlwaysShown
+     || isInfoShownForOpposingTrainer
+     || isInfoShownForWildPokemon)
     {
         struct PrintText text = {
             .windowId = windowId,
@@ -1808,11 +1829,11 @@ static void Detail_RefreshItemAbilityWindow(void)
 static void PrintHeldItemText(struct PrintText text, enum BattlerId battler)
 {
     text.top = 33;
-    text.string = COMPOUND_STRING("Held Item");
+    text.string = COMPOUND_STRING("[Held Item]");
     PrintTextOnWindow(&text);
 
     enum Item heldItem = gBattleMons[battler].item;
-    const u8 *string = (heldItem != ITEM_NONE) ? GetItemName(heldItem) : COMPOUND_STRING("None");
+    const u8 *string = (heldItem != ITEM_NONE) ? GetItemName(heldItem) : COMPOUND_STRING("[None]");
 
     text.font = GetFontIdToFit(string, FONT_SMALL, 0, MAX_VALUE_WIDTH);
     text.top = 43;
@@ -1823,11 +1844,11 @@ static void PrintHeldItemText(struct PrintText text, enum BattlerId battler)
 static void PrintAbilityText(struct PrintText text, enum BattlerId battler)
 {
     text.top = 56;
-    text.string = COMPOUND_STRING("Ability");
+    text.string = COMPOUND_STRING("[Ability]");
     PrintTextOnWindow(&text);
 
     enum Ability ability = gBattleMons[battler].ability;
-    const u8 *string = (ability != ABILITY_NONE) ? gAbilitiesInfo[ability].name : COMPOUND_STRING("None");
+    const u8 *string = (ability != ABILITY_NONE) ? gAbilitiesInfo[ability].name : COMPOUND_STRING("[None]");
 
     text.font = GetFontIdToFit(string, FONT_SMALL, 0, MAX_VALUE_WIDTH);
     text.top = 66;
@@ -1872,7 +1893,7 @@ static void Detail_PrintMonName(struct PrintText text, struct Pokemon *mon, s32 
     GetMonData(mon, MON_DATA_NICKNAME, monName);
     u32 maxNameWidth = max(levelX - 4, 16);
     text.font = GetFontIdToFit(monName, FONT_NORMAL, 0, maxNameWidth);
-    text.left = 2;
+    text.left = 4;
     text.top = 2;
     text.string = monName;
     PrintTextOnWindow(&text);
@@ -1880,7 +1901,7 @@ static void Detail_PrintMonName(struct PrintText text, struct Pokemon *mon, s32 
 
 static void Detail_DisplayMonGender(struct PrintText text, struct Pokemon *mon, s32 genderX)
 {
-    enum Gender gender = GetMonGender(mon);
+    u32 gender = GetMonGender(mon);
 
     if (gender == MON_MALE || gender == MON_FEMALE)
     {
@@ -1919,7 +1940,7 @@ static void Detail_DisplayGimmickIndicator(struct PrintText text)
         text.font = FONT_SMALL_NARROWER;
         text.left = 2;
         text.top = 14;
-        text.string = COMPOUND_STRING("Tera\nType:");
+        text.string = COMPOUND_STRING("[Tera]\n[Type]:");
         PrintTextOnWindow(&text);
         Detail_RefreshTeraTypeIndicator();
     }
@@ -1943,7 +1964,7 @@ static void Detail_RefreshIcon(void)
     species = GetMonData(mon, MON_DATA_SPECIES_OR_EGG);
     personality = GetMonData(mon, MON_DATA_PERSONALITY);
 
-    sData->iconSpriteId = CreateMonIcon(species, SpriteCallbackDummy, 33, 52, 0, personality);
+    sData->iconSpriteId = CreateMonIcon(species, SpriteCB_MonIcon, 33, 52, 0, personality);
     if (sData->iconSpriteId != SPRITE_NONE)
         gSprites[sData->iconSpriteId].oam.priority = 0;
 }
@@ -1992,6 +2013,29 @@ static void Detail_RefreshTypeIcons(void)
     gSprites[spriteId].oam.paletteNum = gTypesInfo[type2].palette;
     gSprites[spriteId].oam.priority = 0;
     sData->typeIconSpriteIds[1] = spriteId;
+}
+
+static void Detail_DrawBoxRow(void)
+{
+    enum BattleSide side = GetBattlerSide(GetSelectedBattler());
+    u32 width = 15;
+
+    if (side == B_SIDE_OPPONENT)
+    {
+        DrawHeaderBoxRow(B_INFO_BG_TILE_DETAIL_OPPONENT_TOP_LEFT, B_INFO_BG_TILE_DETAIL_OPPONENT_TOP_EDGE, B_INFO_BG_TILE_DETAIL_OPPONENT_TOP_RIGHT, 0, 1, 0, width);
+        DrawHeaderBoxRow(B_INFO_BG_TILE_DETAIL_OPPONENT_SIDE_LEFT, B_INFO_BG_TILE_DETAIL_OPPONENT_FILL, B_INFO_BG_TILE_DETAIL_OPPONENT_SIDE_RIGHT, 0, 1, 1, width);
+        for (u32 i = 10; i < 19; i++)
+            DrawHeaderBoxRow(B_INFO_BG_TILE_DETAIL_OPPONENT_SIDE_LEFT, B_INFO_BG_TILE_DETAIL_OPPONENT_FILL, B_INFO_BG_TILE_DETAIL_OPPONENT_SIDE_RIGHT, 0, 1, i, width);
+        DrawHeaderBoxRow(B_INFO_BG_TILE_DETAIL_OPPONENT_BOTTOM_LEFT, B_INFO_BG_TILE_DETAIL_OPPONENT_BOTTOM_EDGE, B_INFO_BG_TILE_DETAIL_OPPONENT_BOTTOM_RIGHT, 0, 1, 19, width);
+    }
+    else
+    {
+        DrawHeaderBoxRow(B_INFO_BG_TILE_DETAIL_PLAYER_TOP_LEFT, B_INFO_BG_TILE_DETAIL_PLAYER_TOP_EDGE, B_INFO_BG_TILE_DETAIL_PLAYER_TOP_RIGHT, 0, 1, 0, width);
+        DrawHeaderBoxRow(B_INFO_BG_TILE_DETAIL_PLAYER_SIDE_LEFT, B_INFO_BG_TILE_DETAIL_PLAYER_FILL, B_INFO_BG_TILE_DETAIL_PLAYER_SIDE_RIGHT, 0, 1, 1, width);
+        for (u32 i = 10; i < 19; i++)
+            DrawHeaderBoxRow(B_INFO_BG_TILE_DETAIL_PLAYER_SIDE_LEFT, B_INFO_BG_TILE_DETAIL_PLAYER_FILL, B_INFO_BG_TILE_DETAIL_PLAYER_SIDE_RIGHT, 0, 1, i, width);
+        DrawHeaderBoxRow(B_INFO_BG_TILE_DETAIL_PLAYER_BOTTOM_LEFT, B_INFO_BG_TILE_DETAIL_PLAYER_BOTTOM_EDGE, B_INFO_BG_TILE_DETAIL_PLAYER_BOTTOM_RIGHT, 0, 1, 19, width);
+    }
 }
 
 static s32 Detail_GetStatRowTextY(u32 row)
@@ -2120,6 +2164,7 @@ static void Detail_CycleBattler(s32 direction)
     Detail_RefreshStatusIcon();
     Detail_RefreshTypeIcons();
     Detail_RefreshHeader();
+    Detail_DrawBoxRow();
     Detail_RefreshItemAbilityWindow();
     Detail_RefreshStatPips();
     Detail_InitEffectsList();
@@ -2225,6 +2270,9 @@ static void Detail_BuildActiveEffectsForBattler(void)
     TryAddActiveStatus(INFO_RECHARGING, vol->rechargeTimer, side);
     TryAddActiveStatus(INFO_FLASH_FIRE, vol->flashFireBoosted, side);
     TryAddActiveStatus(INFO_CHARGING, gBattleMons[battler].volatiles.chargeTurn, side);
+    TryAddActiveStatus(INFO_COMMANDER_TATSUGIRI, gBattleStruct->battlerState[battler].commandingDondozo, side);
+    TryAddActiveStatus(INFO_COMMANDER_DONDOZO, gBattleStruct->battlerState[battler].commanderSpecies, side);
+    TryAddActiveStatus(INFO_JAW_LOCKED, gBattleMons[battler].volatiles.jawLock, side);
     TryAddActiveStatus(INFO_MICLE_BERRY, gBattleStruct->battlerState[battler].usedMicleBerry, side);
     TryAddActiveStatusTimer(INFO_DROWSY, vol->yawn, 2, side);
     TryAddActiveStatusTimer(INFO_HEALING_PREVENTED, vol->healBlockTimer, B_HEAL_BLOCK_TIMER, side);
@@ -2704,10 +2752,10 @@ static void Detail_RefreshEffectsWindow(void)
     AddTextPrinterParameterized4(
             windowId,
             FONT_NARROWER,
-            2, 2, 0, 0,
+            6, 2, 0, 0,
             sTextColor_BattleInfo_Default,
             TEXT_SKIP_DRAW,
-            COMPOUND_STRING("Active States and Effects")
+            COMPOUND_STRING("[Active States and Effects]")
         );
 
     if (sData->activeEffectsCount != 0)
@@ -2743,7 +2791,7 @@ static void Detail_RefreshEffectsScrollbar(void)
     u32 windowId = sData->windowIds[WIN_DETAIL_EFFECTS];
     u32 windowLeftPx = GetWindowAttribute(windowId, WINDOW_TILEMAP_LEFT) * 8;
     u32 windowTopPx = GetWindowAttribute(windowId, WINDOW_TILEMAP_TOP) * 8;
-    u32 scrollbarX = windowLeftPx + WindowWidthPx(windowId) - 6;
+    u32 scrollbarX = windowLeftPx + WindowWidthPx(windowId) - 5;
     u32 scrollbarMinY = windowTopPx + 16 + 7;
     u32 scrollbarMaxY = scrollbarMinY + 3 + (B_INFO_DETAIL_EFFECTS_VISIBLE_ROWS - 1) * 12;
     u32 maxScroll = sData->activeEffectsCount - B_INFO_DETAIL_EFFECTS_VISIBLE_ROWS;
@@ -2786,7 +2834,7 @@ static void Detail_UpdateScrollbarLane(bool32 hasScrollbar)
         return;
 
     s32 laneYStart = (GetWindowAttribute(windowId, WINDOW_TILEMAP_TOP) + (16 / 8)) + 1;
-    s32 laneTileCount = (((B_INFO_DETAIL_EFFECTS_VISIBLE_ROWS * 12) + 7) / 8) + 1;
+    s32 laneTileCount = (((B_INFO_DETAIL_EFFECTS_VISIBLE_ROWS * 12)) / 8) - 1;
 
     if (laneTileCount <= 0)
         return;
@@ -2798,19 +2846,14 @@ static void Detail_UpdateScrollbarLane(bool32 hasScrollbar)
         if (tileY < 0 || tileY >= B_INFO_TILEMAP_HEIGHT)
             continue;
 
-        SetBg1Tilemap(tileY, laneX, B_INFO_BG_TILE_SCROLLBAR_BOTTOM, hasScrollbar);
+        SetBg1Tilemap(tileY, laneX, B_INFO_BG_TILE_SCROLLBAR_LANE, hasScrollbar);
     }
 
     if (laneTileCount > 0)
     {
         s32 topTileY = laneYStart - 1;
-        s32 bottomTileY = laneYStart + laneTileCount;
-
         if (topTileY >= 0 && topTileY < B_INFO_TILEMAP_HEIGHT)
-            SetBg1Tilemap(topTileY, laneX, B_INFO_BG_TILE_SCROLLBAR_BOTTOM, hasScrollbar);
-
-        if (bottomTileY >= 0 && bottomTileY < B_INFO_TILEMAP_HEIGHT)
-            SetBg1Tilemap(bottomTileY, laneX, B_INFO_BG_TILE_SCROLLBAR_BOTTOM, hasScrollbar);
+            SetBg1Tilemap(topTileY, laneX, B_INFO_BG_TILE_SCROLLBAR_TOP, hasScrollbar);
     }
 
     CopyBgTilemapBufferToVram(B_INFO_BACKDROP_BG);
@@ -2828,16 +2871,16 @@ static void Detail_SetDescriptionPlaceholder(enum BattleInfoLabels label)
         StringCopy(gStringVar1, COMPOUND_STRING("A move"));
         break;
     case INFO_G_MAX_WILDFIRE:
-        StringCopy(gStringVar1, COMPOUND_STRING("Fire"));
+        StringCopy(gStringVar1, COMPOUND_STRING("[Fire]"));
         break;
     case INFO_G_MAX_VOLCALITH:
-        StringCopy(gStringVar1, COMPOUND_STRING("Rock"));
+        StringCopy(gStringVar1, COMPOUND_STRING("[Rock]"));
         break;
     case INFO_G_MAX_VINE_LASH:
-        StringCopy(gStringVar1, COMPOUND_STRING("Grass"));
+        StringCopy(gStringVar1, COMPOUND_STRING("[Grass]"));
         break;
     case INFO_G_MAX_CANNONADE:
-        StringCopy(gStringVar1, COMPOUND_STRING("Water"));
+        StringCopy(gStringVar1, COMPOUND_STRING("[Water]"));
         break;
     default:
         StringCopy(gStringVar1, COMPOUND_STRING(""));
@@ -2905,7 +2948,7 @@ static void Detail_RefreshDescriptionWindow(void)
 
     if (descriptionBuffer[0] != EOS)
     {
-        AddTextPrinterParameterized4(windowId, descFont, 2, 2, 0, 0,
+        AddTextPrinterParameterized4(windowId, descFont, 4, 2, 0, 0,
                                      sTextColor_BattleInfo_Default, TEXT_SKIP_DRAW, descriptionBuffer);
     }
 
@@ -2977,7 +3020,7 @@ static void Overview_DrawCards(void)
 
 static void Overview_DrawCard(struct BattleInfoCard *card)
 {
-    s32 contentYOffset = (card->y == B_INFO_ROW_Y_ENEMY) ? -2 : 0;
+    s32 contentYOffset = (card->y == B_INFO_ROW_Y_ENEMY) ? -2 : -2;
     struct Pokemon *mon = GetBattlerMon(card->battler);
     enum Species species = GetMonData(mon, MON_DATA_SPECIES);
 
@@ -3012,9 +3055,9 @@ static void Overview_PrintMonAndGender(struct BattleInfoCard *card, struct Pokem
     };
 
     text.font = GetFontIdToFit(name, FONT_NORMAL, 0, maxNameWidth);
-    text.top = localY + 2 + contentYOffset;
+    text.top = localY + 3 + contentYOffset;
     text.left = localX + 6;
-    text.color = sTextColor_BattleInfo_OverviewDefault;
+    text.color = sTextColor_BattleInfo_Default;
     text.string = name;
     PrintTextOnWindow(&text);
 
@@ -3071,7 +3114,7 @@ static void CreateMonAndStatusIcon(struct BattleInfoCard *card, enum Species spe
     u32 iconCenterX = card->x + (B_INFO_CARD_W / 2);
     u32 iconCenterY = card->y + 28 + contentYOffset;
 
-    card->monIconSpriteId = CreateMonIcon(species, SpriteCallbackDummy, iconCenterX, iconCenterY, 0, personality);
+    card->monIconSpriteId = CreateMonIcon(species, SpriteCB_MonIcon, iconCenterX, iconCenterY, 0, personality);
     gSprites[card->monIconSpriteId].oam.priority = 0;
 
     u32 ailment = GetAilmentFromBattler(card->battler);
@@ -3172,56 +3215,69 @@ static void Overview_ComputeTrainerNameBoxLayout(u32 labelWidth, u32 centerRow, 
     *outHeaderWidth = headerWidth;
 }
 
-static u32 GetCardTile(bool32 isActive, u32 role)
+static u32 GetCardTile(enum BattleSide side, bool32 isActive, u32 role)
 {
-    if (isActive)
-        return B_INFO_BG_TILE_CARD_BASE_ACTIVE + role;
-    return B_INFO_BG_TILE_CARD_BASE_INACTIVE + role;
+    if (side == B_SIDE_OPPONENT)
+    {
+        if (isActive)
+            return B_INFO_BG_TILE_CARD_OPPONENT_BASE_ACTIVE + role;
+        return B_INFO_BG_TILE_CARD_OPPONENT_BASE_INACTIVE + role;
+    }
+    else
+    {
+        if (isActive)
+            return B_INFO_BG_TILE_CARD_PLAYER_BASE_ACTIVE + role;
+        return B_INFO_BG_TILE_CARD_PLAYER_BASE_INACTIVE + role;
+    }
 }
 
-static void Overview_DrawStatusCard(u32 x, u32 y, bool32 isActive, bool32 isBottomRow)
+static void Overview_DrawStatusCard(u32 x, u32 y, enum BattlerId battler, bool32 isActive)
 {
-    u32 topLeftTile    = GetCardTile(isActive, B_INFO_CARD_ROLE_TOP_LEFT);
-    u32 topEdgeTile    = GetCardTile(isActive, B_INFO_CARD_ROLE_TOP_EDGE);
-    u32 sideEdgeTile   = GetCardTile(isActive, B_INFO_CARD_ROLE_SIDE_EDGE);
-    u32 fillTile       = GetCardTile(isActive, B_INFO_CARD_ROLE_INTERIOR);
-    u32 bottomLeftTile = GetCardTile(isActive, B_INFO_CARD_ROLE_BOTTOM_LEFT);
-    u32 bottomEdgeTile = GetCardTile(isActive, B_INFO_CARD_ROLE_BOTTOM_EDGE);
+    enum BattleSide side = GetBattlerSide(battler);
+    u32 topLeftTile    = GetCardTile(side, isActive, B_INFO_CARD_ROLE_TOP_LEFT);
+    u32 topEdgeTile    = GetCardTile(side, isActive, B_INFO_CARD_ROLE_TOP_EDGE);
+    u32 topRightTile    = GetCardTile(side, isActive, B_INFO_CARD_ROLE_TOP_RIGHT);
+    u32 sideLeftTile   = GetCardTile(side, isActive, B_INFO_CARD_ROLE_SIDE_LEFT);
+    u32 fillTile       = GetCardTile(side, isActive, B_INFO_CARD_ROLE_INTERIOR);
+    u32 sideRightTile   = GetCardTile(side, isActive, B_INFO_CARD_ROLE_SIDE_RIGHT);
+    u32 bottomLeftTile = GetCardTile(side, isActive, B_INFO_CARD_ROLE_BOTTOM_LEFT);
+    u32 bottomEdgeTile = GetCardTile(side, isActive, B_INFO_CARD_ROLE_BOTTOM_EDGE);
+    u32 bottomRightTile = GetCardTile(side, isActive, B_INFO_CARD_ROLE_BOTTOM_RIGHT);
 
     u32 width = B_INFO_CARD_TILE_W;
     u32 height = B_INFO_CARD_TILE_H;
     u32 topAttrs = 0;
     u32 bottomAttrs = 0;
 
-    if (isBottomRow)
-    {
-        u32 tmp;
-        SWAP(topLeftTile, bottomLeftTile, tmp);
-        SWAP(topEdgeTile, bottomEdgeTile, tmp);
-        topAttrs = B_INFO_BG_ATTR_VFLIP;
-        bottomAttrs = B_INFO_BG_ATTR_VFLIP;
-    }
-
-    Overview_DrawHeaderBoxRow(topLeftTile, topEdgeTile, topAttrs, x, y, width);
+    DrawHeaderBoxRow(topLeftTile, topEdgeTile, topRightTile, topAttrs, x, y, width);
     for (u32 yi = y + 1; yi < y + height - 1; yi++)
-        Overview_DrawHeaderBoxRow(sideEdgeTile, fillTile, 0, x, yi, width);
-    Overview_DrawHeaderBoxRow(bottomLeftTile, bottomEdgeTile, bottomAttrs, x, y + height - 1, width);
+        DrawHeaderBoxRow(sideLeftTile, fillTile, sideRightTile, 0, x, yi, width);
+    DrawHeaderBoxRow(bottomLeftTile, bottomEdgeTile, bottomRightTile, bottomAttrs, x, y + height - 1, width);
 }
 
-static void Overview_DrawHeaderBoxWidth(s32 x, u32 y, u32 width)
+static void Overview_DrawHeaderBoxWidth(s32 x, u32 y, u32 width, enum BattleSide side)
 {
     if (max(0, x) + width > B_INFO_TILEMAP_WIDTH)
         x = B_INFO_TILEMAP_WIDTH - width;
 
-    Overview_DrawHeaderBoxRow(B_INFO_BG_TILE_HEADER_CORNER, B_INFO_BG_TILE_HEADER_TOP, 0, x, y, width);
-    Overview_DrawHeaderBoxRow(B_INFO_BG_TILE_HEADER_SIDE, B_INFO_BG_TILE_HEADER_FILL, 0, x, y + 1, width);
-    Overview_DrawHeaderBoxRow(B_INFO_BG_TILE_HEADER_CORNER, B_INFO_BG_TILE_HEADER_TOP, B_INFO_BG_ATTR_VFLIP, x, y + 2, width);
+    if (side == B_SIDE_OPPONENT)
+    {
+        DrawHeaderBoxRow(B_INFO_BG_TILE_HEADER_OPPONENT_TOP_LEFT, B_INFO_BG_TILE_HEADER_OPPONENT_TOP_EDGE, B_INFO_BG_TILE_HEADER_OPPONENT_TOP_RIGHT, 0, x, y, width);
+        DrawHeaderBoxRow(B_INFO_BG_TILE_HEADER_OPPONENT_SIDE_LEFT, B_INFO_BG_TILE_HEADER_OPPONENT_FILL, B_INFO_BG_TILE_HEADER_OPPONENT_SIDE_RIGHT, 0, x, y + 1, width);
+        DrawHeaderBoxRow(B_INFO_BG_TILE_HEADER_OPPONENT_BOTTOM_LEFT, B_INFO_BG_TILE_HEADER_OPPONENT_BOTTOM_EDGE, B_INFO_BG_TILE_HEADER_OPPONENT_BOTTOM_RIGHT, 0, x, y + 2, width);
+    }
+    else
+    {
+        DrawHeaderBoxRow(B_INFO_BG_TILE_HEADER_PLAYER_TOP_LEFT, B_INFO_BG_TILE_HEADER_PLAYER_TOP_EDGE, B_INFO_BG_TILE_HEADER_PLAYER_TOP_RIGHT, 0, x, y, width);
+        DrawHeaderBoxRow(B_INFO_BG_TILE_HEADER_PLAYER_SIDE_LEFT, B_INFO_BG_TILE_HEADER_PLAYER_FILL, B_INFO_BG_TILE_HEADER_PLAYER_SIDE_RIGHT, 0, x, y + 1, width);
+        DrawHeaderBoxRow(B_INFO_BG_TILE_HEADER_PLAYER_BOTTOM_LEFT, B_INFO_BG_TILE_HEADER_PLAYER_BOTTOM_EDGE, B_INFO_BG_TILE_HEADER_PLAYER_BOTTOM_RIGHT, 0, x, y + 2, width);
+    }
 }
 
-static void Overview_DrawHeaderBoxRow(u32 cornerTile, u32 fillTile, u32 baseAttrs, s32 x, u32 y, u32 width)
+static void DrawHeaderBoxRow(u32 cornerLeftTile, u32 fillTile, u32 cornerRightTile, u32 baseAttrs, s32 x, u32 y, u32 width)
 {
-    Overview_SetBgTile(x, y, cornerTile, baseAttrs);
-    Overview_SetBgTile(x + width - 1, y, cornerTile, baseAttrs | B_INFO_BG_ATTR_HFLIP);
+    Overview_SetBgTile(x, y, cornerLeftTile, baseAttrs);
+    Overview_SetBgTile(x + width - 1, y, cornerRightTile, baseAttrs);
     for (u32 xi = x + 1; xi < x + width - 1; xi++)
         Overview_SetBgTile(xi, y, fillTile, baseAttrs);
 }
@@ -3238,7 +3294,7 @@ static void Overview_DrawCardBackground(const struct BattleInfoCard *card, bool3
         B_INFO_BG_TILE_FILL,
         0
     );
-    Overview_DrawStatusCard(cardTileX, cardTileY, isActive, card->y == B_INFO_ROW_Y_PLAYER);
+    Overview_DrawStatusCard(cardTileX, cardTileY, card->battler, isActive);
 }
 
 static void Overview_DrawBackground(void)
@@ -3278,7 +3334,7 @@ static void Overview_DrawTrainerNameBox(enum BattleSide side)
 {
     u32 labelWidth = GetStringWidth(FONT_SMALL, GetSideTrainerName(side), 0);
     u32 top = (side == B_SIDE_PLAYER) ? B_INFO_LABEL_BOTTOM_TILE_TOP : 0;
-    Overview_DrawTrainerNameBoxHelper(labelWidth, top, GetSideCenterRow(side));
+    Overview_DrawTrainerNameBoxHelper(labelWidth, top, GetSideCenterRow(side), side);
 }
 
 static const u8 *GetTrainerNameForBattler(enum BattlerId battler)
@@ -3293,7 +3349,7 @@ static const u8 *GetTrainerNameForBattler(enum BattlerId battler)
         if (GetBattlerPosition(battler) == B_POSITION_PLAYER_RIGHT && (HasAnyBattleFlags(BATTLE_TYPE_INGAME_PARTNER)))
         {
             static u8 trainerName[TRAINER_NAME_LENGTH + 1];
-            GetFrontierTrainerName(trainerName, gPartnerTrainerId);
+            GetInGamePartnerName(trainerName, gPartnerTrainerId);
             return trainerName;
         }
 
@@ -3347,18 +3403,19 @@ static void Overview_DrawHeaderBoxAtCard(const struct BattleInfoCard *card, u32 
 {
     u32 headerX = 0;
     u32 boxWidth = 0;
+    enum BattleSide side = GetBattlerSide(card->battler);
     Overview_ComputeHeaderBoxAtCard(card, label, &headerX, &boxWidth);
-    Overview_DrawHeaderBoxWidth(headerX, top, boxWidth);
+    Overview_DrawHeaderBoxWidth(headerX, top, boxWidth, side);
 }
 
-static void Overview_DrawTrainerNameBoxHelper(u32 labelWidth, u32 top, u32 centerRow)
+static void Overview_DrawTrainerNameBoxHelper(u32 labelWidth, u32 top, u32 centerRow, enum BattleSide side)
 {
     u32 textLenTiles = 0;
     u32 headerX = 0;
     u32 headerWidth = 0;
 
     Overview_ComputeTrainerNameBoxLayout(labelWidth, centerRow, &textLenTiles, &headerX, &headerWidth);
-    Overview_DrawHeaderBoxWidth(headerX, top, min(B_INFO_TILEMAP_WIDTH, MakeEven(textLenTiles) + 2));
+    Overview_DrawHeaderBoxWidth(headerX, top, min(B_INFO_TILEMAP_WIDTH, MakeEven(textLenTiles) + 2), side);
 }
 
 static void Overview_FillBgRect(u32 x, u32 y, u32 width, u32 height, u32 tileNum, u32 attrs)
@@ -3686,11 +3743,10 @@ static void DrawHpBarSprite(struct BattleInfoCard *card)
     struct Sprite *sprite;
     u32 hp = gBattleMons[card->battler].hp;
     u32 maxHp = gBattleMons[card->battler].maxHP;
-    s32 contentYOffset = (card->y == B_INFO_ROW_Y_ENEMY) ? -2 : 0;
 
     sprite = &gSprites[card->hpBarSpriteId];
     sprite->x = card->x + (B_INFO_CARD_W / 2) - 16;
-    sprite->y = card->y + 46 + contentYOffset;
+    sprite->y = card->y + 44;
 
     UpdateHpBarTiles(card->hpBarSpriteId, hp, maxHp);
     UpdateHpBarEndcaps(
@@ -3838,10 +3894,14 @@ static void Overview_TryMoveCursor(u32 direction)
     case B_INFO_CURSOR_LEFT:
     case B_INFO_CURSOR_RIGHT:
         if (IsDoubleBattle())
+        {
+            PlaySE(SE_SELECT);
             sData->selectedCard ^= 1;
+        }
         break;
     case B_INFO_CURSOR_UP:
     case B_INFO_CURSOR_DOWN:
+        PlaySE(SE_SELECT);
         if (IsDoubleBattle())
             sData->selectedCard ^= 2;
         else
@@ -3891,8 +3951,8 @@ static enum BattlerId GetBattlerFromSlot(u32 slot)
     {
         switch (slot)
         {
-        case 0: return B_BATTLER_1;
-        case 1: return B_BATTLER_3;
+        case 0: return B_BATTLER_3;
+        case 1: return B_BATTLER_1;
         case 2: return B_BATTLER_0;
         case 3: return B_BATTLER_2;
         }

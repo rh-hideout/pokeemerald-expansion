@@ -29,10 +29,11 @@
 #include "../../include/constants/characters.h"
 #include "io.h"
 
-AsmFile::AsmFile(std::string filename, bool isStdin, bool doEnum) : m_filename(filename)
+AsmFile::AsmFile(std::string filename, bool isStdin, bool doEnum, bool capitalizeCappable) : m_filename(filename)
 {
     m_buffer = ReadFileToBuffer(filename.c_str(), isStdin, &m_size);
     m_doEnum = doEnum;
+    m_capitalizeCappable = capitalizeCappable;
 
     m_pos = 0;
     m_lineNum = 1;
@@ -45,10 +46,12 @@ AsmFile::AsmFile(AsmFile&& other) : m_filename(std::move(other.m_filename))
 {
     m_buffer = other.m_buffer;
     m_doEnum = other.m_doEnum;
+    m_capitalizeCappable = other.m_capitalizeCappable;
     m_pos = other.m_pos;
     m_size = other.m_size;
     m_lineNum = other.m_lineNum;
     m_lineStart = other.m_lineStart;
+    m_prevSection = other.m_prevSection;
 
     other.m_buffer = nullptr;
 }
@@ -169,7 +172,7 @@ Label AsmFile::GetLabel()
     long start = m_pos;
     long pos = m_pos;
 
-    if (IsIdentifierStartingChar(m_buffer[pos]))
+    if (IsAsmIdentifierStartingChar(m_buffer[pos]))
     {
         pos++;
 
@@ -203,27 +206,36 @@ std::string AsmFile::PeekSection()
 
     SkipWhitespace();
 
-    // TODO: Support 'pushsection', 'popsection', '.previous'.
+    // TODO: Support 'pushsection', 'popsection'.
     if (CheckForDirective(".bss"))
     {
+        m_prevSection = section;
         section = ".bss";
     }
     else if (CheckForDirective(".data"))
     {
+        m_prevSection = section;
         section = ".data";
     }
     else if (CheckForDirective(".rodata"))
     {
+        m_prevSection = section;
         section = ".rodata";
     }
     else if (CheckForDirective(".text"))
     {
+        m_prevSection = section;
         section = ".text";
     }
     else if (CheckForDirective(".section"))
     {
+        m_prevSection = section;
         SkipWhitespace();
-        section = ReadIdentifier();
+        section = ReadAsmIdentifier();
+    }
+    else if (CheckForDirective(".previous"))
+    {
+        section = m_prevSection;
     }
 
     m_pos = oldPos;
@@ -291,7 +303,7 @@ int AsmFile::ReadString(unsigned char* s)
     SkipWhitespace();
 
     int length;
-    StringParser stringParser(m_buffer, m_size);
+    StringParser stringParser(m_buffer, m_size, m_capitalizeCappable);
 
     try
     {
@@ -894,6 +906,20 @@ std::string AsmFile::ReadIdentifier()
 {
     long start = m_pos;
     if (!IsIdentifierStartingChar(m_buffer[m_pos]))
+        return std::string();
+
+    m_pos++;
+
+    while (IsIdentifierChar(m_buffer[m_pos]))
+        m_pos++;
+
+    return std::string(&m_buffer[start], m_pos - start);
+}
+
+std::string AsmFile::ReadAsmIdentifier()
+{
+    long start = m_pos;
+    if (!IsAsmIdentifierStartingChar(m_buffer[m_pos]))
         return std::string();
 
     m_pos++;

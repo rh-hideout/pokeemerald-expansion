@@ -754,3 +754,69 @@ SINGLE_BATTLE_TEST("Full Heal, Heal Powder and Local Specialties heal a battler 
         EXPECT(player->volatiles.confusionTimer == 0);
     }
 }
+
+SINGLE_BATTLE_TEST("Items that cure specific statuses do not cure confusion")
+{
+    u32 status;
+    enum Item item;
+    PARAMETRIZE { status = STATUS1_SLEEP; item = ITEM_AWAKENING; }
+    PARAMETRIZE { status = STATUS1_POISON; item = ITEM_ANTIDOTE; }
+    PARAMETRIZE { status = STATUS1_BURN; item = ITEM_BURN_HEAL; }
+    PARAMETRIZE { status = STATUS1_FREEZE; item = ITEM_ICE_HEAL;  }
+    PARAMETRIZE { status = STATUS1_PARALYSIS; item = ITEM_PARALYZE_HEAL; }
+
+    GIVEN {
+        ASSUME(gItemsInfo[item].battleUsage == EFFECT_ITEM_CURE_STATUS);
+        PLAYER(SPECIES_WOBBUFFET) { Status1(status); };
+        OPPONENT(SPECIES_GENGAR);
+    } WHEN {
+        TURN { MOVE(opponent, MOVE_CONFUSE_RAY); }
+        TURN { USE_ITEM(player, item, partyIndex: 0); }
+    } SCENE {
+
+    } THEN {
+        EXPECT(player->volatiles.confusionTimer);
+    }
+}
+
+SINGLE_BATTLE_TEST("Items that cure specific statuses do not cure infatuation")
+{
+    u32 status;
+    enum Item item;
+    PARAMETRIZE { status = STATUS1_SLEEP; item = ITEM_AWAKENING; }
+    PARAMETRIZE { status = STATUS1_POISON; item = ITEM_ANTIDOTE; }
+    PARAMETRIZE { status = STATUS1_BURN; item = ITEM_BURN_HEAL; }
+    PARAMETRIZE { status = STATUS1_FREEZE; item = ITEM_ICE_HEAL;  }
+    PARAMETRIZE { status = STATUS1_PARALYSIS; item = ITEM_PARALYZE_HEAL; }
+
+    GIVEN {
+        ASSUME(gItemsInfo[item].battleUsage == EFFECT_ITEM_CURE_STATUS);
+        PLAYER(SPECIES_WOBBUFFET) { Status1(status); Gender(MON_MALE); }
+        OPPONENT(SPECIES_WOBBUFFET) { Gender(MON_FEMALE); }
+    } WHEN {
+        TURN { MOVE(opponent, MOVE_ATTRACT); }
+        TURN { USE_ITEM(player, item, partyIndex: 0); }
+    } SCENE {
+
+    } THEN {
+        EXPECT(player->volatiles.infatuation);
+    }
+}
+
+SINGLE_BATTLE_TEST("Paralyze Heal has no effect if the target is not paralysed")
+{
+    GIVEN {
+        WITH_CONFIG(B_SELECT_NO_EFFECT_ITEMS, GEN_5);
+        ASSUME(gItemsInfo[ITEM_PARALYZE_HEAL].battleUsage == EFFECT_ITEM_CURE_STATUS);
+        PLAYER(SPECIES_WOBBUFFET) { Status1(STATUS1_POISON); }
+        OPPONENT(SPECIES_WOBBUFFET);
+        GIVE_PLAYER_ITEM(ITEM_PARALYZE_HEAL, 1);
+    } WHEN {
+        TURN { USE_ITEM(player, ITEM_PARALYZE_HEAL, partyIndex: 0); }
+    } SCENE {
+        MESSAGE("But it had no effect!");
+    } THEN {
+        EXPECT_EQ(player->status1, STATUS1_POISON);
+        EXPECT(CheckBagHasItem(ITEM_PARALYZE_HEAL, 1));
+    }
+}

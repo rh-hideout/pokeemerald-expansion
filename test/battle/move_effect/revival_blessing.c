@@ -36,6 +36,22 @@ SINGLE_BATTLE_TEST("Revival Blessing revives a fainted party member for an oppon
     }
 }
 
+SINGLE_BATTLE_TEST("Revival Blessing revives Shedinja with 1 HP")
+{
+    GIVEN {
+        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_SHEDINJA) { HP(0); }
+        OPPONENT(SPECIES_WOBBUFFET);
+    } WHEN {
+        TURN { MOVE(player, MOVE_REVIVAL_BLESSING, partyIndex: 1); }
+    } SCENE {
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_REVIVAL_BLESSING, player);
+        MESSAGE("Shedinja was revived and is ready to fight again!");
+    } THEN {
+        EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][1], MON_DATA_HP), 1);
+    }
+}
+
 SINGLE_BATTLE_TEST("Revival Blessing fails if no party members are fainted")
 {
     GIVEN {

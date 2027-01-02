@@ -85,6 +85,7 @@ static void Cmd_createspriteontargets_onpos(void);
 static void Cmd_jumpifmovetypeequal(void);
 static void Cmd_createdragondartsprite(void);
 static void Cmd_unloadallspritepals(void);
+static void Cmd_jumpifuseroftype(void);
 static void RunAnimScriptCommand(void);
 static void Task_UpdateMonBg(u8 taskId);
 static void FlipBattlerBgTiles(void);
@@ -181,6 +182,7 @@ static void (*const sScriptCmdTable[])(void) =
     Cmd_jumpifmovetypeequal,         // 0x33
     Cmd_createdragondartsprite,      // 0x34
     Cmd_unloadallspritepals,        // 0x35
+    Cmd_jumpifuseroftype,        // 0x36
 };
 
 static const u16 sMovesWithQuietBGM[] =
@@ -315,8 +317,6 @@ void ClearBattleAnimationVars(void)
 
 void DoMoveAnim(enum Move move)
 {
-    gBattleAnimAttacker = gBattlerAttacker;
-    gBattleAnimTarget = gBattlerTarget;
     // Make sure the anim target of moves hitting everyone is at the opposite side.
     if (GetBattlerMoveTargetType(gBattleAnimAttacker, move) == TARGET_FOES_AND_ALLY && IsDoubleBattle())
     {
@@ -329,50 +329,49 @@ void DoMoveAnim(enum Move move)
     LaunchBattleAnimation(ANIM_TYPE_MOVE, move);
 }
 
+#if TESTING
 static void Nop(void)
 {
 }
+#endif
 
 void LaunchBattleAnimation(u32 animType, u32 animId)
 {
     s32 i;
 
-    if (gTestRunnerEnabled)
-    {
-        TestRunner_Battle_RecordAnimation(animType, animId);
+#if TESTING
+    TestRunner_Battle_RecordAnimation(animType, animId);
 
-        bool32 forceMoveAnim = FALSE;
-        #if TESTING // Because gBattleTestRunnerState is not seen outside of test env.
-        forceMoveAnim = gBattleTestRunnerState->forceMoveAnim;
-        #endif
-        if (!forceMoveAnim)
+    bool32 forceMoveAnim = FALSE;
+    forceMoveAnim = gBattleTestRunnerState->forceMoveAnim;
+    if (!forceMoveAnim)
+    {
+        enum { DEFAULT, PLAY, SKIP } mode = DEFAULT;
+        if (animType == ANIM_TYPE_MOVE)
         {
-            enum { DEFAULT, PLAY, SKIP } mode = DEFAULT;
-            if (animType == ANIM_TYPE_MOVE)
+            switch (animId)
             {
-                switch (animId)
-                {
-                // Play Transform and Ally Switch even in headless
-                // because the animations also change mon data.
-                case MOVE_TRANSFORM:
-                case MOVE_ALLY_SWITCH:
-                    mode = PLAY;
-                    break;
-                // Skip Celebrate even in non-headless because it's
-                // very noisy.
-                case MOVE_CELEBRATE:
-                    mode = SKIP;
-                    break;
-                }
-            }
-            if ((mode == DEFAULT && gTestRunnerHeadless) || mode == SKIP)
-            {
-                gAnimScriptCallback = Nop;
-                gAnimScriptActive = FALSE;
-                return;
+            // Play Transform and Ally Switch even in headless
+            // because the animations also change mon data.
+            case MOVE_TRANSFORM:
+            case MOVE_ALLY_SWITCH:
+                mode = PLAY;
+                break;
+            // Skip Celebrate even in non-headless because it's
+            // very noisy.
+            case MOVE_CELEBRATE:
+                mode = SKIP;
+                break;
             }
         }
+        if ((mode == DEFAULT && gTestRunnerHeadless) || mode == SKIP)
+        {
+            gAnimScriptCallback = Nop;
+            gAnimScriptActive = FALSE;
+            return;
+        }
     }
+#endif
 
     sAnimHideHpBoxes = !(animType == ANIM_TYPE_MOVE && animId == MOVE_TRANSFORM);
     if (animType != ANIM_TYPE_MOVE)
@@ -2493,4 +2492,14 @@ static void Cmd_createdragondartsprite(void)
         GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_Y_PIC_OFFSET),
         subpriority) != MAX_SPRITES) // Don't increment the task count if the sprite couldn't be created(i.e. there are too many created sprites atm).
          gAnimVisualTaskCount++;
+}
+
+static void Cmd_jumpifuseroftype(void)
+{
+    const enum Type *type = sBattleAnimScriptPtr + 1;
+    sBattleAnimScriptPtr += 2;
+    if (IS_BATTLER_OF_TYPE(gBattleAnimAttacker, *type))
+        sBattleAnimScriptPtr = T2_READ_PTR(sBattleAnimScriptPtr);
+    else
+        sBattleAnimScriptPtr += 4;
 }
