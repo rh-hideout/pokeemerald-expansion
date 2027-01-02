@@ -742,7 +742,7 @@ struct BattleStruct
     u32 overworldWeatherPresent:1;
     u32 setEffectOnAlly:1;
     u32 setChargeTurnAdditionalEffects:1;
-    u32 symbiosisActivationBlocked:1; // Blocks Symbiosis activations during move execution when Symbiosis config is set to Gen6
+    u32 symbiosisActivationBlocked:1; // Blocks Symbiosis activations during move execution when Symbiosis config is set to Gen7+
     u32 padding5:1;
     enum BattlerId statusedBattler:4; // For Synchronize/Poison Puppeteer
     enum BattlerId statusInflicterBattler:4; // For Synchronize/Poison Puppeteer
