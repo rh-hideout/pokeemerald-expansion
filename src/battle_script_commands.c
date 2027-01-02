@@ -6982,10 +6982,8 @@ void BS_TrySymbiosis(void) // Queues Symbiosis activation, doesn't actually acti
     enum BattlerId battler = GetBattlerForBattleScript(cmd->battler);
     //called by Bestow, which doesn't work with Cmd_removeitem.
 
-    if (TryTriggerSymbiosis(battler, GetPartnerBattler(battler)))
-        gBattleStruct->battlerState[battler].activateSymbiosis = TRUE;
-
-    gBattlescriptCurrInstr = cmd->nextInstr;
+    if (!TrySymbiosis(battler, cmd->nextInstr))
+        gBattlescriptCurrInstr = cmd->nextInstr;
 }
 
 void BS_SetZEffect(void)

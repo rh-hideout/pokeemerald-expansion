@@ -10386,25 +10386,20 @@ bool32 EmergencyExitCanBeTriggered(enum BattlerId battler, enum Ability ability)
     return FALSE;
 }
 
-bool32 TryTriggerSymbiosis(enum BattlerId battler, u32 ally)
-{
-    return GetBattlerAbility(ally) == ABILITY_SYMBIOSIS
-        && gBattleStruct->battlerState[battler].originalBattlerPartyId == PARTY_SIZE
-        && gSpecialStatuses[battler].queuedSwitch == NO_QUEUED_SWITCH
-        && gBattleMons[battler].item == ITEM_NONE
-        && gBattleMons[ally].item != ITEM_NONE
-        && CanBattlerGetOrLoseItem(battler, ally, gBattleMons[ally].item)
-        && CanBattlerGetOrLoseItem(ally, battler, gBattleMons[ally].item)
-        && IsBattlerPresent(battler)
-        && IsBattlerPresent(ally);
-}
-
-// itemId represents the item that was removed, not the item being given.
-bool32 TrySymbiosis(enum BattlerId battler, enum Item itemId, const u8 *nextInstr)
+// if nextInstr is NULL, it only checks if it can activate
+bool32 TrySymbiosis(enum BattlerId battler, const u8 *nextInstr)
 {
     enum BattlerId partner = GetPartnerBattler(battler);
 
-    if (TryTriggerSymbiosis(battler, partner))
+    if (GetBattlerAbility(partner) == ABILITY_SYMBIOSIS
+     && gBattleStruct->battlerState[battler].originalBattlerPartyId == PARTY_SIZE
+     && gSpecialStatuses[battler].queuedSwitch == NO_QUEUED_SWITCH
+     && gBattleMons[battler].item == ITEM_NONE
+     && gBattleMons[partner].item != ITEM_NONE
+     && CanBattlerGetOrLoseItem(battler, partner, gBattleMons[partner].item)
+     && CanBattlerGetOrLoseItem(partner, battler, gBattleMons[partner].item)
+     && IsBattlerPresent(battler)
+     && IsBattlerPresent(partner))
     {
         if (gBattleStruct->symbiosisActivationBlocked)
         {
@@ -10412,14 +10407,14 @@ bool32 TrySymbiosis(enum BattlerId battler, enum Item itemId, const u8 *nextInst
             return FALSE;
         }
 
+        if (nextInstr == NULL)
+            return TRUE;
+
         BestowItem(partner, battler);
         gLastUsedAbility = gBattleMons[partner].ability;
         gEffectBattler = battler;
         gBattleScripting.battler = gBattlerAbility = partner;
-        if (nextInstr == NULL)
-            BattleScriptPushCursor();
-        else
-            BattleScriptPush(nextInstr);
+        BattleScriptPush(nextInstr);
         gBattlescriptCurrInstr = BattleScript_SymbiosisActivates;
         return TRUE;
     }
