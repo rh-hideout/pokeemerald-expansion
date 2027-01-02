@@ -1716,7 +1716,7 @@ static bool8 BXPY_IsCursorOnPartner(void)
 
 bool8 BXPY_BattleGreaterThanTwoTrainers(void)
 {
-    if ((TRAINER_BATTLE_PARAM.opponentB != TRAINER_NONE) && TRAINER_BATTLE_PARAM.opponentB != 0xFFFF)
+    if (TRAINER_BATTLE_PARAM.opponentB != TRAINER_NONE && TRAINER_BATTLE_PARAM.opponentB != 0xFFFF)
         return TRUE;
 
     return ((gPartnerTrainerId != TRAINER_NONE) && (gPartnerTrainerId != 0xFFFF));

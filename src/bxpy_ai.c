@@ -8,6 +8,7 @@
 #include "battle_ai_switch.h"
 #include "battle_setup.h"
 #include "battle_controllers.h"
+#include "battle_starting_statuses.h"
 #include "bxpy_ai.h"
 #include "field_weather.h"
 #include "random.h"

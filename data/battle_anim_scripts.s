@@ -19143,7 +19143,7 @@ MatchaGotchaDoubleProjectile:
 gBattleAnimMove_None::
 gBattleAnimMove_MirrorMove::
 	end
-	
+
 gBattleAnimMove_Pound::
 	monbg ANIM_TARGET
 	setalpha 12, 8
