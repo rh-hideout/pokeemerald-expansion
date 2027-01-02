@@ -369,6 +369,9 @@
 #define ANIM_HOOKED_POKEMON_WEST  10
 #define ANIM_HOOKED_POKEMON_EAST  11
 
+#define ANIM_VS_SEEKER      0
+#define ANIM_VS_SEEKER_BIKE 1
+
 // IDs for how NPCs that copy player movement should respond.
 enum CopyMovement
 {

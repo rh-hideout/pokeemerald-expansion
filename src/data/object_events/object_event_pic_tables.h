@@ -1419,12 +1419,12 @@ static const struct SpriteFrameImage sPicTable_GreenFish[] = {
     overworld_ascending_frames(gObjectEventPic_GreenFish, 4, 4),
 };
 
-static const struct SpriteFrameImage sPicTable_RedVSSeekerBike[] = {
-    overworld_ascending_frames(gObjectEventPic_RedVSSeekerBike, 4, 4),
+static const struct SpriteFrameImage sPicTable_RedVSSeeker[] = {
+    overworld_ascending_frames(gObjectEventPic_RedVSSeeker, 4, 4),
 };
 
-static const struct SpriteFrameImage sPicTable_GreenVSSeekerBike[] = {
-    overworld_ascending_frames(gObjectEventPic_GreenVSSeekerBike, 4, 4),
+static const struct SpriteFrameImage sPicTable_GreenVSSeeker[] = {
+    overworld_ascending_frames(gObjectEventPic_GreenVSSeeker, 4, 4),
 };
 
 static const struct SpriteFrameImage sPicTable_Policeman[] = {

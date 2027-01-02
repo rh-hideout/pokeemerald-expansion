@@ -473,13 +473,13 @@ const u16 gObjectEventPic_RedBike[] = INCGFX_U16("graphics/object_events/pics/pe
 const u16 gObjectEventPic_RedSurf[] = INCGFX_U16("graphics/object_events/pics/people/red/surfing.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPic_RedFish[] = INCGFX_U16("graphics/object_events/pics/people/red/fishing.png", ".4bpp", "-mwidth 4 -mheight 4");
 const u16 gObjectEventPic_RedItem[] = INCGFX_U16("graphics/object_events/pics/people/red/field_move.png", ".4bpp", "-mwidth 2 -mheight 4");
-const u16 gObjectEventPic_RedVSSeekerBike[] = INCGFX_U16("graphics/object_events/pics/people/red/vs_seeker_bike.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u16 gObjectEventPic_RedVSSeeker[] = INCGFX_U16("graphics/object_events/pics/people/red/vs_seeker.png", ".4bpp", "-mwidth 4 -mheight 4");
 const u16 gObjectEventPic_GreenNormal[] = INCGFX_U16("graphics/object_events/pics/people/leaf/normal.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPic_GreenBike[] = INCGFX_U16("graphics/object_events/pics/people/leaf/bike.png", ".4bpp", "-mwidth 4 -mheight 4");
 const u16 gObjectEventPic_GreenSurf[] = INCGFX_U16("graphics/object_events/pics/people/leaf/surfing.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPic_GreenFish[] = INCGFX_U16("graphics/object_events/pics/people/leaf/fishing.png", ".4bpp", "-mwidth 4 -mheight 4");
 const u16 gObjectEventPic_GreenItem[] = INCGFX_U16("graphics/object_events/pics/people/leaf/field_move.png", ".4bpp", "-mwidth 2 -mheight 4");
-const u16 gObjectEventPic_GreenVSSeekerBike[] = INCGFX_U16("graphics/object_events/pics/people/leaf/vs_seeker_bike.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u16 gObjectEventPic_GreenVSSeeker[] = INCGFX_U16("graphics/object_events/pics/people/leaf/vs_seeker.png", ".4bpp", "-mwidth 4 -mheight 4");
 
 const u16 gObjectEventPal_PlayerFrlg[] = INCGFX_U16("graphics/object_events/palettes/player_frlg.pal", ".gbapal");
 const u16 gObjectEventPal_PlayerReflectionFrlg[] = INCGFX_U16("graphics/object_events/palettes/player_reflection_frlg.pal", ".gbapal");
