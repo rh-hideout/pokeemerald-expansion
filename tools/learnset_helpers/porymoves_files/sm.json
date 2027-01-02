@@ -93,8 +93,8 @@
       "MOVE_CURSE",
       "MOVE_ENDURE",
       "MOVE_GIGA_DRAIN",
-      "MOVE_GRASS_WHISTLE",
       "MOVE_GRASSY_TERRAIN",
+      "MOVE_GRASS_WHISTLE",
       "MOVE_INGRAIN",
       "MOVE_LEAF_STORM",
       "MOVE_MAGICAL_LEAF",
@@ -212,8 +212,8 @@
       "MOVE_CURSE",
       "MOVE_ENDURE",
       "MOVE_GIGA_DRAIN",
-      "MOVE_GRASS_WHISTLE",
       "MOVE_GRASSY_TERRAIN",
+      "MOVE_GRASS_WHISTLE",
       "MOVE_INGRAIN",
       "MOVE_LEAF_STORM",
       "MOVE_MAGICAL_LEAF",
@@ -231,10 +231,6 @@
     "LevelMoves": [
       {
         "Level": 0,
-        "Move": "MOVE_PETAL_DANCE"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_PETAL_DANCE"
       },
       {
@@ -352,8 +348,8 @@
       "MOVE_CURSE",
       "MOVE_ENDURE",
       "MOVE_GIGA_DRAIN",
-      "MOVE_GRASS_WHISTLE",
       "MOVE_GRASSY_TERRAIN",
+      "MOVE_GRASS_WHISTLE",
       "MOVE_INGRAIN",
       "MOVE_LEAF_STORM",
       "MOVE_MAGICAL_LEAF",
@@ -584,10 +580,6 @@
     "LevelMoves": [
       {
         "Level": 0,
-        "Move": "MOVE_WING_ATTACK"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_WING_ATTACK"
       },
       {
@@ -838,8 +830,8 @@
       "MOVE_HAZE",
       "MOVE_MIRROR_COAT",
       "MOVE_MIST",
-      "MOVE_MUD_SPORT",
       "MOVE_MUDDY_WATER",
+      "MOVE_MUD_SPORT",
       "MOVE_REFRESH",
       "MOVE_WATER_SPOUT",
       "MOVE_YAWN"
@@ -956,8 +948,8 @@
       "MOVE_HAZE",
       "MOVE_MIRROR_COAT",
       "MOVE_MIST",
-      "MOVE_MUD_SPORT",
       "MOVE_MUDDY_WATER",
+      "MOVE_MUD_SPORT",
       "MOVE_REFRESH",
       "MOVE_WATER_SPOUT",
       "MOVE_YAWN"
@@ -1093,8 +1085,8 @@
       "MOVE_HAZE",
       "MOVE_MIRROR_COAT",
       "MOVE_MIST",
-      "MOVE_MUD_SPORT",
       "MOVE_MUDDY_WATER",
+      "MOVE_MUD_SPORT",
       "MOVE_REFRESH",
       "MOVE_WATER_SPOUT",
       "MOVE_YAWN"
@@ -1129,10 +1121,6 @@
       {
         "Level": 0,
         "Move": "MOVE_HARDEN"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_HARDEN"
       }
     ],
     "PreEvoMoves": [
@@ -1148,10 +1136,6 @@
     "LevelMoves": [
       {
         "Level": 0,
-        "Move": "MOVE_GUST"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_GUST"
       },
       {
@@ -1223,8 +1207,7 @@
       "MOVE_BUG_BITE",
       "MOVE_HARDEN",
       "MOVE_STRING_SHOT",
-      "MOVE_TACKLE",
-      "MOVE_HARDEN"
+      "MOVE_TACKLE"
     ],
     "TMMoves": [
       "MOVE_TOXIC",
@@ -1288,10 +1271,6 @@
       {
         "Level": 0,
         "Move": "MOVE_HARDEN"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_HARDEN"
       }
     ],
     "PreEvoMoves": [
@@ -1307,10 +1286,6 @@
     "LevelMoves": [
       {
         "Level": 0,
-        "Move": "MOVE_TWINEEDLE"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_TWINEEDLE"
       },
       {
@@ -1370,8 +1345,7 @@
       "MOVE_BUG_BITE",
       "MOVE_HARDEN",
       "MOVE_POISON_STING",
-      "MOVE_STRING_SHOT",
-      "MOVE_HARDEN"
+      "MOVE_STRING_SHOT"
     ],
     "TMMoves": [
       "MOVE_TOXIC",
@@ -1501,7 +1475,7 @@
       "MOVE_AIR_SLASH",
       "MOVE_BRAVE_BIRD",
       "MOVE_DEFOG",
-      "MOVE_FAINT_ATTACK",
+      "MOVE_FEINT_ATTACK",
       "MOVE_FORESIGHT",
       "MOVE_PURSUIT",
       "MOVE_STEEL_WING",
@@ -1607,7 +1581,7 @@
       "MOVE_AIR_SLASH",
       "MOVE_BRAVE_BIRD",
       "MOVE_DEFOG",
-      "MOVE_FAINT_ATTACK",
+      "MOVE_FEINT_ATTACK",
       "MOVE_FORESIGHT",
       "MOVE_PURSUIT",
       "MOVE_STEEL_WING",
@@ -1723,7 +1697,7 @@
       "MOVE_AIR_SLASH",
       "MOVE_BRAVE_BIRD",
       "MOVE_DEFOG",
-      "MOVE_FAINT_ATTACK",
+      "MOVE_FEINT_ATTACK",
       "MOVE_FORESIGHT",
       "MOVE_PURSUIT",
       "MOVE_STEEL_WING",
@@ -1837,10 +1811,6 @@
     "LevelMoves": [
       {
         "Level": 0,
-        "Move": "MOVE_SCARY_FACE"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_SCARY_FACE"
       },
       {
@@ -2041,7 +2011,7 @@
     "EggMoves": [
       "MOVE_ASTONISH",
       "MOVE_FEATHER_DANCE",
-      "MOVE_FAINT_ATTACK",
+      "MOVE_FEINT_ATTACK",
       "MOVE_QUICK_ATTACK",
       "MOVE_RAZOR_WIND",
       "MOVE_SCARY_FACE",
@@ -2157,7 +2127,7 @@
     "EggMoves": [
       "MOVE_ASTONISH",
       "MOVE_FEATHER_DANCE",
-      "MOVE_FAINT_ATTACK",
+      "MOVE_FEINT_ATTACK",
       "MOVE_QUICK_ATTACK",
       "MOVE_RAZOR_WIND",
       "MOVE_SCARY_FACE",
@@ -2293,10 +2263,6 @@
     "LevelMoves": [
       {
         "Level": 0,
-        "Move": "MOVE_CRUNCH"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_CRUNCH"
       },
       {
@@ -2518,8 +2484,7 @@
     "PreEvoMoves": [
       "MOVE_CHARM",
       "MOVE_NASTY_PLOT",
-      "MOVE_SWEET_KISS",
-      "MOVE_VOLT_TACKLE"
+      "MOVE_SWEET_KISS"
     ],
     "TMMoves": [
       "MOVE_TOXIC",
@@ -2594,22 +2559,15 @@
       "MOVE_AGILITY",
       "MOVE_CHARM",
       "MOVE_DISCHARGE",
-      "MOVE_DOUBLE_TEAM",
       "MOVE_ELECTRO_BALL",
       "MOVE_FEINT",
       "MOVE_GROWL",
-      "MOVE_LIGHT_SCREEN",
       "MOVE_NASTY_PLOT",
       "MOVE_NUZZLE",
       "MOVE_PLAY_NICE",
       "MOVE_SLAM",
       "MOVE_SPARK",
-      "MOVE_SWEET_KISS",
-      "MOVE_THUNDER",
-      "MOVE_THUNDER_WAVE",
-      "MOVE_WILD_CHARGE",
-      "MOVE_VOLT_TACKLE",
-      "MOVE_VOLT_TACKLE"
+      "MOVE_SWEET_KISS"
     ],
     "TMMoves": [
       "MOVE_TOXIC",
@@ -2661,7 +2619,9 @@
       "MOVE_TICKLE",
       "MOVE_WISH"
     ],
-    "TutorMoves": []
+    "TutorMoves": [
+      "MOVE_VOLT_TACKLE"
+    ]
   },
   "SANDSHREW": {
     "LevelMoves": [
@@ -2786,10 +2746,6 @@
     "LevelMoves": [
       {
         "Level": 0,
-        "Move": "MOVE_CRUSH_CLAW"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_CRUSH_CLAW"
       },
       {
@@ -3499,7 +3455,6 @@
       "MOVE_HORN_ATTACK",
       "MOVE_HORN_DRILL",
       "MOVE_LEER",
-      "MOVE_POISON_JAB",
       "MOVE_TOXIC_SPIKES"
     ],
     "TMMoves": [
@@ -3778,7 +3733,6 @@
       "MOVE_MOONBLAST",
       "MOVE_MOONLIGHT",
       "MOVE_POUND",
-      "MOVE_STORED_POWER",
       "MOVE_SWEET_KISS",
       "MOVE_WAKE_UP_SLAP"
     ],
@@ -3885,7 +3839,7 @@
       },
       {
         "Level": 23,
-        "Move": "MOVE_FAINT_ATTACK"
+        "Move": "MOVE_FEINT_ATTACK"
       },
       {
         "Level": 26,
@@ -3961,7 +3915,7 @@
       "MOVE_CAPTIVATE",
       "MOVE_DISABLE",
       "MOVE_EXTRASENSORY",
-      "MOVE_FAINT_ATTACK",
+      "MOVE_FEINT_ATTACK",
       "MOVE_FLAIL",
       "MOVE_FLARE_BLITZ",
       "MOVE_HEAT_WAVE",
@@ -4004,20 +3958,12 @@
     ],
     "PreEvoMoves": [
       "MOVE_BABY_DOLL_EYES",
-      "MOVE_CAPTIVATE",
       "MOVE_EMBER",
-      "MOVE_EXTRASENSORY",
-      "MOVE_FAINT_ATTACK",
-      "MOVE_FIRE_BLAST",
       "MOVE_FIRE_SPIN",
       "MOVE_FLAME_BURST",
       "MOVE_GRUDGE",
-      "MOVE_HEX",
       "MOVE_INFERNO",
-      "MOVE_PAYBACK",
-      "MOVE_ROAR",
-      "MOVE_TAIL_WHIP",
-      "MOVE_WILL_O_WISP"
+      "MOVE_TAIL_WHIP"
     ],
     "TMMoves": [
       "MOVE_PSYSHOCK",
@@ -4057,7 +4003,7 @@
       "MOVE_CAPTIVATE",
       "MOVE_DISABLE",
       "MOVE_EXTRASENSORY",
-      "MOVE_FAINT_ATTACK",
+      "MOVE_FEINT_ATTACK",
       "MOVE_FLAIL",
       "MOVE_FLARE_BLITZ",
       "MOVE_HEAT_WAVE",
@@ -4201,7 +4147,7 @@
       "MOVE_CAPTIVATE",
       "MOVE_COVET",
       "MOVE_FAKE_TEARS",
-      "MOVE_FAINT_ATTACK",
+      "MOVE_FEINT_ATTACK",
       "MOVE_GRAVITY",
       "MOVE_HEAL_PULSE",
       "MOVE_LAST_RESORT",
@@ -4246,14 +4192,11 @@
       "MOVE_CHARM",
       "MOVE_COPYCAT",
       "MOVE_DISARMING_VOICE",
-      "MOVE_GYRO_BALL",
       "MOVE_HYPER_VOICE",
       "MOVE_MIMIC",
       "MOVE_PLAY_NICE",
       "MOVE_POUND",
-      "MOVE_REST",
       "MOVE_ROLLOUT",
-      "MOVE_ROUND",
       "MOVE_SPIT_UP",
       "MOVE_STOCKPILE",
       "MOVE_SWALLOW",
@@ -4309,7 +4252,7 @@
       "MOVE_CAPTIVATE",
       "MOVE_COVET",
       "MOVE_FAKE_TEARS",
-      "MOVE_FAINT_ATTACK",
+      "MOVE_FEINT_ATTACK",
       "MOVE_GRAVITY",
       "MOVE_HEAL_PULSE",
       "MOVE_LAST_RESORT",
@@ -4422,7 +4365,7 @@
       "MOVE_BRAVE_BIRD",
       "MOVE_CURSE",
       "MOVE_DEFOG",
-      "MOVE_FAINT_ATTACK",
+      "MOVE_FEINT_ATTACK",
       "MOVE_GIGA_DRAIN",
       "MOVE_GUST",
       "MOVE_HYPNOSIS",
@@ -4554,7 +4497,7 @@
       "MOVE_BRAVE_BIRD",
       "MOVE_CURSE",
       "MOVE_DEFOG",
-      "MOVE_FAINT_ATTACK",
+      "MOVE_FEINT_ATTACK",
       "MOVE_GIGA_DRAIN",
       "MOVE_GUST",
       "MOVE_HYPNOSIS",
@@ -4837,8 +4780,7 @@
       "MOVE_MOONLIGHT",
       "MOVE_NATURAL_GIFT",
       "MOVE_SLEEP_POWDER",
-      "MOVE_SWEET_SCENT",
-      "MOVE_TOXIC"
+      "MOVE_SWEET_SCENT"
     ],
     "TMMoves": [
       "MOVE_TOXIC",
@@ -5215,10 +5157,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_GUST"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_QUIVER_DANCE"
       },
       {
@@ -5437,7 +5375,7 @@
       "MOVE_ASTONISH",
       "MOVE_BEAT_UP",
       "MOVE_ENDURE",
-      "MOVE_FAINT_ATTACK",
+      "MOVE_FEINT_ATTACK",
       "MOVE_FINAL_GAMBIT",
       "MOVE_HEADBUTT",
       "MOVE_MEMENTO",
@@ -5453,10 +5391,6 @@
     "LevelMoves": [
       {
         "Level": 0,
-        "Move": "MOVE_SAND_TOMB"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_SAND_TOMB"
       },
       {
@@ -5569,7 +5503,7 @@
       "MOVE_ASTONISH",
       "MOVE_BEAT_UP",
       "MOVE_ENDURE",
-      "MOVE_FAINT_ATTACK",
+      "MOVE_FEINT_ATTACK",
       "MOVE_FINAL_GAMBIT",
       "MOVE_HEADBUTT",
       "MOVE_MEMENTO",
@@ -5609,7 +5543,7 @@
       },
       {
         "Level": 22,
-        "Move": "MOVE_FAINT_ATTACK"
+        "Move": "MOVE_FEINT_ATTACK"
       },
       {
         "Level": 25,
@@ -5703,10 +5637,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_SWIFT"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_PLAY_ROUGH"
       },
       {
@@ -5747,7 +5677,7 @@
       },
       {
         "Level": 22,
-        "Move": "MOVE_FAINT_ATTACK"
+        "Move": "MOVE_FEINT_ATTACK"
       },
       {
         "Level": 25,
@@ -6241,10 +6171,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_RAGE"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_FINAL_GAMBIT"
       },
       {
@@ -6537,13 +6463,9 @@
     ],
     "PreEvoMoves": [
       "MOVE_AGILITY",
-      "MOVE_CRUNCH",
       "MOVE_EMBER",
       "MOVE_FLAME_BURST",
       "MOVE_FLAME_WHEEL",
-      "MOVE_FLAMETHROWER",
-      "MOVE_FLARE_BLITZ",
-      "MOVE_HEAT_WAVE",
       "MOVE_HELPING_HAND",
       "MOVE_LEER",
       "MOVE_OUTRAGE",
@@ -6817,10 +6739,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_SUBMISSION"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_CIRCLE_THROW"
       },
       {
@@ -6854,11 +6772,8 @@
       "MOVE_BUBBLE",
       "MOVE_HYDRO_PUMP",
       "MOVE_MUD_BOMB",
-      "MOVE_MUD_SHOT",
-      "MOVE_RAIN_DANCE",
       "MOVE_WAKE_UP_SLAP",
-      "MOVE_WATER_GUN",
-      "MOVE_WATER_SPORT"
+      "MOVE_WATER_GUN"
     ],
     "TMMoves": [
       "MOVE_WORK_UP",
@@ -6986,10 +6901,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_KINESIS"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_TELEPORT"
       },
       {
@@ -7108,10 +7019,6 @@
     "LevelMoves": [
       {
         "Level": 0,
-        "Move": "MOVE_KINESIS"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_KINESIS"
       },
       {
@@ -7503,10 +7410,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_STRENGTH"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_WIDE_GUARD"
       },
       {
@@ -7874,10 +7777,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_LEAF_TORNADO"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_STOCKPILE"
       },
       {
@@ -7918,7 +7817,6 @@
       "MOVE_GASTRO_ACID",
       "MOVE_GROWTH",
       "MOVE_KNOCK_OFF",
-      "MOVE_POISON_JAB",
       "MOVE_POISON_POWDER",
       "MOVE_SLAM",
       "MOVE_STUN_SPORE",
@@ -8716,10 +8614,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_FURY_ATTACK"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_POISON_JAB"
       },
       {
@@ -8968,10 +8862,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_WITHDRAW"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_HEAL_PULSE"
       },
       {
@@ -9108,11 +8998,11 @@
     "LevelMoves": [
       {
         "Level": 1,
-        "Move": "MOVE_SUPERSONIC"
+        "Move": "MOVE_TACKLE"
       },
       {
         "Level": 1,
-        "Move": "MOVE_TACKLE"
+        "Move": "MOVE_SUPERSONIC"
       },
       {
         "Level": 5,
@@ -9220,10 +9110,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_TRI_ATTACK"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_ZAP_CANNON"
       },
       {
@@ -9232,11 +9118,11 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_SUPERSONIC"
+        "Move": "MOVE_TACKLE"
       },
       {
         "Level": 1,
-        "Move": "MOVE_TACKLE"
+        "Move": "MOVE_SUPERSONIC"
       },
       {
         "Level": 1,
@@ -9251,12 +9137,12 @@
         "Move": "MOVE_THUNDER_SHOCK"
       },
       {
-        "Level": 11,
-        "Move": "MOVE_THUNDER_WAVE"
-      },
-      {
         "Level": 7,
         "Move": "MOVE_MAGNET_BOMB"
+      },
+      {
+        "Level": 11,
+        "Move": "MOVE_THUNDER_WAVE"
       },
       {
         "Level": 13,
@@ -9573,7 +9459,7 @@
       "MOVE_ASSURANCE",
       "MOVE_BRAVE_BIRD",
       "MOVE_ENDEAVOR",
-      "MOVE_FAINT_ATTACK",
+      "MOVE_FEINT_ATTACK",
       "MOVE_FLAIL",
       "MOVE_HAZE",
       "MOVE_MIRROR_MOVE",
@@ -9587,10 +9473,6 @@
     "LevelMoves": [
       {
         "Level": 0,
-        "Move": "MOVE_TRI_ATTACK"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_TRI_ATTACK"
       },
       {
@@ -9701,7 +9583,7 @@
       "MOVE_ASSURANCE",
       "MOVE_BRAVE_BIRD",
       "MOVE_ENDEAVOR",
-      "MOVE_FAINT_ATTACK",
+      "MOVE_FEINT_ATTACK",
       "MOVE_FLAIL",
       "MOVE_HAZE",
       "MOVE_MIRROR_MOVE",
@@ -9835,10 +9717,6 @@
     "LevelMoves": [
       {
         "Level": 0,
-        "Move": "MOVE_SHEER_COLD"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_SHEER_COLD"
       },
       {
@@ -10100,10 +9978,6 @@
     "LevelMoves": [
       {
         "Level": 0,
-        "Move": "MOVE_VENOM_DRENCH"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_VENOM_DRENCH"
       },
       {
@@ -10394,9 +10268,7 @@
     "PreEvoMoves": [
       "MOVE_BRINE",
       "MOVE_CLAMP",
-      "MOVE_ICE_BEAM",
       "MOVE_ICE_SHARD",
-      "MOVE_ICICLE_SPEAR",
       "MOVE_IRON_DEFENSE",
       "MOVE_LEER",
       "MOVE_RAZOR_SHELL",
@@ -10575,10 +10447,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_SHADOW_PUNCH"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_HYPNOSIS"
       },
       {
@@ -10704,10 +10572,6 @@
     "LevelMoves": [
       {
         "Level": 0,
-        "Move": "MOVE_SHADOW_PUNCH"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_SHADOW_PUNCH"
       },
       {
@@ -10983,11 +10847,11 @@
     "LevelMoves": [
       {
         "Level": 1,
-        "Move": "MOVE_HYPNOSIS"
+        "Move": "MOVE_POUND"
       },
       {
         "Level": 1,
-        "Move": "MOVE_POUND"
+        "Move": "MOVE_HYPNOSIS"
       },
       {
         "Level": 5,
@@ -11268,7 +11132,7 @@
       },
       {
         "Level": 5,
-        "Move": "MOVE_VICE_GRIP"
+        "Move": "MOVE_VISE_GRIP"
       },
       {
         "Level": 9,
@@ -11382,7 +11246,7 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_VICE_GRIP"
+        "Move": "MOVE_VISE_GRIP"
       },
       {
         "Level": 1,
@@ -11390,7 +11254,7 @@
       },
       {
         "Level": 5,
-        "Move": "MOVE_VICE_GRIP"
+        "Move": "MOVE_VISE_GRIP"
       },
       {
         "Level": 9,
@@ -11833,10 +11697,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_STOMP"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_SEED_BOMB"
       },
       {
@@ -11873,11 +11733,8 @@
       "MOVE_BULLET_SEED",
       "MOVE_EXTRASENSORY",
       "MOVE_LEECH_SEED",
-      "MOVE_NATURAL_GIFT",
       "MOVE_POISON_POWDER",
-      "MOVE_REFLECT",
       "MOVE_SLEEP_POWDER",
-      "MOVE_SOLAR_BEAM",
       "MOVE_STUN_SPORE",
       "MOVE_UPROAR",
       "MOVE_WORRY_SEED"
@@ -12193,10 +12050,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_DOUBLE_KICK"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_REVERSAL"
       },
       {
@@ -12249,7 +12102,7 @@
       },
       {
         "Level": 29,
-        "Move": "MOVE_HI_JUMP_KICK"
+        "Move": "MOVE_HIGH_JUMP_KICK"
       },
       {
         "Level": 33,
@@ -12286,7 +12139,6 @@
     ],
     "PreEvoMoves": [
       "MOVE_FAKE_OUT",
-      "MOVE_HELPING_HAND",
       "MOVE_TACKLE"
     ],
     "TMMoves": [
@@ -12326,7 +12178,7 @@
       "MOVE_ENDURE",
       "MOVE_FEINT",
       "MOVE_HELPING_HAND",
-      "MOVE_HI_JUMP_KICK",
+      "MOVE_HIGH_JUMP_KICK",
       "MOVE_MACH_PUNCH",
       "MOVE_MIND_READER",
       "MOVE_PURSUIT",
@@ -12339,10 +12191,6 @@
     "LevelMoves": [
       {
         "Level": 0,
-        "Move": "MOVE_COMET_PUNCH"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_COMET_PUNCH"
       },
       {
@@ -12441,7 +12289,6 @@
     "PreEvoMoves": [
       "MOVE_FAKE_OUT",
       "MOVE_FORESIGHT",
-      "MOVE_HELPING_HAND",
       "MOVE_TACKLE"
     ],
     "TMMoves": [
@@ -12480,7 +12327,7 @@
       "MOVE_ENDURE",
       "MOVE_FEINT",
       "MOVE_HELPING_HAND",
-      "MOVE_HI_JUMP_KICK",
+      "MOVE_HIGH_JUMP_KICK",
       "MOVE_MACH_PUNCH",
       "MOVE_MIND_READER",
       "MOVE_PURSUIT",
@@ -12718,8 +12565,8 @@
       "MOVE_PSYBEAM",
       "MOVE_PSYWAVE",
       "MOVE_SCREECH",
-      "MOVE_SPIT_UP",
       "MOVE_SPITE",
+      "MOVE_SPIT_UP",
       "MOVE_STOCKPILE",
       "MOVE_SWALLOW",
       "MOVE_TOXIC_SPIKES"
@@ -12730,10 +12577,6 @@
     "LevelMoves": [
       {
         "Level": 0,
-        "Move": "MOVE_DOUBLE_HIT"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_DOUBLE_HIT"
       },
       {
@@ -12850,8 +12693,8 @@
       "MOVE_PSYBEAM",
       "MOVE_PSYWAVE",
       "MOVE_SCREECH",
-      "MOVE_SPIT_UP",
       "MOVE_SPITE",
+      "MOVE_SPIT_UP",
       "MOVE_STOCKPILE",
       "MOVE_SWALLOW",
       "MOVE_TOXIC_SPIKES"
@@ -12867,14 +12710,6 @@
       {
         "Level": 1,
         "Move": "MOVE_TAIL_WHIP"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_FURY_ATTACK"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_SCARY_FACE"
       },
       {
         "Level": 5,
@@ -12992,10 +12827,6 @@
     "LevelMoves": [
       {
         "Level": 0,
-        "Move": "MOVE_HAMMER_ARM"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_HAMMER_ARM"
       },
       {
@@ -13143,19 +12974,19 @@
     "LevelMoves": [
       {
         "Level": 1,
-        "Move": "MOVE_DEFENSE_CURL"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_DOUBLE_EDGE"
       },
       {
         "Level": 1,
-        "Move": "MOVE_GROWL"
+        "Move": "MOVE_DEFENSE_CURL"
       },
       {
         "Level": 1,
         "Move": "MOVE_POUND"
+      },
+      {
+        "Level": 1,
+        "Move": "MOVE_GROWL"
       },
       {
         "Level": 5,
@@ -13275,6 +13106,7 @@
       "MOVE_GRAVITY",
       "MOVE_HEAL_BELL",
       "MOVE_HELPING_HAND",
+      "MOVE_LAST_RESORT",
       "MOVE_METRONOME",
       "MOVE_MUD_BOMB",
       "MOVE_NATURAL_GIFT",
@@ -14102,12 +13934,9 @@
       "MOVE_BUBBLE_BEAM",
       "MOVE_CAMOUFLAGE",
       "MOVE_COSMIC_POWER",
-      "MOVE_GYRO_BALL",
       "MOVE_HARDEN",
-      "MOVE_LIGHT_SCREEN",
       "MOVE_MINIMIZE",
       "MOVE_POWER_GEM",
-      "MOVE_PSYCHIC",
       "MOVE_PSYWAVE",
       "MOVE_REFLECT_TYPE",
       "MOVE_TACKLE"
@@ -14303,9 +14132,11 @@
       "MOVE_CONFIDE"
     ],
     "EggMoves": [
+      "MOVE_CHARM",
       "MOVE_CONFUSE_RAY",
       "MOVE_FAKE_OUT",
       "MOVE_FUTURE_SIGHT",
+      "MOVE_HEALING_WISH",
       "MOVE_HYPNOSIS",
       "MOVE_ICY_WIND",
       "MOVE_MAGIC_ROOM",
@@ -14528,7 +14359,6 @@
       "MOVE_CONFUSION",
       "MOVE_COPYCAT",
       "MOVE_LUCKY_CHANT",
-      "MOVE_PSYCHIC",
       "MOVE_SING",
       "MOVE_SWEET_KISS"
     ],
@@ -14722,7 +14552,7 @@
       },
       {
         "Level": 12,
-        "Move": "MOVE_FAINT_ATTACK"
+        "Move": "MOVE_FEINT_ATTACK"
       },
       {
         "Level": 15,
@@ -14814,7 +14644,7 @@
     "LevelMoves": [
       {
         "Level": 1,
-        "Move": "MOVE_VICE_GRIP"
+        "Move": "MOVE_VISE_GRIP"
       },
       {
         "Level": 1,
@@ -14917,7 +14747,7 @@
       "MOVE_BUG_BITE",
       "MOVE_CLOSE_COMBAT",
       "MOVE_FEINT",
-      "MOVE_FAINT_ATTACK",
+      "MOVE_FEINT_ATTACK",
       "MOVE_FLAIL",
       "MOVE_FURY_ATTACK",
       "MOVE_ME_FIRST",
@@ -15051,10 +14881,6 @@
     "LevelMoves": [
       {
         "Level": 0,
-        "Move": "MOVE_BITE"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_BITE"
       },
       {
@@ -15406,10 +15232,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_WATER_GUN"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_HELPING_HAND"
       },
       {
@@ -15468,8 +15290,6 @@
     "PreEvoMoves": [
       "MOVE_BATON_PASS",
       "MOVE_BITE",
-      "MOVE_CHARM",
-      "MOVE_COVET",
       "MOVE_DOUBLE_EDGE",
       "MOVE_GROWL",
       "MOVE_REFRESH",
@@ -15533,10 +15353,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_THUNDER_SHOCK"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_HELPING_HAND"
       },
       {
@@ -15595,8 +15411,6 @@
     "PreEvoMoves": [
       "MOVE_BATON_PASS",
       "MOVE_BITE",
-      "MOVE_CHARM",
-      "MOVE_COVET",
       "MOVE_DOUBLE_EDGE",
       "MOVE_GROWL",
       "MOVE_REFRESH",
@@ -15661,10 +15475,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_EMBER"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_HELPING_HAND"
       },
       {
@@ -15722,8 +15532,6 @@
     ],
     "PreEvoMoves": [
       "MOVE_BATON_PASS",
-      "MOVE_CHARM",
-      "MOVE_COVET",
       "MOVE_DOUBLE_EDGE",
       "MOVE_GROWL",
       "MOVE_REFRESH",
@@ -15995,10 +15803,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_SPIKE_CANNON"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_HYDRO_PUMP"
       },
       {
@@ -16216,10 +16020,6 @@
     "LevelMoves": [
       {
         "Level": 0,
-        "Move": "MOVE_SLASH"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_SLASH"
       },
       {
@@ -16549,10 +16349,8 @@
       }
     ],
     "PreEvoMoves": [
-      "MOVE_FLING",
       "MOVE_LAST_RESORT",
       "MOVE_METRONOME",
-      "MOVE_NATURAL_GIFT",
       "MOVE_ODOR_SLEUTH",
       "MOVE_RECYCLE",
       "MOVE_SCREECH",
@@ -16612,7 +16410,9 @@
       "MOVE_LICK",
       "MOVE_NATURAL_GIFT",
       "MOVE_PURSUIT",
-      "MOVE_WHIRLWIND"
+      "MOVE_SELF_DESTRUCT",
+      "MOVE_WHIRLWIND",
+      "MOVE_ZEN_HEADBUTT"
     ],
     "TutorMoves": []
   },
@@ -17162,10 +16962,6 @@
     "LevelMoves": [
       {
         "Level": 0,
-        "Move": "MOVE_WING_ATTACK"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_WING_ATTACK"
       },
       {
@@ -17721,8 +17517,8 @@
       "MOVE_BODY_SLAM",
       "MOVE_COUNTER",
       "MOVE_FLAIL",
-      "MOVE_GRASS_WHISTLE",
       "MOVE_GRASSY_TERRAIN",
+      "MOVE_GRASS_WHISTLE",
       "MOVE_HEAL_PULSE",
       "MOVE_INGRAIN",
       "MOVE_LEAF_STORM",
@@ -17837,8 +17633,8 @@
       "MOVE_BODY_SLAM",
       "MOVE_COUNTER",
       "MOVE_FLAIL",
-      "MOVE_GRASS_WHISTLE",
       "MOVE_GRASSY_TERRAIN",
+      "MOVE_GRASS_WHISTLE",
       "MOVE_HEAL_PULSE",
       "MOVE_INGRAIN",
       "MOVE_LEAF_STORM",
@@ -17856,10 +17652,6 @@
     "LevelMoves": [
       {
         "Level": 0,
-        "Move": "MOVE_PETAL_DANCE"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_PETAL_DANCE"
       },
       {
@@ -17974,8 +17766,8 @@
       "MOVE_BODY_SLAM",
       "MOVE_COUNTER",
       "MOVE_FLAIL",
-      "MOVE_GRASS_WHISTLE",
       "MOVE_GRASSY_TERRAIN",
+      "MOVE_GRASS_WHISTLE",
       "MOVE_HEAL_PULSE",
       "MOVE_INGRAIN",
       "MOVE_LEAF_STORM",
@@ -18876,10 +18668,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_AGILITY"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_COIL"
       },
       {
@@ -19114,7 +18902,7 @@
       "MOVE_AGILITY",
       "MOVE_DEFOG",
       "MOVE_FEATHER_DANCE",
-      "MOVE_FAINT_ATTACK",
+      "MOVE_FEINT_ATTACK",
       "MOVE_MIRROR_MOVE",
       "MOVE_NIGHT_SHADE",
       "MOVE_SKY_ATTACK",
@@ -19248,7 +19036,7 @@
       "MOVE_AGILITY",
       "MOVE_DEFOG",
       "MOVE_FEATHER_DANCE",
-      "MOVE_FAINT_ATTACK",
+      "MOVE_FEINT_ATTACK",
       "MOVE_MIRROR_MOVE",
       "MOVE_NIGHT_SHADE",
       "MOVE_SKY_ATTACK",
@@ -19607,10 +19395,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_SWORDS_DANCE"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_FOCUS_ENERGY"
       },
       {
@@ -19757,10 +19541,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_CROSS_POISON"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_SCREECH"
       },
       {
@@ -19877,7 +19657,7 @@
       "MOVE_BRAVE_BIRD",
       "MOVE_CURSE",
       "MOVE_DEFOG",
-      "MOVE_FAINT_ATTACK",
+      "MOVE_FEINT_ATTACK",
       "MOVE_GIGA_DRAIN",
       "MOVE_GUST",
       "MOVE_HYPNOSIS",
@@ -20008,7 +19788,7 @@
     "LevelMoves": [
       {
         "Level": 0,
-        "Move": "MOVE_SPIT_UP"
+        "Move": "MOVE_STOCKPILE"
       },
       {
         "Level": 0,
@@ -20016,18 +19796,6 @@
       },
       {
         "Level": 0,
-        "Move": "MOVE_STOCKPILE"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_STOCKPILE"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_SWALLOW"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_SPIT_UP"
       },
       {
@@ -20380,7 +20148,7 @@
       "MOVE_CAPTIVATE",
       "MOVE_COVET",
       "MOVE_FAKE_TEARS",
-      "MOVE_FAINT_ATTACK",
+      "MOVE_FEINT_ATTACK",
       "MOVE_GRAVITY",
       "MOVE_HEAL_PULSE",
       "MOVE_LAST_RESORT",
@@ -20755,7 +20523,7 @@
       "MOVE_ALLY_SWITCH",
       "MOVE_DRILL_PECK",
       "MOVE_FEATHER_DANCE",
-      "MOVE_FAINT_ATTACK",
+      "MOVE_FEINT_ATTACK",
       "MOVE_HAZE",
       "MOVE_QUICK_ATTACK",
       "MOVE_REFRESH",
@@ -20773,10 +20541,6 @@
     "LevelMoves": [
       {
         "Level": 0,
-        "Move": "MOVE_AIR_SLASH"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_AIR_SLASH"
       },
       {
@@ -20900,7 +20664,7 @@
       "MOVE_ALLY_SWITCH",
       "MOVE_DRILL_PECK",
       "MOVE_FEATHER_DANCE",
-      "MOVE_FAINT_ATTACK",
+      "MOVE_FEINT_ATTACK",
       "MOVE_HAZE",
       "MOVE_QUICK_ATTACK",
       "MOVE_REFRESH",
@@ -21143,10 +20907,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_THUNDER_PUNCH"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_ZAP_CANNON"
       },
       {
@@ -21296,10 +21056,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_MAGICAL_LEAF"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_LEAF_STORM"
       },
       {
@@ -21350,8 +21106,7 @@
       "MOVE_MOONLIGHT",
       "MOVE_NATURAL_GIFT",
       "MOVE_POISON_POWDER",
-      "MOVE_SLEEP_POWDER",
-      "MOVE_TOXIC"
+      "MOVE_SLEEP_POWDER"
     ],
     "TMMoves": [
       "MOVE_TOXIC",
@@ -21467,7 +21222,6 @@
     "PreEvoMoves": [
       "MOVE_BOUNCE",
       "MOVE_CHARM",
-      "MOVE_SLAM",
       "MOVE_SPLASH"
     ],
     "TMMoves": [
@@ -21504,13 +21258,20 @@
       "MOVE_BELLY_DRUM",
       "MOVE_BODY_SLAM",
       "MOVE_CAMOUFLAGE",
+      "MOVE_COPYCAT",
+      "MOVE_ENCORE",
+      "MOVE_FAKE_TEARS",
       "MOVE_FUTURE_SIGHT",
       "MOVE_MUDDY_WATER",
       "MOVE_PERISH_SONG",
       "MOVE_PRESENT",
       "MOVE_REFRESH",
+      "MOVE_SING",
+      "MOVE_SLAM",
+      "MOVE_SOAK",
       "MOVE_SUPERPOWER",
       "MOVE_SUPERSONIC",
+      "MOVE_TICKLE",
       "MOVE_WATER_SPORT"
     ],
     "TutorMoves": []
@@ -21523,11 +21284,11 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_TAIL_WHIP"
+        "Move": "MOVE_WATER_GUN"
       },
       {
         "Level": 1,
-        "Move": "MOVE_WATER_GUN"
+        "Move": "MOVE_TAIL_WHIP"
       },
       {
         "Level": 1,
@@ -21593,7 +21354,6 @@
     "PreEvoMoves": [
       "MOVE_BOUNCE",
       "MOVE_CHARM",
-      "MOVE_SLAM",
       "MOVE_SPLASH"
     ],
     "TMMoves": [
@@ -21634,13 +21394,20 @@
       "MOVE_BELLY_DRUM",
       "MOVE_BODY_SLAM",
       "MOVE_CAMOUFLAGE",
+      "MOVE_COPYCAT",
+      "MOVE_ENCORE",
+      "MOVE_FAKE_TEARS",
       "MOVE_FUTURE_SIGHT",
       "MOVE_MUDDY_WATER",
       "MOVE_PERISH_SONG",
       "MOVE_PRESENT",
       "MOVE_REFRESH",
+      "MOVE_SING",
+      "MOVE_SLAM",
+      "MOVE_SOAK",
       "MOVE_SUPERPOWER",
       "MOVE_SUPERSONIC",
+      "MOVE_TICKLE",
       "MOVE_WATER_SPORT"
     ],
     "TutorMoves": []
@@ -21649,10 +21416,6 @@
     "LevelMoves": [
       {
         "Level": 0,
-        "Move": "MOVE_SLAM"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_SLAM"
       },
       {
@@ -21693,7 +21456,7 @@
       },
       {
         "Level": 19,
-        "Move": "MOVE_FAINT_ATTACK"
+        "Move": "MOVE_FEINT_ATTACK"
       },
       {
         "Level": 22,
@@ -21823,11 +21586,8 @@
       "MOVE_BUBBLE",
       "MOVE_HYDRO_PUMP",
       "MOVE_MUD_BOMB",
-      "MOVE_MUD_SHOT",
-      "MOVE_RAIN_DANCE",
       "MOVE_WAKE_UP_SLAP",
-      "MOVE_WATER_GUN",
-      "MOVE_WATER_SPORT"
+      "MOVE_WATER_GUN"
     ],
     "TMMoves": [
       "MOVE_TOXIC",
@@ -22007,10 +21767,6 @@
     "LevelMoves": [
       {
         "Level": 1,
-        "Move": "MOVE_TACKLE"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_SPLASH"
       },
       {
@@ -22020,6 +21776,10 @@
       {
         "Level": 1,
         "Move": "MOVE_TAIL_WHIP"
+      },
+      {
+        "Level": 1,
+        "Move": "MOVE_TACKLE"
       },
       {
         "Level": 4,
@@ -22142,10 +21902,6 @@
     "LevelMoves": [
       {
         "Level": 1,
-        "Move": "MOVE_TACKLE"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_SPLASH"
       },
       {
@@ -22155,6 +21911,10 @@
       {
         "Level": 1,
         "Move": "MOVE_TAIL_WHIP"
+      },
+      {
+        "Level": 1,
+        "Move": "MOVE_TACKLE"
       },
       {
         "Level": 4,
@@ -22487,8 +22247,8 @@
       "MOVE_CURSE",
       "MOVE_ENCORE",
       "MOVE_ENDURE",
-      "MOVE_GRASS_WHISTLE",
       "MOVE_GRASSY_TERRAIN",
+      "MOVE_GRASS_WHISTLE",
       "MOVE_HELPING_HAND",
       "MOVE_INGRAIN",
       "MOVE_LEECH_SEED",
@@ -22615,8 +22375,8 @@
       "MOVE_CURSE",
       "MOVE_ENCORE",
       "MOVE_ENDURE",
-      "MOVE_GRASS_WHISTLE",
       "MOVE_GRASSY_TERRAIN",
+      "MOVE_GRASS_WHISTLE",
       "MOVE_HELPING_HAND",
       "MOVE_INGRAIN",
       "MOVE_LEECH_SEED",
@@ -22724,7 +22484,7 @@
     "EggMoves": [
       "MOVE_DOUBLE_EDGE",
       "MOVE_FEINT",
-      "MOVE_FAINT_ATTACK",
+      "MOVE_FEINT_ATTACK",
       "MOVE_LEECH_LIFE",
       "MOVE_PURSUIT",
       "MOVE_REVERSAL",
@@ -22968,10 +22728,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_CONFUSION"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_HELPING_HAND"
       },
       {
@@ -23030,8 +22786,6 @@
     "PreEvoMoves": [
       "MOVE_BATON_PASS",
       "MOVE_BITE",
-      "MOVE_CHARM",
-      "MOVE_COVET",
       "MOVE_DOUBLE_EDGE",
       "MOVE_GROWL",
       "MOVE_REFRESH",
@@ -23097,10 +22851,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_PURSUIT"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_HELPING_HAND"
       },
       {
@@ -23129,7 +22879,7 @@
       },
       {
         "Level": 20,
-        "Move": "MOVE_FAINT_ATTACK"
+        "Move": "MOVE_FEINT_ATTACK"
       },
       {
         "Level": 25,
@@ -23159,8 +22909,6 @@
     "PreEvoMoves": [
       "MOVE_BATON_PASS",
       "MOVE_BITE",
-      "MOVE_CHARM",
-      "MOVE_COVET",
       "MOVE_DOUBLE_EDGE",
       "MOVE_GROWL",
       "MOVE_REFRESH",
@@ -23253,7 +23001,7 @@
       },
       {
         "Level": 35,
-        "Move": "MOVE_FAINT_ATTACK"
+        "Move": "MOVE_FEINT_ATTACK"
       },
       {
         "Level": 41,
@@ -23323,7 +23071,7 @@
       "MOVE_CONFUSE_RAY",
       "MOVE_DRILL_PECK",
       "MOVE_FEATHER_DANCE",
-      "MOVE_FAINT_ATTACK",
+      "MOVE_FEINT_ATTACK",
       "MOVE_FLATTER",
       "MOVE_MIRROR_MOVE",
       "MOVE_PERISH_SONG",
@@ -23417,7 +23165,6 @@
     ],
     "PreEvoMoves": [
       "MOVE_AMNESIA",
-      "MOVE_RAIN_DANCE",
       "MOVE_SLACK_OFF"
     ],
     "TMMoves": [
@@ -23583,8 +23330,8 @@
       "MOVE_CURSE",
       "MOVE_DESTINY_BOND",
       "MOVE_IMPRISON",
-      "MOVE_ME_FIRST",
       "MOVE_MEMENTO",
+      "MOVE_ME_FIRST",
       "MOVE_NASTY_PLOT",
       "MOVE_OMINOUS_WIND",
       "MOVE_SCREECH",
@@ -23876,18 +23623,10 @@
     "LevelMoves": [
       {
         "Level": 0,
-        "Move": "MOVE_AUTOTOMIZE"
+        "Move": "MOVE_MIRROR_SHOT"
       },
       {
         "Level": 0,
-        "Move": "MOVE_MIRROR_SHOT"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_MIRROR_SHOT"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_AUTOTOMIZE"
       },
       {
@@ -24206,7 +23945,7 @@
       },
       {
         "Level": 19,
-        "Move": "MOVE_FAINT_ATTACK"
+        "Move": "MOVE_FEINT_ATTACK"
       },
       {
         "Level": 22,
@@ -24407,7 +24146,6 @@
       }
     ],
     "PreEvoMoves": [
-      "MOVE_ROCK_POLISH",
       "MOVE_SAND_TOMB"
     ],
     "TMMoves": [
@@ -24573,7 +24311,7 @@
       "MOVE_CRUNCH",
       "MOVE_DOUBLE_EDGE",
       "MOVE_FAKE_TEARS",
-      "MOVE_FAINT_ATTACK",
+      "MOVE_FEINT_ATTACK",
       "MOVE_FIRE_FANG",
       "MOVE_FOCUS_PUNCH",
       "MOVE_HEAL_BELL",
@@ -24712,7 +24450,7 @@
       "MOVE_CRUNCH",
       "MOVE_DOUBLE_EDGE",
       "MOVE_FAKE_TEARS",
-      "MOVE_FAINT_ATTACK",
+      "MOVE_FEINT_ATTACK",
       "MOVE_FIRE_FANG",
       "MOVE_FOCUS_PUNCH",
       "MOVE_HEAL_BELL",
@@ -24877,15 +24615,15 @@
       },
       {
         "Level": 1,
+        "Move": "MOVE_BULLET_PUNCH"
+      },
+      {
+        "Level": 1,
         "Move": "MOVE_QUICK_ATTACK"
       },
       {
         "Level": 1,
         "Move": "MOVE_LEER"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_BULLET_PUNCH"
       },
       {
         "Level": 5,
@@ -24950,7 +24688,6 @@
     ],
     "PreEvoMoves": [
       "MOVE_AIR_SLASH",
-      "MOVE_DOUBLE_TEAM",
       "MOVE_VACUUM_WAVE",
       "MOVE_WING_ATTACK"
     ],
@@ -25282,7 +25019,7 @@
       },
       {
         "Level": 10,
-        "Move": "MOVE_FAINT_ATTACK"
+        "Move": "MOVE_FEINT_ATTACK"
       },
       {
         "Level": 14,
@@ -25425,7 +25162,7 @@
       },
       {
         "Level": 15,
-        "Move": "MOVE_FAINT_ATTACK"
+        "Move": "MOVE_FEINT_ATTACK"
       },
       {
         "Level": 22,
@@ -25546,7 +25283,7 @@
       },
       {
         "Level": 15,
-        "Move": "MOVE_FAINT_ATTACK"
+        "Move": "MOVE_FEINT_ATTACK"
       },
       {
         "Level": 22,
@@ -25583,8 +25320,7 @@
     ],
     "PreEvoMoves": [
       "MOVE_BABY_DOLL_EYES",
-      "MOVE_CHARM",
-      "MOVE_FLING"
+      "MOVE_CHARM"
     ],
     "TMMoves": [
       "MOVE_WORK_UP",
@@ -25760,10 +25496,6 @@
     "LevelMoves": [
       {
         "Level": 0,
-        "Move": "MOVE_SHELL_SMASH"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_SHELL_SMASH"
       },
       {
@@ -26003,6 +25735,7 @@
       "MOVE_ICICLE_CRASH",
       "MOVE_ICICLE_SPEAR",
       "MOVE_MUD_SHOT",
+      "MOVE_MUD_SHOT",
       "MOVE_STEALTH_ROCK",
       "MOVE_TAKE_DOWN"
     ],
@@ -26012,10 +25745,6 @@
     "LevelMoves": [
       {
         "Level": 0,
-        "Move": "MOVE_FURY_ATTACK"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_FURY_ATTACK"
       },
       {
@@ -26390,10 +26119,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_OCTAZOOKA"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_GUNK_SHOT"
       },
       {
@@ -26466,8 +26191,7 @@
       }
     ],
     "PreEvoMoves": [
-      "MOVE_LOCK_ON",
-      "MOVE_WATER_PULSE"
+      "MOVE_LOCK_ON"
     ],
     "TMMoves": [
       "MOVE_TOXIC",
@@ -26598,6 +26322,10 @@
       },
       {
         "Level": 1,
+        "Move": "MOVE_ROOST"
+      },
+      {
+        "Level": 1,
         "Move": "MOVE_TACKLE"
       },
       {
@@ -26611,10 +26339,6 @@
       {
         "Level": 1,
         "Move": "MOVE_BUBBLE_BEAM"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_ROOST"
       },
       {
         "Level": 3,
@@ -26708,8 +26432,10 @@
       "MOVE_HYDRO_PUMP",
       "MOVE_MIRROR_COAT",
       "MOVE_MUD_SPORT",
+      "MOVE_SIGNAL_BEAM",
       "MOVE_SLAM",
       "MOVE_SPLASH",
+      "MOVE_TAILWIND",
       "MOVE_TWISTER",
       "MOVE_WATER_SPORT",
       "MOVE_WIDE_GUARD"
@@ -26872,7 +26598,7 @@
       },
       {
         "Level": 32,
-        "Move": "MOVE_FAINT_ATTACK"
+        "Move": "MOVE_FEINT_ATTACK"
       },
       {
         "Level": 37,
@@ -27012,7 +26738,7 @@
       },
       {
         "Level": 35,
-        "Move": "MOVE_FAINT_ATTACK"
+        "Move": "MOVE_FEINT_ATTACK"
       },
       {
         "Level": 41,
@@ -27312,10 +27038,6 @@
     "LevelMoves": [
       {
         "Level": 0,
-        "Move": "MOVE_FURY_ATTACK"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_FURY_ATTACK"
       },
       {
@@ -27665,8 +27387,8 @@
       "MOVE_DISABLE",
       "MOVE_DOUBLE_KICK",
       "MOVE_EXTRASENSORY",
-      "MOVE_ME_FIRST",
       "MOVE_MEGAHORN",
+      "MOVE_ME_FIRST",
       "MOVE_MUD_SPORT",
       "MOVE_RAGE",
       "MOVE_SPITE",
@@ -27775,7 +27497,7 @@
       "MOVE_ENDURE",
       "MOVE_FEINT",
       "MOVE_HELPING_HAND",
-      "MOVE_HI_JUMP_KICK",
+      "MOVE_HIGH_JUMP_KICK",
       "MOVE_MACH_PUNCH",
       "MOVE_MIND_READER",
       "MOVE_PURSUIT",
@@ -27788,10 +27510,6 @@
     "LevelMoves": [
       {
         "Level": 0,
-        "Move": "MOVE_ROLLING_KICK"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_ROLLING_KICK"
       },
       {
@@ -27882,7 +27600,6 @@
     "PreEvoMoves": [
       "MOVE_FAKE_OUT",
       "MOVE_FORESIGHT",
-      "MOVE_HELPING_HAND",
       "MOVE_TACKLE"
     ],
     "TMMoves": [
@@ -27921,7 +27638,7 @@
       "MOVE_ENDURE",
       "MOVE_FEINT",
       "MOVE_HELPING_HAND",
-      "MOVE_HI_JUMP_KICK",
+      "MOVE_HIGH_JUMP_KICK",
       "MOVE_MACH_PUNCH",
       "MOVE_MIND_READER",
       "MOVE_PURSUIT",
@@ -28165,7 +27882,7 @@
       },
       {
         "Level": 12,
-        "Move": "MOVE_FAINT_ATTACK"
+        "Move": "MOVE_FEINT_ATTACK"
       },
       {
         "Level": 15,
@@ -28367,19 +28084,19 @@
     "LevelMoves": [
       {
         "Level": 1,
-        "Move": "MOVE_DEFENSE_CURL"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_DOUBLE_EDGE"
       },
       {
         "Level": 1,
-        "Move": "MOVE_GROWL"
+        "Move": "MOVE_DEFENSE_CURL"
       },
       {
         "Level": 1,
         "Move": "MOVE_POUND"
+      },
+      {
+        "Level": 1,
+        "Move": "MOVE_GROWL"
       },
       {
         "Level": 5,
@@ -28500,6 +28217,7 @@
       "MOVE_GRAVITY",
       "MOVE_HEAL_BELL",
       "MOVE_HELPING_HAND",
+      "MOVE_LAST_RESORT",
       "MOVE_METRONOME",
       "MOVE_MUD_BOMB",
       "MOVE_NATURAL_GIFT",
@@ -29651,8 +29369,8 @@
       "MOVE_DOUBLE_KICK",
       "MOVE_DRAGON_BREATH",
       "MOVE_ENDEAVOR",
-      "MOVE_GRASS_WHISTLE",
       "MOVE_GRASSY_TERRAIN",
+      "MOVE_GRASS_WHISTLE",
       "MOVE_LEAF_STORM",
       "MOVE_LEECH_SEED",
       "MOVE_MAGICAL_LEAF",
@@ -29670,10 +29388,6 @@
     "LevelMoves": [
       {
         "Level": 0,
-        "Move": "MOVE_FURY_CUTTER"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_FURY_CUTTER"
       },
       {
@@ -29746,8 +29460,6 @@
       }
     ],
     "PreEvoMoves": [
-      "MOVE_ENDEAVOR",
-      "MOVE_ENERGY_BALL",
       "MOVE_GIGA_DRAIN"
     ],
     "TMMoves": [
@@ -29790,8 +29502,8 @@
       "MOVE_DOUBLE_KICK",
       "MOVE_DRAGON_BREATH",
       "MOVE_ENDEAVOR",
-      "MOVE_GRASS_WHISTLE",
       "MOVE_GRASSY_TERRAIN",
+      "MOVE_GRASS_WHISTLE",
       "MOVE_LEAF_STORM",
       "MOVE_LEECH_SEED",
       "MOVE_MAGICAL_LEAF",
@@ -29809,10 +29521,6 @@
     "LevelMoves": [
       {
         "Level": 0,
-        "Move": "MOVE_DUAL_CHOP"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_DUAL_CHOP"
       },
       {
@@ -29897,10 +29605,7 @@
       }
     ],
     "PreEvoMoves": [
-      "MOVE_ENDEAVOR",
-      "MOVE_ENERGY_BALL",
-      "MOVE_GIGA_DRAIN",
-      "MOVE_FURY_CUTTER"
+      "MOVE_GIGA_DRAIN"
     ],
     "TMMoves": [
       "MOVE_WORK_UP",
@@ -29950,8 +29655,8 @@
       "MOVE_DOUBLE_KICK",
       "MOVE_DRAGON_BREATH",
       "MOVE_ENDEAVOR",
-      "MOVE_GRASS_WHISTLE",
       "MOVE_GRASSY_TERRAIN",
+      "MOVE_GRASS_WHISTLE",
       "MOVE_LEAF_STORM",
       "MOVE_LEECH_SEED",
       "MOVE_MAGICAL_LEAF",
@@ -30075,10 +29780,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_DOUBLE_KICK"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_SCRATCH"
       },
       {
@@ -30139,9 +29840,7 @@
       }
     ],
     "PreEvoMoves": [
-      "MOVE_FIRE_SPIN",
-      "MOVE_FLAME_BURST",
-      "MOVE_FLAMETHROWER"
+      "MOVE_FIRE_SPIN"
     ],
     "TMMoves": [
       "MOVE_WORK_UP",
@@ -30206,10 +29905,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_BLAZE_KICK"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_DOUBLE_KICK"
       },
       {
@@ -30222,7 +29917,7 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_HI_JUMP_KICK"
+        "Move": "MOVE_HIGH_JUMP_KICK"
       },
       {
         "Level": 1,
@@ -30287,10 +29982,7 @@
     ],
     "PreEvoMoves": [
       "MOVE_FIRE_SPIN",
-      "MOVE_FLAME_BURST",
-      "MOVE_FLAMETHROWER",
-      "MOVE_MIRROR_MOVE",
-      "MOVE_DOUBLE_KICK"
+      "MOVE_MIRROR_MOVE"
     ],
     "TMMoves": [
       "MOVE_WORK_UP",
@@ -30471,10 +30163,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_MUD_SHOT"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_TACKLE"
       },
       {
@@ -30537,8 +30225,7 @@
     "PreEvoMoves": [
       "MOVE_HYDRO_PUMP",
       "MOVE_MUD_SPORT",
-      "MOVE_ROCK_THROW",
-      "MOVE_WHIRLPOOL"
+      "MOVE_ROCK_THROW"
     ],
     "TMMoves": [
       "MOVE_WORK_UP",
@@ -30673,9 +30360,7 @@
     "PreEvoMoves": [
       "MOVE_HYDRO_PUMP",
       "MOVE_MUD_SPORT",
-      "MOVE_ROCK_THROW",
-      "MOVE_WHIRLPOOL",
-      "MOVE_MUD_SHOT"
+      "MOVE_ROCK_THROW"
     ],
     "TMMoves": [
       "MOVE_WORK_UP",
@@ -30854,10 +30539,6 @@
     "LevelMoves": [
       {
         "Level": 0,
-        "Move": "MOVE_SNARL"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_SNARL"
       },
       {
@@ -31282,10 +30963,6 @@
       {
         "Level": 0,
         "Move": "MOVE_HARDEN"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_HARDEN"
       }
     ],
     "PreEvoMoves": [
@@ -31302,10 +30979,6 @@
     "LevelMoves": [
       {
         "Level": 0,
-        "Move": "MOVE_GUST"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_GUST"
       },
       {
@@ -31362,8 +31035,7 @@
       "MOVE_HARDEN",
       "MOVE_POISON_STING",
       "MOVE_STRING_SHOT",
-      "MOVE_TACKLE",
-      "MOVE_HARDEN"
+      "MOVE_TACKLE"
     ],
     "TMMoves": [
       "MOVE_TOXIC",
@@ -31404,10 +31076,6 @@
       {
         "Level": 0,
         "Move": "MOVE_HARDEN"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_HARDEN"
       }
     ],
     "PreEvoMoves": [
@@ -31424,10 +31092,6 @@
     "LevelMoves": [
       {
         "Level": 0,
-        "Move": "MOVE_GUST"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_GUST"
       },
       {
@@ -31484,8 +31148,7 @@
       "MOVE_HARDEN",
       "MOVE_POISON_STING",
       "MOVE_STRING_SHOT",
-      "MOVE_TACKLE",
-      "MOVE_HARDEN"
+      "MOVE_TACKLE"
     ],
     "TMMoves": [
       "MOVE_TOXIC",
@@ -31678,12 +31341,9 @@
       }
     ],
     "PreEvoMoves": [
-      "MOVE_ENERGY_BALL",
-      "MOVE_GIGA_DRAIN",
       "MOVE_MEGA_DRAIN",
       "MOVE_MIST",
-      "MOVE_NATURAL_GIFT",
-      "MOVE_RAIN_DANCE"
+      "MOVE_NATURAL_GIFT"
     ],
     "TMMoves": [
       "MOVE_TOXIC",
@@ -31755,15 +31415,12 @@
       "MOVE_ABSORB",
       "MOVE_BUBBLE",
       "MOVE_BUBBLE_BEAM",
-      "MOVE_ENERGY_BALL",
       "MOVE_FAKE_OUT",
       "MOVE_FURY_SWIPES",
-      "MOVE_GIGA_DRAIN",
       "MOVE_HYDRO_PUMP",
       "MOVE_KNOCK_OFF",
       "MOVE_MIST",
       "MOVE_NATURAL_GIFT",
-      "MOVE_RAIN_DANCE",
       "MOVE_UPROAR",
       "MOVE_WATER_SPORT",
       "MOVE_ZEN_HEADBUTT"
@@ -31900,10 +31557,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_RAZOR_LEAF"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_POUND"
       },
       {
@@ -31932,7 +31585,7 @@
       },
       {
         "Level": 24,
-        "Move": "MOVE_FAINT_ATTACK"
+        "Move": "MOVE_FEINT_ATTACK"
       },
       {
         "Level": 28,
@@ -31949,8 +31602,6 @@
     ],
     "PreEvoMoves": [
       "MOVE_BIDE",
-      "MOVE_EXPLOSION",
-      "MOVE_SUNNY_DAY",
       "MOVE_SYNTHESIS"
     ],
     "TMMoves": [
@@ -32016,7 +31667,7 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_FAINT_ATTACK"
+        "Move": "MOVE_FEINT_ATTACK"
       },
       {
         "Level": 1,
@@ -32041,20 +31692,13 @@
     ],
     "PreEvoMoves": [
       "MOVE_BIDE",
-      "MOVE_EXPLOSION",
       "MOVE_EXTRASENSORY",
       "MOVE_FAKE_OUT",
       "MOVE_GROWTH",
       "MOVE_HARDEN",
       "MOVE_LEAF_BLADE",
-      "MOVE_NATURE_POWER",
       "MOVE_POUND",
-      "MOVE_RAZOR_WIND",
-      "MOVE_SUNNY_DAY",
-      "MOVE_SWAGGER",
-      "MOVE_SYNTHESIS",
-      "MOVE_TORMENT",
-      "MOVE_RAZOR_LEAF"
+      "MOVE_SYNTHESIS"
     ],
     "TMMoves": [
       "MOVE_TOXIC",
@@ -32447,10 +32091,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_PROTECT"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_HURRICANE"
       },
       {
@@ -32539,8 +32179,6 @@
       }
     ],
     "PreEvoMoves": [
-      "MOVE_AERIAL_ACE",
-      "MOVE_AGILITY",
       "MOVE_AIR_CUTTER",
       "MOVE_AIR_SLASH",
       "MOVE_PURSUIT",
@@ -33202,7 +32840,6 @@
     ],
     "PreEvoMoves": [
       "MOVE_AGILITY",
-      "MOVE_AQUA_JET",
       "MOVE_BATON_PASS",
       "MOVE_BUBBLE_BEAM",
       "MOVE_HAZE",
@@ -33360,10 +32997,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_MACH_PUNCH"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_ABSORB"
       },
       {
@@ -33427,9 +33060,7 @@
       "MOVE_GIGA_DRAIN",
       "MOVE_GROWTH",
       "MOVE_POISON_POWDER",
-      "MOVE_SPORE",
-      "MOVE_TOXIC",
-      "MOVE_WORRY_SEED"
+      "MOVE_SPORE"
     ],
     "TMMoves": [
       "MOVE_WORK_UP",
@@ -33501,7 +33132,7 @@
       },
       {
         "Level": 14,
-        "Move": "MOVE_FAINT_ATTACK"
+        "Move": "MOVE_FEINT_ATTACK"
       },
       {
         "Level": 17,
@@ -33640,7 +33271,7 @@
     "PreEvoMoves": [
       "MOVE_AMNESIA",
       "MOVE_COVET",
-      "MOVE_FAINT_ATTACK",
+      "MOVE_FEINT_ATTACK",
       "MOVE_FLAIL",
       "MOVE_PLAY_ROUGH",
       "MOVE_SLACK_OFF",
@@ -33709,10 +33340,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_SWAGGER"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_HAMMER_ARM"
       },
       {
@@ -33749,7 +33376,7 @@
       },
       {
         "Level": 14,
-        "Move": "MOVE_FAINT_ATTACK"
+        "Move": "MOVE_FEINT_ATTACK"
       },
       {
         "Level": 17,
@@ -33791,7 +33418,6 @@
       "MOVE_FURY_SWIPES",
       "MOVE_PLAY_ROUGH",
       "MOVE_REVERSAL",
-      "MOVE_SLASH",
       "MOVE_UPROAR"
     ],
     "TMMoves": [
@@ -33928,7 +33554,7 @@
       "MOVE_BUG_BITE",
       "MOVE_BUG_BUZZ",
       "MOVE_ENDURE",
-      "MOVE_FAINT_ATTACK",
+      "MOVE_FEINT_ATTACK",
       "MOVE_FINAL_GAMBIT",
       "MOVE_GUST",
       "MOVE_NIGHT_SLASH",
@@ -33940,7 +33566,7 @@
     "LevelMoves": [
       {
         "Level": 0,
-        "Move": "MOVE_FURY_CUTTER"
+        "Move": "MOVE_DOUBLE_TEAM"
       },
       {
         "Level": 0,
@@ -33948,18 +33574,6 @@
       },
       {
         "Level": 0,
-        "Move": "MOVE_DOUBLE_TEAM"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_DOUBLE_TEAM"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_SCREECH"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_FURY_CUTTER"
       },
       {
@@ -34022,7 +33636,6 @@
     "PreEvoMoves": [
       "MOVE_BIDE",
       "MOVE_DIG",
-      "MOVE_FALSE_SWIPE",
       "MOVE_METAL_CLAW",
       "MOVE_MUD_SLAP"
     ],
@@ -34060,7 +33673,7 @@
       "MOVE_BUG_BITE",
       "MOVE_BUG_BUZZ",
       "MOVE_ENDURE",
-      "MOVE_FAINT_ATTACK",
+      "MOVE_FEINT_ATTACK",
       "MOVE_FINAL_GAMBIT",
       "MOVE_GUST",
       "MOVE_NIGHT_SLASH",
@@ -34134,7 +33747,6 @@
     "PreEvoMoves": [
       "MOVE_BIDE",
       "MOVE_DIG",
-      "MOVE_FALSE_SWIPE",
       "MOVE_METAL_CLAW",
       "MOVE_MUD_SLAP"
     ],
@@ -34171,7 +33783,7 @@
       "MOVE_BUG_BITE",
       "MOVE_BUG_BUZZ",
       "MOVE_ENDURE",
-      "MOVE_FAINT_ATTACK",
+      "MOVE_FEINT_ATTACK",
       "MOVE_FINAL_GAMBIT",
       "MOVE_GUST",
       "MOVE_NIGHT_SLASH",
@@ -34281,10 +33893,6 @@
     "LevelMoves": [
       {
         "Level": 0,
-        "Move": "MOVE_BITE"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_BITE"
       },
       {
@@ -34412,10 +34020,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_CRUNCH"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_BITE"
       },
       {
@@ -34507,9 +34111,7 @@
         "Move": "MOVE_HYPER_BEAM"
       }
     ],
-    "PreEvoMoves": [
-      "MOVE_BITE"
-    ],
+    "PreEvoMoves": [],
     "TMMoves": [
       "MOVE_WORK_UP",
       "MOVE_ROAR",
@@ -34676,7 +34278,7 @@
       "MOVE_DETECT",
       "MOVE_DYNAMIC_PUNCH",
       "MOVE_FEINT",
-      "MOVE_FAINT_ATTACK",
+      "MOVE_FEINT_ATTACK",
       "MOVE_FOCUS_PUNCH",
       "MOVE_FORESIGHT",
       "MOVE_HELPING_HAND",
@@ -34813,7 +34415,7 @@
       "MOVE_DETECT",
       "MOVE_DYNAMIC_PUNCH",
       "MOVE_FEINT",
-      "MOVE_FAINT_ATTACK",
+      "MOVE_FEINT_ATTACK",
       "MOVE_FOCUS_PUNCH",
       "MOVE_FORESIGHT",
       "MOVE_HELPING_HAND",
@@ -35064,7 +34666,7 @@
       },
       {
         "Level": 22,
-        "Move": "MOVE_FAINT_ATTACK"
+        "Move": "MOVE_FEINT_ATTACK"
       },
       {
         "Level": 25,
@@ -35174,13 +34776,12 @@
     ],
     "PreEvoMoves": [
       "MOVE_ASSIST",
-      "MOVE_CAPTIVATE",
       "MOVE_CHARM",
       "MOVE_COPYCAT",
       "MOVE_COVET",
       "MOVE_DISARMING_VOICE",
       "MOVE_DOUBLE_EDGE",
-      "MOVE_FAINT_ATTACK",
+      "MOVE_FEINT_ATTACK",
       "MOVE_FORESIGHT",
       "MOVE_GROWL",
       "MOVE_HEAL_BELL",
@@ -35280,7 +34881,7 @@
       },
       {
         "Level": 19,
-        "Move": "MOVE_FAINT_ATTACK"
+        "Move": "MOVE_FEINT_ATTACK"
       },
       {
         "Level": 21,
@@ -35423,11 +35024,11 @@
       },
       {
         "Level": 17,
-        "Move": "MOVE_VICE_GRIP"
+        "Move": "MOVE_VISE_GRIP"
       },
       {
         "Level": 21,
-        "Move": "MOVE_FAINT_ATTACK"
+        "Move": "MOVE_FEINT_ATTACK"
       },
       {
         "Level": 25,
@@ -35971,7 +35572,7 @@
       },
       {
         "Level": 28,
-        "Move": "MOVE_HI_JUMP_KICK"
+        "Move": "MOVE_HIGH_JUMP_KICK"
       },
       {
         "Level": 31,
@@ -36125,7 +35726,7 @@
       },
       {
         "Level": 28,
-        "Move": "MOVE_HI_JUMP_KICK"
+        "Move": "MOVE_HIGH_JUMP_KICK"
       },
       {
         "Level": 31,
@@ -37033,6 +36634,7 @@
     "EggMoves": [
       "MOVE_BULLET_SEED",
       "MOVE_COTTON_SPORE",
+      "MOVE_EXTRASENSORY",
       "MOVE_GIGA_DRAIN",
       "MOVE_GRASS_WHISTLE",
       "MOVE_LEAF_STORM",
@@ -37158,10 +36760,6 @@
     "LevelMoves": [
       {
         "Level": 0,
-        "Move": "MOVE_BODY_SLAM"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_BODY_SLAM"
       },
       {
@@ -37402,10 +37000,6 @@
     "LevelMoves": [
       {
         "Level": 0,
-        "Move": "MOVE_SLASH"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_SLASH"
       },
       {
@@ -37913,10 +37507,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_ROCK_SLIDE"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_FISSURE"
       },
       {
@@ -37993,8 +37583,7 @@
       }
     ],
     "PreEvoMoves": [
-      "MOVE_DOUBLE_EDGE",
-      "MOVE_FLAMETHROWER"
+      "MOVE_DOUBLE_EDGE"
     ],
     "TMMoves": [
       "MOVE_ROAR",
@@ -38297,10 +37886,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_TEETER_DANCE"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_BELCH"
       },
       {
@@ -38445,7 +38030,7 @@
       },
       {
         "Level": 10,
-        "Move": "MOVE_FAINT_ATTACK"
+        "Move": "MOVE_FEINT_ATTACK"
       },
       {
         "Level": 14,
@@ -38554,7 +38139,7 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_FAINT_ATTACK"
+        "Move": "MOVE_FEINT_ATTACK"
       },
       {
         "Level": 1,
@@ -38660,10 +38245,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_DRAGON_BREATH"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_SAND_ATTACK"
       },
       {
@@ -38672,7 +38253,7 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_FAINT_ATTACK"
+        "Move": "MOVE_FEINT_ATTACK"
       },
       {
         "Level": 1,
@@ -38791,10 +38372,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_DRAGON_CLAW"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_DRAGON_BREATH"
       },
       {
@@ -38811,7 +38388,7 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_FAINT_ATTACK"
+        "Move": "MOVE_FEINT_ATTACK"
       },
       {
         "Level": 1,
@@ -38878,8 +38455,7 @@
       "MOVE_DIG",
       "MOVE_FEINT",
       "MOVE_FISSURE",
-      "MOVE_SUPERPOWER",
-      "MOVE_DRAGON_BREATH"
+      "MOVE_SUPERPOWER"
     ],
     "TMMoves": [
       "MOVE_DRAGON_CLAW",
@@ -38965,7 +38541,7 @@
       },
       {
         "Level": 19,
-        "Move": "MOVE_FAINT_ATTACK"
+        "Move": "MOVE_FEINT_ATTACK"
       },
       {
         "Level": 22,
@@ -39063,10 +38639,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_SPIKY_SHIELD"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_DESTINY_BOND"
       },
       {
@@ -39111,7 +38683,7 @@
       },
       {
         "Level": 19,
-        "Move": "MOVE_FAINT_ATTACK"
+        "Move": "MOVE_FEINT_ATTACK"
       },
       {
         "Level": 22,
@@ -39325,10 +38897,6 @@
     "LevelMoves": [
       {
         "Level": 0,
-        "Move": "MOVE_DRAGON_BREATH"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_DRAGON_BREATH"
       },
       {
@@ -40085,8 +39653,8 @@
       "MOVE_EARTH_POWER",
       "MOVE_FLAIL",
       "MOVE_HYDRO_PUMP",
-      "MOVE_MUD_SHOT",
       "MOVE_MUDDY_WATER",
+      "MOVE_MUD_SHOT",
       "MOVE_SPARK",
       "MOVE_TAKE_DOWN",
       "MOVE_THRASH",
@@ -40098,10 +39666,6 @@
     "LevelMoves": [
       {
         "Level": 0,
-        "Move": "MOVE_THRASH"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_THRASH"
       },
       {
@@ -40226,8 +39790,8 @@
       "MOVE_EARTH_POWER",
       "MOVE_FLAIL",
       "MOVE_HYDRO_PUMP",
-      "MOVE_MUD_SHOT",
       "MOVE_MUDDY_WATER",
+      "MOVE_MUD_SHOT",
       "MOVE_SPARK",
       "MOVE_TAKE_DOWN",
       "MOVE_THRASH",
@@ -40247,7 +39811,7 @@
       },
       {
         "Level": 7,
-        "Move": "MOVE_VICE_GRIP"
+        "Move": "MOVE_VISE_GRIP"
       },
       {
         "Level": 10,
@@ -40358,10 +39922,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_SWIFT"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_BUBBLE"
       },
       {
@@ -40370,7 +39930,7 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_VICE_GRIP"
+        "Move": "MOVE_VISE_GRIP"
       },
       {
         "Level": 1,
@@ -40382,7 +39942,7 @@
       },
       {
         "Level": 7,
-        "Move": "MOVE_VICE_GRIP"
+        "Move": "MOVE_VISE_GRIP"
       },
       {
         "Level": 10,
@@ -40615,10 +40175,6 @@
     "LevelMoves": [
       {
         "Level": 0,
-        "Move": "MOVE_HYPER_BEAM"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_HYPER_BEAM"
       },
       {
@@ -41086,15 +40642,15 @@
     "LevelMoves": [
       {
         "Level": 1,
+        "Move": "MOVE_SCRATCH"
+      },
+      {
+        "Level": 1,
         "Move": "MOVE_HARDEN"
       },
       {
         "Level": 1,
         "Move": "MOVE_MUD_SPORT"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_SCRATCH"
       },
       {
         "Level": 1,
@@ -41263,10 +40819,6 @@
     "LevelMoves": [
       {
         "Level": 0,
-        "Move": "MOVE_WATER_PULSE"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_WATER_PULSE"
       },
       {
@@ -41538,7 +41090,7 @@
       },
       {
         "Level": 16,
-        "Move": "MOVE_FAINT_ATTACK"
+        "Move": "MOVE_FEINT_ATTACK"
       },
       {
         "Level": 18,
@@ -41660,7 +41212,7 @@
       },
       {
         "Level": 19,
-        "Move": "MOVE_FAINT_ATTACK"
+        "Move": "MOVE_FEINT_ATTACK"
       },
       {
         "Level": 22,
@@ -41795,7 +41347,7 @@
       },
       {
         "Level": 19,
-        "Move": "MOVE_FAINT_ATTACK"
+        "Move": "MOVE_FEINT_ATTACK"
       },
       {
         "Level": 22,
@@ -41994,7 +41546,7 @@
     "EggMoves": [
       "MOVE_DARK_PULSE",
       "MOVE_DESTINY_BOND",
-      "MOVE_FAINT_ATTACK",
+      "MOVE_FEINT_ATTACK",
       "MOVE_GRUDGE",
       "MOVE_HAZE",
       "MOVE_IMPRISON",
@@ -42009,10 +41561,6 @@
     "LevelMoves": [
       {
         "Level": 0,
-        "Move": "MOVE_SHADOW_PUNCH"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_SHADOW_PUNCH"
       },
       {
@@ -42155,7 +41703,7 @@
     "EggMoves": [
       "MOVE_DARK_PULSE",
       "MOVE_DESTINY_BOND",
-      "MOVE_FAINT_ATTACK",
+      "MOVE_FEINT_ATTACK",
       "MOVE_GRUDGE",
       "MOVE_HAZE",
       "MOVE_IMPRISON",
@@ -42571,12 +42119,12 @@
       "MOVE_BATON_PASS",
       "MOVE_CURSE",
       "MOVE_DOUBLE_EDGE",
-      "MOVE_FAINT_ATTACK",
+      "MOVE_FEINT_ATTACK",
       "MOVE_HEX",
       "MOVE_MAGIC_COAT",
-      "MOVE_ME_FIRST",
       "MOVE_MEAN_LOOK",
       "MOVE_MEGAHORN",
+      "MOVE_ME_FIRST",
       "MOVE_PERISH_SONG",
       "MOVE_PLAY_ROUGH",
       "MOVE_PUNISHMENT",
@@ -42721,10 +42269,6 @@
     "LevelMoves": [
       {
         "Level": 0,
-        "Move": "MOVE_FREEZE_DRY"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_FREEZE_DRY"
       },
       {
@@ -42962,10 +42506,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_SWAGGER"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_DEFENSE_CURL"
       },
       {
@@ -43080,10 +42620,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_ICE_FANG"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_SWAGGER"
       },
       {
@@ -43151,9 +42687,7 @@
         "Move": "MOVE_SHEER_COLD"
       }
     ],
-    "PreEvoMoves": [
-      "MOVE_SWAGGER"
-    ],
+    "PreEvoMoves": [],
     "TMMoves": [
       "MOVE_ROAR",
       "MOVE_TOXIC",
@@ -43256,8 +42790,8 @@
       "MOVE_BRINE",
       "MOVE_CONFUSE_RAY",
       "MOVE_ENDURE",
-      "MOVE_MUD_SPORT",
       "MOVE_MUDDY_WATER",
+      "MOVE_MUD_SPORT",
       "MOVE_REFRESH",
       "MOVE_SUPERSONIC",
       "MOVE_WATER_PULSE"
@@ -43284,7 +42818,7 @@
       },
       {
         "Level": 11,
-        "Move": "MOVE_FAINT_ATTACK"
+        "Move": "MOVE_FEINT_ATTACK"
       },
       {
         "Level": 14,
@@ -43367,8 +42901,8 @@
       "MOVE_BRINE",
       "MOVE_CONFUSE_RAY",
       "MOVE_ENDURE",
-      "MOVE_MUD_SPORT",
       "MOVE_MUDDY_WATER",
+      "MOVE_MUD_SPORT",
       "MOVE_REFRESH",
       "MOVE_SUPERSONIC",
       "MOVE_WATER_PULSE"
@@ -43481,8 +43015,8 @@
       "MOVE_BRINE",
       "MOVE_CONFUSE_RAY",
       "MOVE_ENDURE",
-      "MOVE_MUD_SPORT",
       "MOVE_MUDDY_WATER",
+      "MOVE_MUD_SPORT",
       "MOVE_REFRESH",
       "MOVE_SUPERSONIC",
       "MOVE_WATER_PULSE"
@@ -43602,9 +43136,9 @@
       "MOVE_AQUA_TAIL",
       "MOVE_BRINE",
       "MOVE_MAGNITUDE",
+      "MOVE_MUDDY_WATER",
       "MOVE_MUD_SHOT",
       "MOVE_MUD_SLAP",
-      "MOVE_MUDDY_WATER",
       "MOVE_SKULL_BASH",
       "MOVE_SLEEP_TALK",
       "MOVE_SNORE",
@@ -43831,10 +43365,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_PROTECT"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_RAGE"
       },
       {
@@ -43950,10 +43480,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_FLY"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_PROTECT"
       },
       {
@@ -44033,9 +43559,7 @@
         "Move": "MOVE_DOUBLE_EDGE"
       }
     ],
-    "PreEvoMoves": [
-      "MOVE_PROTECT"
-    ],
+    "PreEvoMoves": [],
     "TMMoves": [
       "MOVE_DRAGON_CLAW",
       "MOVE_ROAR",
@@ -44105,18 +43629,10 @@
     "LevelMoves": [
       {
         "Level": 0,
-        "Move": "MOVE_METAL_CLAW"
+        "Move": "MOVE_CONFUSION"
       },
       {
         "Level": 0,
-        "Move": "MOVE_CONFUSION"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_CONFUSION"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_METAL_CLAW"
       },
       {
@@ -44217,10 +43733,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_HAMMER_ARM"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_CONFUSION"
       },
       {
@@ -44276,10 +43788,7 @@
         "Move": "MOVE_HYPER_BEAM"
       }
     ],
-    "PreEvoMoves": [
-      "MOVE_CONFUSION",
-      "MOVE_METAL_CLAW"
-    ],
+    "PreEvoMoves": [],
     "TMMoves": [
       "MOVE_PSYSHOCK",
       "MOVE_TOXIC",
@@ -45707,10 +45216,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_EARTHQUAKE"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_WOOD_HAMMER"
       },
       {
@@ -45953,10 +45458,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_MACH_PUNCH"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_SCRATCH"
       },
       {
@@ -46013,8 +45514,6 @@
       }
     ],
     "PreEvoMoves": [
-      "MOVE_FACADE",
-      "MOVE_FLAMETHROWER",
       "MOVE_NASTY_PLOT"
     ],
     "TMMoves": [
@@ -46084,10 +45583,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_CLOSE_COMBAT"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_MACH_PUNCH"
       },
       {
@@ -46152,12 +45647,8 @@
       }
     ],
     "PreEvoMoves": [
-      "MOVE_FACADE",
-      "MOVE_FLAMETHROWER",
       "MOVE_NASTY_PLOT",
-      "MOVE_SLACK_OFF",
-      "MOVE_TORMENT",
-      "MOVE_MACH_PUNCH"
+      "MOVE_SLACK_OFF"
     ],
     "TMMoves": [
       "MOVE_WORK_UP",
@@ -46341,10 +45832,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_METAL_CLAW"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_TACKLE"
       },
       {
@@ -46466,10 +45953,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_AQUA_JET"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_METAL_CLAW"
       },
       {
@@ -46534,10 +46017,8 @@
       }
     ],
     "PreEvoMoves": [
-      "MOVE_BIDE",
       "MOVE_POUND",
-      "MOVE_WATER_SPORT",
-      "MOVE_METAL_CLAW"
+      "MOVE_WATER_SPORT"
     ],
     "TMMoves": [
       "MOVE_WORK_UP",
@@ -46802,10 +46283,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_CLOSE_COMBAT"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_TACKLE"
       },
       {
@@ -47022,10 +46499,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_WATER_GUN"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_AQUA_JET"
       },
       {
@@ -47172,10 +46645,6 @@
     "LevelMoves": [
       {
         "Level": 0,
-        "Move": "MOVE_FURY_CUTTER"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_FURY_CUTTER"
       },
       {
@@ -47699,16 +47168,12 @@
     "PreEvoMoves": [
       "MOVE_ABSORB",
       "MOVE_AROMATHERAPY",
-      "MOVE_GIGA_DRAIN",
-      "MOVE_GRASS_WHISTLE",
       "MOVE_GROWTH",
       "MOVE_INGRAIN",
       "MOVE_LEECH_SEED",
       "MOVE_PETAL_BLIZZARD",
       "MOVE_PETAL_DANCE",
       "MOVE_STUN_SPORE",
-      "MOVE_SYNTHESIS",
-      "MOVE_TOXIC",
       "MOVE_TOXIC_SPIKES",
       "MOVE_WATER_SPORT",
       "MOVE_WORRY_SEED"
@@ -47747,6 +47212,7 @@
     "EggMoves": [
       "MOVE_BULLET_SEED",
       "MOVE_COTTON_SPORE",
+      "MOVE_EXTRASENSORY",
       "MOVE_GIGA_DRAIN",
       "MOVE_GRASS_WHISTLE",
       "MOVE_LEAF_STORM",
@@ -47869,10 +47335,6 @@
     "LevelMoves": [
       {
         "Level": 0,
-        "Move": "MOVE_ENDEAVOR"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_ENDEAVOR"
       },
       {
@@ -48104,10 +47566,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_BLOCK"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_TACKLE"
       },
       {
@@ -48254,10 +47712,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_QUIVER_DANCE"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_SUCKER_PUNCH"
       },
       {
@@ -48364,10 +47818,6 @@
     "LevelMoves": [
       {
         "Level": 0,
-        "Move": "MOVE_QUIVER_DANCE"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_QUIVER_DANCE"
       },
       {
@@ -48501,10 +47951,6 @@
     "LevelMoves": [
       {
         "Level": 0,
-        "Move": "MOVE_SLASH"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_SLASH"
       },
       {
@@ -49048,8 +48494,8 @@
       "MOVE_DEFENSE_CURL",
       "MOVE_FLOWER_SHIELD",
       "MOVE_GRASS_WHISTLE",
-      "MOVE_HEAL_PULSE",
       "MOVE_HEALING_WISH",
+      "MOVE_HEAL_PULSE",
       "MOVE_NATURAL_GIFT",
       "MOVE_NATURE_POWER",
       "MOVE_RAZOR_LEAF",
@@ -49065,10 +48511,6 @@
     "LevelMoves": [
       {
         "Level": 0,
-        "Move": "MOVE_PETAL_DANCE"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_PETAL_DANCE"
       },
       {
@@ -49160,8 +48602,8 @@
       "MOVE_DEFENSE_CURL",
       "MOVE_FLOWER_SHIELD",
       "MOVE_GRASS_WHISTLE",
-      "MOVE_HEAL_PULSE",
       "MOVE_HEALING_WISH",
+      "MOVE_HEAL_PULSE",
       "MOVE_NATURAL_GIFT",
       "MOVE_NATURE_POWER",
       "MOVE_RAZOR_LEAF",
@@ -49870,10 +49312,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_RETURN"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_HEALING_WISH"
       },
       {
@@ -49958,12 +49396,10 @@
       },
       {
         "Level": 66,
-        "Move": "MOVE_HI_JUMP_KICK"
+        "Move": "MOVE_HIGH_JUMP_KICK"
       }
     ],
-    "PreEvoMoves": [
-      "MOVE_FRUSTRATION"
-    ],
+    "PreEvoMoves": [],
     "TMMoves": [
       "MOVE_WORK_UP",
       "MOVE_TOXIC",
@@ -50065,10 +49501,8 @@
       "MOVE_HEX",
       "MOVE_MEAN_LOOK",
       "MOVE_PAIN_SPLIT",
-      "MOVE_PAYBACK",
       "MOVE_PERISH_SONG",
-      "MOVE_PSYBEAM",
-      "MOVE_SHADOW_BALL"
+      "MOVE_PSYBEAM"
     ],
     "TMMoves": [
       "MOVE_CALM_MIND",
@@ -50115,8 +49549,8 @@
       "MOVE_CURSE",
       "MOVE_DESTINY_BOND",
       "MOVE_IMPRISON",
-      "MOVE_ME_FIRST",
       "MOVE_MEMENTO",
+      "MOVE_ME_FIRST",
       "MOVE_NASTY_PLOT",
       "MOVE_OMINOUS_WIND",
       "MOVE_SCREECH",
@@ -50180,14 +49614,10 @@
       }
     ],
     "PreEvoMoves": [
-      "MOVE_ASSURANCE",
-      "MOVE_FAINT_ATTACK",
       "MOVE_MEAN_LOOK",
       "MOVE_NIGHT_SHADE",
       "MOVE_PECK",
-      "MOVE_TAILWIND",
-      "MOVE_TAUNT",
-      "MOVE_TORMENT"
+      "MOVE_TAILWIND"
     ],
     "TMMoves": [
       "MOVE_CALM_MIND",
@@ -50233,7 +49663,7 @@
       "MOVE_CONFUSE_RAY",
       "MOVE_DRILL_PECK",
       "MOVE_FEATHER_DANCE",
-      "MOVE_FAINT_ATTACK",
+      "MOVE_FEINT_ATTACK",
       "MOVE_FLATTER",
       "MOVE_MIRROR_MOVE",
       "MOVE_PERISH_SONG",
@@ -50266,7 +49696,7 @@
       },
       {
         "Level": 17,
-        "Move": "MOVE_FAINT_ATTACK"
+        "Move": "MOVE_FEINT_ATTACK"
       },
       {
         "Level": 20,
@@ -50360,10 +49790,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_SWAGGER"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_FAKE_OUT"
       },
       {
@@ -50388,7 +49814,7 @@
       },
       {
         "Level": 17,
-        "Move": "MOVE_FAINT_ATTACK"
+        "Move": "MOVE_FEINT_ATTACK"
       },
       {
         "Level": 20,
@@ -50690,10 +50116,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_FLAMETHROWER"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_SCRATCH"
       },
       {
@@ -50854,7 +50276,7 @@
       },
       {
         "Level": 21,
-        "Move": "MOVE_FAINT_ATTACK"
+        "Move": "MOVE_FEINT_ATTACK"
       },
       {
         "Level": 25,
@@ -50940,10 +50362,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_BLOCK"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_SUNNY_DAY"
       },
       {
@@ -50988,7 +50406,7 @@
       },
       {
         "Level": 21,
-        "Move": "MOVE_FAINT_ATTACK"
+        "Move": "MOVE_FEINT_ATTACK"
       },
       {
         "Level": 25,
@@ -51097,7 +50515,7 @@
       },
       {
         "Level": 19,
-        "Move": "MOVE_FAINT_ATTACK"
+        "Move": "MOVE_FEINT_ATTACK"
       },
       {
         "Level": 22,
@@ -51174,15 +50592,15 @@
     "LevelMoves": [
       {
         "Level": 1,
+        "Move": "MOVE_TICKLE"
+      },
+      {
+        "Level": 1,
         "Move": "MOVE_BARRIER"
       },
       {
         "Level": 1,
         "Move": "MOVE_CONFUSION"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_TICKLE"
       },
       {
         "Level": 4,
@@ -51522,7 +50940,7 @@
       },
       {
         "Level": 7,
-        "Move": "MOVE_FAINT_ATTACK"
+        "Move": "MOVE_FEINT_ATTACK"
       },
       {
         "Level": 13,
@@ -51703,10 +51121,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_DUAL_CHOP"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_TACKLE"
       },
       {
@@ -51812,10 +51226,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_CRUNCH"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_DUAL_CHOP"
       },
       {
@@ -51875,9 +51285,7 @@
         "Move": "MOVE_DRAGON_RUSH"
       }
     ],
-    "PreEvoMoves": [
-      "MOVE_DUAL_CHOP"
-    ],
+    "PreEvoMoves": [],
     "TMMoves": [
       "MOVE_DRAGON_CLAW",
       "MOVE_ROAR",
@@ -52164,7 +51572,7 @@
       "MOVE_CRUNCH",
       "MOVE_DETECT",
       "MOVE_FOLLOW_ME",
-      "MOVE_HI_JUMP_KICK",
+      "MOVE_HIGH_JUMP_KICK",
       "MOVE_IRON_DEFENSE",
       "MOVE_LOW_KICK",
       "MOVE_MIND_READER",
@@ -52177,10 +51585,6 @@
     "LevelMoves": [
       {
         "Level": 0,
-        "Move": "MOVE_AURA_SPHERE"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_AURA_SPHERE"
       },
       {
@@ -52320,7 +51724,7 @@
       "MOVE_CRUNCH",
       "MOVE_DETECT",
       "MOVE_FOLLOW_ME",
-      "MOVE_HI_JUMP_KICK",
+      "MOVE_HIGH_JUMP_KICK",
       "MOVE_IRON_DEFENSE",
       "MOVE_LOW_KICK",
       "MOVE_MIND_READER",
@@ -52632,7 +52036,7 @@
     "EggMoves": [
       "MOVE_AGILITY",
       "MOVE_CONFUSE_RAY",
-      "MOVE_FAINT_ATTACK",
+      "MOVE_FEINT_ATTACK",
       "MOVE_IRON_TAIL",
       "MOVE_NIGHT_SLASH",
       "MOVE_POISON_TAIL",
@@ -52779,7 +52183,7 @@
     "EggMoves": [
       "MOVE_AGILITY",
       "MOVE_CONFUSE_RAY",
-      "MOVE_FAINT_ATTACK",
+      "MOVE_FEINT_ATTACK",
       "MOVE_IRON_TAIL",
       "MOVE_NIGHT_SLASH",
       "MOVE_POISON_TAIL",
@@ -52816,7 +52220,7 @@
       },
       {
         "Level": 17,
-        "Move": "MOVE_FAINT_ATTACK"
+        "Move": "MOVE_FEINT_ATTACK"
       },
       {
         "Level": 22,
@@ -52910,8 +52314,8 @@
       "MOVE_FAKE_OUT",
       "MOVE_FEINT",
       "MOVE_HEADBUTT",
-      "MOVE_ME_FIRST",
       "MOVE_MEDITATE",
+      "MOVE_ME_FIRST",
       "MOVE_QUICK_GUARD",
       "MOVE_SMELLING_SALTS",
       "MOVE_VACUUM_WAVE",
@@ -52951,7 +52355,7 @@
       },
       {
         "Level": 17,
-        "Move": "MOVE_FAINT_ATTACK"
+        "Move": "MOVE_FEINT_ATTACK"
       },
       {
         "Level": 22,
@@ -53049,8 +52453,8 @@
       "MOVE_FAKE_OUT",
       "MOVE_FEINT",
       "MOVE_HEADBUTT",
-      "MOVE_ME_FIRST",
       "MOVE_MEDITATE",
+      "MOVE_ME_FIRST",
       "MOVE_QUICK_GUARD",
       "MOVE_SMELLING_SALTS",
       "MOVE_VACUUM_WAVE",
@@ -53086,7 +52490,7 @@
       },
       {
         "Level": 27,
-        "Move": "MOVE_FAINT_ATTACK"
+        "Move": "MOVE_FEINT_ATTACK"
       },
       {
         "Level": 31,
@@ -53742,7 +53146,7 @@
       },
       {
         "Level": 10,
-        "Move": "MOVE_FAINT_ATTACK"
+        "Move": "MOVE_FEINT_ATTACK"
       },
       {
         "Level": 14,
@@ -53792,7 +53196,6 @@
     "PreEvoMoves": [
       "MOVE_AGILITY",
       "MOVE_BEAT_UP",
-      "MOVE_ICE_SHARD",
       "MOVE_SLASH"
     ],
     "TMMoves": [
@@ -53873,14 +53276,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_BARRIER"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_ELECTRIC_TERRAIN"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_MAGNETIC_FLUX"
       },
       {
@@ -53889,11 +53284,19 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_SUPERSONIC"
+        "Move": "MOVE_BARRIER"
+      },
+      {
+        "Level": 1,
+        "Move": "MOVE_ELECTRIC_TERRAIN"
       },
       {
         "Level": 1,
         "Move": "MOVE_TACKLE"
+      },
+      {
+        "Level": 1,
+        "Move": "MOVE_SUPERSONIC"
       },
       {
         "Level": 1,
@@ -53908,12 +53311,12 @@
         "Move": "MOVE_THUNDER_SHOCK"
       },
       {
-        "Level": 11,
-        "Move": "MOVE_THUNDER_WAVE"
-      },
-      {
         "Level": 7,
         "Move": "MOVE_MAGNET_BOMB"
+      },
+      {
+        "Level": 11,
+        "Move": "MOVE_THUNDER_WAVE"
       },
       {
         "Level": 13,
@@ -53968,9 +53371,7 @@
         "Move": "MOVE_ZAP_CANNON"
       }
     ],
-    "PreEvoMoves": [
-      "MOVE_TRI_ATTACK"
-    ],
+    "PreEvoMoves": [],
     "TMMoves": [
       "MOVE_TOXIC",
       "MOVE_HIDDEN_POWER",
@@ -54234,9 +53635,7 @@
         "Move": "MOVE_ROCK_WRECKER"
       }
     ],
-    "PreEvoMoves": [
-      "MOVE_HAMMER_ARM"
-    ],
+    "PreEvoMoves": [],
     "TMMoves": [
       "MOVE_ROAR",
       "MOVE_TOXIC",
@@ -54622,7 +54021,7 @@
       },
       {
         "Level": 12,
-        "Move": "MOVE_FAINT_ATTACK"
+        "Move": "MOVE_FEINT_ATTACK"
       },
       {
         "Level": 15,
@@ -54758,11 +54157,10 @@
       "MOVE_LAST_RESORT",
       "MOVE_MAGICAL_LEAF",
       "MOVE_METRONOME",
-      "MOVE_SAFEGUARD",
+      "MOVE_SMART_STRIKE",
       "MOVE_SWEET_KISS",
       "MOVE_WISH",
-      "MOVE_YAWN",
-      "MOVE_SMART_STRIKE"
+      "MOVE_YAWN"
     ],
     "TMMoves": [
       "MOVE_WORK_UP",
@@ -54950,7 +54348,7 @@
     "EggMoves": [
       "MOVE_DOUBLE_EDGE",
       "MOVE_FEINT",
-      "MOVE_FAINT_ATTACK",
+      "MOVE_FEINT_ATTACK",
       "MOVE_LEECH_LIFE",
       "MOVE_PURSUIT",
       "MOVE_REVERSAL",
@@ -54965,10 +54363,6 @@
     "LevelMoves": [
       {
         "Level": 0,
-        "Move": "MOVE_RAZOR_LEAF"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_RAZOR_LEAF"
       },
       {
@@ -55031,8 +54425,6 @@
     "PreEvoMoves": [
       "MOVE_BATON_PASS",
       "MOVE_BITE",
-      "MOVE_CHARM",
-      "MOVE_COVET",
       "MOVE_DOUBLE_EDGE",
       "MOVE_GROWL",
       "MOVE_REFRESH",
@@ -55097,10 +54489,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_ICY_WIND"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_HELPING_HAND"
       },
       {
@@ -55158,8 +54546,6 @@
     ],
     "PreEvoMoves": [
       "MOVE_BATON_PASS",
-      "MOVE_CHARM",
-      "MOVE_COVET",
       "MOVE_DOUBLE_EDGE",
       "MOVE_GROWL",
       "MOVE_REFRESH",
@@ -55270,7 +54656,7 @@
       },
       {
         "Level": 19,
-        "Move": "MOVE_FAINT_ATTACK"
+        "Move": "MOVE_FEINT_ATTACK"
       },
       {
         "Level": 22,
@@ -55465,8 +54851,7 @@
       "MOVE_FLAIL",
       "MOVE_ICE_SHARD",
       "MOVE_ICY_WIND",
-      "MOVE_TACKLE",
-      "MOVE_FURY_ATTACK"
+      "MOVE_TACKLE"
     ],
     "TMMoves": [
       "MOVE_ROAR",
@@ -55647,10 +55032,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_SLASH"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_STORED_POWER"
       },
       {
@@ -55747,18 +55128,15 @@
       }
     ],
     "PreEvoMoves": [
-      "MOVE_CALM_MIND",
       "MOVE_CHARM",
       "MOVE_DISARMING_VOICE",
       "MOVE_DRAINING_KISS",
-      "MOVE_DREAM_EATER",
       "MOVE_FUTURE_SIGHT",
       "MOVE_GROWL",
       "MOVE_HYPNOSIS",
       "MOVE_IMPRISON",
       "MOVE_LUCKY_CHANT",
-      "MOVE_MAGICAL_LEAF",
-      "MOVE_PSYCHIC"
+      "MOVE_MAGICAL_LEAF"
     ],
     "TMMoves": [
       "MOVE_WORK_UP",
@@ -55836,10 +55214,6 @@
     "LevelMoves": [
       {
         "Level": 0,
-        "Move": "MOVE_TRI_ATTACK"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_TRI_ATTACK"
       },
       {
@@ -56085,9 +55459,7 @@
         "Move": "MOVE_FUTURE_SIGHT"
       }
     ],
-    "PreEvoMoves": [
-      "MOVE_SHADOW_PUNCH"
-    ],
+    "PreEvoMoves": [],
     "TMMoves": [
       "MOVE_CALM_MIND",
       "MOVE_TOXIC",
@@ -56135,7 +55507,7 @@
     "EggMoves": [
       "MOVE_DARK_PULSE",
       "MOVE_DESTINY_BOND",
-      "MOVE_FAINT_ATTACK",
+      "MOVE_FEINT_ATTACK",
       "MOVE_GRUDGE",
       "MOVE_HAZE",
       "MOVE_IMPRISON",
@@ -56150,10 +55522,6 @@
     "LevelMoves": [
       {
         "Level": 0,
-        "Move": "MOVE_OMINOUS_WIND"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_OMINOUS_WIND"
       },
       {
@@ -56232,10 +55600,8 @@
     "PreEvoMoves": [
       "MOVE_BITE",
       "MOVE_CRUNCH",
-      "MOVE_FROST_BREATH",
       "MOVE_HEADBUTT",
-      "MOVE_ICE_FANG",
-      "MOVE_PROTECT"
+      "MOVE_ICE_FANG"
     ],
     "TMMoves": [
       "MOVE_TOXIC",
@@ -57565,7 +56931,7 @@
       },
       {
         "Level": 29,
-        "Move": "MOVE_FAINT_ATTACK"
+        "Move": "MOVE_FEINT_ATTACK"
       },
       {
         "Level": 38,
@@ -58468,10 +57834,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_ARM_THRUST"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_TACKLE"
       },
       {
@@ -58683,9 +58045,7 @@
         "Move": "MOVE_FLARE_BLITZ"
       }
     ],
-    "PreEvoMoves": [
-      "MOVE_ARM_THRUST"
-    ],
+    "PreEvoMoves": [],
     "TMMoves": [
       "MOVE_WORK_UP",
       "MOVE_ROAR",
@@ -58987,10 +58347,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_SLASH"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_MEGAHORN"
       },
       {
@@ -59232,10 +58588,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_CONFUSE_RAY"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_ROTOTILLER"
       },
       {
@@ -59319,9 +58671,7 @@
         "Move": "MOVE_SLAM"
       }
     ],
-    "PreEvoMoves": [
-      "MOVE_WORK_UP"
-    ],
+    "PreEvoMoves": [],
     "TMMoves": [
       "MOVE_WORK_UP",
       "MOVE_TOXIC",
@@ -59835,7 +59185,7 @@
       "MOVE_COVET",
       "MOVE_ENCORE",
       "MOVE_FAKE_TEARS",
-      "MOVE_FAINT_ATTACK",
+      "MOVE_FEINT_ATTACK",
       "MOVE_FOUL_PLAY",
       "MOVE_PAY_DAY",
       "MOVE_YAWN"
@@ -59970,7 +59320,7 @@
       "MOVE_COVET",
       "MOVE_ENCORE",
       "MOVE_FAKE_TEARS",
-      "MOVE_FAINT_ATTACK",
+      "MOVE_FEINT_ATTACK",
       "MOVE_FOUL_PLAY",
       "MOVE_PAY_DAY",
       "MOVE_YAWN"
@@ -60113,17 +59463,13 @@
       }
     ],
     "PreEvoMoves": [
-      "MOVE_ACROBATICS",
       "MOVE_BITE",
       "MOVE_CRUNCH",
-      "MOVE_FLING",
-      "MOVE_GRASS_KNOT",
       "MOVE_LEECH_SEED",
       "MOVE_NATURAL_GIFT",
       "MOVE_PLAY_NICE",
       "MOVE_RECYCLE",
       "MOVE_SCRATCH",
-      "MOVE_TORMENT",
       "MOVE_VINE_WHIP"
     ],
     "TMMoves": [
@@ -60318,12 +59664,9 @@
       }
     ],
     "PreEvoMoves": [
-      "MOVE_ACROBATICS",
       "MOVE_AMNESIA",
       "MOVE_BITE",
       "MOVE_CRUNCH",
-      "MOVE_FIRE_BLAST",
-      "MOVE_FLING",
       "MOVE_INCINERATE",
       "MOVE_NATURAL_GIFT",
       "MOVE_PLAY_NICE",
@@ -60526,16 +59869,13 @@
       }
     ],
     "PreEvoMoves": [
-      "MOVE_ACROBATICS",
       "MOVE_BITE",
       "MOVE_BRINE",
       "MOVE_CRUNCH",
-      "MOVE_FLING",
       "MOVE_NATURAL_GIFT",
       "MOVE_PLAY_NICE",
       "MOVE_RECYCLE",
       "MOVE_SCRATCH",
-      "MOVE_TAUNT",
       "MOVE_WATER_GUN",
       "MOVE_WATER_SPORT"
     ],
@@ -60740,13 +60080,10 @@
       }
     ],
     "PreEvoMoves": [
-      "MOVE_CALM_MIND",
-      "MOVE_DREAM_EATER",
       "MOVE_FUTURE_SIGHT",
       "MOVE_IMPRISON",
       "MOVE_MOONLIGHT",
       "MOVE_NIGHTMARE",
-      "MOVE_PSYCHIC",
       "MOVE_PSYWAVE",
       "MOVE_STORED_POWER",
       "MOVE_SYNCHRONOISE",
@@ -61455,10 +60792,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_POWER_GEM"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_TACKLE"
       },
       {
@@ -61634,9 +60967,7 @@
         "Move": "MOVE_EXPLOSION"
       }
     ],
-    "PreEvoMoves": [
-      "MOVE_POWER_GEM"
-    ],
+    "PreEvoMoves": [],
     "TMMoves": [
       "MOVE_TOXIC",
       "MOVE_HIDDEN_POWER",
@@ -62041,10 +61372,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_HORN_DRILL"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_ROTOTILLER"
       },
       {
@@ -62301,8 +61628,8 @@
       "MOVE_BESTOW",
       "MOVE_DRAINING_KISS",
       "MOVE_ENCORE",
-      "MOVE_HEAL_BELL",
       "MOVE_HEALING_WISH",
+      "MOVE_HEAL_BELL",
       "MOVE_LUCKY_CHANT",
       "MOVE_SLEEP_TALK",
       "MOVE_SWEET_KISS",
@@ -62890,10 +62217,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_ACID"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_BUBBLE"
       },
       {
@@ -63305,10 +62628,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_PROTECT"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_GRASS_WHISTLE"
       },
       {
@@ -63382,10 +62701,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_SLASH"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_FALSE_SWIPE"
       },
       {
@@ -63450,9 +62765,7 @@
       "MOVE_ENDURE",
       "MOVE_FLAIL",
       "MOVE_GRASS_WHISTLE",
-      "MOVE_PROTECT",
-      "MOVE_STICKY_WEB",
-      "MOVE_PROTECT"
+      "MOVE_STICKY_WEB"
     ],
     "TMMoves": [
       "MOVE_CALM_MIND",
@@ -63609,10 +62922,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_IRON_DEFENSE"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_DEFENSE_CURL"
       },
       {
@@ -63723,10 +63032,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_BATON_PASS"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_IRON_DEFENSE"
       },
       {
@@ -63806,9 +63111,7 @@
         "Move": "MOVE_MEGAHORN"
       }
     ],
-    "PreEvoMoves": [
-      "MOVE_IRON_DEFENSE"
-    ],
+    "PreEvoMoves": [],
     "TMMoves": [
       "MOVE_TOXIC",
       "MOVE_VENOSHOCK",
@@ -64003,15 +63306,12 @@
       "MOVE_CHARM",
       "MOVE_COTTON_GUARD",
       "MOVE_ENDEAVOR",
-      "MOVE_ENERGY_BALL",
       "MOVE_FAIRY_WIND",
       "MOVE_GIGA_DRAIN",
       "MOVE_HELPING_HAND",
       "MOVE_POISON_POWDER",
       "MOVE_RAZOR_LEAF",
-      "MOVE_SOLAR_BEAM",
-      "MOVE_STUN_SPORE",
-      "MOVE_SUNNY_DAY"
+      "MOVE_STUN_SPORE"
     ],
     "TMMoves": [
       "MOVE_TOXIC",
@@ -64204,15 +63504,13 @@
       "MOVE_ABSORB",
       "MOVE_AFTER_YOU",
       "MOVE_AROMATHERAPY",
-      "MOVE_ENERGY_BALL",
       "MOVE_ENTRAINMENT",
       "MOVE_GIGA_DRAIN",
       "MOVE_HELPING_HAND",
       "MOVE_LEAF_STORM",
       "MOVE_MAGICAL_LEAF",
       "MOVE_SLEEP_POWDER",
-      "MOVE_STUN_SPORE",
-      "MOVE_SUNNY_DAY"
+      "MOVE_STUN_SPORE"
     ],
     "TMMoves": [
       "MOVE_TOXIC",
@@ -64357,8 +63655,8 @@
       "MOVE_AGILITY",
       "MOVE_BRINE",
       "MOVE_BUBBLE_BEAM",
-      "MOVE_MUD_SHOT",
       "MOVE_MUDDY_WATER",
+      "MOVE_MUD_SHOT",
       "MOVE_RAGE",
       "MOVE_REVENGE",
       "MOVE_SWIFT",
@@ -64475,8 +63773,8 @@
       "MOVE_DOUBLE_EDGE",
       "MOVE_FIRE_FANG",
       "MOVE_FOCUS_ENERGY",
-      "MOVE_ME_FIRST",
       "MOVE_MEAN_LOOK",
+      "MOVE_ME_FIRST",
       "MOVE_POWER_TRIP",
       "MOVE_PURSUIT",
       "MOVE_ROCK_CLIMB",
@@ -64608,8 +63906,8 @@
       "MOVE_DOUBLE_EDGE",
       "MOVE_FIRE_FANG",
       "MOVE_FOCUS_ENERGY",
-      "MOVE_ME_FIRST",
       "MOVE_MEAN_LOOK",
+      "MOVE_ME_FIRST",
       "MOVE_POWER_TRIP",
       "MOVE_PURSUIT",
       "MOVE_ROCK_CLIMB",
@@ -64755,8 +64053,8 @@
       "MOVE_DOUBLE_EDGE",
       "MOVE_FIRE_FANG",
       "MOVE_FOCUS_ENERGY",
-      "MOVE_ME_FIRST",
       "MOVE_MEAN_LOOK",
+      "MOVE_ME_FIRST",
       "MOVE_POWER_TRIP",
       "MOVE_PURSUIT",
       "MOVE_ROCK_CLIMB",
@@ -64885,10 +64183,6 @@
     "LevelMoves": [
       {
         "Level": 0,
-        "Move": "MOVE_HAMMER_ARM"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_HAMMER_ARM"
       },
       {
@@ -65149,8 +64443,8 @@
     "EggMoves": [
       "MOVE_BOUNCE",
       "MOVE_BULLET_SEED",
-      "MOVE_GRASS_WHISTLE",
       "MOVE_GRASSY_TERRAIN",
+      "MOVE_GRASS_WHISTLE",
       "MOVE_LEECH_SEED",
       "MOVE_SEED_BOMB",
       "MOVE_SPIKES",
@@ -65179,7 +64473,7 @@
       },
       {
         "Level": 13,
-        "Move": "MOVE_FAINT_ATTACK"
+        "Move": "MOVE_FEINT_ATTACK"
       },
       {
         "Level": 17,
@@ -65300,7 +64594,7 @@
       },
       {
         "Level": 13,
-        "Move": "MOVE_FAINT_ATTACK"
+        "Move": "MOVE_FEINT_ATTACK"
       },
       {
         "Level": 17,
@@ -65409,7 +64703,7 @@
       },
       {
         "Level": 9,
-        "Move": "MOVE_FAINT_ATTACK"
+        "Move": "MOVE_FEINT_ATTACK"
       },
       {
         "Level": 12,
@@ -65433,7 +64727,7 @@
       },
       {
         "Level": 31,
-        "Move": "MOVE_HI_JUMP_KICK"
+        "Move": "MOVE_HIGH_JUMP_KICK"
       },
       {
         "Level": 34,
@@ -65507,7 +64801,7 @@
       "MOVE_DRAGON_DANCE",
       "MOVE_DRAIN_PUNCH",
       "MOVE_FAKE_OUT",
-      "MOVE_FAINT_ATTACK",
+      "MOVE_FEINT_ATTACK",
       "MOVE_FIRE_PUNCH",
       "MOVE_ICE_PUNCH",
       "MOVE_QUICK_GUARD",
@@ -65532,7 +64826,7 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_FAINT_ATTACK"
+        "Move": "MOVE_FEINT_ATTACK"
       },
       {
         "Level": 5,
@@ -65540,7 +64834,7 @@
       },
       {
         "Level": 9,
-        "Move": "MOVE_FAINT_ATTACK"
+        "Move": "MOVE_FEINT_ATTACK"
       },
       {
         "Level": 12,
@@ -65564,7 +64858,7 @@
       },
       {
         "Level": 31,
-        "Move": "MOVE_HI_JUMP_KICK"
+        "Move": "MOVE_HIGH_JUMP_KICK"
       },
       {
         "Level": 34,
@@ -65641,7 +64935,7 @@
       "MOVE_DRAGON_DANCE",
       "MOVE_DRAIN_PUNCH",
       "MOVE_FAKE_OUT",
-      "MOVE_FAINT_ATTACK",
+      "MOVE_FEINT_ATTACK",
       "MOVE_FIRE_PUNCH",
       "MOVE_ICE_PUNCH",
       "MOVE_QUICK_GUARD",
@@ -65888,10 +65182,6 @@
     "LevelMoves": [
       {
         "Level": 0,
-        "Move": "MOVE_SCARY_FACE"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_SCARY_FACE"
       },
       {
@@ -66779,7 +66069,7 @@
       },
       {
         "Level": 17,
-        "Move": "MOVE_FAINT_ATTACK"
+        "Move": "MOVE_FEINT_ATTACK"
       },
       {
         "Level": 21,
@@ -66878,10 +66168,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_NIGHT_SLASH"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_NIGHT_DAZE"
       },
       {
@@ -66922,7 +66208,7 @@
       },
       {
         "Level": 17,
-        "Move": "MOVE_FAINT_ATTACK"
+        "Move": "MOVE_FEINT_ATTACK"
       },
       {
         "Level": 21,
@@ -67168,7 +66454,6 @@
       "MOVE_CAPTIVATE",
       "MOVE_CHARM",
       "MOVE_DOUBLE_SLAP",
-      "MOVE_ECHOED_VOICE",
       "MOVE_ENCORE",
       "MOVE_HYPER_VOICE",
       "MOVE_LAST_RESORT",
@@ -67260,7 +66545,7 @@
       },
       {
         "Level": 24,
-        "Move": "MOVE_FAINT_ATTACK"
+        "Move": "MOVE_FEINT_ATTACK"
       },
       {
         "Level": 25,
@@ -67392,7 +66677,7 @@
       },
       {
         "Level": 24,
-        "Move": "MOVE_FAINT_ATTACK"
+        "Move": "MOVE_FEINT_ATTACK"
       },
       {
         "Level": 25,
@@ -67524,7 +66809,7 @@
       },
       {
         "Level": 24,
-        "Move": "MOVE_FAINT_ATTACK"
+        "Move": "MOVE_FEINT_ATTACK"
       },
       {
         "Level": 25,
@@ -67724,6 +67009,7 @@
     "EggMoves": [
       "MOVE_ACID_ARMOR",
       "MOVE_ASTONISH",
+      "MOVE_ASTONISH",
       "MOVE_CONFUSE_RAY",
       "MOVE_HELPING_HAND",
       "MOVE_IMPRISON",
@@ -67866,10 +67152,6 @@
     "LevelMoves": [
       {
         "Level": 0,
-        "Move": "MOVE_DIZZY_PUNCH"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_DIZZY_PUNCH"
       },
       {
@@ -68589,7 +67871,7 @@
       },
       {
         "Level": 16,
-        "Move": "MOVE_FAINT_ATTACK"
+        "Move": "MOVE_FEINT_ATTACK"
       },
       {
         "Level": 20,
@@ -68675,10 +67957,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_HORN_LEECH"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_MEGAHORN"
       },
       {
@@ -68715,7 +67993,7 @@
       },
       {
         "Level": 16,
-        "Move": "MOVE_FAINT_ATTACK"
+        "Move": "MOVE_FEINT_ATTACK"
       },
       {
         "Level": 20,
@@ -69001,7 +68279,7 @@
       "MOVE_BUG_BITE",
       "MOVE_COUNTER",
       "MOVE_DRILL_RUN",
-      "MOVE_FAINT_ATTACK",
+      "MOVE_FEINT_ATTACK",
       "MOVE_HORN_ATTACK",
       "MOVE_KNOCK_OFF",
       "MOVE_MEGAHORN",
@@ -69137,7 +68415,7 @@
       "MOVE_BUG_BITE",
       "MOVE_COUNTER",
       "MOVE_DRILL_RUN",
-      "MOVE_FAINT_ATTACK",
+      "MOVE_FEINT_ATTACK",
       "MOVE_HORN_ATTACK",
       "MOVE_KNOCK_OFF",
       "MOVE_MEGAHORN",
@@ -69174,7 +68452,7 @@
       },
       {
         "Level": 20,
-        "Move": "MOVE_FAINT_ATTACK"
+        "Move": "MOVE_FEINT_ATTACK"
       },
       {
         "Level": 24,
@@ -69287,7 +68565,7 @@
       },
       {
         "Level": 20,
-        "Move": "MOVE_FAINT_ATTACK"
+        "Move": "MOVE_FEINT_ATTACK"
       },
       {
         "Level": 24,
@@ -69828,7 +69106,7 @@
       "MOVE_CAMOUFLAGE",
       "MOVE_CROSS_POISON",
       "MOVE_DISABLE",
-      "MOVE_FAINT_ATTACK",
+      "MOVE_FEINT_ATTACK",
       "MOVE_PIN_MISSILE",
       "MOVE_POISON_STING",
       "MOVE_PURSUIT",
@@ -69840,10 +69118,6 @@
     "LevelMoves": [
       {
         "Level": 0,
-        "Move": "MOVE_STICKY_WEB"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_STICKY_WEB"
       },
       {
@@ -69952,7 +69226,7 @@
       "MOVE_CAMOUFLAGE",
       "MOVE_CROSS_POISON",
       "MOVE_DISABLE",
-      "MOVE_FAINT_ATTACK",
+      "MOVE_FEINT_ATTACK",
       "MOVE_PIN_MISSILE",
       "MOVE_POISON_STING",
       "MOVE_PURSUIT",
@@ -70068,10 +69342,6 @@
     "LevelMoves": [
       {
         "Level": 0,
-        "Move": "MOVE_POWER_WHIP"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_POWER_WHIP"
       },
       {
@@ -70201,7 +69471,7 @@
     "LevelMoves": [
       {
         "Level": 1,
-        "Move": "MOVE_VICE_GRIP"
+        "Move": "MOVE_VISE_GRIP"
       },
       {
         "Level": 6,
@@ -70292,7 +69562,7 @@
     "LevelMoves": [
       {
         "Level": 1,
-        "Move": "MOVE_VICE_GRIP"
+        "Move": "MOVE_VISE_GRIP"
       },
       {
         "Level": 1,
@@ -70399,15 +69669,11 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_MAGNETIC_FLUX"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_GEAR_UP"
       },
       {
         "Level": 1,
-        "Move": "MOVE_VICE_GRIP"
+        "Move": "MOVE_VISE_GRIP"
       },
       {
         "Level": 1,
@@ -70540,10 +69806,6 @@
     "LevelMoves": [
       {
         "Level": 0,
-        "Move": "MOVE_CRUNCH"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_CRUNCH"
       },
       {
@@ -70682,13 +69944,8 @@
     "PreEvoMoves": [
       "MOVE_ACID_SPRAY",
       "MOVE_BIND",
-      "MOVE_CHARGE_BEAM",
       "MOVE_SPARK",
-      "MOVE_TACKLE",
-      "MOVE_THUNDER_WAVE",
-      "MOVE_THUNDERBOLT",
-      "MOVE_WILD_CHARGE",
-      "MOVE_CRUNCH"
+      "MOVE_TACKLE"
     ],
     "TMMoves": [
       "MOVE_DRAGON_CLAW",
@@ -71292,10 +70549,7 @@
       "MOVE_INFERNO",
       "MOVE_MEMENTO",
       "MOVE_MINIMIZE",
-      "MOVE_NIGHT_SHADE",
-      "MOVE_OVERHEAT",
-      "MOVE_SHADOW_BALL",
-      "MOVE_WILL_O_WISP"
+      "MOVE_NIGHT_SHADE"
     ],
     "TMMoves": [
       "MOVE_CALM_MIND",
@@ -71847,10 +71101,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_ICICLE_CRASH"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_SHEER_COLD"
       },
       {
@@ -72316,7 +71566,6 @@
       "MOVE_BODY_SLAM",
       "MOVE_CURSE",
       "MOVE_GUARD_SWAP",
-      "MOVE_PROTECT",
       "MOVE_YAWN"
     ],
     "TMMoves": [
@@ -72544,7 +71793,7 @@
       },
       {
         "Level": 50,
-        "Move": "MOVE_HI_JUMP_KICK"
+        "Move": "MOVE_HIGH_JUMP_KICK"
       },
       {
         "Level": 57,
@@ -72683,7 +71932,7 @@
       },
       {
         "Level": 56,
-        "Move": "MOVE_HI_JUMP_KICK"
+        "Move": "MOVE_HIGH_JUMP_KICK"
       },
       {
         "Level": 63,
@@ -72862,7 +72111,7 @@
     ],
     "EggMoves": [
       "MOVE_CRUSH_CLAW",
-      "MOVE_FAINT_ATTACK",
+      "MOVE_FEINT_ATTACK",
       "MOVE_FIRE_FANG",
       "MOVE_GLARE",
       "MOVE_IRON_TAIL",
@@ -72984,10 +72233,6 @@
     "LevelMoves": [
       {
         "Level": 0,
-        "Move": "MOVE_HEAVY_SLAM"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_HEAVY_SLAM"
       },
       {
@@ -73131,7 +72376,7 @@
       },
       {
         "Level": 17,
-        "Move": "MOVE_FAINT_ATTACK"
+        "Move": "MOVE_FEINT_ATTACK"
       },
       {
         "Level": 22,
@@ -73273,7 +72518,7 @@
       },
       {
         "Level": 17,
-        "Move": "MOVE_FAINT_ATTACK"
+        "Move": "MOVE_FEINT_ATTACK"
       },
       {
         "Level": 22,
@@ -73589,10 +72834,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_SUPERPOWER"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_THRASH"
       },
       {
@@ -73739,7 +72980,7 @@
       },
       {
         "Level": 23,
-        "Move": "MOVE_FAINT_ATTACK"
+        "Move": "MOVE_FEINT_ATTACK"
       },
       {
         "Level": 28,
@@ -73831,10 +73072,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_BONE_RUSH"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_MIRROR_MOVE"
       },
       {
@@ -73879,7 +73116,7 @@
       },
       {
         "Level": 23,
-        "Move": "MOVE_FAINT_ATTACK"
+        "Move": "MOVE_FEINT_ATTACK"
       },
       {
         "Level": 28,
@@ -74084,7 +73321,7 @@
       "MOVE_BELCH",
       "MOVE_BODY_SLAM",
       "MOVE_CURSE",
-      "MOVE_FAINT_ATTACK",
+      "MOVE_FEINT_ATTACK",
       "MOVE_HEAT_WAVE",
       "MOVE_NIGHT_SLASH",
       "MOVE_PURSUIT",
@@ -74107,7 +73344,7 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_VICE_GRIP"
+        "Move": "MOVE_VISE_GRIP"
       },
       {
         "Level": 1,
@@ -74198,7 +73435,7 @@
     "EggMoves": [
       "MOVE_BATON_PASS",
       "MOVE_ENDURE",
-      "MOVE_FAINT_ATTACK",
+      "MOVE_FEINT_ATTACK",
       "MOVE_ROCK_CLIMB",
       "MOVE_SCREECH",
       "MOVE_THUNDER_FANG"
@@ -74521,7 +73758,6 @@
       }
     ],
     "PreEvoMoves": [
-      "MOVE_DOUBLE_HIT",
       "MOVE_TACKLE"
     ],
     "TMMoves": [
@@ -74690,10 +73926,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_QUIVER_DANCE"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_FIERY_DANCE"
       },
       {
@@ -74788,7 +74020,6 @@
     "PreEvoMoves": [
       "MOVE_BUG_BITE",
       "MOVE_DOUBLE_EDGE",
-      "MOVE_FLAME_CHARGE",
       "MOVE_TAKE_DOWN"
     ],
     "TMMoves": [
@@ -75421,11 +74652,11 @@
     "LevelMoves": [
       {
         "Level": 1,
-        "Move": "MOVE_DRAGON_RAGE"
+        "Move": "MOVE_FIRE_FANG"
       },
       {
         "Level": 1,
-        "Move": "MOVE_FIRE_FANG"
+        "Move": "MOVE_DRAGON_RAGE"
       },
       {
         "Level": 8,
@@ -75537,11 +74768,11 @@
     "LevelMoves": [
       {
         "Level": 1,
-        "Move": "MOVE_DRAGON_RAGE"
+        "Move": "MOVE_THUNDER_FANG"
       },
       {
         "Level": 1,
-        "Move": "MOVE_THUNDER_FANG"
+        "Move": "MOVE_DRAGON_RAGE"
       },
       {
         "Level": 8,
@@ -76374,10 +75605,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_NEEDLE_ARM"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_GROWL"
       },
       {
@@ -76496,10 +75723,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_SPIKY_SHIELD"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_NEEDLE_ARM"
       },
       {
@@ -76587,9 +75810,7 @@
         "Move": "MOVE_GIGA_IMPACT"
       }
     ],
-    "PreEvoMoves": [
-      "MOVE_NEEDLE_ARM"
-    ],
+    "PreEvoMoves": [],
     "TMMoves": [
       "MOVE_WORK_UP",
       "MOVE_DRAGON_CLAW",
@@ -76884,10 +76105,6 @@
     "LevelMoves": [
       {
         "Level": 0,
-        "Move": "MOVE_MYSTICAL_FIRE"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_MYSTICAL_FIRE"
       },
       {
@@ -77261,10 +76478,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_WATER_SHURIKEN"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_NIGHT_SLASH"
       },
       {
@@ -77325,7 +76538,7 @@
       },
       {
         "Level": 33,
-        "Move": "MOVE_FAINT_ATTACK"
+        "Move": "MOVE_FEINT_ATTACK"
       },
       {
         "Level": 42,
@@ -77353,10 +76566,7 @@
       }
     ],
     "PreEvoMoves": [
-      "MOVE_BOUNCE",
-      "MOVE_FLING",
-      "MOVE_ROUND",
-      "MOVE_SMACK_DOWN"
+      "MOVE_BOUNCE"
     ],
     "TMMoves": [
       "MOVE_WORK_UP",
@@ -77759,10 +76969,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_EMBER"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_TACKLE"
       },
       {
@@ -77945,9 +77151,7 @@
         "Move": "MOVE_BRAVE_BIRD"
       }
     ],
-    "PreEvoMoves": [
-      "MOVE_EMBER"
-    ],
+    "PreEvoMoves": [],
     "TMMoves": [
       "MOVE_WORK_UP",
       "MOVE_TOXIC",
@@ -78027,17 +77231,12 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_PROTECT"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_HARDEN"
       }
     ],
     "PreEvoMoves": [
       "MOVE_BUG_BITE",
       "MOVE_STRING_SHOT",
-      "MOVE_STUN_SPORE",
       "MOVE_TACKLE"
     ],
     "TMMoves": [
@@ -78054,10 +77253,6 @@
     "LevelMoves": [
       {
         "Level": 0,
-        "Move": "MOVE_GUST"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_GUST"
       },
       {
@@ -78124,10 +77319,8 @@
     "PreEvoMoves": [
       "MOVE_BUG_BITE",
       "MOVE_HARDEN",
-      "MOVE_PROTECT",
       "MOVE_STRING_SHOT",
-      "MOVE_TACKLE",
-      "MOVE_PROTECT"
+      "MOVE_TACKLE"
     ],
     "TMMoves": [
       "MOVE_CALM_MIND",
@@ -78644,7 +77837,6 @@
     "PreEvoMoves": [
       "MOVE_FAIRY_WIND",
       "MOVE_RAZOR_LEAF",
-      "MOVE_SOLAR_BEAM",
       "MOVE_TACKLE",
       "MOVE_VINE_WHIP"
     ],
@@ -78795,10 +77987,6 @@
     "LevelMoves": [
       {
         "Level": 0,
-        "Move": "MOVE_AERIAL_ACE"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_AERIAL_ACE"
       },
       {
@@ -79034,10 +78222,6 @@
     "LevelMoves": [
       {
         "Level": 0,
-        "Move": "MOVE_BULLET_PUNCH"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_BULLET_PUNCH"
       },
       {
@@ -79774,7 +78958,6 @@
       }
     ],
     "PreEvoMoves": [
-      "MOVE_METAL_SOUND",
       "MOVE_RETALIATE",
       "MOVE_TACKLE"
     ],
@@ -80827,7 +80010,7 @@
       },
       {
         "Level": 5,
-        "Move": "MOVE_FAINT_ATTACK"
+        "Move": "MOVE_FEINT_ATTACK"
       },
       {
         "Level": 9,
@@ -80922,10 +80105,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_TWISTER"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_DRAGON_TAIL"
       },
       {
@@ -80942,11 +80121,11 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_FAINT_ATTACK"
+        "Move": "MOVE_FEINT_ATTACK"
       },
       {
         "Level": 5,
-        "Move": "MOVE_FAINT_ATTACK"
+        "Move": "MOVE_FEINT_ATTACK"
       },
       {
         "Level": 9,
@@ -81060,7 +80239,7 @@
       },
       {
         "Level": 9,
-        "Move": "MOVE_VICE_GRIP"
+        "Move": "MOVE_VISE_GRIP"
       },
       {
         "Level": 12,
@@ -81146,10 +80325,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_AURA_SPHERE"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_DARK_PULSE"
       },
       {
@@ -81174,7 +80349,7 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_VICE_GRIP"
+        "Move": "MOVE_VISE_GRIP"
       },
       {
         "Level": 7,
@@ -81182,7 +80357,7 @@
       },
       {
         "Level": 9,
-        "Move": "MOVE_VICE_GRIP"
+        "Move": "MOVE_VISE_GRIP"
       },
       {
         "Level": 12,
@@ -81396,14 +80571,10 @@
       }
     ],
     "PreEvoMoves": [
-      "MOVE_BULLDOZE",
       "MOVE_MUD_SLAP",
       "MOVE_POUND",
       "MOVE_TAIL_WHIP",
-      "MOVE_THUNDER_SHOCK",
-      "MOVE_THUNDER_WAVE",
-      "MOVE_THUNDERBOLT",
-      "MOVE_VOLT_SWITCH"
+      "MOVE_THUNDER_SHOCK"
     ],
     "TMMoves": [
       "MOVE_TOXIC",
@@ -81563,10 +80734,6 @@
     "LevelMoves": [
       {
         "Level": 0,
-        "Move": "MOVE_ROCK_SLIDE"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_ROCK_SLIDE"
       },
       {
@@ -81833,10 +81000,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_FREEZE_DRY"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_GROWL"
       },
       {
@@ -81981,10 +81144,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_FAIRY_WIND"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_DISARMING_VOICE"
       },
       {
@@ -82047,8 +81206,6 @@
     "PreEvoMoves": [
       "MOVE_BATON_PASS",
       "MOVE_BITE",
-      "MOVE_CHARM",
-      "MOVE_COVET",
       "MOVE_DOUBLE_EDGE",
       "MOVE_GROWL",
       "MOVE_REFRESH",
@@ -82159,7 +81316,7 @@
       },
       {
         "Level": 44,
-        "Move": "MOVE_HI_JUMP_KICK"
+        "Move": "MOVE_HIGH_JUMP_KICK"
       },
       {
         "Level": 48,
@@ -82620,10 +81777,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_AQUA_TAIL"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_OUTRAGE"
       },
       {
@@ -82872,7 +82025,7 @@
       },
       {
         "Level": 19,
-        "Move": "MOVE_FAINT_ATTACK"
+        "Move": "MOVE_FEINT_ATTACK"
       },
       {
         "Level": 23,
@@ -82958,10 +82111,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_SHADOW_CLAW"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_HORN_LEECH"
       },
       {
@@ -82994,7 +82143,7 @@
       },
       {
         "Level": 19,
-        "Move": "MOVE_FAINT_ATTACK"
+        "Move": "MOVE_FEINT_ATTACK"
       },
       {
         "Level": 23,
@@ -83429,10 +82578,6 @@
     "LevelMoves": [
       {
         "Level": 0,
-        "Move": "MOVE_BODY_SLAM"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_BODY_SLAM"
       },
       {
@@ -84159,7 +83304,12 @@
     ],
     "EggMoves": [],
     "TutorMoves": [
-      "MOVE_DRACO_METEOR"
+      "MOVE_CORE_ENFORCER",
+      "MOVE_DRACO_METEOR",
+      "MOVE_DRAGON_DANCE",
+      "MOVE_EXTREME_SPEED",
+      "MOVE_THOUSAND_ARROWS",
+      "MOVE_THOUSAND_WAVES"
     ]
   },
   "DIANCIE": {
@@ -84747,10 +83897,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_SPIRIT_SHACKLE"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_U_TURN"
       },
       {
@@ -85100,10 +84246,6 @@
     "LevelMoves": [
       {
         "Level": 0,
-        "Move": "MOVE_DARKEST_LARIAT"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_DARKEST_LARIAT"
       },
       {
@@ -85466,10 +84608,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_SPARKLING_ARIA"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_POUND"
       },
       {
@@ -85791,10 +84929,6 @@
     "LevelMoves": [
       {
         "Level": 0,
-        "Move": "MOVE_BEAK_BLAST"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_BEAK_BLAST"
       },
       {
@@ -86125,7 +85259,7 @@
     "LevelMoves": [
       {
         "Level": 1,
-        "Move": "MOVE_VICE_GRIP"
+        "Move": "MOVE_VISE_GRIP"
       },
       {
         "Level": 4,
@@ -86207,11 +85341,7 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_CHARGE"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_VICE_GRIP"
+        "Move": "MOVE_VISE_GRIP"
       },
       {
         "Level": 1,
@@ -86313,10 +85443,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_THUNDERBOLT"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_AIR_SLASH"
       },
       {
@@ -86325,7 +85451,7 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_VICE_GRIP"
+        "Move": "MOVE_VISE_GRIP"
       },
       {
         "Level": 1,
@@ -86387,9 +85513,7 @@
     "PreEvoMoves": [
       "MOVE_CRUNCH",
       "MOVE_DISCHARGE",
-      "MOVE_IRON_DEFENSE",
-      "MOVE_X_SCISSOR",
-      "MOVE_CHARGE"
+      "MOVE_IRON_DEFENSE"
     ],
     "TMMoves": [
       "MOVE_TOXIC",
@@ -86538,10 +85662,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_ICE_PUNCH"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_BUBBLE"
       },
       {
@@ -86606,8 +85726,7 @@
       }
     ],
     "PreEvoMoves": [
-      "MOVE_CRABHAMMER",
-      "MOVE_PAYBACK"
+      "MOVE_CRABHAMMER"
     ],
     "TMMoves": [
       "MOVE_WORK_UP",
@@ -86858,10 +85977,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_POLLEN_PUFF"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_ABSORB"
       },
       {
@@ -87067,10 +86182,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_ACCELEROCK"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_QUICK_GUARD"
       },
       {
@@ -87199,7 +86310,7 @@
       },
       {
         "Level": 9,
-        "Move": "MOVE_FAINT_ATTACK"
+        "Move": "MOVE_FEINT_ATTACK"
       },
       {
         "Level": 14,
@@ -87378,10 +86489,6 @@
     "LevelMoves": [
       {
         "Level": 0,
-        "Move": "MOVE_BANEFUL_BUNKER"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_BANEFUL_BUNKER"
       },
       {
@@ -87994,10 +87101,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_PETAL_BLIZZARD"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_X_SCISSOR"
       },
       {
@@ -88057,9 +87160,7 @@
         "Move": "MOVE_SUNNY_DAY"
       }
     ],
-    "PreEvoMoves": [
-      "MOVE_SOLAR_BEAM"
-    ],
+    "PreEvoMoves": [],
     "TMMoves": [
       "MOVE_TOXIC",
       "MOVE_HIDDEN_POWER",
@@ -88414,10 +87515,6 @@
     "LevelMoves": [
       {
         "Level": 0,
-        "Move": "MOVE_CAPTIVATE"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_CAPTIVATE"
       },
       {
@@ -88837,10 +87934,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_DOUBLE_SLAP"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_SPLASH"
       },
       {
@@ -88949,10 +88042,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_TROP_KICK"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_DOUBLE_SLAP"
       },
       {
@@ -89017,13 +88106,12 @@
       },
       {
         "Level": 49,
-        "Move": "MOVE_HI_JUMP_KICK"
+        "Move": "MOVE_HIGH_JUMP_KICK"
       }
     ],
     "PreEvoMoves": [
       "MOVE_FLAIL",
-      "MOVE_PLAY_NICE",
-      "MOVE_DOUBLE_SLAP"
+      "MOVE_PLAY_NICE"
     ],
     "TMMoves": [
       "MOVE_TOXIC",
@@ -89216,7 +88304,7 @@
       },
       {
         "Level": 22,
-        "Move": "MOVE_FAINT_ATTACK"
+        "Move": "MOVE_FEINT_ATTACK"
       },
       {
         "Level": 25,
@@ -89468,10 +88556,6 @@
     "LevelMoves": [
       {
         "Level": 0,
-        "Move": "MOVE_FIRST_IMPRESSION"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_FIRST_IMPRESSION"
       },
       {
@@ -90012,10 +89096,6 @@
     "LevelMoves": [
       {
         "Level": 0,
-        "Move": "MOVE_MULTI_ATTACK"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_MULTI_ATTACK"
       },
       {
@@ -90634,7 +89714,7 @@
       },
       {
         "Level": 23,
-        "Move": "MOVE_FAINT_ATTACK"
+        "Move": "MOVE_FEINT_ATTACK"
       },
       {
         "Level": 28,
@@ -91171,10 +90251,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_SKY_UPPERCUT"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_AUTOTOMIZE"
       },
       {
@@ -91303,10 +90379,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_CLANGING_SCALES"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_SKY_UPPERCUT"
       },
       {
@@ -91386,9 +90458,7 @@
         "Move": "MOVE_OUTRAGE"
       }
     ],
-    "PreEvoMoves": [
-      "MOVE_SKY_UPPERCUT"
-    ],
+    "PreEvoMoves": [],
     "TMMoves": [
       "MOVE_WORK_UP",
       "MOVE_DRAGON_CLAW",
@@ -91945,10 +91015,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_COSMIC_POWER"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_TELEPORT"
       }
     ],
@@ -91963,10 +91029,6 @@
     "LevelMoves": [
       {
         "Level": 0,
-        "Move": "MOVE_SUNSTEEL_STRIKE"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_SUNSTEEL_STRIKE"
       },
       {
@@ -92035,8 +91097,7 @@
       }
     ],
     "PreEvoMoves": [
-      "MOVE_SPLASH",
-      "MOVE_COSMIC_POWER"
+      "MOVE_SPLASH"
     ],
     "TMMoves": [
       "MOVE_WORK_UP",
@@ -92090,10 +91151,6 @@
     "LevelMoves": [
       {
         "Level": 0,
-        "Move": "MOVE_MOONGEIST_BEAM"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_MOONGEIST_BEAM"
       },
       {
@@ -92162,8 +91219,7 @@
       }
     ],
     "PreEvoMoves": [
-      "MOVE_SPLASH",
-      "MOVE_COSMIC_POWER"
+      "MOVE_SPLASH"
     ],
     "TMMoves": [
       "MOVE_WORK_UP",
@@ -92524,7 +91580,7 @@
       },
       {
         "Level": 67,
-        "Move": "MOVE_HI_JUMP_KICK"
+        "Move": "MOVE_HIGH_JUMP_KICK"
       },
       {
         "Level": 73,
@@ -93510,10 +92566,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_SCARY_FACE"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_SWORDS_DANCE"
       },
       {
@@ -93632,14 +92684,124 @@
     ],
     "TutorMoves": []
   },
+  "RATICATE_ALOLA_TOTEM": {
+    "LevelMoves": [
+      {
+        "Level": 0,
+        "Move": "MOVE_SCARY_FACE"
+      },
+      {
+        "Level": 1,
+        "Move": "MOVE_SWORDS_DANCE"
+      },
+      {
+        "Level": 1,
+        "Move": "MOVE_TACKLE"
+      },
+      {
+        "Level": 1,
+        "Move": "MOVE_TAIL_WHIP"
+      },
+      {
+        "Level": 1,
+        "Move": "MOVE_QUICK_ATTACK"
+      },
+      {
+        "Level": 1,
+        "Move": "MOVE_FOCUS_ENERGY"
+      },
+      {
+        "Level": 4,
+        "Move": "MOVE_QUICK_ATTACK"
+      },
+      {
+        "Level": 7,
+        "Move": "MOVE_FOCUS_ENERGY"
+      },
+      {
+        "Level": 10,
+        "Move": "MOVE_BITE"
+      },
+      {
+        "Level": 13,
+        "Move": "MOVE_PURSUIT"
+      },
+      {
+        "Level": 16,
+        "Move": "MOVE_HYPER_FANG"
+      },
+      {
+        "Level": 19,
+        "Move": "MOVE_ASSURANCE"
+      },
+      {
+        "Level": 24,
+        "Move": "MOVE_CRUNCH"
+      },
+      {
+        "Level": 29,
+        "Move": "MOVE_SUCKER_PUNCH"
+      },
+      {
+        "Level": 34,
+        "Move": "MOVE_SUPER_FANG"
+      },
+      {
+        "Level": 39,
+        "Move": "MOVE_DOUBLE_EDGE"
+      },
+      {
+        "Level": 44,
+        "Move": "MOVE_ENDEAVOR"
+      }
+    ],
+    "PreEvoMoves": [],
+    "TMMoves": [
+      "MOVE_ROAR",
+      "MOVE_TOXIC",
+      "MOVE_BULK_UP",
+      "MOVE_VENOSHOCK",
+      "MOVE_HIDDEN_POWER",
+      "MOVE_SUNNY_DAY",
+      "MOVE_TAUNT",
+      "MOVE_ICE_BEAM",
+      "MOVE_BLIZZARD",
+      "MOVE_HYPER_BEAM",
+      "MOVE_PROTECT",
+      "MOVE_RAIN_DANCE",
+      "MOVE_FRUSTRATION",
+      "MOVE_RETURN",
+      "MOVE_SHADOW_BALL",
+      "MOVE_DOUBLE_TEAM",
+      "MOVE_SLUDGE_WAVE",
+      "MOVE_SLUDGE_BOMB",
+      "MOVE_TORMENT",
+      "MOVE_FACADE",
+      "MOVE_REST",
+      "MOVE_ATTRACT",
+      "MOVE_THIEF",
+      "MOVE_ROUND",
+      "MOVE_QUASH",
+      "MOVE_EMBARGO",
+      "MOVE_SHADOW_CLAW",
+      "MOVE_GIGA_IMPACT",
+      "MOVE_SWORDS_DANCE",
+      "MOVE_GRASS_KNOT",
+      "MOVE_SWAGGER",
+      "MOVE_SLEEP_TALK",
+      "MOVE_U_TURN",
+      "MOVE_SUBSTITUTE",
+      "MOVE_SNARL",
+      "MOVE_DARK_PULSE",
+      "MOVE_CONFIDE"
+    ],
+    "EggMoves": [],
+    "TutorMoves": []
+  },
   "RAICHU_ALOLA": {
     "LevelMoves": [
       {
         "Level": 0,
-        "Move": "MOVE_PSYCHIC"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_PSYCHIC"
       },
       {
@@ -93667,22 +92829,15 @@
       "MOVE_AGILITY",
       "MOVE_CHARM",
       "MOVE_DISCHARGE",
-      "MOVE_DOUBLE_TEAM",
       "MOVE_ELECTRO_BALL",
       "MOVE_FEINT",
       "MOVE_GROWL",
-      "MOVE_LIGHT_SCREEN",
       "MOVE_NASTY_PLOT",
       "MOVE_NUZZLE",
       "MOVE_PLAY_NICE",
       "MOVE_SLAM",
       "MOVE_SPARK",
-      "MOVE_SWEET_KISS",
-      "MOVE_THUNDER",
-      "MOVE_THUNDER_WAVE",
-      "MOVE_WILD_CHARGE",
-      "MOVE_VOLT_TACKLE",
-      "MOVE_VOLT_TACKLE"
+      "MOVE_SWEET_KISS"
     ],
     "TMMoves": [
       "MOVE_PSYSHOCK",
@@ -93739,7 +92894,9 @@
       "MOVE_TICKLE",
       "MOVE_WISH"
     ],
-    "TutorMoves": []
+    "TutorMoves": [
+      "MOVE_VOLT_TACKLE"
+    ]
   },
   "SANDSHREW_ALOLA": {
     "LevelMoves": [
@@ -93872,10 +93029,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_ICICLE_SPEAR"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_METAL_BURST"
       },
       {
@@ -93901,18 +93054,14 @@
     ],
     "PreEvoMoves": [
       "MOVE_BIDE",
-      "MOVE_BLIZZARD",
       "MOVE_FURY_CUTTER",
       "MOVE_FURY_SWIPES",
-      "MOVE_GYRO_BALL",
-      "MOVE_HAIL",
       "MOVE_IRON_DEFENSE",
       "MOVE_IRON_HEAD",
       "MOVE_POWDER_SNOW",
       "MOVE_RAPID_SPIN",
       "MOVE_SCRATCH",
-      "MOVE_SWIFT",
-      "MOVE_SWORDS_DANCE"
+      "MOVE_SWIFT"
     ],
     "TMMoves": [
       "MOVE_WORK_UP",
@@ -94008,7 +93157,7 @@
       },
       {
         "Level": 23,
-        "Move": "MOVE_FAINT_ATTACK"
+        "Move": "MOVE_FEINT_ATTACK"
       },
       {
         "Level": 26,
@@ -94105,10 +93254,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_DAZZLING_GLEAM"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_IMPRISON"
       },
       {
@@ -94135,17 +93280,13 @@
     "PreEvoMoves": [
       "MOVE_AURORA_BEAM",
       "MOVE_BABY_DOLL_EYES",
-      "MOVE_BLIZZARD",
       "MOVE_CAPTIVATE",
-      "MOVE_EXTRASENSORY",
-      "MOVE_FAINT_ATTACK",
+      "MOVE_FEINT_ATTACK",
       "MOVE_GRUDGE",
       "MOVE_HEX",
       "MOVE_ICY_WIND",
       "MOVE_MIST",
-      "MOVE_PAYBACK",
       "MOVE_POWDER_SNOW",
-      "MOVE_ROAR",
       "MOVE_SHEER_COLD",
       "MOVE_TAIL_WHIP"
     ],
@@ -94293,7 +93434,7 @@
       "MOVE_ANCIENT_POWER",
       "MOVE_BEAT_UP",
       "MOVE_ENDURE",
-      "MOVE_FAINT_ATTACK",
+      "MOVE_FEINT_ATTACK",
       "MOVE_FINAL_GAMBIT",
       "MOVE_HEADBUTT",
       "MOVE_MEMENTO",
@@ -94308,10 +93449,6 @@
     "LevelMoves": [
       {
         "Level": 0,
-        "Move": "MOVE_SAND_TOMB"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_SAND_TOMB"
       },
       {
@@ -94425,7 +93562,7 @@
       "MOVE_ANCIENT_POWER",
       "MOVE_BEAT_UP",
       "MOVE_ENDURE",
-      "MOVE_FAINT_ATTACK",
+      "MOVE_FEINT_ATTACK",
       "MOVE_FINAL_GAMBIT",
       "MOVE_HEADBUTT",
       "MOVE_MEMENTO",
@@ -94464,7 +93601,7 @@
       },
       {
         "Level": 22,
-        "Move": "MOVE_FAINT_ATTACK"
+        "Move": "MOVE_FEINT_ATTACK"
       },
       {
         "Level": 25,
@@ -94563,10 +93700,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_SWIFT"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_QUASH"
       },
       {
@@ -94611,7 +93744,7 @@
       },
       {
         "Level": 22,
-        "Move": "MOVE_FAINT_ATTACK"
+        "Move": "MOVE_FEINT_ATTACK"
       },
       {
         "Level": 25,
@@ -95214,8 +94347,8 @@
       "MOVE_PURSUIT",
       "MOVE_SCARY_FACE",
       "MOVE_SHADOW_SNEAK",
-      "MOVE_SPIT_UP",
       "MOVE_SPITE",
+      "MOVE_SPIT_UP",
       "MOVE_STOCKPILE",
       "MOVE_SWALLOW"
     ],
@@ -95225,10 +94358,6 @@
     "LevelMoves": [
       {
         "Level": 0,
-        "Move": "MOVE_VENOM_DRENCH"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_VENOM_DRENCH"
       },
       {
@@ -95359,8 +94488,8 @@
       "MOVE_PURSUIT",
       "MOVE_SCARY_FACE",
       "MOVE_SHADOW_SNEAK",
-      "MOVE_SPIT_UP",
       "MOVE_SPITE",
+      "MOVE_SPIT_UP",
       "MOVE_STOCKPILE",
       "MOVE_SWALLOW"
     ],
@@ -95370,10 +94499,6 @@
     "LevelMoves": [
       {
         "Level": 0,
-        "Move": "MOVE_DRAGON_HAMMER"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_DRAGON_HAMMER"
       },
       {
@@ -95414,11 +94539,8 @@
       "MOVE_BULLET_SEED",
       "MOVE_EXTRASENSORY",
       "MOVE_LEECH_SEED",
-      "MOVE_NATURAL_GIFT",
       "MOVE_POISON_POWDER",
-      "MOVE_REFLECT",
       "MOVE_SLEEP_POWDER",
-      "MOVE_SOLAR_BEAM",
       "MOVE_STUN_SPORE",
       "MOVE_UPROAR",
       "MOVE_WORRY_SEED"
@@ -95565,7 +94687,6 @@
     ],
     "PreEvoMoves": [
       "MOVE_DOUBLE_EDGE",
-      "MOVE_FALSE_SWIPE",
       "MOVE_FOCUS_ENERGY",
       "MOVE_HEADBUTT",
       "MOVE_RAGE"
@@ -95629,6 +94750,282 @@
       "MOVE_SCREECH",
       "MOVE_SKULL_BASH"
     ],
+    "TutorMoves": []
+  },
+  "CASTFORM_SUNNY": {
+    "LevelMoves": [
+      {
+        "Level": 1,
+        "Move": "MOVE_TACKLE"
+      },
+      {
+        "Level": 10,
+        "Move": "MOVE_WATER_GUN"
+      },
+      {
+        "Level": 10,
+        "Move": "MOVE_EMBER"
+      },
+      {
+        "Level": 10,
+        "Move": "MOVE_POWDER_SNOW"
+      },
+      {
+        "Level": 15,
+        "Move": "MOVE_HEADBUTT"
+      },
+      {
+        "Level": 20,
+        "Move": "MOVE_RAIN_DANCE"
+      },
+      {
+        "Level": 20,
+        "Move": "MOVE_SUNNY_DAY"
+      },
+      {
+        "Level": 20,
+        "Move": "MOVE_HAIL"
+      },
+      {
+        "Level": 25,
+        "Move": "MOVE_WEATHER_BALL"
+      },
+      {
+        "Level": 35,
+        "Move": "MOVE_HYDRO_PUMP"
+      },
+      {
+        "Level": 35,
+        "Move": "MOVE_FIRE_BLAST"
+      },
+      {
+        "Level": 35,
+        "Move": "MOVE_BLIZZARD"
+      },
+      {
+        "Level": 45,
+        "Move": "MOVE_HURRICANE"
+      }
+    ],
+    "PreEvoMoves": [],
+    "TMMoves": [
+      "MOVE_TOXIC",
+      "MOVE_HAIL",
+      "MOVE_HIDDEN_POWER",
+      "MOVE_SUNNY_DAY",
+      "MOVE_ICE_BEAM",
+      "MOVE_BLIZZARD",
+      "MOVE_PROTECT",
+      "MOVE_RAIN_DANCE",
+      "MOVE_FRUSTRATION",
+      "MOVE_SOLAR_BEAM",
+      "MOVE_THUNDERBOLT",
+      "MOVE_THUNDER",
+      "MOVE_RETURN",
+      "MOVE_SHADOW_BALL",
+      "MOVE_DOUBLE_TEAM",
+      "MOVE_FLAMETHROWER",
+      "MOVE_SANDSTORM",
+      "MOVE_FIRE_BLAST",
+      "MOVE_FACADE",
+      "MOVE_REST",
+      "MOVE_ATTRACT",
+      "MOVE_THIEF",
+      "MOVE_ROUND",
+      "MOVE_ENERGY_BALL",
+      "MOVE_SCALD",
+      "MOVE_THUNDER_WAVE",
+      "MOVE_PSYCH_UP",
+      "MOVE_SWAGGER",
+      "MOVE_SLEEP_TALK",
+      "MOVE_SUBSTITUTE",
+      "MOVE_CONFIDE"
+    ],
+    "EggMoves": [],
+    "TutorMoves": []
+  },
+  "CASTFORM_RAINY": {
+    "LevelMoves": [
+      {
+        "Level": 1,
+        "Move": "MOVE_TACKLE"
+      },
+      {
+        "Level": 10,
+        "Move": "MOVE_WATER_GUN"
+      },
+      {
+        "Level": 10,
+        "Move": "MOVE_EMBER"
+      },
+      {
+        "Level": 10,
+        "Move": "MOVE_POWDER_SNOW"
+      },
+      {
+        "Level": 15,
+        "Move": "MOVE_HEADBUTT"
+      },
+      {
+        "Level": 20,
+        "Move": "MOVE_RAIN_DANCE"
+      },
+      {
+        "Level": 20,
+        "Move": "MOVE_SUNNY_DAY"
+      },
+      {
+        "Level": 20,
+        "Move": "MOVE_HAIL"
+      },
+      {
+        "Level": 25,
+        "Move": "MOVE_WEATHER_BALL"
+      },
+      {
+        "Level": 35,
+        "Move": "MOVE_HYDRO_PUMP"
+      },
+      {
+        "Level": 35,
+        "Move": "MOVE_FIRE_BLAST"
+      },
+      {
+        "Level": 35,
+        "Move": "MOVE_BLIZZARD"
+      },
+      {
+        "Level": 45,
+        "Move": "MOVE_HURRICANE"
+      }
+    ],
+    "PreEvoMoves": [],
+    "TMMoves": [
+      "MOVE_TOXIC",
+      "MOVE_HAIL",
+      "MOVE_HIDDEN_POWER",
+      "MOVE_SUNNY_DAY",
+      "MOVE_ICE_BEAM",
+      "MOVE_BLIZZARD",
+      "MOVE_PROTECT",
+      "MOVE_RAIN_DANCE",
+      "MOVE_FRUSTRATION",
+      "MOVE_SOLAR_BEAM",
+      "MOVE_THUNDERBOLT",
+      "MOVE_THUNDER",
+      "MOVE_RETURN",
+      "MOVE_SHADOW_BALL",
+      "MOVE_DOUBLE_TEAM",
+      "MOVE_FLAMETHROWER",
+      "MOVE_SANDSTORM",
+      "MOVE_FIRE_BLAST",
+      "MOVE_FACADE",
+      "MOVE_REST",
+      "MOVE_ATTRACT",
+      "MOVE_THIEF",
+      "MOVE_ROUND",
+      "MOVE_ENERGY_BALL",
+      "MOVE_SCALD",
+      "MOVE_THUNDER_WAVE",
+      "MOVE_PSYCH_UP",
+      "MOVE_SWAGGER",
+      "MOVE_SLEEP_TALK",
+      "MOVE_SUBSTITUTE",
+      "MOVE_CONFIDE"
+    ],
+    "EggMoves": [],
+    "TutorMoves": []
+  },
+  "CASTFORM_SNOWY": {
+    "LevelMoves": [
+      {
+        "Level": 1,
+        "Move": "MOVE_TACKLE"
+      },
+      {
+        "Level": 10,
+        "Move": "MOVE_WATER_GUN"
+      },
+      {
+        "Level": 10,
+        "Move": "MOVE_EMBER"
+      },
+      {
+        "Level": 10,
+        "Move": "MOVE_POWDER_SNOW"
+      },
+      {
+        "Level": 15,
+        "Move": "MOVE_HEADBUTT"
+      },
+      {
+        "Level": 20,
+        "Move": "MOVE_RAIN_DANCE"
+      },
+      {
+        "Level": 20,
+        "Move": "MOVE_SUNNY_DAY"
+      },
+      {
+        "Level": 20,
+        "Move": "MOVE_HAIL"
+      },
+      {
+        "Level": 25,
+        "Move": "MOVE_WEATHER_BALL"
+      },
+      {
+        "Level": 35,
+        "Move": "MOVE_HYDRO_PUMP"
+      },
+      {
+        "Level": 35,
+        "Move": "MOVE_FIRE_BLAST"
+      },
+      {
+        "Level": 35,
+        "Move": "MOVE_BLIZZARD"
+      },
+      {
+        "Level": 45,
+        "Move": "MOVE_HURRICANE"
+      }
+    ],
+    "PreEvoMoves": [],
+    "TMMoves": [
+      "MOVE_TOXIC",
+      "MOVE_HAIL",
+      "MOVE_HIDDEN_POWER",
+      "MOVE_SUNNY_DAY",
+      "MOVE_ICE_BEAM",
+      "MOVE_BLIZZARD",
+      "MOVE_PROTECT",
+      "MOVE_RAIN_DANCE",
+      "MOVE_FRUSTRATION",
+      "MOVE_SOLAR_BEAM",
+      "MOVE_THUNDERBOLT",
+      "MOVE_THUNDER",
+      "MOVE_RETURN",
+      "MOVE_SHADOW_BALL",
+      "MOVE_DOUBLE_TEAM",
+      "MOVE_FLAMETHROWER",
+      "MOVE_SANDSTORM",
+      "MOVE_FIRE_BLAST",
+      "MOVE_FACADE",
+      "MOVE_REST",
+      "MOVE_ATTRACT",
+      "MOVE_THIEF",
+      "MOVE_ROUND",
+      "MOVE_ENERGY_BALL",
+      "MOVE_SCALD",
+      "MOVE_THUNDER_WAVE",
+      "MOVE_PSYCH_UP",
+      "MOVE_SWAGGER",
+      "MOVE_SLEEP_TALK",
+      "MOVE_SUBSTITUTE",
+      "MOVE_CONFIDE"
+    ],
+    "EggMoves": [],
     "TutorMoves": []
   },
   "DEOXYS_ATTACK": {
@@ -95986,10 +95383,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_QUIVER_DANCE"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_SUCKER_PUNCH"
       },
       {
@@ -96097,10 +95490,6 @@
     "LevelMoves": [
       {
         "Level": 0,
-        "Move": "MOVE_QUIVER_DANCE"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_QUIVER_DANCE"
       },
       {
@@ -96309,7 +95698,9 @@
       "MOVE_CONFIDE"
     ],
     "EggMoves": [],
-    "TutorMoves": []
+    "TutorMoves": [
+      "MOVE_OVERHEAT"
+    ]
   },
   "ROTOM_WASH": {
     "LevelMoves": [
@@ -96410,7 +95801,9 @@
       "MOVE_CONFIDE"
     ],
     "EggMoves": [],
-    "TutorMoves": []
+    "TutorMoves": [
+      "MOVE_HYDRO_PUMP"
+    ]
   },
   "ROTOM_FROST": {
     "LevelMoves": [
@@ -96511,7 +95904,9 @@
       "MOVE_CONFIDE"
     ],
     "EggMoves": [],
-    "TutorMoves": []
+    "TutorMoves": [
+      "MOVE_BLIZZARD"
+    ]
   },
   "ROTOM_FAN": {
     "LevelMoves": [
@@ -96612,7 +96007,9 @@
       "MOVE_CONFIDE"
     ],
     "EggMoves": [],
-    "TutorMoves": []
+    "TutorMoves": [
+      "MOVE_AIR_SLASH"
+    ]
   },
   "ROTOM_MOW": {
     "LevelMoves": [
@@ -96713,7 +96110,9 @@
       "MOVE_CONFIDE"
     ],
     "EggMoves": [],
-    "TutorMoves": []
+    "TutorMoves": [
+      "MOVE_LEAF_STORM"
+    ]
   },
   "SHAYMIN_SKY": {
     "LevelMoves": [
@@ -96797,7 +96196,139 @@
     "EggMoves": [],
     "TutorMoves": []
   },
-  "KYUREM_BLACK": {
+  "THUNDURUS_THERIAN": {
+    "LevelMoves": [
+      {
+        "Level": 1,
+        "Move": "MOVE_THRASH"
+      },
+      {
+        "Level": 1,
+        "Move": "MOVE_HAMMER_ARM"
+      },
+      {
+        "Level": 1,
+        "Move": "MOVE_NASTY_PLOT"
+      },
+      {
+        "Level": 1,
+        "Move": "MOVE_UPROAR"
+      },
+      {
+        "Level": 1,
+        "Move": "MOVE_ASTONISH"
+      },
+      {
+        "Level": 1,
+        "Move": "MOVE_THUNDER_SHOCK"
+      },
+      {
+        "Level": 1,
+        "Move": "MOVE_SWAGGER"
+      },
+      {
+        "Level": 7,
+        "Move": "MOVE_BITE"
+      },
+      {
+        "Level": 13,
+        "Move": "MOVE_REVENGE"
+      },
+      {
+        "Level": 19,
+        "Move": "MOVE_SHOCK_WAVE"
+      },
+      {
+        "Level": 25,
+        "Move": "MOVE_HEAL_BLOCK"
+      },
+      {
+        "Level": 31,
+        "Move": "MOVE_AGILITY"
+      },
+      {
+        "Level": 37,
+        "Move": "MOVE_DISCHARGE"
+      },
+      {
+        "Level": 43,
+        "Move": "MOVE_CRUNCH"
+      },
+      {
+        "Level": 49,
+        "Move": "MOVE_CHARGE"
+      },
+      {
+        "Level": 55,
+        "Move": "MOVE_NASTY_PLOT"
+      },
+      {
+        "Level": 61,
+        "Move": "MOVE_THUNDER"
+      },
+      {
+        "Level": 67,
+        "Move": "MOVE_DARK_PULSE"
+      },
+      {
+        "Level": 73,
+        "Move": "MOVE_HAMMER_ARM"
+      },
+      {
+        "Level": 79,
+        "Move": "MOVE_THRASH"
+      }
+    ],
+    "PreEvoMoves": [],
+    "TMMoves": [
+      "MOVE_TOXIC",
+      "MOVE_BULK_UP",
+      "MOVE_HIDDEN_POWER",
+      "MOVE_TAUNT",
+      "MOVE_HYPER_BEAM",
+      "MOVE_PROTECT",
+      "MOVE_RAIN_DANCE",
+      "MOVE_FRUSTRATION",
+      "MOVE_SMACK_DOWN",
+      "MOVE_THUNDERBOLT",
+      "MOVE_THUNDER",
+      "MOVE_RETURN",
+      "MOVE_PSYCHIC",
+      "MOVE_BRICK_BREAK",
+      "MOVE_DOUBLE_TEAM",
+      "MOVE_SLUDGE_WAVE",
+      "MOVE_SLUDGE_BOMB",
+      "MOVE_TORMENT",
+      "MOVE_FACADE",
+      "MOVE_REST",
+      "MOVE_ATTRACT",
+      "MOVE_THIEF",
+      "MOVE_ROUND",
+      "MOVE_FOCUS_BLAST",
+      "MOVE_FLING",
+      "MOVE_CHARGE_BEAM",
+      "MOVE_SKY_DROP",
+      "MOVE_BRUTAL_SWING",
+      "MOVE_EMBARGO",
+      "MOVE_PAYBACK",
+      "MOVE_GIGA_IMPACT",
+      "MOVE_VOLT_SWITCH",
+      "MOVE_THUNDER_WAVE",
+      "MOVE_FLY",
+      "MOVE_GRASS_KNOT",
+      "MOVE_SWAGGER",
+      "MOVE_SLEEP_TALK",
+      "MOVE_U_TURN",
+      "MOVE_SUBSTITUTE",
+      "MOVE_FLASH_CANNON",
+      "MOVE_WILD_CHARGE",
+      "MOVE_DARK_PULSE",
+      "MOVE_CONFIDE"
+    ],
+    "EggMoves": [],
+    "TutorMoves": []
+  },
+  "KYUREM_WHITE": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -96829,11 +96360,11 @@
       },
       {
         "Level": 43,
-        "Move": "MOVE_FUSION_BOLT"
+        "Move": "MOVE_FUSION_FLARE"
       },
       {
         "Level": 50,
-        "Move": "MOVE_FREEZE_SHOCK"
+        "Move": "MOVE_ICE_BURN"
       },
       {
         "Level": 57,
@@ -96908,7 +96439,7 @@
       "MOVE_DRACO_METEOR"
     ]
   },
-  "KYUREM_WHITE": {
+  "KYUREM_BLACK": {
     "LevelMoves": [
       {
         "Level": 1,
@@ -96940,11 +96471,11 @@
       },
       {
         "Level": 43,
-        "Move": "MOVE_FUSION_FLARE"
+        "Move": "MOVE_FUSION_BOLT"
       },
       {
         "Level": 50,
-        "Move": "MOVE_ICE_BURN"
+        "Move": "MOVE_FREEZE_SHOCK"
       },
       {
         "Level": 57,
@@ -97074,6 +96605,10 @@
         "Move": "MOVE_MOONBLAST"
       },
       {
+        "Level": 50,
+        "Move": "MOVE_LIGHT_OF_RUIN"
+      },
+      {
         "Level": 51,
         "Move": "MOVE_PETAL_DANCE"
       },
@@ -97110,11 +96645,7 @@
       "MOVE_DAZZLING_GLEAM",
       "MOVE_CONFIDE"
     ],
-    "EggMoves": [
-      "MOVE_CAMOUFLAGE",
-      "MOVE_CAPTIVATE",
-      "MOVE_COPYCAT"
-    ],
+    "EggMoves": [],
     "TutorMoves": []
   },
   "MEOWSTIC_F": {
@@ -97390,10 +96921,6 @@
       },
       {
         "Level": 1,
-        "Move": "MOVE_COUNTER"
-      },
-      {
-        "Level": 1,
         "Move": "MOVE_REVERSAL"
       },
       {
@@ -97506,43 +97033,119 @@
     ],
     "TutorMoves": []
   },
-  "LYCANROC_DUSK": {
-    "LevelMoves": [],
+  "MIMIKYU_BUSTED": {
+    "LevelMoves": [
+      {
+        "Level": 1,
+        "Move": "MOVE_WOOD_HAMMER"
+      },
+      {
+        "Level": 1,
+        "Move": "MOVE_SPLASH"
+      },
+      {
+        "Level": 1,
+        "Move": "MOVE_SCRATCH"
+      },
+      {
+        "Level": 1,
+        "Move": "MOVE_ASTONISH"
+      },
+      {
+        "Level": 1,
+        "Move": "MOVE_COPYCAT"
+      },
+      {
+        "Level": 5,
+        "Move": "MOVE_DOUBLE_TEAM"
+      },
+      {
+        "Level": 10,
+        "Move": "MOVE_BABY_DOLL_EYES"
+      },
+      {
+        "Level": 14,
+        "Move": "MOVE_SHADOW_SNEAK"
+      },
+      {
+        "Level": 19,
+        "Move": "MOVE_MIMIC"
+      },
+      {
+        "Level": 23,
+        "Move": "MOVE_FEINT_ATTACK"
+      },
+      {
+        "Level": 28,
+        "Move": "MOVE_CHARM"
+      },
+      {
+        "Level": 32,
+        "Move": "MOVE_SLASH"
+      },
+      {
+        "Level": 37,
+        "Move": "MOVE_SHADOW_CLAW"
+      },
+      {
+        "Level": 41,
+        "Move": "MOVE_HONE_CLAWS"
+      },
+      {
+        "Level": 46,
+        "Move": "MOVE_PLAY_ROUGH"
+      },
+      {
+        "Level": 50,
+        "Move": "MOVE_PAIN_SPLIT"
+      }
+    ],
     "PreEvoMoves": [],
     "TMMoves": [
-      "MOVE_ROAR",
+      "MOVE_WORK_UP",
       "MOVE_TOXIC",
       "MOVE_BULK_UP",
       "MOVE_HIDDEN_POWER",
       "MOVE_TAUNT",
+      "MOVE_HYPER_BEAM",
+      "MOVE_LIGHT_SCREEN",
       "MOVE_PROTECT",
+      "MOVE_SAFEGUARD",
       "MOVE_FRUSTRATION",
+      "MOVE_THUNDERBOLT",
+      "MOVE_THUNDER",
       "MOVE_RETURN",
-      "MOVE_BRICK_BREAK",
+      "MOVE_LEECH_LIFE",
+      "MOVE_PSYCHIC",
+      "MOVE_SHADOW_BALL",
       "MOVE_DOUBLE_TEAM",
-      "MOVE_ROCK_TOMB",
       "MOVE_FACADE",
       "MOVE_REST",
       "MOVE_ATTRACT",
+      "MOVE_THIEF",
       "MOVE_ROUND",
-      "MOVE_ECHOED_VOICE",
-      "MOVE_ROCK_POLISH",
-      "MOVE_STONE_EDGE",
+      "MOVE_FLING",
+      "MOVE_CHARGE_BEAM",
+      "MOVE_WILL_O_WISP",
+      "MOVE_EMBARGO",
+      "MOVE_SHADOW_CLAW",
+      "MOVE_PAYBACK",
+      "MOVE_THUNDER_WAVE",
       "MOVE_SWORDS_DANCE",
-      "MOVE_ROCK_SLIDE",
+      "MOVE_PSYCH_UP",
+      "MOVE_X_SCISSOR",
+      "MOVE_INFESTATION",
+      "MOVE_DREAM_EATER",
       "MOVE_SWAGGER",
       "MOVE_SLEEP_TALK",
       "MOVE_SUBSTITUTE",
-      "MOVE_SNARL",
+      "MOVE_TRICK_ROOM",
+      "MOVE_SURF",
+      "MOVE_DARK_PULSE",
+      "MOVE_DAZZLING_GLEAM",
       "MOVE_CONFIDE"
     ],
-    "EggMoves": [
-      "MOVE_CRUSH_CLAW",
-      "MOVE_FIRE_FANG",
-      "MOVE_SUCKER_PUNCH",
-      "MOVE_THRASH",
-      "MOVE_THUNDER_FANG"
-    ],
+    "EggMoves": [],
     "TutorMoves": []
   }
 }
