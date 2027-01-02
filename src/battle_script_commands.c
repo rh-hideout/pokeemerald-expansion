@@ -3878,7 +3878,7 @@ static void Cmd_removeitem(void)
     MarkBattlerForControllerExec(battler);
 
     ClearBattlerItemEffectHistory(battler);
-    scriptQueued = TrySymbiosis(battler, itemId, cmd->nextInstr);
+    scriptQueued = TrySymbiosis(battler, cmd->nextInstr);
     if (gBattleStruct->flungItem == FLUNG_ITEM_REMOVE)
     {
         // Don't activate Cheek Pouch in this case since it doesn't make sense
