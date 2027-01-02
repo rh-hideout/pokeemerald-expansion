@@ -27,7 +27,8 @@
 #include "constants/trainers.h"
 #include "constants/rgb.h"
 
-#define PALTAG_UNUSED_MUGSHOT 0x100A
+#define B_MUGSHOT_DECEL_MIDPOINT    107 // Distance across screen for mugshot trainer sprite slides to begin decelerating
+#define B_MUGSHOT_OFFSET            24  // Offset distance from midpoint for mugshot trainer sprites slide when two trainers are on one side
 
 #define B_TRANS_DMA_FLAGS (1 | ((DMA_SRC_INC | DMA_DEST_FIXED | DMA_REPEAT | DMA_16BIT | DMA_START_HBLANK | DMA_ENABLE) << 16))
 
@@ -258,6 +259,7 @@ static bool8 Mugshot_InitFadeWhiteToBlack(struct Task *);
 static bool8 Mugshot_FadeToBlack(struct Task *);
 static bool8 Mugshot_End(struct Task *);
 static void Mugshots_CreateTrainerPics(struct Task *);
+static void Mugshots_InitTrainerPic(struct Sprite *, enum TrainerPicID, bool32);
 static void VBlankCB_Mugshots(void);
 static void VBlankCB_MugshotsFadeOut(void);
 static void HBlankCB_Mugshots(void);
@@ -278,14 +280,11 @@ static bool8 IsIntroTaskDone(void);
 static bool16 UpdateRectangularSpiralLine(const s16 *const *, struct RectangularSpiralLine *);
 static void SpriteCB_FldEffPokeballTrail(struct Sprite *);
 static void SpriteCB_MugshotTrainerPic(struct Sprite *);
-static void SpriteCB_MugshotTrainerPicPartner(struct Sprite *);
 static void SpriteCB_WhiteBarFade(struct Sprite *);
 static bool8 MugshotTrainerPic_Pause(struct Sprite *);
 static bool8 MugshotTrainerPic_Init(struct Sprite *);
 static bool8 MugshotTrainerPic_Slide(struct Sprite *);
 static bool8 MugshotTrainerPic_SlideSlow(struct Sprite *);
-static bool8 MugshotTrainerPic_SlidePartner(struct Sprite *);
-static bool8 MugshotTrainerPic_SlideOffscreen(struct Sprite *);
 
 static s16 sDebug_RectangularSpiralData;
 static u8 sTestingTransitionId;
@@ -543,19 +542,13 @@ static const TransitionSpriteCallback sMugshotTrainerPicFuncs[] =
     MugshotTrainerPic_Slide,
     MugshotTrainerPic_SlideSlow,
     MugshotTrainerPic_Pause,
-    MugshotTrainerPic_SlideOffscreen,
-    MugshotTrainerPic_Pause
 };
 
-static const TransitionSpriteCallbackPartner sMugshotTrainerPicFuncsPartner[] =
+enum MugshotSlideType
 {
-    MugshotTrainerPic_Pause,
-    MugshotTrainerPic_Init,
-    MugshotTrainerPic_SlidePartner,
-    MugshotTrainerPic_SlideSlow,
-    MugshotTrainerPic_Pause,
-    MugshotTrainerPic_SlideOffscreen,
-    MugshotTrainerPic_Pause
+    MUGSHOT_SLIDE_DUO_RIGHT = -1,
+    MUGSHOT_SLIDE_SOLO = 0,
+    MUGSHOT_SLIDE_DUO_LEFT = 1,
 };
 
 // One element per slide direction.
@@ -802,64 +795,6 @@ static const struct SpriteTemplate sSpriteTemplate_Pokeball =
     .callback = SpriteCB_FldEffPokeballTrail
 };
 
-static const struct OamData sOam_UnusedBrendanLass =
-{
-    .y = 0,
-    .affineMode = ST_OAM_AFFINE_OFF,
-    .objMode = ST_OAM_OBJ_NORMAL,
-    .mosaic = FALSE,
-    .bpp = ST_OAM_4BPP,
-    .shape = SPRITE_SHAPE(64x64),
-    .x = 0,
-    .matrixNum = 0,
-    .size = SPRITE_SIZE(64x64),
-    .tileNum = 0,
-    .priority = 0,
-    .paletteNum = 0,
-    .affineParam = 0,
-};
-
-static const struct SpriteFrameImage sImageTable_UnusedBrendan[] =
-{
-    {sUnusedBrendan_Gfx, sizeof(sUnusedBrendan_Gfx)}
-};
-
-static const struct SpriteFrameImage sImageTable_UnusedLass[] =
-{
-    {sUnusedLass_Gfx, sizeof(sUnusedLass_Gfx)}
-};
-
-static const union AnimCmd sSpriteAnim_UnusedBrendanLass[] =
-{
-    ANIMCMD_FRAME(0, 1),
-    ANIMCMD_END
-};
-
-static const union AnimCmd *const sSpriteAnimTable_UnusedBrendanLass[] =
-{
-    sSpriteAnim_UnusedBrendanLass
-};
-
-static const struct SpriteTemplate sSpriteTemplate_UnusedBrendan =
-{
-    .tileTag = TAG_NONE,
-    .paletteTag = PALTAG_UNUSED_MUGSHOT,
-    .oam = &sOam_UnusedBrendanLass,
-    .anims = sSpriteAnimTable_UnusedBrendanLass,
-    .images = sImageTable_UnusedBrendan,
-    .callback = SpriteCB_MugshotTrainerPic
-};
-
-static const struct SpriteTemplate sSpriteTemplate_UnusedLass =
-{
-    .tileTag = TAG_NONE,
-    .paletteTag = PALTAG_UNUSED_MUGSHOT,
-    .oam = &sOam_UnusedBrendanLass,
-    .anims = sSpriteAnimTable_UnusedBrendanLass,
-    .images = sImageTable_UnusedLass,
-    .callback = SpriteCB_MugshotTrainerPic
-};
-
 static const u16 sFieldEffectPal_Pokeball[] = INCGFX_U16("graphics/field_effects/palettes/pokeball.pal", ".gbapal");
 
 const struct SpritePalette gSpritePalette_Pokeball = {sFieldEffectPal_Pokeball, FLDEFF_PAL_TAG_POKEBALL_TRAIL};
@@ -888,7 +823,6 @@ static const u16 *const sPlayerMugshotsPals[TRAINER_GENDER_COUNT] =
 };
 
 static const u16 sUnusedTrainerPalette[] = INCGFX_U16("graphics/battle_transitions/unused_trainer.pal", ".gbapal");
-static const struct SpritePalette sSpritePalette_UnusedTrainer = {sUnusedTrainerPalette, PALTAG_UNUSED_MUGSHOT};
 
 static const u16 sBigPokeball_Tilemap[] = INCBIN_U16("graphics/battle_transitions/big_pokeball_map.bin");
 static const u16 sMugshotsTilemap[] = INCBIN_U16("graphics/battle_transitions/elite_four_bg_map.bin");
@@ -2241,6 +2175,7 @@ static void VBlankCB_Wave(void)
 #define sState       data[0]
 #define sSlideSpeed  data[1]
 #define sSlideAccel  data[2]
+#define sSlideType   data[3]
 #define sDone        data[6]
 #define sSlideDir    data[7]
 
@@ -2577,100 +2512,87 @@ static void HBlankCB_Mugshots(void)
         REG_BG0HOFS = sTransitionData->BG0HOFS_Upper;
 }
 
+static void Mugshots_InitTrainerPic(struct Sprite *sprite, enum TrainerPicID trainerPicId, bool32 isOpponent)
+{
+    const s16 xScale = isOpponent ? GetTrainerFrontPicMugshotRotation(trainerPicId) : -512;
+    const s16 yScale = isOpponent ? xScale : 512; // Mirror the sprite if it's an opponent
+
+    sprite->callback = SpriteCB_MugshotTrainerPic;
+    sprite->oam.affineMode = ST_OAM_AFFINE_DOUBLE;
+    sprite->oam.matrixNum = AllocOamMatrix();
+    sprite->oam.shape = SPRITE_SHAPE(64x32);
+    sprite->oam.size = SPRITE_SIZE(64x32);
+    CalcCenterToCornerVec(sprite, SPRITE_SHAPE(64x32), SPRITE_SIZE(64x32), ST_OAM_AFFINE_DOUBLE);
+    SetOamMatrixRotationScaling(sprite->oam.matrixNum, xScale, yScale, 0);
+}
+
 static void Mugshots_CreateTrainerPics(struct Task *task)
 {
     struct Sprite *opponentSpriteA, *opponentSpriteB=0, *playerSprite, *partnerSprite=0;
 
     enum TrainerPicID trainerAPicId = GetTrainerPicFromId(TRAINER_BATTLE_PARAM.opponentA);
-    enum TrainerPicID trainerBPicId = GetTrainerPicFromId(TRAINER_BATTLE_PARAM.opponentB);
-    enum TrainerPicID partnerPicId = GetTrainerPicFromId(gPartnerTrainerId);
+    enum TrainerPicID playerPicId = PlayerGenderToFrontTrainerPicId(gSaveBlock2Ptr->playerGender);
     struct Coords16 mugshotCoordsA = GetTrainerFrontPicMugshotCoords(trainerAPicId);
-    s16 opponentARotationScales = 0;
-    s16 opponentBRotationScales = 0;
+    struct Coords16 mugshotCoordsPlayer = GetTrainerFrontPicMugshotCoords(playerPicId);
 
     gReservedSpritePaletteCount = 10;
-    if (TRAINER_BATTLE_PARAM.opponentB != TRAINER_NONE && HasAnyBattleFlags(BATTLE_TYPE_TWO_OPPONENTS))
-    {
-        struct Coords16 mugshotCoordsB = GetTrainerFrontPicMugshotCoords(trainerBPicId);
-        task->tOpponentSpriteBId = CreateTrainerSprite(trainerBPicId,
-                                                    mugshotCoordsB.x - 240,
-                                                    mugshotCoordsB.y + 42,
-                                                    0, NULL);
-        opponentSpriteB = &gSprites[task->tOpponentSpriteBId];
-        opponentSpriteB->callback = SpriteCB_MugshotTrainerPicPartner;
-        opponentSpriteB->oam.affineMode = ST_OAM_AFFINE_DOUBLE;
-        opponentSpriteB->oam.matrixNum = AllocOamMatrix();
-        opponentSpriteB->oam.shape = SPRITE_SHAPE(64x32);
-        opponentSpriteB->oam.size = SPRITE_SIZE(64x32);
-        CalcCenterToCornerVec(opponentSpriteB, SPRITE_SHAPE(64x32), SPRITE_SIZE(64x32), ST_OAM_AFFINE_DOUBLE);
-        opponentBRotationScales = GetTrainerFrontPicMugshotRotation(trainerBPicId);
-        SetOamMatrixRotationScaling(opponentSpriteB->oam.matrixNum, opponentBRotationScales, opponentBRotationScales, 0);
-    }
 
+    // Opponent A
     task->tOpponentSpriteAId = CreateTrainerSprite(trainerAPicId,
                                                   mugshotCoordsA.x - 32,
                                                   mugshotCoordsA.y + 42,
                                                   0, NULL);
+    opponentSpriteA = &gSprites[task->tOpponentSpriteAId];
+    Mugshots_InitTrainerPic(opponentSpriteA, trainerAPicId, TRUE);
+    opponentSpriteA->sSlideType = MUGSHOT_SLIDE_SOLO;
 
-    gReservedSpritePaletteCount = 12;
-    if (gPartnerTrainerId != TRAINER_PARTNER(PARTNER_NONE) && HasAnyBattleFlags(BATTLE_TYPE_INGAME_PARTNER))
+    // Opponent B present
+    if (TRAINER_BATTLE_PARAM.opponentB != TRAINER_NONE && HasAnyBattleFlags(BATTLE_TYPE_TWO_OPPONENTS))
     {
-        task->tPartnerSpriteId = CreateTrainerSprite(partnerPicId,
-                                                DISPLAY_WIDTH + 240,
-                                                106,
-                                                0, NULL);
-        partnerSprite = &gSprites[task->tPartnerSpriteId];
-        partnerSprite->callback = SpriteCB_MugshotTrainerPicPartner;
-        partnerSprite->oam.affineMode = ST_OAM_AFFINE_DOUBLE;
-        partnerSprite->oam.matrixNum = AllocOamMatrix();
-        partnerSprite->oam.shape = SPRITE_SHAPE(64x32);
-        partnerSprite->oam.size = SPRITE_SIZE(64x32);
-        CalcCenterToCornerVec(partnerSprite, SPRITE_SHAPE(64x32), SPRITE_SIZE(64x32), ST_OAM_AFFINE_DOUBLE);
-        SetOamMatrixRotationScaling(partnerSprite->oam.matrixNum, -512, 512, 0);
+        enum TrainerPicID trainerBPicId = GetTrainerPicFromId(TRAINER_BATTLE_PARAM.opponentB);
+        struct Coords16 mugshotCoordsB = GetTrainerFrontPicMugshotCoords(trainerBPicId);
+        task->tOpponentSpriteBId = CreateTrainerSprite(trainerBPicId,
+                                                    mugshotCoordsB.x - 128,
+                                                    mugshotCoordsB.y + 42,
+                                                    1, NULL);
+        opponentSpriteB = &gSprites[task->tOpponentSpriteBId];
+        Mugshots_InitTrainerPic(opponentSpriteB, trainerBPicId, TRUE);
+        opponentSpriteA->sSlideType = MUGSHOT_SLIDE_DUO_LEFT;
+        opponentSpriteB->sSlideType = MUGSHOT_SLIDE_DUO_RIGHT;
     }
 
-    task->tPlayerSpriteId = CreateTrainerSprite(PlayerGenderToFrontTrainerPicId(gSaveBlock2Ptr->playerGender),
-                                                DISPLAY_WIDTH + 32,
-                                                106,
+    gReservedSpritePaletteCount = 12;
+
+    // Player
+    task->tPlayerSpriteId = CreateTrainerSprite(playerPicId,
+                                                DISPLAY_WIDTH - mugshotCoordsPlayer.x + 32,
+                                                mugshotCoordsPlayer.y + 106,
                                                 0, NULL);
-
-    opponentSpriteA = &gSprites[task->tOpponentSpriteAId];
     playerSprite = &gSprites[task->tPlayerSpriteId];
+    Mugshots_InitTrainerPic(playerSprite, playerPicId, FALSE);
+    playerSprite->sSlideType = MUGSHOT_SLIDE_SOLO;
 
-    opponentSpriteA->callback = SpriteCB_MugshotTrainerPic;
-    playerSprite->callback = SpriteCB_MugshotTrainerPic;
+    // Partner present
+    if (gPartnerTrainerId != TRAINER_PARTNER(PARTNER_NONE) && HasAnyBattleFlags(BATTLE_TYPE_INGAME_PARTNER))
+    {
+        enum TrainerPicID partnerPicId = GetTrainerPicFromId(gPartnerTrainerId);
+        struct Coords16 mugshotCoordsPartner = GetTrainerFrontPicMugshotCoords(partnerPicId);
+        task->tPartnerSpriteId = CreateTrainerSprite(partnerPicId,
+                                                DISPLAY_WIDTH - mugshotCoordsPartner.x + 128,
+                                                106, // for now not using mugshotCoordsPartner.y as not scaling partner sprites in Mugshots_InitTrainerPic
+                                                1, NULL);
+        partnerSprite = &gSprites[task->tPartnerSpriteId];
+        Mugshots_InitTrainerPic(partnerSprite, partnerPicId, FALSE);
+        playerSprite->sSlideType = MUGSHOT_SLIDE_DUO_LEFT;
+        partnerSprite->sSlideType = MUGSHOT_SLIDE_DUO_RIGHT;
+    }
 
-    opponentSpriteA->oam.affineMode = ST_OAM_AFFINE_DOUBLE;
-    playerSprite->oam.affineMode = ST_OAM_AFFINE_DOUBLE;
-
-    opponentSpriteA->oam.matrixNum = AllocOamMatrix();
-    playerSprite->oam.matrixNum = AllocOamMatrix();
-
-    opponentSpriteA->oam.shape = SPRITE_SHAPE(64x32);
-    playerSprite->oam.shape = SPRITE_SHAPE(64x32);
-
-    opponentSpriteA->oam.size = SPRITE_SIZE(64x32);
-    playerSprite->oam.size = SPRITE_SIZE(64x32);
-
-    CalcCenterToCornerVec(opponentSpriteA, SPRITE_SHAPE(64x32), SPRITE_SIZE(64x32), ST_OAM_AFFINE_DOUBLE);
-    CalcCenterToCornerVec(playerSprite, SPRITE_SHAPE(64x32), SPRITE_SIZE(64x32), ST_OAM_AFFINE_DOUBLE);
-
-    opponentARotationScales = GetTrainerFrontPicMugshotRotation(trainerAPicId);
-
-    SetOamMatrixRotationScaling(opponentSpriteA->oam.matrixNum, opponentARotationScales, opponentARotationScales, 0);
-    SetOamMatrixRotationScaling(playerSprite->oam.matrixNum, -512, 512, 0);
 }
 
 static void SpriteCB_MugshotTrainerPic(struct Sprite *sprite)
 {
     while (sMugshotTrainerPicFuncs[sprite->sState](sprite));
 }
-
-static void SpriteCB_MugshotTrainerPicPartner(struct Sprite *sprite)
-{
-    while (sMugshotTrainerPicFuncsPartner[sprite->sState](sprite));
-}
-
 
 // Wait until IncrementTrainerPicState is called
 static bool8 MugshotTrainerPic_Pause(struct Sprite *sprite)
@@ -2680,15 +2602,9 @@ static bool8 MugshotTrainerPic_Pause(struct Sprite *sprite)
 
 static bool8 MugshotTrainerPic_Init(struct Sprite *sprite)
 {
-    s16 speeds[ARRAY_COUNT(sTrainerPicSlideSpeeds)];
-    s16 accels[ARRAY_COUNT(sTrainerPicSlideAccels)];
-
-    memcpy(speeds, sTrainerPicSlideSpeeds, sizeof(sTrainerPicSlideSpeeds));
-    memcpy(accels, sTrainerPicSlideAccels, sizeof(sTrainerPicSlideAccels));
-
     sprite->sState++;
-    sprite->sSlideSpeed = speeds[sprite->sSlideDir];
-    sprite->sSlideAccel = accels[sprite->sSlideDir];
+    sprite->sSlideSpeed = sTrainerPicSlideSpeeds[sprite->sSlideDir];
+    sprite->sSlideAccel = sTrainerPicSlideAccels[sprite->sSlideDir];
     return TRUE;
 }
 
@@ -2696,23 +2612,19 @@ static bool8 MugshotTrainerPic_Slide(struct Sprite *sprite)
 {
     sprite->x += sprite->sSlideSpeed;
 
-    // Advance state when pic passes ~40% of screen
-    if (sprite->sSlideDir && sprite->x < DISPLAY_WIDTH - 107)
-        sprite->sState++;
-    else if (!sprite->sSlideDir && sprite->x > 103)
-        sprite->sState++;
-    return FALSE;
-}
+    s16 decelTrigger = B_MUGSHOT_DECEL_MIDPOINT + (sprite->sSlideType * B_MUGSHOT_OFFSET);
 
-static bool8 MugshotTrainerPic_SlidePartner(struct Sprite *sprite)
-{
-    sprite->x += sprite->sSlideSpeed;
-
-    // Advance state when pic passes ~40% of screen
-    if (sprite->sSlideDir && sprite->x < DISPLAY_WIDTH - 60)
-        sprite->sState++;
-    else if (!sprite->sSlideDir && sprite->x > 60)
-        sprite->sState++;
+    // Advance state when pic passes deceleration trigger, adjusted for two-trainer offsets
+    if (sprite->sSlideDir)
+    {
+        if (sprite->x < (DISPLAY_WIDTH - decelTrigger))
+            sprite->sState++;
+    }
+    else 
+    {
+        if (sprite->x > decelTrigger)
+            sprite->sState++;
+    }
     return FALSE;
 }
 
@@ -2730,18 +2642,6 @@ static bool8 MugshotTrainerPic_SlideSlow(struct Sprite *sprite)
         sprite->sSlideAccel = -sprite->sSlideAccel;
         sprite->sDone = TRUE;
     }
-    return FALSE;
-}
-
-// Slides trainer pic offscreen. This is never reached, because it's preceded
-// by a second MugshotTrainerPic_Pause, and IncrementTrainerPicState is
-// only called once per trainer pic.
-static bool8 MugshotTrainerPic_SlideOffscreen(struct Sprite *sprite)
-{
-    sprite->sSlideSpeed += sprite->sSlideAccel;
-    sprite->x += sprite->sSlideSpeed;
-    if (sprite->x < -31 || sprite->x > DISPLAY_WIDTH + 31)
-        sprite->sState++;
     return FALSE;
 }
 
@@ -2763,6 +2663,7 @@ static s16 IsTrainerPicSlideDone(s16 spriteId)
 #undef sState
 #undef sSlideSpeed
 #undef sSlideAccel
+#undef sSlideType
 #undef sDone
 #undef sSlideDir
 #undef tSinIndex

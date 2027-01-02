@@ -37,7 +37,7 @@ struct TrainerFrontPicInfo
     const u16 *paletteData;
     const union AnimCmd *const *const animation;
     const struct Coords16 mugshotCoords;
-    s16 mugshotRotation;
+    const s16 mugshotRotation;
 };
 
 struct TrainerBackPicInfo
@@ -436,7 +436,7 @@ static inline const struct Coords16 GetTrainerFrontPicMugshotCoords(enum Trainer
     return gTrainerPicInfo[SanitizeFrontTrainerPic(trainerPic)].frontPic->mugshotCoords;
 }
 
-static inline s16 GetTrainerFrontPicMugshotRotation(enum TrainerPicID trainerPic)
+static inline const s16 GetTrainerFrontPicMugshotRotation(enum TrainerPicID trainerPic)
 {
     return gTrainerPicInfo[SanitizeFrontTrainerPic(trainerPic)].frontPic->mugshotRotation;
 }
