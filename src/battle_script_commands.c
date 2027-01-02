@@ -6976,7 +6976,7 @@ void BS_GetBattlerSide(void)
     gBattlescriptCurrInstr = cmd->nextInstr;
 }
 
-void BS_TrySymbiosis(void) // Queues Symbiosis activation, doesn't actually activate it
+void BS_TrySymbiosis(void)
 {
     NATIVE_ARGS(u8 battler);
     enum BattlerId battler = GetBattlerForBattleScript(cmd->battler);

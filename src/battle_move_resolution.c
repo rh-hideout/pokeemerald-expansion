@@ -5871,6 +5871,7 @@ static enum MoveEndResult MoveEndSymbiosis(struct BattleCalcValues *cv)
             gLastUsedAbility = gBattleMons[partner].ability;
             gEffectBattler = battler;
             gBattleScripting.battler = gBattlerAbility = partner;
+            gBattleMons[battler].volatiles.activateSymbiosis = FALSE;
             BattleScriptCall(BattleScript_SymbiosisActivates);
             return MOVEEND_RESULT_RUN_SCRIPT;
         }
