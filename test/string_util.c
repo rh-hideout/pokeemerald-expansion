@@ -74,6 +74,51 @@ TEST("SB_Append: ArrayStringBuilder")
     EXPECT_STR_EQ(expected, SB_Get(&sb));
 }
 
+static const u8 sArray_Foo[3] = {CHAR_F, CHAR_o, CHAR_o};
+
+TEST("SB_AppendN")
+{
+    const u8 *expected = NULL;
+    struct StringBuilder sb = ArrayStringBuilder(gStringVar1);
+
+    PARAMETRIZE {
+        expected = COMPOUND_STRING("");
+        SB_Append(&sb, "Foo", 0);
+    }
+
+    PARAMETRIZE {
+        expected = COMPOUND_STRING("F");
+        SB_Append(&sb, "Foo", 1);
+    }
+
+    PARAMETRIZE {
+        expected = COMPOUND_STRING("Fo");
+        SB_Append(&sb, "Foo", 2);
+    }
+
+    PARAMETRIZE {
+        expected = COMPOUND_STRING("Foo");
+        SB_Append(&sb, "Foo", 3);
+    }
+
+    PARAMETRIZE {
+        expected = COMPOUND_STRING("Foo");
+        SB_Append(&sb, "Foo", 4);
+    }
+
+    PARAMETRIZE {
+        expected = COMPOUND_STRING("Foo");
+        SB_Append(&sb, "Foo", 5);
+    }
+
+    PARAMETRIZE {
+        expected = COMPOUND_STRING("Foo");
+        SB_AppendArray(&sb, sArray_Foo);
+    }
+
+    EXPECT_STR_EQ(expected, SB_Get(&sb));
+}
+
 TEST("SB_Append: StackStringBuilder")
 {
     struct StringBuilder sb = StackStringBuilder(16);
@@ -461,4 +506,48 @@ TEST("ConvertIntToDecimalStringN: STR_CONV_MODE_LEFT_ALIGN")
     }
 
     EXPECT_STR_EQ(expected, gStringVar1);
+}
+
+TEST("SB_SetEos")
+{
+    const u8 *expected = NULL;
+    struct StringBuilder sb = ArrayStringBuilder(gStringVar1);
+
+    PARAMETRIZE {
+        expected = COMPOUND_STRING("FooBar");
+        SB_Append(&sb, "Foo");
+        SB_SetEos(&sb, StringCopy(sb.eos, sText_Bar));
+    }
+
+    PARAMETRIZE {
+        expected = COMPOUND_STRING("FooBar");
+        SB_SetEos(&sb, StringCopy(sb.eos, sText_Foo));
+        SB_Append(&sb, "Bar");
+    }
+
+    PARAMETRIZE {
+        expected = COMPOUND_STRING("FooBar");
+        SB_Append(&sb, "Foo");
+        SB_SetEos(&sb, StringAppend(sb.buffer, sText_Bar));
+    }
+
+    PARAMETRIZE {
+        expected = COMPOUND_STRING("FooBar");
+        SB_SetEos(&sb, StringCopy(sb.buffer, sText_Foo));
+        SB_Append(&sb, "Bar");
+    }
+
+    PARAMETRIZE {
+        expected = COMPOUND_STRING("FooBar");
+        StringCopy(sb.buffer, sText_Foo);
+        SB_SetEos(&sb, StringAppend(sb.buffer, sText_Bar));
+    }
+
+    PARAMETRIZE {
+        expected = COMPOUND_STRING("FooBar");
+        SB_SetEos(&sb, StringCopy(sb.buffer, sText_Foo));
+        SB_SetEos(&sb, StringAppend(sb.eos, sText_Bar));
+    }
+
+    EXPECT_STR_EQ(expected, SB_Get(&sb));
 }

@@ -105,9 +105,14 @@ struct StringBuilder PointerStringBuilderUnchecked(u8 *buffer);
 u8 *SB_Get(struct StringBuilder *sb);
 
 /* bool32 SB_Append(struct StringBuilder *, const u8 *)
- * bool32 SB_Append(struct StringBuilder *, string) */
-#define SB_Append(sb, s) SB_AppendInternal(sb, MAYBE_COMPOUND_STRING(s))
-bool32 SB_AppendInternal(struct StringBuilder *sb, const u8 *s);
+ * bool32 SB_Append(struct StringBuilder *, string)
+ * bool32 SB_Append(struct StringBuilder *, const u8 *, s32)
+ * bool32 SB_Append(struct StringBuilder *, string, s32) */
+#define SB_Append(sb, s, ...) SB_AppendInternal(sb, MAYBE_COMPOUND_STRING(s), IF_EMPTY1((-1) __VA_OPT__(, __VA_ARGS__)))
+bool32 SB_AppendInternal(struct StringBuilder *sb, const u8 *s, s32 size);
+
+/* SB_AppendArray(sb, u8[N]) */
+#define SB_AppendArray(sb, s) SB_AppendInternal(sb, s, ARRAY_COUNT(s))
 
 /* bool32 SB_AppendSep(struct StringBuilder *, u32 index, u32 count, const u8 *rest, const u8 *last)
  * bool32 SB_AppendSep(struct StringBuilder *, u32 index, u32 count, string rest, string last) */
@@ -152,5 +157,8 @@ bool32 SB_AppendIntU32(struct StringBuilder *sb, u32 value, enum StringConvertBa
 #define SB_Appendf(sb, fmt, ...) SB_AppendfInternal(sb, COMPOUND_STRING(fmt) __VA_OPT__(, __VA_ARGS__))
 bool32 SB_AppendfInternal(struct StringBuilder *sb, const u8 *fmt, ...);
 bool32 SB_Appendvf(struct StringBuilder *sb, const u8 *fmt, va_list va);
+
+/* bool32 SB_SetEos(struct StringBuilder *sb, u8 *neweos) */
+bool32 SB_SetEos(struct StringBuilder *sb, u8 *neweos);
 
 #endif // GUARD_STRING_UTIL_H
