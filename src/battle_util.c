@@ -10403,7 +10403,7 @@ bool32 TrySymbiosis(enum BattlerId battler, const u8 *nextInstr)
     {
         if (gBattleStruct->symbiosisActivationBlocked)
         {
-            gBattleStruct->battlerState[battler].activateSymbiosis = TRUE;
+            gBattleMons[battler].volatiles.activateSymbiosis = TRUE;
             return FALSE;
         }
 

@@ -536,8 +536,7 @@ struct BattlerState
     u16 isFirstTurn:2; // Starts at 2 on switch in and counts down during end turn
     u16 substituteBlocked:1;
     u16 toxicChainActivates:1;
-    u16 activateSymbiosis:1;
-    u16 padding:5;
+    u16 padding:6;
     // End of Word
 };
 

@@ -5865,7 +5865,7 @@ static enum MoveEndResult MoveEndSymbiosis(struct BattleCalcValues *cv)
 
         enum BattlerId battler = GetPartnerBattler(partner);
 
-        if (gBattleStruct->battlerState[battler].activateSymbiosis)
+        if (gBattleMons[battler].volatiles.activateSymbiosis)
         {
             BestowItem(partner, battler);
             gLastUsedAbility = gBattleMons[partner].ability;

@@ -2908,7 +2908,6 @@ static void ClearSetDataOnLeave(enum BattlerId battlerLeavingField)
     gBattleStruct->battlerState[battlerLeavingField].isFirstTurn = 2;
     gBattleStruct->battlerState[battlerLeavingField].stompingTantrumTimer = 0;
     gBattleStruct->battlerState[battlerLeavingField].canPickupItem = FALSE;
-    gBattleStruct->battlerState[battlerLeavingField].activateSymbiosis = FALSE;
     gBattleStruct->battlerState[battlerLeavingField].wasAboveHalfHp = gBattleMons[battlerLeavingField].hp > gBattleMons[battlerLeavingField].maxHP / 2;
     gBattleStruct->choicedMove[battlerLeavingField] = MOVE_NONE;
     gBattleStruct->palaceFlags &= ~(1u << battlerLeavingField);
