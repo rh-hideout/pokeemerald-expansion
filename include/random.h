@@ -37,6 +37,23 @@ struct WeightedArray
     u16 weights[];
 };
 
+struct WeightedValue
+{
+    s16 value;
+    u16 weight;
+};
+
+struct WeightedArray2
+{
+    u32 count;
+    const struct WeightedValue *values;
+};
+
+#define WEIGHTED_ARRAY2(array)   \
+{                                \
+    .count = ARRAY_COUNT(array), \
+    .values = array              \
+}
 
 #define RNG_VALUE_EMPTY {0}
 

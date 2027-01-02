@@ -1,5 +1,6 @@
 #include "global.h"
 #include "random.h"
+#include "malloc.h"
 #if MODERN
 #include <alloca.h>
 #endif
@@ -237,6 +238,22 @@ u16 RandomWeightedStruct(enum RandomTag tag, const struct WeightedArray *array)
         return RandomWeightedArray(tag, array->sum,  array->count, array->weights);
     else
         return RandomUniform(tag, 0, array->count - 1);
+}
+
+u16 RandomWeightedValues(enum RandomTag tag, struct WeightedArray2 array)
+{
+    u16 *weights = Alloc(sizeof(u16) * array.count);
+    u32 sum = 0;
+
+    for (u32 i = 0; i < array.count; i++)
+    {
+        weights[i] = array.values[i].weight;
+        sum += array.values[i].weight;
+
+    }
+    u16 result = RandomWeightedArray(tag, sum, array.count, weights);
+    Free(weights);
+    return array.values[result].value;
 }
 
 // Returns the index instead; don't call with no set bits

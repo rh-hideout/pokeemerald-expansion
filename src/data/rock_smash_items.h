@@ -107,4 +107,36 @@ static const struct RockSmashItemTable sRockSmashTables[ROCK_SMASH_ITEM_TABLE_CO
 
 static const struct RockSmashItemTable sRockSmashTables[] = {};
 
+static const struct WeightedValue sGen6DefaultSmashTable2[]  = 
+{
+    {.value = ITEM_STAR_PIECE, .weight = 1},
+    {.value = ITEM_HARD_STONE, .weight = 1},
+    {.value = ITEM_SOFT_SAND, .weight = 1},
+    {.value = ITEM_REVIVE, .weight = 1},
+    {.value = ITEM_MAX_REVIVE, .weight = 1},
+    {.value = ITEM_ETHER, .weight = 1},
+    {.value = ITEM_MAX_ETHER, .weight = 1},
+    {.value = ITEM_PEARL, .weight = 1},
+    {.value = ITEM_BIG_PEARL, .weight = 1},
+    {.value = ITEM_HEART_SCALE, .weight = 1},
+    {.value = ITEM_NORMAL_GEM, .weight = 1},
+};
+
+static const struct WeightedValue sGen6FossilSmashTable[] = {
+    {.value = ITEM_DOME_FOSSIL, .weight = 1},
+    {.value = ITEM_ARMOR_FOSSIL, .weight = 1},
+    {.value = ITEM_PLUME_FOSSIL, .weight = 1},
+    {.value = ITEM_OLD_AMBER, .weight = 1},
+    {.value = ITEM_HELIX_FOSSIL, .weight = 1},
+    {.value = ITEM_SKULL_FOSSIL, .weight = 1},
+    {.value = ITEM_COVER_FOSSIL, .weight = 1},
+};
+
+static const struct WeightedArray2 sRockSmashTables2[ROCK_SMASH_ITEM_TABLE_COUNT] = {
+    [ROCK_SMASH_ITEM_TABLE_DEFAULT] = WEIGHTED_ARRAY2(sGen6DefaultSmashTable2),
+    [ROCK_SMASH_ITEM_TABLE_CLIFF] = WEIGHTED_ARRAY2(sGen6DefaultSmashTable2),
+    [ROCK_SMASH_ITEM_TABLE_RUINS] = WEIGHTED_ARRAY2(sGen6DefaultSmashTable2),
+    [ROCK_SMASH_ITEM_TABLE_FOSSIL] = WEIGHTED_ARRAY2(sGen6FossilSmashTable),
+};
+
 #endif
