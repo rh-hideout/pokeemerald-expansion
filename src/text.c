@@ -13,6 +13,7 @@
 #include "sound.h"
 #include "sprite.h"
 #include "string_util.h"
+#include "test_runner.h"
 #include "text.h"
 #include "window.h"
 #include "constants/songs.h"
@@ -485,8 +486,9 @@ bool32 AddTextPrinter(struct TextPrinterTemplate *printerTemplate, u8 speed, Tex
         sTempTextPrinter.printerTemplate.firstSpriteInRow = printerTemplate->spriteId;
     }
 
-
+    TestRunner_TextPrinterAdded(&sTempTextPrinter);
     GenerateFontHalfRowLookupTable(printerTemplate->color);
+
     if (speed != TEXT_SKIP_DRAW && speed != 0)
     {
         --sTempTextPrinter.textSpeed;
@@ -526,6 +528,7 @@ bool32 AddTextPrinter(struct TextPrinterTemplate *printerTemplate, u8 speed, Tex
         }
     }
     gDisableTextPrinters = FALSE;
+
     return TRUE;
 }
 
@@ -2879,3 +2882,30 @@ void DeactivateSingleTextPrinter(u32 id, enum TextPrinterType type)
     if (foundPrinter)
         FreeFinishedTextPrinters();
 }
+
+#if TESTING
+enum TextPrinterState TextPrinterState(void)
+{
+    struct TextPrinter *currentPrinter = sFirstTextPrinter;
+
+    while (currentPrinter != NULL)
+    {
+        if (currentPrinter->active)
+        {
+            switch (currentPrinter->state)
+            {
+            case RENDER_STATE_WAIT:
+            case RENDER_STATE_CLEAR:
+            case RENDER_STATE_SCROLL_START:
+                return TEXT_PRINTER_AWAIT_PRESS;
+            }
+
+            return TEXT_PRINTER_ACTIVE;
+        }
+
+        currentPrinter = currentPrinter->nextPrinter;
+    }
+
+    return TEXT_PRINTER_INACTIVE;
+}
+#endif

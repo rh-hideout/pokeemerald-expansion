@@ -4,6 +4,7 @@
 #include "bg.h"
 #include "blit.h"
 #include "decompress.h"
+#include "test_runner.h"
 
 COMMON_DATA void *gWindowBgTilemapBuffers[NUM_BACKGROUNDS] = {0};
 extern u32 gWindowTileAutoAllocEnabled;
@@ -129,6 +130,8 @@ bool32 InitWindowsUnchecked(const struct WindowTemplate *templates)
             gWindows[i].window.baseBlock = allocatedBaseBlock;
             BgTileAllocOp(bgLayer, allocatedBaseBlock, templates[i].width * templates[i].height, 1);
         }
+
+        TestRunner_WindowAdded(i);
     }
 
     return TRUE;
@@ -203,6 +206,8 @@ u32 AddWindow(const struct WindowTemplate *template)
         BgTileAllocOp(bgLayer, allocatedBaseBlock, gWindows[win].window.width * gWindows[win].window.height, 1);
     }
 
+    TestRunner_WindowAdded(win);
+
     return win;
 }
 
@@ -240,6 +245,8 @@ int AddWindowWithoutTileMap(const struct WindowTemplate *template)
         BgTileAllocOp(bgLayer, allocatedBaseBlock, gWindows[win].window.width * gWindows[win].window.height, 1);
     }
 
+    TestRunner_WindowAdded(win);
+
     return win;
 }
 
@@ -266,6 +273,8 @@ void RemoveWindow(u32 windowId)
         Free(gWindows[windowId].tileData);
         gWindows[windowId].tileData = NULL;
     }
+
+    TestRunner_WindowRemoved(windowId);
 }
 
 void RemoveAllWindowsOnBg(u32 bgId)
@@ -302,6 +311,8 @@ void FreeAllWindowBuffers(void)
             Free(gWindows[i].tileData);
             gWindows[i].tileData = NULL;
         }
+
+        TestRunner_WindowRemoved(i);
     }
 }
 

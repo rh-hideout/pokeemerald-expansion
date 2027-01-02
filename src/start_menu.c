@@ -40,6 +40,7 @@
 #include "strings.h"
 #include "string_util.h"
 #include "task.h"
+#include "test_runner.h"
 #include "text.h"
 #include "text_window.h"
 #include "trainer_card.h"
@@ -618,6 +619,8 @@ void ShowStartMenu(void)
 
 static bool8 HandleStartMenuInput(void)
 {
+    TestRunner_MenuInputHasFocus(MENU_INPUT_MENU, sStartMenuCursorPos, 0, GetStartMenuWindowId());
+
     if (JOY_NEW(DPAD_UP))
     {
         PlaySE(SE_SELECT);

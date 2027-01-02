@@ -15,7 +15,7 @@ enum TestResult
     TEST_RESULT_FLAKY,
 };
 
-void Test_ExitWithResult_(enum TestResult, u32 stopLine, const void *return0, const char *fmt, ...);
+void Test_ExitWithResult_(enum TestResult, u32 stopLine, const void *return0, const char *fmt, ...) __attribute__((noreturn));
 #define Test_ExitWithResult(result, stopLine, ...) Test_ExitWithResult_(result, stopLine, __builtin_return_address(0), __VA_ARGS__)
 
 #endif

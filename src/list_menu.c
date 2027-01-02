@@ -11,6 +11,7 @@
 #include "malloc.h"
 #include "strings.h"
 #include "sound.h"
+#include "test_runner.h"
 #include "constants/songs.h"
 
 // GF cast Task data to ListMenu in many places, which effectively puts
@@ -370,6 +371,8 @@ u8 ListMenuInit(struct ListMenuTemplate *listMenuTemplate, u16 scrollOffset, u16
 s32 ListMenu_ProcessInput(u8 listTaskId)
 {
     struct ListMenu *list = (void *) gTasks[listTaskId].data;
+
+    TestRunner_MenuInputHasFocus(MENU_INPUT_LISTMENU, list->scrollOffset + list->selectedRow, 0, listTaskId);
 
     if (JOY_NEW(A_BUTTON))
     {

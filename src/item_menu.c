@@ -42,6 +42,7 @@
 #include "strings.h"
 #include "string_util.h"
 #include "task.h"
+#include "test_runner.h"
 #include "text_window.h"
 #include "menu_helpers.h"
 #include "window.h"
@@ -1324,6 +1325,8 @@ static void Task_BagMenu_HandleInput(u8 taskId)
         }
 
         listPosition = ListMenu_ProcessInput(tListTaskId);
+        // HINT: Override 'MENU_INPUT_LISTMENU' with a bag-specific ID.
+        TestRunner_MenuInputHasFocus(MENU_INPUT_BAG, *scrollPos + *cursorPos, gBagPosition.pocket, tListTaskId);
         ListMenuGetScrollAndRow(tListTaskId, scrollPos, cursorPos);
         switch (listPosition)
         {
@@ -1806,6 +1809,17 @@ static void Task_ItemContext_MultipleRows(u8 taskId)
     if (MenuHelpers_ShouldWaitForLinkRecv() != TRUE)
     {
         s8 cursorPos = Menu_GetCursorPos();
+
+        if (TESTING)
+        {
+            u32 windowId;
+            if ((windowId = gBagMenu->windowIds[ITEMWIN_2x2]) != WINDOW_NONE
+             || (windowId = gBagMenu->windowIds[ITEMWIN_2x3]) != WINDOW_NONE)
+            {
+                TestRunner_MenuInputHasFocus(MENU_INPUT_GRIDMENU, cursorPos, 0, windowId);
+            }
+        }
+
         if (JOY_NEW(DPAD_UP))
         {
             if (cursorPos > 0 && IsValidContextMenuPos(cursorPos - 2))

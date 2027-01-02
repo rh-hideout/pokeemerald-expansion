@@ -10,7 +10,10 @@ extern const bool8 gTestRunnerSkipIsFail;
 
 #if TESTING
 
+#include "constants/test_runner.h"
+
 enum Gimmick;
+struct TextPrinter;
 
 void TestRunner_Battle_RecordAbilityPopUp(enum BattlerId battlerId, enum Ability ability);
 void TestRunner_Battle_RecordItemPopUp(enum BattlerId battlerId, enum Item item);
@@ -36,6 +39,16 @@ u32 TestRunner_Battle_GetForcedAbility(enum BattleTrainer trainer, enum PartySlo
 u32 TestRunner_Battle_GetChosenGimmick(enum BattleTrainer trainer, enum PartySlot partyIndex);
 u32 TestRunner_Battle_GetForcedEnvironment(void);
 
+void TestRunner_Overworld_BeforeWarp(const struct WarpData *);
+
+void TestRunner_MenuInputHasFocus(enum MenuInputType type, s32 value, s32 page, uintptr_t context);
+void TestRunner_WindowAdded(u32 windowId);
+void TestRunner_WindowRemoved(u32 windowId);
+void TestRunner_TextPrinterAdded(const struct TextPrinter *);
+
+u32 TestRunner_ReadKeys(u32 prevKeyInput);
+void TestRunner_BeforeResetHeap(void);
+
 #else
 
 #define TestRunner_Battle_RecordAbilityPopUp(...) (void)0
@@ -60,6 +73,15 @@ u32 TestRunner_Battle_GetForcedEnvironment(void);
 #define TestRunner_Battle_GetChosenGimmick(...) (u32)0
 
 #define TestRunner_Battle_GetForcedEnvironment(...) (u8)0
+
+#define TestRunner_Overworld_BeforeWarp(...) (void)0
+
+#define TestRunner_MenuInputHasFocus(...) (void)0
+#define TestRunner_WindowAdded(...) (void)0
+#define TestRunner_WindowRemoved(...) (void)0
+#define TestRunner_TextPrinterAdded(...) (void)0
+#define TestRunner_ReadKeys(...) (u32)0
+#define TestRunner_BeforeResetHeap(...) (void)0
 
 #endif
 

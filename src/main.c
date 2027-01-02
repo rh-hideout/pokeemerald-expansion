@@ -268,7 +268,18 @@ void InitKeys(void)
 
 static void ReadKeys(void)
 {
-    u16 keyInput = REG_KEYINPUT ^ KEYS_MASK;
+    u16 keyInput;
+    if (TESTING)
+    {
+        keyInput = TestRunner_ReadKeys(gMain.heldKeysRaw);
+#if TESTING
+        gMain.testedKeys = 0;
+#endif
+    }
+    else
+    {
+        keyInput = REG_KEYINPUT ^ KEYS_MASK;
+    }
     gMain.newKeysRaw = keyInput & ~gMain.heldKeysRaw;
     gMain.newKeys = gMain.newKeysRaw;
     gMain.newAndRepeatedKeys = gMain.newKeysRaw;

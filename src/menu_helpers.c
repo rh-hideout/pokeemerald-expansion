@@ -14,6 +14,7 @@
 #include "mail.h"
 #include "overworld.h"
 #include "decompress.h"
+#include "test_runner.h"
 #include "constants/songs.h"
 #include "constants/items.h"
 
@@ -177,6 +178,7 @@ static void Task_CallYesOrNoCallback(u8 taskId)
 bool8 AdjustQuantityAccordingToDPadInput(s16 *quantity, u16 max)
 {
     s16 valBefore = *quantity;
+    TestRunner_MenuInputHasFocus(MENU_INPUT_QUANTITY, valBefore, 0, max);
 
     if (JOY_REPEAT(DPAD_ANY) == DPAD_UP)
     {

@@ -65,6 +65,7 @@
 #include "start_menu.h"
 #include "string_util.h"
 #include "task.h"
+#include "test_runner.h"
 #include "tileset_anims.h"
 #include "time_events.h"
 #include "trainer_hill.h"
@@ -625,6 +626,7 @@ void ApplyCurrentWarp(void)
     gSaveBlock1Ptr->location = sWarpDestination;
     sFixedDiveWarp = sDummyWarpData;
     sFixedHoleWarp = sDummyWarpData;
+    TestRunner_Overworld_BeforeWarp(&sWarpDestination);
 }
 
 static void ClearDiveAndHoleWarps(void)
@@ -820,6 +822,11 @@ void SetWarpDestinationToFixedHoleWarp(s16 x, s16 y)
 static void SetWarpDestinationToContinueGameWarp(void)
 {
     sWarpDestination = gSaveBlock1Ptr->continueGameWarp;
+}
+
+void SetContinueGameWarp(s8 mapGroup, s8 mapNum, s8 warpId, s8 x, s8 y)
+{
+    SetWarpData(&gSaveBlock1Ptr->continueGameWarp, mapGroup, mapNum, warpId, x, y);
 }
 
 void SetContinueGameWarpToHealLocation(u8 healLocationId)
@@ -1657,8 +1664,8 @@ bool32 IsOverworldLinkActive(void)
 
 static void DoCB1_Overworld(u16 newKeys, u16 heldKeys)
 {
-    struct FieldInput inputStruct;
     UpdatePlayerAvatarTransitionState();
+    struct FieldInput inputStruct;
     FieldClearPlayerInput(&inputStruct);
     FieldGetPlayerInput(&inputStruct, newKeys, heldKeys);
     CancelSignPostMessageBox(&inputStruct);
@@ -1941,7 +1948,9 @@ void CB2_NewGame(void)
     PlayTimeCounter_Start();
     ScriptContext_Init();
     UnlockPlayerFieldControls();
-    if (IS_FRLG)
+    if (TESTING)
+        gFieldCallback = NULL;
+    else if (IS_FRLG)
         gFieldCallback = FieldCB_WarpExitFadeFromBlack;
     else
         gFieldCallback = ExecuteTruckSequence;
